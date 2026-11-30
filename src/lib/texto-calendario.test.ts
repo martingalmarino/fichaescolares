@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { calendarioDe } from '../data/calendario-escolar';
 import { provincias } from '../data/provincias';
 import { contarPalabras } from './meta';
-import { cuadroBuenosAires, fechaCorta, filasResumen, filasVacacionesInvierno, introBuenosAires, introCaba, introCalendarioNacional, introCordoba, introProvincia, introVacacionesInvierno, inviernoCaba, keywordsCordoba, keywordsProvincia, preguntasBuenosAires, preguntasCaba, preguntasCordoba, preguntasNacional, preguntasProvincia, preguntasVacacionesInvierno, regionesEscolares } from './texto-calendario';
+import { cuadroBuenosAires, fechaCorta, filasResumen, filasVacacionesInvierno, hitosMendoza, introBuenosAires, introCaba, introCalendarioNacional, introCordoba, introProvincia, introVacacionesInvierno, inviernoCaba, keywordsCordoba, keywordsMendoza, keywordsProvincia, preguntasBuenosAires, preguntasCaba, preguntasCordoba, preguntasNacional, preguntasProvincia, preguntasVacacionesInvierno, regionesEscolares, textoSeccionInvierno } from './texto-calendario';
 
 describe('grilla del calendario', () => {
 	it('formatea la fecha corta de la tarjeta', () => {
@@ -25,7 +25,7 @@ describe('grilla del calendario', () => {
 		expect(palabras).toBeGreaterThanOrEqual(40);
 		expect(palabras).toBeLessThanOrEqual(60);
 		expect(intro).toContain('En la Ciudad de Buenos Aires y en Córdoba el inicio oficial es el lunes 1 de marzo de 2027');
-		expect(intro).toContain('Santa Fe anunció el mismo inicio, sin resolución');
+		expect(intro).toContain('Mendoza y Santa Fe anunciaron el mismo inicio, sin resolución');
 		expect(intro).toContain('figuran como a confirmar, sin fechas estimadas');
 
 		const filas = filasResumen(calendario);
@@ -51,7 +51,14 @@ describe('grilla del calendario', () => {
 			invierno: 'desde el 12 de julio',
 			fin: 'A definir',
 		});
-		const pendientes = filas.filter((fila) => fila.provincia.slug !== 'caba' && fila.provincia.slug !== 'cordoba' && fila.provincia.slug !== 'santa-fe');
+		const mendoza = filas.find((fila) => fila.provincia.slug === 'mendoza');
+		expect(mendoza).toMatchObject({
+			estado: 'Anunciado',
+			inicio: 'lunes 1 de marzo de 2027',
+			invierno: '5 al 16 de julio',
+			fin: 'viernes 17 de diciembre de 2027',
+		});
+		const pendientes = filas.filter((fila) => fila.provincia.slug !== 'caba' && fila.provincia.slug !== 'cordoba' && fila.provincia.slug !== 'santa-fe' && fila.provincia.slug !== 'mendoza');
 		expect(pendientes.every((fila) => fila.estado === 'A confirmar')).toBe(true);
 		expect(pendientes.every((fila) => fila.inicio === 'A confirmar' && fila.invierno === 'A confirmar' && fila.fin === 'A confirmar')).toBe(true);
 		expect(filas.map((fila) => fila.href).sort()).toEqual(provincias.map((provincia) => `/calendario-escolar-2027/${provincia.slug}/`).sort());
@@ -64,10 +71,12 @@ describe('grilla del calendario', () => {
 			'¿Cuándo se publica el calendario oficial?',
 			'¿Qué provincias ya publicaron el calendario escolar 2027?',
 		]);
+		expect(preguntas[0]?.a).toContain('Mendoza anunció el inicio el lunes 1 de marzo de 2027, sin resolución');
 		expect(preguntas[0]?.a).toContain('Santa Fe anunció el inicio el lunes 1 de marzo de 2027, sin resolución');
+		expect(preguntas[1]?.a).toContain('En Mendoza el receso anunciado es del 5 al 16 de julio, sin resolución');
 		expect(preguntas[1]?.a).toContain('En Santa Fe el receso está previsto desde el lunes 12 de julio de 2027, sin fecha de fin');
 		expect(preguntas.at(-1)?.a).toBe(
-			'Por ahora, la Ciudad de Buenos Aires (clases del 1 de marzo al 17 de diciembre) y Córdoba (clases del 1 de marzo al 17 de diciembre). Santa Fe anunció fechas del ciclo y todavía no publicó una resolución.',
+			'Por ahora, la Ciudad de Buenos Aires (clases del 1 de marzo al 17 de diciembre) y Córdoba (clases del 1 de marzo al 17 de diciembre). Mendoza y Santa Fe anunciaron fechas del ciclo y todavía no publicaron una resolución.',
 		);
 	});
 
@@ -152,7 +161,7 @@ describe('grilla del calendario', () => {
 	it('responde el inicio de cada provincia sin fechas que el organismo no publicó', () => {
 		const calendario = calendarioDe(2027);
 		for (const provincia of provincias) {
-			if (provincia.slug === 'caba' || provincia.slug === 'buenos-aires' || provincia.slug === 'cordoba' || provincia.slug === 'santa-fe') continue;
+			if (provincia.slug === 'caba' || provincia.slug === 'buenos-aires' || provincia.slug === 'cordoba' || provincia.slug === 'santa-fe' || provincia.slug === 'mendoza') continue;
 			const jurisdiccion = calendario.jurisdicciones[provincia.slug]!;
 			const intro = introProvincia(provincia, jurisdiccion, 2027);
 			const palabras = contarPalabras(intro);
@@ -198,6 +207,72 @@ describe('grilla del calendario', () => {
 		expect(preguntas[3]?.a).toContain('No.');
 		expect(preguntas.map((item) => item.a).join(' ')).not.toMatch(/es el calendario oficial/i);
 	});
+
+	it('explica el anuncio de la DGE para el ciclo lectivo 2027 de Mendoza', () => {
+		const mendoza = provincias.find((provincia) => provincia.slug === 'mendoza')!;
+		const jurisdiccion = calendarioDe(2027).jurisdicciones.mendoza!;
+		const intro = introProvincia(mendoza, jurisdiccion, 2027);
+		const palabras = contarPalabras(intro);
+		expect(palabras).toBeGreaterThanOrEqual(40);
+		expect(palabras).toBeLessThanOrEqual(60);
+		expect(intro).toContain('¿Cuándo empiezan las clases en Mendoza 2027?');
+		expect(intro).toContain('lunes 1 de marzo');
+		expect(intro).toContain('5 al 16 de julio');
+		expect(intro).toContain('17 de diciembre');
+		expect(intro).toContain('Dirección General de Escuelas (DGE)');
+		expect(intro).toContain('Los Andes y MDZ');
+		expect(intro).toContain('Actualizado: 30/11/2026');
+		expect(intro).toContain('La resolución no está en mendoza.edu.ar');
+		const hitos = hitosMendoza(jurisdiccion);
+		expect(hitos.map((fila) => fila.hito)).toEqual([
+			'Inicio de clases (Inicial, Primario, Secundario, Especial, Integral y Jóvenes y Adultos)',
+			'Inicio del Nivel Superior',
+			'Receso de invierno',
+			'Cierre del cursado regular',
+			'Intensificación de saberes',
+			'Fin formal del ciclo lectivo',
+			'Días de clase',
+			'Horas mínimas',
+			'Regreso de los docentes',
+		]);
+		expect(hitos.find((fila) => fila.hito.startsWith('Inicio de clases'))).toMatchObject({ fecha: 'lunes 1 de marzo de 2027', estado: 'Anunciado' });
+		expect(hitos.find((fila) => fila.hito === 'Inicio del Nivel Superior')?.fecha).toContain('22');
+		expect(hitos.find((fila) => fila.hito === 'Receso de invierno')?.fecha).toBe('del 5 al 16 de julio de 2027');
+		expect(hitos.find((fila) => fila.hito === 'Cierre del cursado regular')).toMatchObject({ fecha: 'viernes 3 de diciembre de 2027', estado: 'Anunciado' });
+		expect(hitos.find((fila) => fila.hito === 'Regreso de los docentes')).toMatchObject({ fecha: 'No informado', estado: 'No informado' });
+		expect(hitos.filter((fila) => fila.hito !== 'Regreso de los docentes').every((fila) => fila.estado === 'Anunciado')).toBe(true);
+		const preguntas = preguntasProvincia(mendoza, jurisdiccion, 2027);
+		expect(preguntas.map((item) => item.q)).toEqual([
+			'¿Cuándo empiezan las clases en Mendoza 2027?',
+			'¿Cuándo es el receso invernal 2027 en Mendoza?',
+			'¿Cuándo terminan las clases en Mendoza 2027?',
+			'¿Cuántos días de clase tiene el ciclo lectivo 2027 en Mendoza?',
+			'¿Cuándo empieza el nivel superior en Mendoza 2027?',
+		]);
+		expect(preguntas[0]?.a).toContain('lunes 1 de marzo de 2027');
+		expect(preguntas[0]?.a).toContain('No se informó cuándo vuelven los docentes');
+		expect(preguntas[0]?.a).toContain('href="/calendario-escolar-2027/"');
+		expect(preguntas[1]?.a).toContain('5 de julio de 2027');
+		expect(preguntas[1]?.a).toContain('16 de julio de 2027');
+		expect(preguntas[1]?.a).toContain('href="/vacaciones-de-invierno-2027/"');
+		expect(preguntas[2]?.a).toContain('viernes 3 de diciembre de 2027');
+		expect(preguntas[2]?.a).toContain('viernes 17 de diciembre de 2027');
+		expect(preguntas[3]?.a).toContain('190');
+		expect(preguntas[3]?.a).toContain('570');
+		expect(preguntas[3]?.a).toContain('760');
+		expect(preguntas[3]?.a).toContain('900');
+		expect(preguntas[4]?.a).toContain('lunes 22 de marzo de 2027');
+		expect(preguntas.map((item) => item.a).join(' ')).toContain('todavía no hay resolución');
+		expect(textoSeccionInvierno(mendoza, jurisdiccion, 2027)).toContain('5 al 16 de julio');
+		expect(textoSeccionInvierno(mendoza, jurisdiccion, 2027)).toContain('todavía no hay resolución');
+		expect(keywordsMendoza(2027)).toEqual([
+			'cuando empiezan las clases en mendoza 2027',
+			'calendario escolar 2027 mendoza',
+			'inicio de clases 2027 mendoza',
+			'receso invernal 2027 mendoza',
+			'ciclo lectivo 2027 mendoza',
+		]);
+	});
 });
 
 describe('vacaciones de invierno 2027', () => {
@@ -229,6 +304,12 @@ describe('vacaciones de invierno 2027', () => {
 			estado: 'Previsto',
 			receso: 'desde el 12 de julio',
 		});
+		const mendoza = filas.find((fila) => fila.provincia.slug === 'mendoza');
+		expect(mendoza).toMatchObject({
+			oficial: false,
+			estado: 'Previsto',
+			receso: '5 al 16 de julio',
+		});
 		expect(filas.filter((fila) => !fila.oficial && fila.estado !== 'Previsto').every((fila) => fila.receso === 'A confirmar' && fila.estado === 'A confirmar')).toBe(true);
 		const centro = regiones.find((region) => region.id === 'centro')!;
 		expect(centro.filas[0]?.provincia.slug).toBe('caba');
@@ -238,6 +319,7 @@ describe('vacaciones de invierno 2027', () => {
 		expect(intro).toContain('19 al 30 de julio');
 		expect(intro).toContain('Córdoba');
 		expect(intro).toContain('12 al 23 de julio');
+		expect(intro).toContain('Mendoza tiene previsto el receso del 5 al 16 de julio');
 		const preguntas = preguntasVacacionesInvierno(calendario);
 		expect(preguntas.map((item) => item.q)).toEqual([
 			'¿Cuándo son las vacaciones de invierno 2027?',

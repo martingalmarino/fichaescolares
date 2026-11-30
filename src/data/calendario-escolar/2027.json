@@ -1,6 +1,6 @@
 {
 	"anio": 2027,
-	"actualizado": "2026-11-25",
+	"actualizado": "2026-11-30",
 	"cfeInvierno": null,
 	"jurisdicciones": {
 		"buenos-aires": {
@@ -166,14 +166,15 @@
 		},
 		"mendoza": {
 			"estado": "a-confirmar",
-			"inicio": null,
+			"inicio": "2027-03-01",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-05",
+				"hasta": "2027-07-16"
 			},
-			"fin": null,
-			"fuente": null,
-			"notas": null,
+			"fin": "2027-12-17",
+			"fuente": "https://www.losandes.com.ar/sociedad/la-dge-confirmo-el-calendario-escolar-2027-y-habra-190-dias-cursado-cuando-empiezan-las-clases-mendoza-n6016171",
+			"notas": "Tadeo García Zalazar, ministro de Educación y director general de Escuelas, anunció el ciclo el 30 de noviembre de 2026. El inicio del lunes 1 de marzo alcanza a Inicial, Primario, Secundario, Especial, Integral y Jóvenes y Adultos. El Nivel Superior empieza del 22 al 30 de marzo. El cursado regular cierra el 3 de diciembre y la intensificación de saberes va del 6 al 17 de diciembre, cuando termina formalmente el ciclo. Son 190 días de clase, con un mínimo de 570 horas en inicial, 760 en primario y 900 en secundario. No se informó la vuelta de los docentes. Todavía no hay resolución.",
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},

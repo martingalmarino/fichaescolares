@@ -7,7 +7,7 @@ import { efemerides } from '../../data/efemerides';
 import { provincias, type Provincia } from '../../data/provincias';
 import { MESES_SLUG, efemeridesDelMes, fechaDiaMes, feriadosDelAnio, isoDe, nombreMes } from '../../lib/calendario';
 import { h1CalendarioProvincia, metaCalendarioProvincia, nombreCalendario } from '../../lib/meta';
-import { faqJsonLd } from '../../lib/seo';
+import { eventosAnuncioMendoza, faqJsonLd } from '../../lib/seo';
 import {
 	LEY_FERIADOS,
 	actualizadoVisible,
@@ -19,8 +19,10 @@ import {
 	introBuenosAires,
 	introCaba,
 	introCordoba,
+	hitosMendoza,
 	introProvincia,
 	keywordsCordoba,
+	keywordsMendoza,
 	keywordsProvincia,
 	sujetoOrganismo,
 	marcasReceso,
@@ -58,6 +60,7 @@ const esPba = provincia.slug === 'buenos-aires';
 const esCaba = provincia.slug === 'caba';
 const esCordoba = provincia.slug === 'cordoba';
 const esSantaFeAnuncio = provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion);
+const esMendozaAnuncio = provincia.slug === 'mendoza' && fechasAnunciadas(jurisdiccion);
 const preguntas = preguntasProvincia(provincia, jurisdiccion, anio);
 const cuadro = esPba ? cuadroBuenosAires(jurisdiccion) : [];
 const keywords = esPba
@@ -78,7 +81,9 @@ const keywords = esPba
 			].join(', ')
 		: esCordoba && jurisdiccion.estado === 'oficial'
 			? keywordsCordoba(anio).join(', ')
-			: esSantaFeAnuncio
+			: esMendozaAnuncio
+				? keywordsMendoza(anio).join(', ')
+				: esSantaFeAnuncio
 				? [
 						'ciclo lectivo 2027 santa fe',
 						'inicio de clases 2027 santa fe',
@@ -129,7 +134,16 @@ const grafo: Record<string, unknown>[] = [
 	},
 	{ '@type': 'FAQPage', mainEntity: faq.mainEntity },
 ];
-if (fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
+if (esMendozaAnuncio && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+	grafo.push(
+		...eventosAnuncioMendoza({
+			url,
+			inicio: jurisdiccion.inicio,
+			recesoDesde: jurisdiccion.invierno.desde,
+			recesoHasta: jurisdiccion.invierno.hasta,
+		}),
+	);
+} else if (fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
 	grafo.push({
 		'@type': 'Event',
 		name: `Inicio de clases ${anio} en ${nombre}`,
@@ -142,6 +156,12 @@ if (fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
 		organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
 	});
 }
+const hitos = esMendozaAnuncio ? hitosMendoza(jurisdiccion) : [];
+const fuentesPrensaMendoza = [
+	{ href: 'https://www.mdzol.com/sociedad/2026/11/30/calendario-escolar-2027-en-mendoza-cuando-inician-las-clases-y-cuando-son-las-vacaciones-1998996.html', label: 'MDZ' },
+	{ href: 'https://www.diariomendoza.com.ar/sociedad/mendoza-ya-tiene-calendario-escolar-2027-clases-comenzaran-1-marzo-n187664', label: 'Diario Mendoza' },
+];
+const paginaOficialMendoza = 'https://www.mendoza.edu.ar/recursos/calendarioescolar/';
 const jsonLd = {
 	'@context': 'https://schema.org',
 	'@graph': grafo,
@@ -177,6 +197,24 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 										<a class="font-bold underline" href={jurisdiccion.fuente} rel="noopener noreferrer">
 											Fuente del anuncio
 										</a>
+										{esMendozaAnuncio && (
+											<>
+												{'. También lo publicaron '}
+												{fuentesPrensaMendoza.map((fuente, indice) => (
+													<>
+														{indice > 0 && ' y '}
+														<a class="font-bold underline" href={fuente.href} rel="noopener noreferrer">
+															{fuente.label}
+														</a>
+													</>
+												))}
+												{'. La resolución todavía no está en el '}
+												<a class="font-bold underline" href={paginaOficialMendoza} rel="noopener noreferrer">
+													calendario escolar de la DGE
+												</a>
+												.
+											</>
+										)}
 									</p>
 								)
 							}
@@ -214,6 +252,38 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 					))
 				}
 			</ul>
+			{
+				hitos.length > 0 && (
+					<section class="no-print mt-8" aria-labelledby="hitos-mendoza">
+						<h2 id="hitos-mendoza" class="text-2xl font-bold tracking-tight text-azul">
+							Hitos del ciclo lectivo {anio}
+						</h2>
+						<div class="mt-4 overflow-x-auto rounded-card border border-borde bg-white">
+							<table class="w-full min-w-[36rem] text-left text-sm">
+								<caption class="border-b border-borde px-3 py-3 text-left text-sm leading-relaxed text-muted">
+									Anunciado: lo dio a conocer la DGE el 30 de noviembre de 2026. La resolución sigue pendiente. No informado: la fuente no lo publicó.
+								</caption>
+								<thead class="bg-celeste-50 text-azul">
+									<tr>
+										<th class="px-3 py-3 font-semibold" scope="col">Hito</th>
+										<th class="px-3 py-3 font-semibold" scope="col">Fecha</th>
+										<th class="px-3 py-3 font-semibold" scope="col">Estado</th>
+									</tr>
+								</thead>
+								<tbody>
+									{hitos.map((fila) => (
+										<tr class="border-t border-borde">
+											<th class="px-3 py-3 font-semibold" scope="row">{fila.hito}</th>
+											<td class="px-3 py-3">{fila.fecha}</td>
+											<td class="px-3 py-3">{fila.estado}</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						</div>
+					</section>
+				)
+			}
 			{
 				jurisdiccion.notas && (
 					<p class="no-print mt-4 max-w-3xl text-sm leading-relaxed text-muted">{jurisdiccion.notas}</p>
@@ -354,19 +424,49 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 			}
 		</section>
 		<section class="no-print mt-12 max-w-3xl" aria-labelledby="faq-titulo">
-			<h2 id="faq-titulo" class="text-2xl font-bold tracking-tight text-azul">Preguntas frecuentes</h2>
-			{preguntas.map((item) => (
-				<div class="mt-6">
-					<h3 class="text-xl font-bold tracking-tight text-azul">{item.q}</h3>
-					<p class="mt-2 text-base leading-relaxed text-muted" set:html={item.a} />
-				</div>
-			))}
+			{esMendozaAnuncio ? (
+				<>
+				<h2 id="faq-titulo" class="sr-only">Preguntas sobre el ciclo lectivo {anio} en Mendoza</h2>
+				{preguntas.map((item) => (
+					<div class="mt-8">
+						<h2 class="text-2xl font-bold tracking-tight text-azul">{item.q}</h2>
+						<p class="mt-2 text-base leading-relaxed text-muted" set:html={item.a} />
+					</div>
+				))}
+				</>
+			) : (
+				<>
+					<h2 id="faq-titulo" class="text-2xl font-bold tracking-tight text-azul">Preguntas frecuentes</h2>
+					{preguntas.map((item) => (
+						<div class="mt-6">
+							<h3 class="text-xl font-bold tracking-tight text-azul">{item.q}</h3>
+							<p class="mt-2 text-base leading-relaxed text-muted" set:html={item.a} />
+						</div>
+					))}
+				</>
+			)}
 		</section>
 		<section class="no-print mt-12">
 			<h2 class="text-2xl font-bold tracking-tight text-azul">Ver también</h2>
 			<ul class="mt-4 flex flex-wrap gap-2 text-sm">
 				<li><a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/provincias/${provincia.slug}/`}>{ficha}</a></li>
 				<li><a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/calendario-escolar-${anio}/`}>calendario escolar {anio} de Argentina</a></li>
+				{
+					esMendozaAnuncio && (
+						<>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+									vacaciones de invierno {anio}
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-mendoza-con-departamentos/">
+									Mapa de Mendoza
+								</a>
+							</li>
+						</>
+					)
+				}
 				{
 					vecinas.map((vecina) => (
 						<li>
