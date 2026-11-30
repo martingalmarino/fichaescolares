@@ -136,7 +136,7 @@ describe('títulos y descripciones', () => {
 			['caba', 'Agenda Educativa 2027 CABA: clases del 1 de marzo al 17 de diciembre'],
 			['cordoba', 'Calendario escolar 2027 Córdoba: inicio, vacaciones y fin'],
 			['santa-fe', 'Inicio de clases 2027 Santa Fe: ciclo lectivo'],
-			['mendoza', 'Calendario escolar 2027 Mendoza: inicio de clases'],
+			['mendoza', '¿Cuándo empiezan las clases en Mendoza 2027? 1 de marzo'],
 			['santiago-del-estero', 'Calendario 2027 Santiago del Estero: inicio de clases'],
 			['tierra-del-fuego', 'Calendario escolar 2027 Tierra del Fuego: inicio de clases'],
 			['tucuman', 'Calendario escolar 2027 Tucumán: inicio de clases'],
@@ -167,14 +167,15 @@ describe('títulos y descripciones', () => {
 					'¿Cuándo empiezan las clases 2027 en Santa Fe? Anunciado: 1 de marzo. Receso de invierno previsto desde el 12 de julio. Fin del ciclo lectivo a definir.',
 				);
 				expect(meta.description.length).toBeLessThanOrEqual(158);
+			} else if (provincia.slug === 'mendoza') {
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Mendoza 2027?');
+				expect(meta.title.length).toBeLessThanOrEqual(60);
+				expect(meta.description).toBe(
+					'La DGE anunció el calendario 2027 de Mendoza: inicio el 1 de marzo, receso del 5 al 16 de julio y fin el 17 de diciembre. La resolución sigue pendiente.',
+				);
 			} else {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe(`Calendario escolar 2027 de ${provincia.slug === 'tierra-del-fuego' ? 'Tierra del Fuego' : provincia.nombre}: cuándo empiezan las clases`);
-				expect(meta.description).toContain(provincia.slug === 'mendoza' ? 'según la DGE' : 'según el Ministerio de Educación');
-			}
-			if (provincia.slug === 'mendoza') {
-				expect(meta.description).toBe(
-					'¿Cuándo empiezan las clases 2027 en Mendoza? Ciclo lectivo, vacaciones de invierno, feriados y fin de clases según la DGE. Calendario para imprimir gratis.',
-				);
+				expect(meta.description).toContain('según el Ministerio de Educación');
 			}
 			const titulo = esperado.get(provincia.slug);
 			if (titulo) expect(meta.title).toBe(titulo);

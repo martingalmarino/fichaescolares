@@ -205,6 +205,64 @@ export function paginaCalificacionJsonLd(entrada: {
 	return { '@context': 'https://schema.org', '@graph': graph };
 }
 
+const IMAGEN_CALENDARIO_2027 = 'https://www.aulita.com.ar/og/calendario-escolar-2027.png';
+
+/** Eventos del anuncio de Mendoza. Incluye los campos que el test de resultados enriquecidos marca si faltan. */
+export function eventosAnuncioMendoza(entrada: { url: string; inicio: string; recesoDesde: string; recesoHasta: string }): Record<string, unknown>[] {
+	const lugar = {
+		'@type': 'Place',
+		name: 'Mendoza',
+		address: {
+			'@type': 'PostalAddress',
+			addressLocality: 'Mendoza',
+			addressRegion: 'Mendoza',
+			addressCountry: 'AR',
+		},
+	};
+	const organizador = {
+		'@type': 'Organization',
+		name: 'DGE Mendoza',
+		alternateName: 'Dirección General de Escuelas de Mendoza',
+		url: 'https://www.mendoza.edu.ar/',
+	};
+	const oferta = {
+		'@type': 'Offer',
+		price: '0',
+		priceCurrency: 'ARS',
+		availability: 'https://schema.org/InStock',
+		url: entrada.url,
+		validFrom: '2026-11-30',
+	};
+	const base = {
+		eventStatus: 'https://schema.org/EventScheduled',
+		eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+		location: lugar,
+		image: [IMAGEN_CALENDARIO_2027],
+		organizer: organizador,
+		performer: organizador,
+		offers: oferta,
+		url: entrada.url,
+	};
+	return [
+		{
+			'@type': 'Event',
+			name: 'Inicio de clases 2027 en Mendoza',
+			startDate: entrada.inicio,
+			endDate: entrada.inicio,
+			description: 'Inicio de clases del ciclo lectivo 2027 en Mendoza, anunciado por la DGE. La resolución sigue pendiente.',
+			...base,
+		},
+		{
+			'@type': 'Event',
+			name: 'Receso de invierno 2027 en Mendoza',
+			startDate: entrada.recesoDesde,
+			endDate: entrada.recesoHasta,
+			description: 'Receso de invierno 2027 en Mendoza, anunciado por la DGE para el 5 al 16 de julio. La resolución sigue pendiente.',
+			...base,
+		},
+	];
+}
+
 export function fichaJsonLd(nombre: string, descripcion: string, path: string) {
 	return {
 		'@context': 'https://schema.org',

@@ -5,7 +5,7 @@ import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-es
 describe('calendario escolar', () => {
 	it('carga 2027 con CABA y Córdoba oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
-		expect(calendarioVigente.actualizado).toBe('2026-11-25');
+		expect(calendarioVigente.actualizado).toBe('2026-11-30');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
 		expect(Object.keys(calendarioVigente.jurisdicciones)).toHaveLength(24);
 		expect(calendarioVigente.jurisdicciones.caba).toMatchObject({
@@ -41,9 +41,20 @@ describe('calendario escolar', () => {
 			fuente: 'https://www.rafaelanoticias.com/educacion/ya-tiene-fecha-el-inicio-de-clases-2027-en-santa-fe-pero-falta-un-dato-clave.htm',
 			actualizado: '2026-11-25',
 		});
+		expect(calendarioVigente.jurisdicciones.mendoza).toMatchObject({
+			estado: 'a-confirmar',
+			inicio: '2027-03-01',
+			invierno: { desde: '2027-07-05', hasta: '2027-07-16' },
+			fin: '2027-12-17',
+			fuente: 'https://www.losandes.com.ar/sociedad/la-dge-confirmo-el-calendario-escolar-2027-y-habra-190-dias-cursado-cuando-empiezan-las-clases-mendoza-n6016171',
+			actualizado: '2026-11-30',
+		});
+		expect(calendarioVigente.jurisdicciones.mendoza?.notas).toContain('190');
+		expect(calendarioVigente.jurisdicciones.mendoza?.notas).toContain('No se informó la vuelta de los docentes');
+		expect(calendarioVigente.jurisdicciones.mendoza?.vueltaDocentes).toBeUndefined();
 		for (const provincia of provincias) {
 			expect(vecinasDe(provincia.slug).length).toBeGreaterThan(0);
-			if (provincia.slug === 'caba' || provincia.slug === 'cordoba' || provincia.slug === 'santa-fe') continue;
+			if (provincia.slug === 'caba' || provincia.slug === 'cordoba' || provincia.slug === 'santa-fe' || provincia.slug === 'mendoza') continue;
 			const jurisdiccion = calendarioVigente.jurisdicciones[provincia.slug];
 			expect(jurisdiccion?.estado, provincia.slug).toBe('a-confirmar');
 			expect(jurisdiccion?.inicio).toBeNull();
@@ -77,6 +88,7 @@ describe('calendario escolar', () => {
 		const slugs = provincias.map((provincia) => provincia.slug);
 		const copia = structuredClone(calendarioVigente);
 		copia.jurisdicciones.mendoza!.estado = 'oficial';
+		copia.jurisdicciones.mendoza!.fuente = null;
 		expect(erroresCalendario(copia, slugs).some((error) => error.includes('mendoza'))).toBe(true);
 		copia.jurisdicciones.mendoza = {
 			estado: 'oficial',

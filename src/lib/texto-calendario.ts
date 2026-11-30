@@ -117,7 +117,7 @@ export function tarjetasFechas(provincia: Provincia, jurisdiccion: Jurisdiccion)
 		{
 			etiqueta: 'Inicio de clases',
 			valor: fechaTarjeta(visible ? jurisdiccion.inicio : null),
-			detalle: anunciado && jurisdiccion.inicio ? `Anunciado por el ${ministerioDe(provincia)}` : null,
+			detalle: anunciado && jurisdiccion.inicio ? (provincia.slug === 'mendoza' ? 'Anunciado por la DGE' : `Anunciado por el ${ministerioDe(provincia)}`) : null,
 		},
 		{
 			etiqueta: 'Vacaciones de invierno',
@@ -142,7 +142,8 @@ export function avisoAnuncio(provincia: Provincia, jurisdiccion: Jurisdiccion): 
 	} else if (jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		partes.push(`El receso de invierno previsto es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}.`);
 	}
-	if (!jurisdiccion.fin) partes.push('El fin del ciclo está a definir.');
+	if (jurisdiccion.fin) partes.push(`El fin formal anunciado es el ${fechaTarjeta(jurisdiccion.fin)}.`);
+	else partes.push('El fin del ciclo está a definir.');
 	partes.push('Estas fechas no son el calendario oficial.');
 	return partes.join(' ');
 }
@@ -353,6 +354,10 @@ export function preguntasCordoba(jurisdiccion: Jurisdiccion, anio: number): { q:
 export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion, anio: number): string {
 	const lugar = lugarCalendario(provincia);
 	const sujeto = sujetoOrganismo(provincia);
+	if (provincia.slug === 'mendoza' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		const fin = partesIso(jurisdiccion.fin);
+		return `¿Cuándo empiezan las clases en Mendoza ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, anunciado por la ${ministerioDe(provincia)}. El receso de invierno es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el ciclo lectivo termina el ${fechaDiaMes(fin.dia, fin.mes)}. Son 190 días de clase. La resolución no está en mendoza.edu.ar. Fuente: Los Andes y MDZ. Actualizado: 30/11/2026.`;
+	}
 	if (provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
 		const invierno =
 			jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta
@@ -371,8 +376,85 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'buenos-aires') return preguntasBuenosAires(jurisdiccion, anio);
 	if (provincia.slug === 'caba') return preguntasCaba(jurisdiccion, anio);
 	if (provincia.slug === 'cordoba' && jurisdiccion.estado === 'oficial') return preguntasCordoba(jurisdiccion, anio);
+	if (provincia.slug === 'mendoza' && fechasAnunciadas(jurisdiccion)) return preguntasMendoza(jurisdiccion, anio);
 	if (provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion)) return preguntasSantaFe(jurisdiccion, anio);
 	return preguntasGenericas(provincia, jurisdiccion, anio);
+}
+
+export function keywordsMendoza(anio: number): string[] {
+	return [
+		`cuando empiezan las clases en mendoza ${anio}`,
+		`calendario escolar ${anio} mendoza`,
+		`inicio de clases ${anio} mendoza`,
+		`receso invernal ${anio} mendoza`,
+		`ciclo lectivo ${anio} mendoza`,
+	];
+}
+
+/** Hitos del anuncio de la DGE. Las fechas que no entran en el JSON salen del mismo anuncio. */
+export function hitosMendoza(jurisdiccion: Jurisdiccion): { hito: string; fecha: string; estado: string }[] {
+	const anunciado = 'Anunciado';
+	return [
+		{
+			hito: 'Inicio de clases (Inicial, Primario, Secundario, Especial, Integral y Jóvenes y Adultos)',
+			fecha: fechaTarjeta(jurisdiccion.inicio),
+			estado: anunciado,
+		},
+		{
+			hito: 'Inicio del Nivel Superior',
+			fecha: 'del lunes 22 al martes 30 de marzo de 2027',
+			estado: anunciado,
+		},
+		{
+			hito: 'Receso de invierno',
+			fecha: `del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} de 2027`,
+			estado: anunciado,
+		},
+		{
+			hito: 'Cierre del cursado regular',
+			fecha: fechaTarjeta('2027-12-03'),
+			estado: anunciado,
+		},
+		{
+			hito: 'Intensificación de saberes',
+			fecha: `del ${rangoTarjeta('2027-12-06', '2027-12-17')} de 2027`,
+			estado: anunciado,
+		},
+		{
+			hito: 'Fin formal del ciclo lectivo',
+			fecha: fechaTarjeta(jurisdiccion.fin),
+			estado: anunciado,
+		},
+		{ hito: 'Días de clase', fecha: '190', estado: anunciado },
+		{ hito: 'Horas mínimas', fecha: '570 en inicial, 760 en primario y 900 en secundario', estado: anunciado },
+		{ hito: 'Regreso de los docentes', fecha: 'No informado', estado: 'No informado' },
+	];
+}
+
+export function preguntasMendoza(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const pendiente = 'Lo anunció la Dirección General de Escuelas (DGE) y todavía no hay resolución.';
+	return [
+		{
+			q: `¿Cuándo empiezan las clases en Mendoza ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.inicio)}, para Inicial, Primario, Secundario, Especial, Integral y Jóvenes y Adultos. ${pendiente} No se informó cuándo vuelven los docentes. El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo es el receso invernal ${anio} en Mendoza?`,
+			a: `El receso invernal ${anio} en Mendoza va del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}. ${pendiente} Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en Mendoza ${anio}?`,
+			a: `El cursado regular cierra el ${fechaTarjeta('2027-12-03')}. La intensificación de saberes va del ${fechaTarjeta('2027-12-06')} al ${fechaTarjeta(jurisdiccion.fin)}, día en que termina formalmente el ciclo lectivo. ${pendiente}`,
+		},
+		{
+			q: `¿Cuántos días de clase tiene el ciclo lectivo ${anio} en Mendoza?`,
+			a: `El anuncio de la DGE fija 190 días de clase. El piso mínimo es de 570 horas reloj en inicial, 760 en primario y 900 en secundario. ${pendiente}`,
+		},
+		{
+			q: `¿Cuándo empieza el nivel superior en Mendoza ${anio}?`,
+			a: `El Nivel Superior empieza entre el ${fechaTarjeta('2027-03-22')} y el ${fechaTarjeta('2027-03-30')}. No es la misma fecha que el inicio del ${fechaTarjeta(jurisdiccion.inicio)} de los otros niveles. ${pendiente}`,
+		},
+	];
 }
 
 export function preguntasSantaFe(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
@@ -447,13 +529,14 @@ function provinciasAnunciadas(calendario: CalendarioEscolar): Provincia[] {
 function clausulaAnuncio(calendario: CalendarioEscolar, anunciadas: Provincia[], oficiales: Provincia[]): string {
 	if (anunciadas.length === 0) return '';
 	const iniciosOficiales = oficiales.map((provincia) => calendario.jurisdicciones[provincia.slug]?.inicio).filter((inicio): inicio is string => Boolean(inicio));
+	const inicioReferencia = iniciosOficiales[0];
 	const mismo =
-		anunciadas.length === 1 &&
-		iniciosOficiales.length > 0 &&
-		iniciosOficiales.every((inicio) => inicio === calendario.jurisdicciones[anunciadas[0]!.slug]?.inicio);
-	if (mismo) return `${nombreCalendario(anunciadas[0]!)} anunció el mismo inicio, sin resolución.`;
+		inicioReferencia != null &&
+		iniciosOficiales.every((inicio) => inicio === inicioReferencia) &&
+		anunciadas.every((provincia) => calendario.jurisdicciones[provincia.slug]?.inicio === inicioReferencia);
 	const nombres = anunciadas.map((provincia) => nombreCalendario(provincia));
 	const lista = nombres.length === 1 ? nombres[0]! : `${nombres.slice(0, -1).join(', ')} y ${nombres.at(-1)}`;
+	if (mismo) return `${lista} ${anunciadas.length === 1 ? 'anunció' : 'anunciaron'} el mismo inicio, sin resolución.`;
 	return `${lista} ${anunciadas.length === 1 ? 'anunció fechas' : 'anunciaron fechas'}, sin resolución.`;
 }
 
@@ -523,12 +606,14 @@ export function preguntasNacional(calendario: CalendarioEscolar): { q: string; a
 		.filter((provincia) => calendario.jurisdicciones[provincia.slug]?.inicio)
 		.map((provincia) => `${nombreCalendario(provincia)} anunció el inicio el ${fechaTarjeta(calendario.jurisdicciones[provincia.slug]!.inicio)}, sin resolución`)
 		.join('. ');
-	const previstos = anunciadas.filter((provincia) => {
-		const item = calendario.jurisdicciones[provincia.slug];
-		return Boolean(item?.invierno.desde && !item.invierno.hasta);
-	});
-	const frasePrevisto = previstos
-		.map((provincia) => `En ${nombreCalendario(provincia)} el receso está previsto desde el ${fechaTarjeta(calendario.jurisdicciones[provincia.slug]!.invierno.desde)}, sin fecha de fin`)
+	const frasePrevisto = anunciadas
+		.map((provincia) => {
+			const item = calendario.jurisdicciones[provincia.slug];
+			if (!item?.invierno.desde) return '';
+			if (item.invierno.hasta) return `En ${nombreCalendario(provincia)} el receso anunciado es del ${rangoTarjeta(item.invierno.desde, item.invierno.hasta)}, sin resolución`;
+			return `En ${nombreCalendario(provincia)} el receso está previsto desde el ${fechaTarjeta(item.invierno.desde)}, sin fecha de fin`;
+		})
+		.filter(Boolean)
 		.join('. ');
 	const inicio =
 		oficiales.length === 0
@@ -566,10 +651,12 @@ export function preguntasNacional(calendario: CalendarioEscolar): { q: string; a
 		frases.length === 0
 			? `Todavía ninguna provincia publicó el calendario escolar ${anio}.`
 			: `Por ahora, ${lista}.`;
+	const nombresAnuncio = anunciadas.map((provincia) => nombreCalendario(provincia));
+	const listaAnuncio = nombresAnuncio.length <= 1 ? (nombresAnuncio[0] ?? '') : `${nombresAnuncio.slice(0, -1).join(', ')} y ${nombresAnuncio.at(-1)}`;
 	const quienes =
 		anunciadas.length === 0
 			? quienesBase
-			: `${quienesBase} ${anunciadas.map((provincia) => nombreCalendario(provincia)).join(', ')} anunció fechas del ciclo y todavía no publicó una resolución.`;
+			: `${quienesBase} ${listaAnuncio} ${anunciadas.length === 1 ? 'anunció fechas del ciclo y todavía no publicó una resolución.' : 'anunciaron fechas del ciclo y todavía no publicaron una resolución.'}`;
 	return [
 		{ q: `¿Cuándo empieza el ciclo lectivo ${anio}?`, a: inicio },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio}?`, a: invierno },
@@ -643,21 +730,22 @@ export function filasVacacionesInvierno(calendario: CalendarioEscolar) {
 export function introVacacionesInvierno(calendario: CalendarioEscolar): string {
 	const anio = calendario.anio;
 	const oficiales = provincias.filter((provincia) => inviernoConfirmado(calendario.jurisdicciones[provincia.slug]));
-	const parciales = provincias.filter((provincia) => {
+	const anunciados = provincias.filter((provincia) => {
 		const item = calendario.jurisdicciones[provincia.slug];
-		return Boolean(item && item.estado !== 'oficial' && item.invierno.desde && !item.invierno.hasta);
+		return Boolean(item && item.estado !== 'oficial' && item.invierno.desde);
 	});
 	const base = `Las vacaciones de invierno ${anio} en Argentina son de dos semanas y cada provincia define sus fechas.`;
-	const extra = parciales
+	const extra = anunciados
 		.map((provincia) => {
-			const desde = calendario.jurisdicciones[provincia.slug]!.invierno.desde!;
-			const partes = partesIso(desde);
+			const item = calendario.jurisdicciones[provincia.slug]!;
+			if (item.invierno.hasta) return `${nombreCalendario(provincia)} tiene previsto el receso del ${rangoTarjeta(item.invierno.desde, item.invierno.hasta)}`;
+			const partes = partesIso(item.invierno.desde!);
 			return `${nombreCalendario(provincia)} tiene previsto el receso desde el ${fechaDiaMes(partes.dia, partes.mes)}, sin fecha de fin`;
 		})
 		.join('; ');
 	if (oficiales.length === 0) {
 		if (!extra) return `${base} Todavía ninguna jurisdicción publicó el receso; esta página no adelanta fechas estimadas.`;
-		const pendientes = provincias.length - parciales.length;
+		const pendientes = provincias.length - anunciados.length;
 		return `${base} ${extra}. ${pendientes} jurisdicciones todavía no publicaron el calendario ${anio}.`;
 	}
 	const frases = oficiales.map((provincia) => {
@@ -667,7 +755,7 @@ export function introVacacionesInvierno(calendario: CalendarioEscolar): string {
 	});
 	const confirmadas =
 		frases.length === 1 ? frases[0]! : `${frases.slice(0, -1).join('; ')}; y ${frases.at(-1)}`;
-	const pendientes = provincias.length - oficiales.length - parciales.length;
+	const pendientes = provincias.length - oficiales.length - anunciados.length;
 	const previsto = extra ? ` ${extra}.` : '';
 	if (pendientes === 0 && !extra) {
 		return `${base} Ya hay fechas oficiales en las 24 jurisdicciones.`;
@@ -697,12 +785,26 @@ export function preguntasVacacionesInvierno(calendario: CalendarioEscolar): { q:
 	const anio = calendario.anio;
 	const oficiales = provincias.filter((provincia) => inviernoConfirmado(calendario.jurisdicciones[provincia.slug]));
 	const nombres = oficiales.map((provincia) => nombreCalendario(provincia));
+	const anunciados = provincias.filter((provincia) => {
+		const item = calendario.jurisdicciones[provincia.slug];
+		return Boolean(item && item.estado !== 'oficial' && item.invierno.desde);
+	});
+	const fraseAnuncio = anunciados
+		.map((provincia) => {
+			const item = calendario.jurisdicciones[provincia.slug]!;
+			if (item.invierno.hasta) return `${nombreCalendario(provincia)} tiene previsto el receso del ${rangoTarjeta(item.invierno.desde, item.invierno.hasta)}`;
+			return `${nombreCalendario(provincia)} tiene previsto el receso desde el ${fechaTarjeta(item.invierno.desde)}`;
+		})
+		.join('. ');
+	const resto = fraseAnuncio ? `${fraseAnuncio}. En el resto de las provincias el receso sigue a confirmar.` : 'En el resto de las provincias el receso sigue a confirmar.';
 	const cuando =
 		oficiales.length === 0
-			? `Las vacaciones de invierno ${anio} las define cada jurisdicción. Todavía no hay fechas oficiales cargadas.`
+			? fraseAnuncio
+				? `${fraseAnuncio}. En el resto de las provincias el receso sigue a confirmar.`
+				: `Las vacaciones de invierno ${anio} las define cada jurisdicción. Todavía no hay fechas oficiales cargadas.`
 			: oficiales.length === 1
-				? `Por ahora solo ${nombres[0]} confirmó el receso: del ${rangoTarjeta(calendario.jurisdicciones[oficiales[0]!.slug]!.invierno.desde, calendario.jurisdicciones[oficiales[0]!.slug]!.invierno.hasta)}. El resto sigue a confirmar.`
-				: `Ya hay fechas oficiales en ${nombres.join(', ')}. En el resto de las provincias el receso sigue a confirmar.`;
+				? `Por ahora solo ${nombres[0]} confirmó el receso: del ${rangoTarjeta(calendario.jurisdicciones[oficiales[0]!.slug]!.invierno.desde, calendario.jurisdicciones[oficiales[0]!.slug]!.invierno.hasta)}. ${resto}`
+				: `Ya hay fechas oficiales en ${nombres.join(', ')}. ${resto}`;
 	const quienes =
 		oficiales.length === 0
 			? `Todavía ninguna provincia confirmó las vacaciones de invierno ${anio}.`
@@ -740,6 +842,9 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	const segun = organismoCorto(provincia);
 	if (jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en ${lugar} están previstas desde el ${fechaTarjeta(jurisdiccion.invierno.desde)}. ${sujetoOrganismo(provincia)} no anunció la fecha de fin y todavía no hay resolución.`;
+	}
+	if (jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en ${lugar} están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. ${sujetoOrganismo(provincia)} lo anunció y todavía no hay resolución.`;
 	}
 	if (jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en ${lugar} son del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}, según ${segun}.`;

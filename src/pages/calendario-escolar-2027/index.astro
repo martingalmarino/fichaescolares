@@ -234,7 +234,11 @@ const jsonLd = {
 												</dl>
 											) : fila.anunciado ? (
 												<p class="grilla-estado">
-													{fila.desde ? (
+													{fila.desde && fila.hasta ? (
+														<>
+															Invierno previsto del <time datetime={fila.desde}>{fechaDiaMes(partesIso(fila.desde).dia, partesIso(fila.desde).mes)}</time> al <time datetime={fila.hasta}>{fechaDiaMes(partesIso(fila.hasta).dia, partesIso(fila.hasta).mes)}</time>
+														</>
+													) : fila.desde ? (
 														<>
 															Invierno previsto desde el <time datetime={fila.desde}>{fechaDiaMes(partesIso(fila.desde).dia, partesIso(fila.desde).mes)}</time>
 														</>

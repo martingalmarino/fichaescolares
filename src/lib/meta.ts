@@ -539,6 +539,10 @@ export function h1CalendarioProvincia(provincia: Provincia, anio: number, jurisd
 	if (provincia.slug === 'caba' && anio === 2027 && estado === 'oficial') return 'Agenda Educativa 2027 de CABA: inicio de clases el 1 de marzo';
 	if (provincia.slug === 'caba' && anio === 2027) return 'Agenda Educativa 2027 de CABA: calendario escolar de la Ciudad';
 	if (provincia.slug === 'cordoba' && anio === 2027 && estado === 'oficial') return 'Calendario escolar 2027 en Córdoba (oficial)';
+	if (provincia.slug === 'mendoza' && anio === 2027 && estado !== 'oficial') {
+		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones.mendoza?.inicio;
+		if (inicio) return '¿Cuándo empiezan las clases en Mendoza 2027?';
+	}
 	if (provincia.slug === 'santa-fe' && anio === 2027 && estado !== 'oficial') {
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones['santa-fe']?.inicio;
 		if (inicio) return 'Ciclo lectivo 2027 en Santa Fe: inicio de clases el 1 de marzo';
@@ -636,6 +640,14 @@ export function metaCalendarioProvincia(provincia: Provincia, jurisdiccion: Juri
 			title: 'Calendario escolar 2027 Córdoba: inicio, vacaciones y fin',
 			description:
 				'Calendario escolar 2027 oficial de Córdoba: inicio el 1 de marzo, vacaciones de invierno del 12 al 23 de julio y fin el 17 de diciembre. Resolución 197/2026.',
+		};
+	}
+	if (provincia.slug === 'mendoza' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio) {
+		return {
+			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
+			title: '¿Cuándo empiezan las clases en Mendoza 2027? 1 de marzo',
+			description:
+				'La DGE anunció el calendario 2027 de Mendoza: inicio el 1 de marzo, receso del 5 al 16 de julio y fin el 17 de diciembre. La resolución sigue pendiente.',
 		};
 	}
 	if (provincia.slug === 'santa-fe' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio) {
