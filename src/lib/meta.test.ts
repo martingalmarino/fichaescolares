@@ -120,13 +120,13 @@ describe('títulos y descripciones', () => {
 		expect(metaCalendarioEscolar(2027).title).toBe('Calendario escolar 2027 Argentina: inicio de clases');
 		expect(metaCalendarioEscolar(2027).title.length).toBeLessThanOrEqual(60);
 		expect(metaCalendarioEscolar(2027).description).toBe(
-			'¿Cuándo empiezan las clases en 2027? CABA y Córdoba publicaron el calendario oficial. Inicio, vacaciones de invierno y fin de ciclo por provincia.',
+			'¿Cuándo empiezan las clases en 2027? CABA, Córdoba y Mendoza publicaron el calendario oficial. Inicio, vacaciones de invierno y fin de ciclo por provincia.',
 		);
 		expect(metaCalendarioEscolar(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaCalendarioEscolar(2027).description.length).toBeLessThanOrEqual(155);
 		expect(metaVacacionesInvierno(2027).title).toBe('Vacaciones de invierno 2027: fechas por provincia en Argentina');
 		expect(metaVacacionesInvierno(2027).description).toBe(
-			'¿Cuándo son las vacaciones de invierno 2027? CABA del 19 al 30 de julio y Córdoba del 12 al 23 de julio. Santa Fe, previsto desde el 12 de julio.',
+			'¿Cuándo son las vacaciones de invierno 2027? CABA del 19 al 30 de julio, Córdoba del 12 al 23 y Mendoza del 5 al 16. Santa Fe, previsto desde el 12 de julio.',
 		);
 		expect(metaVacacionesInvierno(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaVacacionesInvierno(2027).description.length).toBeLessThanOrEqual(MAX_DESCRIPCION);
@@ -168,10 +168,10 @@ describe('títulos y descripciones', () => {
 				);
 				expect(meta.description.length).toBeLessThanOrEqual(158);
 			} else if (provincia.slug === 'mendoza') {
-				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Mendoza 2027?');
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Mendoza 2027? El 1 de marzo');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
 				expect(meta.description).toBe(
-					'La DGE anunció el calendario 2027 de Mendoza: inicio el 1 de marzo, receso del 5 al 16 de julio y fin el 17 de diciembre. La resolución sigue pendiente.',
+					'Oficial por la Resolución 7715-DGE: en Mendoza las clases 2027 empiezan el 1 de marzo, el receso es del 5 al 16 de julio y terminan el 17 de diciembre.',
 				);
 			} else {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe(`Calendario escolar 2027 de ${provincia.slug === 'tierra-del-fuego' ? 'Tierra del Fuego' : provincia.nombre}: cuándo empiezan las clases`);

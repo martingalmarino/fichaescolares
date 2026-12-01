@@ -1,6 +1,6 @@
 {
 	"anio": 2027,
-	"actualizado": "2026-11-30",
+	"actualizado": "2026-12-01",
 	"cfeInvierno": null,
 	"jurisdicciones": {
 		"buenos-aires": {
@@ -13,6 +13,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -42,6 +43,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -55,6 +57,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -68,6 +71,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -96,6 +100,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -109,6 +114,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -122,6 +128,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -135,6 +142,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -148,6 +156,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -161,20 +170,21 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
 		"mendoza": {
-			"estado": "a-confirmar",
+			"estado": "oficial",
 			"inicio": "2027-03-01",
 			"invierno": {
 				"desde": "2027-07-05",
 				"hasta": "2027-07-16"
 			},
 			"fin": "2027-12-17",
-			"fuente": "https://www.losandes.com.ar/sociedad/la-dge-confirmo-el-calendario-escolar-2027-y-habra-190-dias-cursado-cuando-empiezan-las-clases-mendoza-n6016171",
-			"notas": "Tadeo García Zalazar, ministro de Educación y director general de Escuelas, anunció el ciclo el 30 de noviembre de 2026. El inicio del lunes 1 de marzo alcanza a Inicial, Primario, Secundario, Especial, Integral y Jóvenes y Adultos. El Nivel Superior empieza del 22 al 30 de marzo. El cursado regular cierra el 3 de diciembre y la intensificación de saberes va del 6 al 17 de diciembre, cuando termina formalmente el ciclo. Son 190 días de clase, con un mínimo de 570 horas en inicial, 760 en primario y 900 en secundario. No se informó la vuelta de los docentes. Todavía no hay resolución.",
-			"actualizado": "2026-11-30",
+			"fuente": "https://recursos.mendoza.edu.ar/resolucion-7715-dge-fechas-basicas-que-regiran-el-calendario-escolar-2027/",
+			"notas": "Resolución 7715-DGE (RESOL-2026-7715-GDEMZA-DGE) del 30/11/2026. Inicio el 1/3 para Inicial, Primario, Secundario, Especial, Integral y Jóvenes y Adultos. Nivel Superior: inicio 22–30/3, fin del primer cuatrimestre 2/7, inicio del segundo 9/8 y fin del cursado regular 19/11. Las trayectorias acreditadas cierran el 3/12; la intensificación de saberes va del 6 al 17/12, cuando termina formalmente el ciclo. Son 190 días de clase, con un mínimo de 570 horas en inicial, 760 en primario y 900 en secundario. La intensificación de febrero de primario y secundario empieza el 15/2, según 261 Noticias al citar la resolución. Esa misma nota detalla las fechas institucionales: 10/2 presentación de lineamientos y de directivos en las escuelas (equipos de gestión en institutos); 11 y 12/2 jornadas institucionales de inicio; 20 y 21/12 jornadas de culminación; 22/12 fin de actividades de docentes suplentes y titulares, directivos y equipos de gestión; 23/12 cierre de supervisores. El 10/2 no es el inicio de clases de los docentes.",
+			"actualizado": "2026-12-01",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -188,6 +198,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -201,6 +212,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -214,6 +226,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -227,6 +240,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -240,6 +254,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -253,6 +268,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -266,6 +282,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -293,6 +310,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -306,6 +324,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -319,6 +338,7 @@
 			"fin": null,
 			"fuente": null,
 			"notas": null,
+			"actualizado": "2026-11-30",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		}

@@ -539,8 +539,9 @@ export function h1CalendarioProvincia(provincia: Provincia, anio: number, jurisd
 	if (provincia.slug === 'caba' && anio === 2027 && estado === 'oficial') return 'Agenda Educativa 2027 de CABA: inicio de clases el 1 de marzo';
 	if (provincia.slug === 'caba' && anio === 2027) return 'Agenda Educativa 2027 de CABA: calendario escolar de la Ciudad';
 	if (provincia.slug === 'cordoba' && anio === 2027 && estado === 'oficial') return 'Calendario escolar 2027 en Córdoba (oficial)';
-	if (provincia.slug === 'mendoza' && anio === 2027 && estado !== 'oficial') {
+	if (provincia.slug === 'mendoza' && anio === 2027) {
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones.mendoza?.inicio;
+		if (inicio && estado === 'oficial') return '¿Cuándo empiezan las clases en Mendoza 2027? El 1 de marzo';
 		if (inicio) return '¿Cuándo empiezan las clases en Mendoza 2027?';
 	}
 	if (provincia.slug === 'santa-fe' && anio === 2027 && estado !== 'oficial') {
@@ -568,12 +569,15 @@ export function metaCalendarioEscolar(anio: number): MetaPagina {
 	const calendario = calendarios.find((item) => item.anio === anio);
 	const cabaOficial = calendario?.jurisdicciones.caba?.estado === 'oficial';
 	const cordobaOficial = calendario?.jurisdicciones.cordoba?.estado === 'oficial';
+	const mendozaOficial = calendario?.jurisdicciones.mendoza?.estado === 'oficial';
 	const description =
-		anio === 2027 && cabaOficial && cordobaOficial
-			? '¿Cuándo empiezan las clases en 2027? CABA y Córdoba publicaron el calendario oficial. Inicio, vacaciones de invierno y fin de ciclo por provincia.'
-			: anio === 2027
-				? '¿Cuándo empiezan las clases en 2027? Inicio del ciclo lectivo, vacaciones de invierno y feriados por provincia. Elegí tu provincia y descargalo gratis.'
-				: `Calendario escolar ${anio} de las 24 jurisdicciones: inicio de clases, vacaciones de invierno, fin del ciclo y feriados. Actualizado con fuentes oficiales.`;
+		anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial
+			? '¿Cuándo empiezan las clases en 2027? CABA, Córdoba y Mendoza publicaron el calendario oficial. Inicio, vacaciones de invierno y fin de ciclo por provincia.'
+			: anio === 2027 && cabaOficial && cordobaOficial
+				? '¿Cuándo empiezan las clases en 2027? CABA y Córdoba publicaron el calendario oficial. Inicio, vacaciones de invierno y fin de ciclo por provincia.'
+				: anio === 2027
+					? '¿Cuándo empiezan las clases en 2027? Inicio del ciclo lectivo, vacaciones de invierno y feriados por provincia. Elegí tu provincia y descargalo gratis.'
+					: `Calendario escolar ${anio} de las 24 jurisdicciones: inicio de clases, vacaciones de invierno, fin del ciclo y feriados. Actualizado con fuentes oficiales.`;
 	return { ruta: `/calendario-escolar-${anio}/`, title, description };
 }
 
@@ -593,7 +597,20 @@ export function metaVacacionesInvierno(anio: number): MetaPagina {
 	};
 	const recesoCaba = caba?.estado === 'oficial' ? recesoJulio(caba.invierno.desde, caba.invierno.hasta) : null;
 	const recesoCordoba = cordoba?.estado === 'oficial' ? recesoJulio(cordoba.invierno.desde, cordoba.invierno.hasta) : null;
-	if (recesoCaba && recesoCordoba) {
+	const mendoza = calendario?.jurisdicciones.mendoza;
+	const recesoMendoza = mendoza?.estado === 'oficial' ? recesoJulio(mendoza.invierno.desde, mendoza.invierno.hasta) : null;
+	if (recesoCaba && recesoCordoba && recesoMendoza) {
+		const santaFe = calendario?.jurisdicciones['santa-fe'];
+		const desdeSantaFe =
+			santaFe && santaFe.estado !== 'oficial' && santaFe.invierno.desde?.startsWith(`${anio}-07-`) && !santaFe.invierno.hasta
+				? Number(santaFe.invierno.desde.slice(8))
+				: null;
+		const cordobaCorto = recesoCordoba.replace(' de julio', '');
+		const mendozaCorto = recesoMendoza.replace(' de julio', '');
+		description = desdeSantaFe
+			? `¿Cuándo son las vacaciones de invierno ${anio}? CABA del ${recesoCaba}, Córdoba del ${cordobaCorto} y Mendoza del ${mendozaCorto}. Santa Fe, previsto desde el ${desdeSantaFe} de julio.`
+			: `¿Cuándo son las vacaciones de invierno ${anio}? CABA del ${recesoCaba}, Córdoba del ${cordobaCorto} y Mendoza del ${mendozaCorto}. El resto, a confirmar.`;
+	} else if (recesoCaba && recesoCordoba) {
 		const santaFe = calendario?.jurisdicciones['santa-fe'];
 		const desdeSantaFe =
 			santaFe && santaFe.estado !== 'oficial' && santaFe.invierno.desde?.startsWith(`${anio}-07-`) && !santaFe.invierno.hasta
@@ -642,7 +659,15 @@ export function metaCalendarioProvincia(provincia: Provincia, jurisdiccion: Juri
 				'Calendario escolar 2027 oficial de Córdoba: inicio el 1 de marzo, vacaciones de invierno del 12 al 23 de julio y fin el 17 de diciembre. Resolución 197/2026.',
 		};
 	}
-	if (provincia.slug === 'mendoza' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio) {
+	if (provincia.slug === 'mendoza' && anio === 2027 && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
+		return {
+			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
+			title: '¿Cuándo empiezan las clases en Mendoza 2027? 1 de marzo',
+			description:
+				'Oficial por la Resolución 7715-DGE: en Mendoza las clases 2027 empiezan el 1 de marzo, el receso es del 5 al 16 de julio y terminan el 17 de diciembre.',
+		};
+	}
+	if (provincia.slug === 'mendoza' && anio === 2027 && jurisdiccion.inicio) {
 		return {
 			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
 			title: '¿Cuándo empiezan las clases en Mendoza 2027? 1 de marzo',

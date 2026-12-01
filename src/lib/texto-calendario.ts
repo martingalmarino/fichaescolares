@@ -354,6 +354,10 @@ export function preguntasCordoba(jurisdiccion: Jurisdiccion, anio: number): { q:
 export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion, anio: number): string {
 	const lugar = lugarCalendario(provincia);
 	const sujeto = sujetoOrganismo(provincia);
+	if (provincia.slug === 'mendoza' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		const fin = partesIso(jurisdiccion.fin);
+		return `¿Cuándo empiezan las clases en Mendoza ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, según la Resolución 7715-DGE de la Dirección General de Escuelas (DGE). El receso de invierno es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el ciclo lectivo termina el ${fechaDiaMes(fin.dia, fin.mes)}. Son 190 días de clase.`;
+	}
 	if (provincia.slug === 'mendoza' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		const fin = partesIso(jurisdiccion.fin);
 		return `¿Cuándo empiezan las clases en Mendoza ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, anunciado por la ${ministerioDe(provincia)}. El receso de invierno es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el ciclo lectivo termina el ${fechaDiaMes(fin.dia, fin.mes)}. Son 190 días de clase. La resolución no está en mendoza.edu.ar. Fuente: Los Andes y MDZ. Actualizado: 30/11/2026.`;
@@ -376,7 +380,7 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'buenos-aires') return preguntasBuenosAires(jurisdiccion, anio);
 	if (provincia.slug === 'caba') return preguntasCaba(jurisdiccion, anio);
 	if (provincia.slug === 'cordoba' && jurisdiccion.estado === 'oficial') return preguntasCordoba(jurisdiccion, anio);
-	if (provincia.slug === 'mendoza' && fechasAnunciadas(jurisdiccion)) return preguntasMendoza(jurisdiccion, anio);
+	if (provincia.slug === 'mendoza' && (jurisdiccion.estado === 'oficial' || fechasAnunciadas(jurisdiccion))) return preguntasMendoza(jurisdiccion, anio);
 	if (provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion)) return preguntasSantaFe(jurisdiccion, anio);
 	return preguntasGenericas(provincia, jurisdiccion, anio);
 }
@@ -388,71 +392,128 @@ export function keywordsMendoza(anio: number): string[] {
 		`inicio de clases ${anio} mendoza`,
 		`receso invernal ${anio} mendoza`,
 		`ciclo lectivo ${anio} mendoza`,
+		'resolución 7715-dge',
 	];
 }
 
-/** Hitos del anuncio de la DGE. Las fechas que no entran en el JSON salen del mismo anuncio. */
+/** Hitos de la Resolución 7715-DGE. Las fechas que no entran en el JSON salen de esa norma o de 261 Noticias al citarla. */
 export function hitosMendoza(jurisdiccion: Jurisdiccion): { hito: string; fecha: string; estado: string }[] {
-	const anunciado = 'Anunciado';
+	const oficial = jurisdiccion.estado === 'oficial' ? 'Oficial' : 'Anunciado';
+	const citado = jurisdiccion.estado === 'oficial' ? '261 Noticias' : 'Anunciado';
 	return [
+		{
+			hito: 'Presentación de lineamientos y de directivos',
+			fecha: fechaTarjeta('2027-02-10'),
+			estado: citado,
+		},
+		{
+			hito: 'Jornadas institucionales de inicio',
+			fecha: `${fechaTarjeta('2027-02-11')} y ${fechaTarjeta('2027-02-12')}`,
+			estado: citado,
+		},
+		{
+			hito: 'Intensificación de febrero (primario y secundario)',
+			fecha: `desde el ${fechaTarjeta('2027-02-15')}`,
+			estado: citado,
+		},
 		{
 			hito: 'Inicio de clases (Inicial, Primario, Secundario, Especial, Integral y Jóvenes y Adultos)',
 			fecha: fechaTarjeta(jurisdiccion.inicio),
-			estado: anunciado,
+			estado: oficial,
 		},
 		{
 			hito: 'Inicio del Nivel Superior',
 			fecha: 'del lunes 22 al martes 30 de marzo de 2027',
-			estado: anunciado,
+			estado: oficial,
+		},
+		{
+			hito: 'Fin del primer cuatrimestre (Nivel Superior)',
+			fecha: fechaTarjeta('2027-07-02'),
+			estado: oficial,
 		},
 		{
 			hito: 'Receso de invierno',
 			fecha: `del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} de 2027`,
-			estado: anunciado,
+			estado: oficial,
 		},
 		{
-			hito: 'Cierre del cursado regular',
+			hito: 'Inicio del segundo cuatrimestre (Nivel Superior)',
+			fecha: fechaTarjeta('2027-08-09'),
+			estado: oficial,
+		},
+		{
+			hito: 'Fin del cursado regular (Nivel Superior)',
+			fecha: fechaTarjeta('2027-11-19'),
+			estado: oficial,
+		},
+		{
+			hito: 'Cierre de trayectorias acreditadas',
 			fecha: fechaTarjeta('2027-12-03'),
-			estado: anunciado,
+			estado: oficial,
 		},
 		{
 			hito: 'Intensificación de saberes',
 			fecha: `del ${rangoTarjeta('2027-12-06', '2027-12-17')} de 2027`,
-			estado: anunciado,
+			estado: oficial,
 		},
 		{
 			hito: 'Fin formal del ciclo lectivo',
 			fecha: fechaTarjeta(jurisdiccion.fin),
-			estado: anunciado,
+			estado: oficial,
 		},
-		{ hito: 'Días de clase', fecha: '190', estado: anunciado },
-		{ hito: 'Horas mínimas', fecha: '570 en inicial, 760 en primario y 900 en secundario', estado: anunciado },
-		{ hito: 'Regreso de los docentes', fecha: 'No informado', estado: 'No informado' },
+		{
+			hito: 'Jornadas de culminación',
+			fecha: `${fechaTarjeta('2027-12-20')} y ${fechaTarjeta('2027-12-21')}`,
+			estado: citado,
+		},
+		{
+			hito: 'Fin de actividades de docentes y equipos de gestión',
+			fecha: fechaTarjeta('2027-12-22'),
+			estado: citado,
+		},
+		{
+			hito: 'Cierre de supervisores',
+			fecha: fechaTarjeta('2027-12-23'),
+			estado: citado,
+		},
+		{ hito: 'Días de clase', fecha: '190', estado: oficial },
+		{ hito: 'Horas mínimas', fecha: '570 en inicial, 760 en primario y 900 en secundario', estado: oficial },
 	];
 }
 
 export function preguntasMendoza(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
-	const pendiente = 'Lo anunció la Dirección General de Escuelas (DGE) y todavía no hay resolución.';
+	const oficial = jurisdiccion.estado === 'oficial';
+	const norma = oficial
+		? 'Lo fija la Resolución 7715-DGE (RESOL-2026-7715-GDEMZA-DGE) de la Dirección General de Escuelas.'
+		: 'Lo anunció la Dirección General de Escuelas (DGE) y todavía no hay resolución.';
 	return [
 		{
 			q: `¿Cuándo empiezan las clases en Mendoza ${anio}?`,
-			a: `El ${fechaTarjeta(jurisdiccion.inicio)}, para Inicial, Primario, Secundario, Especial, Integral y Jóvenes y Adultos. ${pendiente} No se informó cuándo vuelven los docentes. El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+			a: `El ${fechaTarjeta(jurisdiccion.inicio)}, para Inicial, Primario, Secundario, Especial, Integral y Jóvenes y Adultos. ${norma} El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
 		},
 		{
 			q: `¿Cuándo es el receso invernal ${anio} en Mendoza?`,
-			a: `El receso invernal ${anio} en Mendoza va del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}. ${pendiente} Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+			a: `El receso invernal ${anio} en Mendoza va del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}. ${norma} Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
 		},
 		{
 			q: `¿Cuándo terminan las clases en Mendoza ${anio}?`,
-			a: `El cursado regular cierra el ${fechaTarjeta('2027-12-03')}. La intensificación de saberes va del ${fechaTarjeta('2027-12-06')} al ${fechaTarjeta(jurisdiccion.fin)}, día en que termina formalmente el ciclo lectivo. ${pendiente}`,
+			a: `Las trayectorias acreditadas cierran el ${fechaTarjeta('2027-12-03')}. La intensificación de saberes va del ${fechaTarjeta('2027-12-06')} al ${fechaTarjeta(jurisdiccion.fin)}, día en que termina formalmente el ciclo lectivo. ${norma}`,
 		},
 		{
 			q: `¿Cuántos días de clase tiene el ciclo lectivo ${anio} en Mendoza?`,
-			a: `El anuncio de la DGE fija 190 días de clase. El piso mínimo es de 570 horas reloj en inicial, 760 en primario y 900 en secundario. ${pendiente}`,
+			a: oficial
+				? 'La Resolución 7715-DGE fija 190 días de clase. El piso mínimo es de 570 horas reloj en inicial, 760 en primario y 900 en secundario.'
+				: `El anuncio de la DGE fija 190 días de clase. El piso mínimo es de 570 horas reloj en inicial, 760 en primario y 900 en secundario. ${norma}`,
 		},
 		{
 			q: `¿Cuándo empieza el nivel superior en Mendoza ${anio}?`,
-			a: `El Nivel Superior empieza entre el ${fechaTarjeta('2027-03-22')} y el ${fechaTarjeta('2027-03-30')}. No es la misma fecha que el inicio del ${fechaTarjeta(jurisdiccion.inicio)} de los otros niveles. ${pendiente}`,
+			a: `El Nivel Superior empieza entre el ${fechaTarjeta('2027-03-22')} y el ${fechaTarjeta('2027-03-30')}. El primer cuatrimestre termina el ${fechaTarjeta('2027-07-02')}, el segundo empieza el ${fechaTarjeta('2027-08-09')} y el cursado regular cierra el ${fechaTarjeta('2027-11-19')}. ${norma}`,
+		},
+		{
+			q: `¿El 10 de febrero de ${anio} empiezan las clases de los docentes en Mendoza?`,
+			a: oficial
+				? `No. El 10 de febrero no es el inicio de clases de los docentes. Según <a href="https://261noticias.com/nota/dge-confirmo-calendario-escolar-2027" rel="noopener noreferrer">261 Noticias</a>, que cita la resolución 2026-7715, ese día es la presentación de los lineamientos y de los directivos en las escuelas, y de los equipos de gestión en los institutos. El 11 y el 12 de febrero son jornadas institucionales de inicio. La intensificación de febrero de primario y secundario empieza el 15 de febrero. El 20 y el 21 de diciembre son jornadas de culminación. El 22 de diciembre terminan las actividades de docentes suplentes y titulares, directivos y equipos de gestión, y el 23 de diciembre cierran los supervisores.`
+				: 'No se informó cuándo vuelven los docentes. El anuncio no publica un inicio de clases docente.',
 		},
 	];
 }
@@ -518,6 +579,11 @@ function preguntasGenericas(provincia: Provincia, jurisdiccion: Jurisdiccion, an
 	];
 }
 
+function enumerar(nombres: string[]): string {
+	if (nombres.length <= 1) return nombres[0] ?? '';
+	return `${nombres.slice(0, -1).join(', ')} y ${nombres.at(-1)}`;
+}
+
 function jurisdiccionesOficiales(calendario: CalendarioEscolar) {
 	return provincias.filter((provincia) => calendario.jurisdicciones[provincia.slug]?.estado === 'oficial');
 }
@@ -572,7 +638,12 @@ export function introCalendarioNacional(calendario: CalendarioEscolar): string {
 	}
 	if (desde === hasta) {
 		const lugares = oficiales.map((provincia) => (provincia.slug === 'caba' ? 'la Ciudad de Buenos Aires' : lugarCalendario(provincia)));
-		const donde = lugares.length === 2 ? `${lugares[0]} y en ${lugares[1]}` : lugares.join(', ');
+		const donde =
+			lugares.length <= 1
+				? (lugares[0] ?? '')
+				: lugares.length === 2
+					? `${lugares[0]} y en ${lugares[1]}`
+					: `${lugares.slice(0, -1).join(', en ')} y en ${lugares.at(-1)}`;
 		return `¿Cuándo empiezan las clases en ${anio}? En ${donde} el inicio oficial es el ${desde}. ${cierre}`;
 	}
 	return `¿Cuándo empiezan las clases en ${anio}? Donde ya hay calendario oficial, el inicio va del ${desde} al ${hasta}. ${cierre}`;
@@ -601,7 +672,7 @@ export function preguntasNacional(calendario: CalendarioEscolar): { q: string; a
 	const anio = calendario.anio;
 	const oficiales = jurisdiccionesOficiales(calendario);
 	const anunciadas = provinciasAnunciadas(calendario);
-	const nombres = oficiales.map((provincia) => nombreCalendario(provincia)).join(', ');
+	const nombres = enumerar(oficiales.map((provincia) => nombreCalendario(provincia)));
 	const fraseInicioAnunciado = anunciadas
 		.filter((provincia) => calendario.jurisdicciones[provincia.slug]?.inicio)
 		.map((provincia) => `${nombreCalendario(provincia)} anunció el inicio el ${fechaTarjeta(calendario.jurisdicciones[provincia.slug]!.inicio)}, sin resolución`)
@@ -804,16 +875,17 @@ export function preguntasVacacionesInvierno(calendario: CalendarioEscolar): { q:
 				: `Las vacaciones de invierno ${anio} las define cada jurisdicción. Todavía no hay fechas oficiales cargadas.`
 			: oficiales.length === 1
 				? `Por ahora solo ${nombres[0]} confirmó el receso: del ${rangoTarjeta(calendario.jurisdicciones[oficiales[0]!.slug]!.invierno.desde, calendario.jurisdicciones[oficiales[0]!.slug]!.invierno.hasta)}. ${resto}`
-				: `Ya hay fechas oficiales en ${nombres.join(', ')}. ${resto}`;
+				: `Ya hay fechas oficiales en ${enumerar(nombres)}. ${resto}`;
 	const quienes =
 		oficiales.length === 0
 			? `Todavía ninguna provincia confirmó las vacaciones de invierno ${anio}.`
-			: `Por ahora, ${nombres.join(', ')}.`;
+			: `Por ahora, ${enumerar(nombres)}.`;
 	return [
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio}?`, a: cuando },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Buenos Aires?`, a: respuestaInviernoProvincia(calendario, 'buenos-aires', 'la Provincia de Buenos Aires') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en CABA?`, a: respuestaInviernoProvincia(calendario, 'caba', 'CABA') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Córdoba?`, a: respuestaInviernoProvincia(calendario, 'cordoba', 'Córdoba') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Mendoza?`, a: respuestaInviernoProvincia(calendario, 'mendoza', 'Mendoza') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Santa Fe?`, a: respuestaInviernoProvincia(calendario, 'santa-fe', 'Santa Fe') },
 		{
 			q: '¿Cuánto duran las vacaciones de invierno?',
@@ -837,6 +909,9 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	if (provincia.slug === 'cordoba' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		const vuelta = anio === 2027 ? ` Las clases vuelven el ${fechaSinAnio(VUELTA_CORDOBA_2027)}.` : '';
 		return `Las vacaciones de invierno ${anio} en Córdoba son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}.${vuelta} Según la Resolución 197/2026 del Ministerio de Educación.`;
+	}
+	if (provincia.slug === 'mendoza' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Mendoza son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución 7715-DGE de la Dirección General de Escuelas.`;
 	}
 	const lugar = lugarCalendario(provincia);
 	const segun = organismoCorto(provincia);

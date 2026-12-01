@@ -207,8 +207,8 @@ export function paginaCalificacionJsonLd(entrada: {
 
 const IMAGEN_CALENDARIO_2027 = 'https://www.aulita.com.ar/og/calendario-escolar-2027.png';
 
-/** Eventos del anuncio de Mendoza. Incluye los campos que el test de resultados enriquecidos marca si faltan. */
-export function eventosAnuncioMendoza(entrada: { url: string; inicio: string; recesoDesde: string; recesoHasta: string }): Record<string, unknown>[] {
+/** Eventos oficiales de Mendoza. Incluye los campos que el test de resultados enriquecidos marca si faltan. */
+export function eventosMendoza(entrada: { url: string; inicio: string; recesoDesde: string; recesoHasta: string; fin: string }): Record<string, unknown>[] {
 	const lugar = {
 		'@type': 'Place',
 		name: 'Mendoza',
@@ -249,7 +249,8 @@ export function eventosAnuncioMendoza(entrada: { url: string; inicio: string; re
 			name: 'Inicio de clases 2027 en Mendoza',
 			startDate: entrada.inicio,
 			endDate: entrada.inicio,
-			description: 'Inicio de clases del ciclo lectivo 2027 en Mendoza, anunciado por la DGE. La resolución sigue pendiente.',
+			description:
+				'Inicio oficial de clases del ciclo lectivo 2027 en Mendoza, el 1 de marzo, según la Resolución 7715-DGE. Alcanza a Inicial, Primario, Secundario, Especial, Integral y Jóvenes y Adultos.',
 			...base,
 		},
 		{
@@ -257,7 +258,15 @@ export function eventosAnuncioMendoza(entrada: { url: string; inicio: string; re
 			name: 'Receso de invierno 2027 en Mendoza',
 			startDate: entrada.recesoDesde,
 			endDate: entrada.recesoHasta,
-			description: 'Receso de invierno 2027 en Mendoza, anunciado por la DGE para el 5 al 16 de julio. La resolución sigue pendiente.',
+			description: 'Receso de invierno 2027 en Mendoza, del 5 al 16 de julio, según la Resolución 7715-DGE.',
+			...base,
+		},
+		{
+			'@type': 'Event',
+			name: 'Fin del ciclo lectivo 2027 en Mendoza',
+			startDate: entrada.fin,
+			endDate: entrada.fin,
+			description: 'Fin formal del ciclo lectivo 2027 en Mendoza, el 17 de diciembre, según la Resolución 7715-DGE.',
 			...base,
 		},
 	];
