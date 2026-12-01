@@ -3,9 +3,9 @@ import { provincias } from './provincias';
 import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-escolar';
 
 describe('calendario escolar', () => {
-	it('carga 2027 con CABA y Córdoba oficiales y el resto a confirmar, sin fechas inventadas', () => {
+	it('carga 2027 con CABA, Córdoba y Mendoza oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
-		expect(calendarioVigente.actualizado).toBe('2026-11-30');
+		expect(calendarioVigente.actualizado).toBe('2026-12-01');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
 		expect(Object.keys(calendarioVigente.jurisdicciones)).toHaveLength(24);
 		expect(calendarioVigente.jurisdicciones.caba).toMatchObject({
@@ -42,16 +42,19 @@ describe('calendario escolar', () => {
 			actualizado: '2026-11-25',
 		});
 		expect(calendarioVigente.jurisdicciones.mendoza).toMatchObject({
-			estado: 'a-confirmar',
+			estado: 'oficial',
 			inicio: '2027-03-01',
 			invierno: { desde: '2027-07-05', hasta: '2027-07-16' },
 			fin: '2027-12-17',
-			fuente: 'https://www.losandes.com.ar/sociedad/la-dge-confirmo-el-calendario-escolar-2027-y-habra-190-dias-cursado-cuando-empiezan-las-clases-mendoza-n6016171',
-			actualizado: '2026-11-30',
+			fuente: 'https://recursos.mendoza.edu.ar/resolucion-7715-dge-fechas-basicas-que-regiran-el-calendario-escolar-2027/',
+			actualizado: '2026-12-01',
 		});
 		expect(calendarioVigente.jurisdicciones.mendoza?.notas).toContain('190');
-		expect(calendarioVigente.jurisdicciones.mendoza?.notas).toContain('No se informó la vuelta de los docentes');
+		expect(calendarioVigente.jurisdicciones.mendoza?.notas).toContain('7715');
+		expect(calendarioVigente.jurisdicciones.mendoza?.notas).toContain('570');
+		expect(calendarioVigente.jurisdicciones.mendoza?.notas).toContain('no es el inicio de clases de los docentes');
 		expect(calendarioVigente.jurisdicciones.mendoza?.vueltaDocentes).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones.mendoza?.inicioSecundario).toBeUndefined();
 		for (const provincia of provincias) {
 			expect(vecinasDe(provincia.slug).length).toBeGreaterThan(0);
 			if (provincia.slug === 'caba' || provincia.slug === 'cordoba' || provincia.slug === 'santa-fe' || provincia.slug === 'mendoza') continue;
@@ -61,6 +64,7 @@ describe('calendario escolar', () => {
 			expect(jurisdiccion?.fin).toBeNull();
 			expect(jurisdiccion?.fuente).toBeNull();
 			expect(jurisdiccion?.invierno).toEqual({ desde: null, hasta: null });
+			expect(jurisdiccion?.actualizado, provincia.slug).toBe('2026-11-30');
 		}
 	});
 

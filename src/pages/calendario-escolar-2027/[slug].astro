@@ -7,7 +7,7 @@ import { efemerides } from '../../data/efemerides';
 import { provincias, type Provincia } from '../../data/provincias';
 import { MESES_SLUG, efemeridesDelMes, fechaDiaMes, feriadosDelAnio, isoDe, nombreMes } from '../../lib/calendario';
 import { h1CalendarioProvincia, metaCalendarioProvincia, nombreCalendario } from '../../lib/meta';
-import { eventosAnuncioMendoza, faqJsonLd } from '../../lib/seo';
+import { eventosMendoza, faqJsonLd } from '../../lib/seo';
 import {
 	LEY_FERIADOS,
 	actualizadoVisible,
@@ -60,7 +60,8 @@ const esPba = provincia.slug === 'buenos-aires';
 const esCaba = provincia.slug === 'caba';
 const esCordoba = provincia.slug === 'cordoba';
 const esSantaFeAnuncio = provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion);
-const esMendozaAnuncio = provincia.slug === 'mendoza' && fechasAnunciadas(jurisdiccion);
+const esMendoza = provincia.slug === 'mendoza' && Boolean(jurisdiccion.inicio);
+const esMendozaOficial = esMendoza && jurisdiccion.estado === 'oficial';
 const preguntas = preguntasProvincia(provincia, jurisdiccion, anio);
 const cuadro = esPba ? cuadroBuenosAires(jurisdiccion) : [];
 const keywords = esPba
@@ -81,7 +82,7 @@ const keywords = esPba
 			].join(', ')
 		: esCordoba && jurisdiccion.estado === 'oficial'
 			? keywordsCordoba(anio).join(', ')
-			: esMendozaAnuncio
+			: esMendoza
 				? keywordsMendoza(anio).join(', ')
 				: esSantaFeAnuncio
 				? [
@@ -134,13 +135,14 @@ const grafo: Record<string, unknown>[] = [
 	},
 	{ '@type': 'FAQPage', mainEntity: faq.mainEntity },
 ];
-if (esMendozaAnuncio && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
 	grafo.push(
-		...eventosAnuncioMendoza({
+		...eventosMendoza({
 			url,
 			inicio: jurisdiccion.inicio,
 			recesoDesde: jurisdiccion.invierno.desde,
 			recesoHasta: jurisdiccion.invierno.hasta,
+			fin: jurisdiccion.fin,
 		}),
 	);
 } else if (fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
@@ -156,12 +158,12 @@ if (esMendozaAnuncio && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 		organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
 	});
 }
-const hitos = esMendozaAnuncio ? hitosMendoza(jurisdiccion) : [];
+const hitos = esMendoza ? hitosMendoza(jurisdiccion) : [];
 const fuentesPrensaMendoza = [
-	{ href: 'https://www.mdzol.com/sociedad/2026/11/30/calendario-escolar-2027-en-mendoza-cuando-inician-las-clases-y-cuando-son-las-vacaciones-1998996.html', label: 'MDZ' },
-	{ href: 'https://www.diariomendoza.com.ar/sociedad/mendoza-ya-tiene-calendario-escolar-2027-clases-comenzaran-1-marzo-n187664', label: 'Diario Mendoza' },
+	{ href: 'https://261noticias.com/nota/dge-confirmo-calendario-escolar-2027', label: '261 Noticias' },
+	{ href: 'https://www.elnueve.com/mendoza/calendario-escolar-2027-confirmado-cuando-empiezan-las-clases-las-vacaciones-de-invierno-y-cuando-terminan-en-mendoza_20261130/', label: 'El Nueve' },
+	{ href: 'https://www.losandes.com.ar/sociedad/la-dge-confirmo-el-calendario-escolar-2027-y-habra-190-dias-cursado-cuando-empiezan-las-clases-mendoza-n6016171', label: 'Los Andes' },
 ];
-const paginaOficialMendoza = 'https://www.mendoza.edu.ar/recursos/calendarioescolar/';
 const jsonLd = {
 	'@context': 'https://schema.org',
 	'@graph': grafo,
@@ -197,21 +199,17 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 										<a class="font-bold underline" href={jurisdiccion.fuente} rel="noopener noreferrer">
 											Fuente del anuncio
 										</a>
-										{esMendozaAnuncio && (
+										{esMendoza && !esMendozaOficial && (
 											<>
 												{'. También lo publicaron '}
 												{fuentesPrensaMendoza.map((fuente, indice) => (
 													<>
-														{indice > 0 && ' y '}
+														{indice > 0 && (indice === fuentesPrensaMendoza.length - 1 ? ' y ' : ', ')}
 														<a class="font-bold underline" href={fuente.href} rel="noopener noreferrer">
 															{fuente.label}
 														</a>
 													</>
 												))}
-												{'. La resolución todavía no está en el '}
-												<a class="font-bold underline" href={paginaOficialMendoza} rel="noopener noreferrer">
-													calendario escolar de la DGE
-												</a>
 												.
 											</>
 										)}
@@ -232,11 +230,27 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 					)
 				) : (
 					jurisdiccion.fuente && (
-						<p class="no-print mt-4">
-							<a class="inline-flex min-h-11 items-center rounded-full bg-sol px-4 text-sm font-bold text-azul" href={jurisdiccion.fuente} rel="noopener noreferrer">
-								Calendario oficial
-							</a>
-						</p>
+						<>
+							<p class="no-print mt-4">
+								<a class="inline-flex min-h-11 items-center rounded-full bg-sol px-4 text-sm font-bold text-azul" href={jurisdiccion.fuente} rel="noopener noreferrer">
+									{esMendozaOficial ? 'Resolución 7715-DGE' : 'Calendario oficial'}
+								</a>
+							</p>
+							{esMendozaOficial && (
+								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+									La norma es la Resolución 7715-DGE (RESOL-2026-7715-GDEMZA-DGE), del 30 de noviembre de 2026. También la citan{' '}
+									{fuentesPrensaMendoza.map((fuente, indice) => (
+										<>
+											{indice > 0 && (indice === fuentesPrensaMendoza.length - 1 ? ' y ' : ', ')}
+											<a class="text-celeste underline" href={fuente.href} rel="noopener noreferrer">
+												{fuente.label}
+											</a>
+										</>
+									))}
+									.
+								</p>
+							)}
+						</>
 					)
 				)
 			}
@@ -261,7 +275,9 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 						<div class="mt-4 overflow-x-auto rounded-card border border-borde bg-white">
 							<table class="w-full min-w-[36rem] text-left text-sm">
 								<caption class="border-b border-borde px-3 py-3 text-left text-sm leading-relaxed text-muted">
-									Anunciado: lo dio a conocer la DGE el 30 de noviembre de 2026. La resolución sigue pendiente. No informado: la fuente no lo publicó.
+									{esMendozaOficial
+										? 'Oficial: Resolución 7715-DGE del 30 de noviembre de 2026. 261 Noticias: fechas institucionales y la intensificación de febrero que esa nota atribuye a la resolución 2026-7715. El 10 de febrero no es el inicio de clases de los docentes.'
+										: 'Anunciado: lo dio a conocer la DGE y la resolución sigue pendiente.'}
 								</caption>
 								<thead class="bg-celeste-50 text-azul">
 									<tr>
@@ -424,7 +440,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 			}
 		</section>
 		<section class="no-print mt-12 max-w-3xl" aria-labelledby="faq-titulo">
-			{esMendozaAnuncio ? (
+			{esMendoza ? (
 				<>
 				<h2 id="faq-titulo" class="sr-only">Preguntas sobre el ciclo lectivo {anio} en Mendoza</h2>
 				{preguntas.map((item) => (
@@ -452,7 +468,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 				<li><a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/provincias/${provincia.slug}/`}>{ficha}</a></li>
 				<li><a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/calendario-escolar-${anio}/`}>calendario escolar {anio} de Argentina</a></li>
 				{
-					esMendozaAnuncio && (
+					esMendoza && (
 						<>
 							<li>
 								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
