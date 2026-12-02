@@ -117,7 +117,14 @@ export function tarjetasFechas(provincia: Provincia, jurisdiccion: Jurisdiccion)
 		{
 			etiqueta: 'Inicio de clases',
 			valor: fechaTarjeta(visible ? jurisdiccion.inicio : null),
-			detalle: anunciado && jurisdiccion.inicio ? (provincia.slug === 'mendoza' ? 'Anunciado por la DGE' : `Anunciado por el ${ministerioDe(provincia)}`) : null,
+			detalle:
+				anunciado && jurisdiccion.inicio
+					? provincia.slug === 'mendoza'
+						? 'Anunciado por la DGE'
+						: provincia.slug === 'corrientes'
+							? 'Anunciado por la ministra Ana Miño'
+							: `Anunciado por el ${ministerioDe(provincia)}`
+					: null,
 		},
 		{
 			etiqueta: 'Vacaciones de invierno',
@@ -134,6 +141,9 @@ export function tarjetasFechas(provincia: Provincia, jurisdiccion: Jurisdiccion)
 
 /** Aviso de un anuncio que todavía no es resolución. */
 export function avisoAnuncio(provincia: Provincia, jurisdiccion: Jurisdiccion): string {
+	if (provincia.slug === 'corrientes' && jurisdiccion.inicio && !jurisdiccion.invierno.desde && !jurisdiccion.fin) {
+		return `La ministra de Educación de Corrientes, CPN Ana Miño, confirmó el inicio de clases para el ${fechaTarjeta(jurisdiccion.inicio)}, en toda la provincia. No se anunciaron el receso de invierno ni el fin del ciclo, y todavía no hay resolución ni calendario oficial.`;
+	}
 	const partes: string[] = [];
 	if (jurisdiccion.inicio) partes.push(`${sujetoOrganismo(provincia)} anunció el inicio de clases para el ${fechaTarjeta(jurisdiccion.inicio)}.`);
 	partes.push('Todavía no hay resolución.');
@@ -141,6 +151,8 @@ export function avisoAnuncio(provincia: Provincia, jurisdiccion: Jurisdiccion): 
 		partes.push(`El receso de invierno está previsto desde el ${fechaTarjeta(jurisdiccion.invierno.desde)} y no se anunció la fecha de fin.`);
 	} else if (jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		partes.push(`El receso de invierno previsto es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}.`);
+	} else if (jurisdiccion.inicio || jurisdiccion.fin) {
+		partes.push('No se anunció el receso de invierno.');
 	}
 	if (jurisdiccion.fin) partes.push(`El fin formal anunciado es el ${fechaTarjeta(jurisdiccion.fin)}.`);
 	else partes.push('El fin del ciclo está a definir.');
@@ -172,7 +184,9 @@ export function fraseProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 		const invierno =
 			jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta
 				? ` El receso de invierno está previsto desde el <time datetime="${jurisdiccion.invierno.desde}">${fechaCompleta(partesIso(jurisdiccion.invierno.desde).anio, partesIso(jurisdiccion.invierno.desde).mes, partesIso(jurisdiccion.invierno.desde).dia)}</time>.`
-				: '';
+				: !jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta
+					? ' El receso de invierno no se anunció.'
+					: '';
 		const fin = jurisdiccion.fin ? '' : ' El fin del ciclo está a definir.';
 		return `En ${lugar} las clases ${anio} empiezan el <time datetime="${jurisdiccion.inicio}">${fechaCompleta(inicio.anio, inicio.mes, inicio.dia)}</time>, anunciado por el ${ministerioDe(provincia)}.${invierno}${fin} Todavía no hay resolución.`;
 	}
@@ -370,6 +384,9 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 		const fin = jurisdiccion.fin ? '' : ' El fin del ciclo lectivo está a definir.';
 		return `¿Cuándo empiezan las clases ${anio} en Santa Fe? El ${fechaTarjeta(jurisdiccion.inicio)}, anunciado por el ${ministerioDe(provincia)}.${invierno}${fin} Todavía no hay resolución.`;
 	}
+	if (provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
+		return `¿Cuándo empiezan las clases en Corrientes ${anio}? El <time datetime="${jurisdiccion.inicio}">${fechaTarjeta(jurisdiccion.inicio)}</time>, en toda la provincia. Lo confirmó la ministra de Educación, CPN Ana Miño, el 1 de diciembre de 2026 en una entrevista con Cadena de Radios. No se anunciaron el receso de invierno, el fin del ciclo ni la vuelta de los docentes, y todavía no hay resolución ni calendario oficial.`;
+	}
 	if (jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
 		return `¿Cuándo empiezan las clases en ${anio} en ${lugar}? ${sujeto} fijó el inicio el ${fechaTarjeta(jurisdiccion.inicio)}. En esta página están las vacaciones de invierno y el fin de clases de ese calendario oficial. No se adelantan fechas de otra fuente.`;
 	}
@@ -382,7 +399,18 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'cordoba' && jurisdiccion.estado === 'oficial') return preguntasCordoba(jurisdiccion, anio);
 	if (provincia.slug === 'mendoza' && (jurisdiccion.estado === 'oficial' || fechasAnunciadas(jurisdiccion))) return preguntasMendoza(jurisdiccion, anio);
 	if (provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion)) return preguntasSantaFe(jurisdiccion, anio);
+	if (provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion)) return preguntasCorrientes(jurisdiccion, anio);
 	return preguntasGenericas(provincia, jurisdiccion, anio);
+}
+
+export function keywordsCorrientes(anio: number): string[] {
+	return [
+		`cuando empiezan las clases en corrientes ${anio}`,
+		`inicio de clases ${anio} corrientes`,
+		`ciclo lectivo ${anio} corrientes`,
+		`calendario escolar ${anio} corrientes`,
+		`vacaciones de invierno ${anio} corrientes`,
+	];
 }
 
 export function keywordsMendoza(anio: number): string[] {
@@ -515,6 +543,35 @@ export function preguntasMendoza(jurisdiccion: Jurisdiccion, anio: number): { q:
 				? `No. El 10 de febrero no es el inicio de clases de los docentes. Según <a href="https://261noticias.com/nota/dge-confirmo-calendario-escolar-2027" rel="noopener noreferrer">261 Noticias</a>, que cita la resolución 2026-7715, ese día es la presentación de los lineamientos y de los directivos en las escuelas, y de los equipos de gestión en los institutos. El 11 y el 12 de febrero son jornadas institucionales de inicio. La intensificación de febrero de primario y secundario empieza el 15 de febrero. El 20 y el 21 de diciembre son jornadas de culminación. El 22 de diciembre terminan las actividades de docentes suplentes y titulares, directivos y equipos de gestión, y el 23 de diciembre cierran los supervisores.`
 				: 'No se informó cuándo vuelven los docentes. El anuncio no publica un inicio de clases docente.',
 		},
+	];
+}
+
+export function preguntasCorrientes(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const fuente = jurisdiccion.fuente
+		? `La nota primaria está en <a href="${jurisdiccion.fuente}" rel="noopener noreferrer">Cadena de Radios</a>, del 1 de diciembre de 2026. No hay una fuente oficial del gobierno ni del Ministerio de Educación de Corrientes.`
+		: 'No hay una fuente oficial del gobierno ni del Ministerio de Educación de Corrientes.';
+	const inicio = jurisdiccion.inicio
+		? `El <time datetime="${jurisdiccion.inicio}">${fechaTarjeta(jurisdiccion.inicio)}</time>, en toda la provincia. Lo confirmó la ministra de Educación, CPN Ana Miño, el 1 de diciembre de 2026 en una entrevista con Cadena de Radios. Todavía no hay resolución, así que no es la fecha oficial del calendario. El resto del país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`
+		: `El Ministerio de Educación de Corrientes todavía no anunció el inicio de clases ${anio}.`;
+	return [
+		{ q: `¿Cuándo empiezan las clases en Corrientes ${anio}?`, a: inicio },
+		{
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en Corrientes?`,
+			a: `No se anunciaron. El receso de invierno ${anio} en Corrientes sigue sin fecha y esta página no estima un turno. Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases ${anio} en Corrientes?`,
+			a: `No se anunció el fin del ciclo lectivo ${anio} en Corrientes. Tampoco se informó la vuelta de los docentes.`,
+		},
+		{
+			q: `¿El calendario escolar ${anio} de Corrientes ya es oficial?`,
+			a: 'No. La ministra Ana Miño confirmó el inicio el 1 de diciembre de 2026 en una entrevista con Cadena de Radios. No hay resolución ni calendario oficial del Ministerio de Educación de Corrientes.',
+		},
+		{
+			q: `¿Qué feriados nacionales hay en ${anio}?`,
+			a: `${listaFeriados(anio)}. Los fija la <a href="${LEY_FERIADOS}" rel="noopener noreferrer">Ley 27.399</a>. ${notaPuentes(anio) ?? ''}`,
+		},
+		{ q: `¿Dónde se publicó el anuncio del inicio de clases ${anio} en Corrientes?`, a: fuente },
 	];
 }
 
@@ -912,6 +969,9 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	}
 	if (provincia.slug === 'mendoza' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Mendoza son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución 7715-DGE de la Dirección General de Escuelas.`;
+	}
+	if (provincia.slug === 'corrientes' && jurisdiccion.estado !== 'oficial' && !jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Corrientes todavía no tienen fecha. La ministra Ana Miño no anunció el receso ni un turno el 1 de diciembre de 2026, y esta página no muestra un receso estimado.`;
 	}
 	const lugar = lugarCalendario(provincia);
 	const segun = organismoCorto(provincia);

@@ -136,6 +136,7 @@ describe('títulos y descripciones', () => {
 			['caba', 'Agenda Educativa 2027 CABA: clases del 1 de marzo al 17 de diciembre'],
 			['cordoba', 'Calendario escolar 2027 Córdoba: inicio, vacaciones y fin'],
 			['santa-fe', 'Inicio de clases 2027 Santa Fe: ciclo lectivo'],
+			['corrientes', '¿Cuándo empiezan las clases en Corrientes 2027? 1 de marzo'],
 			['mendoza', '¿Cuándo empiezan las clases en Mendoza 2027? 1 de marzo'],
 			['santiago-del-estero', 'Calendario 2027 Santiago del Estero: inicio de clases'],
 			['tierra-del-fuego', 'Calendario escolar 2027 Tierra del Fuego: inicio de clases'],
@@ -167,6 +168,15 @@ describe('títulos y descripciones', () => {
 					'¿Cuándo empiezan las clases 2027 en Santa Fe? Anunciado: 1 de marzo. Receso de invierno previsto desde el 12 de julio. Fin del ciclo lectivo a definir.',
 				);
 				expect(meta.description.length).toBeLessThanOrEqual(158);
+			} else if (provincia.slug === 'corrientes') {
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Corrientes 2027? El 1 de marzo');
+				expect(meta.title.length).toBeLessThanOrEqual(60);
+				expect(meta.description).toBe(
+					'La ministra Ana Miño (prensa del 1/12/2026) anunció que las clases 2027 en Corrientes empiezan el 1 de marzo. Receso y fin sin fecha: falta la resolución.',
+				);
+				expect(meta.description).toContain('Ana Miño');
+				expect(meta.description).toContain('1/12/2026');
+				expect(meta.description).toContain('falta la resolución');
 			} else if (provincia.slug === 'mendoza') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Mendoza 2027? El 1 de marzo');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
