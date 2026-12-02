@@ -2,7 +2,7 @@ import { actualizadoDe, recesosDe, vecinasDe, type CalendarioEscolar, type Juris
 import { efemerides } from '../data/efemerides';
 import { provincias, type Provincia } from '../data/provincias';
 import { LEY_FERIADOS, fechaCompleta, fechaDiaMes, feriadosDelAnio, partesIso, puentesDelAnio, type FeriadoCalculado } from './calendario';
-import { h1CalendarioProvincia, lugarCalendario, nombreCalendario } from './meta';
+import { contarPalabras, h1CalendarioProvincia, lugarCalendario, nombreCalendario } from './meta';
 
 export { LEY_FERIADOS };
 
@@ -10,12 +10,14 @@ export function ministerioDe(provincia: Provincia): string {
 	if (provincia.slug === 'caba') return 'Ministerio de Educación de la Ciudad de Buenos Aires';
 	if (provincia.slug === 'buenos-aires') return 'Ministerio de Educación de la provincia de Buenos Aires';
 	if (provincia.slug === 'mendoza') return 'Dirección General de Escuelas (DGE)';
+	if (provincia.slug === 'santa-cruz') return 'Consejo Provincial de Educación de Santa Cruz';
 	return `Ministerio de Educación de ${nombreCalendario(provincia)}`;
 }
 
 /** Sujeto de la oración, con artículo. Mendoza publica por la DGE; el resto, por su ministerio. */
 export function sujetoOrganismo(provincia: Provincia): string {
 	if (provincia.slug === 'mendoza') return 'La Dirección General de Escuelas (DGE)';
+	if (provincia.slug === 'santa-cruz') return 'El Consejo Provincial de Educación de Santa Cruz';
 	if (provincia.slug === 'caba') return 'El Ministerio de Educación porteño';
 	if (provincia.slug === 'buenos-aires') return 'La Dirección General de Cultura y Educación (DGCyE)';
 	return `El Ministerio de Educación de ${nombreCalendario(provincia)}`;
@@ -23,6 +25,7 @@ export function sujetoOrganismo(provincia: Provincia): string {
 
 export function organismoCorto(provincia: Provincia): string {
 	if (provincia.slug === 'mendoza') return 'la DGE';
+	if (provincia.slug === 'santa-cruz') return 'el Consejo Provincial de Educación';
 	if (provincia.slug === 'caba') return 'el Ministerio de Educación porteño';
 	if (provincia.slug === 'buenos-aires') return 'la DGCyE';
 	return 'el Ministerio de Educación';
@@ -387,6 +390,13 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 	if (provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
 		return `¿Cuándo empiezan las clases en Corrientes ${anio}? El <time datetime="${jurisdiccion.inicio}">${fechaTarjeta(jurisdiccion.inicio)}</time>, en toda la provincia. Lo confirmó la ministra de Educación, CPN Ana Miño, el 1 de diciembre de 2026 en una entrevista con Cadena de Radios. No se anunciaron el receso de invierno, el fin del ciclo ni la vuelta de los docentes, y todavía no hay resolución ni calendario oficial.`;
 	}
+	if (provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `¿Cuándo empiezan las clases en Chubut ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en el período común de Inicial, Primario, Secundario y Superior, según la Resolución ME N.º 755/26. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las actividades terminan el ${fechaSinAnio(jurisdiccion.fin)}. Son 186 días de clase. El período especial empieza el 25 de enero.`;
+	}
+	if (provincia.slug === 'santa-cruz' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		const docentes = jurisdiccion.vueltaDocentes ? ` Los docentes se presentan el ${fechaSinAnio(jurisdiccion.vueltaDocentes)}.` : '';
+		return `¿Cuándo empiezan las clases en Santa Cruz ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en Inicial, Primario, Secundario y modalidades, según el Acuerdo CPE N.º 262/26. El receso de invierno es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el término lectivo termina el ${fechaSinAnio(jurisdiccion.fin)}.${docentes}`;
+	}
 	if (jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
 		return `¿Cuándo empiezan las clases en ${anio} en ${lugar}? ${sujeto} fijó el inicio el ${fechaTarjeta(jurisdiccion.inicio)}. En esta página están las vacaciones de invierno y el fin de clases de ese calendario oficial. No se adelantan fechas de otra fuente.`;
 	}
@@ -400,6 +410,8 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'mendoza' && (jurisdiccion.estado === 'oficial' || fechasAnunciadas(jurisdiccion))) return preguntasMendoza(jurisdiccion, anio);
 	if (provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion)) return preguntasSantaFe(jurisdiccion, anio);
 	if (provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion)) return preguntasCorrientes(jurisdiccion, anio);
+	if (provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial') return preguntasChubut(jurisdiccion, anio);
+	if (provincia.slug === 'santa-cruz' && jurisdiccion.estado === 'oficial') return preguntasSantaCruz(jurisdiccion, anio);
 	return preguntasGenericas(provincia, jurisdiccion, anio);
 }
 
@@ -421,6 +433,26 @@ export function keywordsMendoza(anio: number): string[] {
 		`receso invernal ${anio} mendoza`,
 		`ciclo lectivo ${anio} mendoza`,
 		'resolución 7715-dge',
+	];
+}
+
+export function keywordsChubut(anio: number): string[] {
+	return [
+		`cuando empiezan las clases en chubut ${anio}`,
+		`calendario escolar ${anio} chubut`,
+		`inicio de clases ${anio} chubut`,
+		`vacaciones de invierno ${anio} chubut`,
+		'resolución 755/26',
+	];
+}
+
+export function keywordsSantaCruz(anio: number): string[] {
+	return [
+		`cuando empiezan las clases en santa cruz ${anio}`,
+		`calendario escolar ${anio} santa cruz`,
+		`inicio de clases ${anio} santa cruz`,
+		`vacaciones de invierno ${anio} santa cruz`,
+		'acuerdo cpe 262/26',
 	];
 }
 
@@ -542,6 +574,67 @@ export function preguntasMendoza(jurisdiccion: Jurisdiccion, anio: number): { q:
 			a: oficial
 				? `No. El 10 de febrero no es el inicio de clases de los docentes. Según <a href="https://261noticias.com/nota/dge-confirmo-calendario-escolar-2027" rel="noopener noreferrer">261 Noticias</a>, que cita la resolución 2026-7715, ese día es la presentación de los lineamientos y de los directivos en las escuelas, y de los equipos de gestión en los institutos. El 11 y el 12 de febrero son jornadas institucionales de inicio. La intensificación de febrero de primario y secundario empieza el 15 de febrero. El 20 y el 21 de diciembre son jornadas de culminación. El 22 de diciembre terminan las actividades de docentes suplentes y titulares, directivos y equipos de gestión, y el 23 de diciembre cierran los supervisores.`
 				: 'No se informó cuándo vuelven los docentes. El anuncio no publica un inicio de clases docente.',
+		},
+	];
+}
+
+export function preguntasChubut(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const norma = 'Lo fija la Resolución ME N.º 755/26 del Ministerio de Educación de Chubut.';
+	return [
+		{
+			q: `¿Cuándo empiezan las clases en Chubut ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.inicio)}, en el período común de Inicial, Primario, Secundario y Superior. ${norma} El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en Chubut?`,
+			a: `En el período común, del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}. En el período especial de Inicial, Primario y Secundario el receso va del ${fechaTarjeta('2027-06-14')} al ${fechaTarjeta('2027-07-23')}. ${norma} Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en Chubut ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.fin)}, en el período común y también en el período especial. ${norma}`,
+		},
+		{
+			q: `¿Cuándo vuelven los docentes en Chubut ${anio}?`,
+			a: `En el período común el personal docente se presenta el ${fechaTarjeta(jurisdiccion.vueltaDocentes ?? null)}. Los supervisores y equipos directivos se presentan el ${fechaTarjeta('2027-02-10')}; esa fecha no es la vuelta de los docentes. En el período especial, supervisores y directivos el ${fechaTarjeta('2027-01-13')} y docentes el ${fechaTarjeta('2027-01-18')}.`,
+		},
+		{
+			q: `¿Qué es el período especial del calendario ${anio} de Chubut?`,
+			a: `Es el cronograma de Inicial, Primario y Secundario que empieza el ${fechaTarjeta('2027-01-25')}. Supervisores y directivos se presentan el ${fechaTarjeta('2027-01-13')}, docentes el ${fechaTarjeta('2027-01-18')} y el receso va del ${fechaTarjeta('2027-06-14')} al ${fechaTarjeta('2027-07-23')}. Las actividades terminan el ${fechaTarjeta(jurisdiccion.fin)}, igual que en el período común. ${norma}`,
+		},
+		{
+			q: `¿Cuántos días de clase tiene el ciclo lectivo ${anio} en Chubut?`,
+			a: 'La Resolución ME N.º 755/26 fija 186 días de clase. Alcanza a la gestión pública, privada y social.',
+		},
+	];
+}
+
+export function preguntasSantaCruz(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const norma = 'Lo fija el Acuerdo CPE N.º 262/26 del Consejo Provincial de Educación.';
+	const pdf = 'https://noticias.santacruz.gob.ar/media/ssigallery/articulos/28582/attachments/AC%20262_26.pdf';
+	return [
+		{
+			q: `¿Cuándo empiezan las clases en Santa Cruz ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.inicio)}, en Inicial, Primario, Secundario y modalidades. ${norma} El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en Santa Cruz?`,
+			a: `En el período común, del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}. En El Chaltén el receso escolar va del ${fechaTarjeta('2027-07-01')} al ${fechaTarjeta('2027-07-30')}. ${norma} Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en Santa Cruz ${anio}?`,
+			a: `El término lectivo termina el ${fechaTarjeta(jurisdiccion.fin)}. Ese día también se presenta la evaluación institucional y es el último día de afectación. Los actos de finalización y egreso son del ${fechaTarjeta('2027-12-14')} al ${fechaTarjeta('2027-12-16')}. ${norma}`,
+		},
+		{
+			q: `¿Cuándo se presentan los docentes en Santa Cruz ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.vueltaDocentes ?? null)} se presentan los docentes, los equipos de conducción y los supervisores pedagógicos del período común. En El Chaltén, equipos de conducción y docentes se presentan el ${fechaTarjeta('2027-01-18')}.`,
+		},
+		{
+			q: `¿Cómo es el calendario ${anio} de El Chaltén?`,
+			a: `El Chaltén tiene período especial: la presentación de equipos de conducción y docentes es el ${fechaTarjeta('2027-01-18')}, el ciclo empieza el ${fechaTarjeta('2027-02-03')} y el receso escolar va del ${fechaTarjeta('2027-07-01')} al ${fechaTarjeta('2027-07-30')}. A partir del ${fechaTarjeta('2027-08-02')} se rige por el calendario del período común. ${norma}`,
+		},
+		{
+			q: `¿El calendario escolar ${anio} de Santa Cruz ya es oficial?`,
+			a: `Sí. El Consejo Provincial de Educación lo aprobó por unanimidad en la Sesión Ordinaria N.º 810 del 30 de noviembre de 2026, con el Acuerdo CPE N.º 262/26. Firman Verónica L. Muñoz, secretaria general, e Iris Adriana Rasgido, presidenta. El preámbulo cita el piso federal de 190 días. El texto del acuerdo está en el <a href="${pdf}" rel="noopener noreferrer">PDF del Acuerdo 262/26</a>.`,
 		},
 	];
 }
@@ -703,6 +796,18 @@ export function introCalendarioNacional(calendario: CalendarioEscolar): string {
 					: `${lugares.slice(0, -1).join(', en ')} y en ${lugares.at(-1)}`;
 		return `¿Cuándo empiezan las clases en ${anio}? En ${donde} el inicio oficial es el ${desde}. ${cierre}`;
 	}
+	const porInicio = new Map<string, string[]>();
+	for (const provincia of oficiales) {
+		const inicio = calendario.jurisdicciones[provincia.slug]!.inicio!;
+		const lista = porInicio.get(inicio) ?? [];
+		lista.push(nombreCalendario(provincia));
+		porInicio.set(inicio, lista);
+	}
+	const partes = [...porInicio.entries()]
+		.sort(([a], [b]) => a.localeCompare(b))
+		.map(([inicio, nombres]) => `${enumerar(nombres)}, el ${fechaTarjeta(inicio)}`);
+	const nombrado = `¿Cuándo empiezan las clases en ${anio}? ${partes.join('. ')}. ${cierre}`;
+	if (contarPalabras(nombrado) >= 40 && contarPalabras(nombrado) <= 60) return nombrado;
 	return `¿Cuándo empiezan las clases en ${anio}? Donde ya hay calendario oficial, el inicio va del ${desde} al ${hasta}. ${cierre}`;
 }
 
@@ -903,6 +1008,12 @@ function respuestaInviernoProvincia(calendario: CalendarioEscolar, slug: string,
 		if (slug === 'cordoba' && calendario.anio === 2027) {
 			return `Las vacaciones de invierno ${calendario.anio} en Córdoba van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Las clases vuelven el ${fechaSinAnio(VUELTA_CORDOBA_2027)}, según la Resolución 197/2026.`;
 		}
+		if (slug === 'chubut' && calendario.anio === 2027) {
+			return `Las vacaciones de invierno ${calendario.anio} en Chubut, en el período común, van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución ME N.º 755/26. En el período especial el receso va del 14 de junio al 23 de julio.`;
+		}
+		if (slug === 'santa-cruz' && calendario.anio === 2027) {
+			return `Las vacaciones de invierno ${calendario.anio} en Santa Cruz, en el período común, van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el Acuerdo CPE N.º 262/26. En El Chaltén el receso escolar va del 1 al 30 de julio.`;
+		}
 		const segun = slug === 'caba' ? 'la Agenda Educativa' : organismoCorto(provincias.find((item) => item.slug === slug)!);
 		return `Las vacaciones de invierno ${calendario.anio} en ${etiqueta} van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según ${segun}.`;
 	}
@@ -944,6 +1055,8 @@ export function preguntasVacacionesInvierno(calendario: CalendarioEscolar): { q:
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Córdoba?`, a: respuestaInviernoProvincia(calendario, 'cordoba', 'Córdoba') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Mendoza?`, a: respuestaInviernoProvincia(calendario, 'mendoza', 'Mendoza') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Santa Fe?`, a: respuestaInviernoProvincia(calendario, 'santa-fe', 'Santa Fe') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Chubut?`, a: respuestaInviernoProvincia(calendario, 'chubut', 'Chubut') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Santa Cruz?`, a: respuestaInviernoProvincia(calendario, 'santa-cruz', 'Santa Cruz') },
 		{
 			q: '¿Cuánto duran las vacaciones de invierno?',
 			a: 'Suelen durar dos semanas. Cada ministerio provincial fija las fechas exactas del receso; esta página no estima turnos ni adelanta fechas.',
@@ -969,6 +1082,12 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	}
 	if (provincia.slug === 'mendoza' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Mendoza son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución 7715-DGE de la Dirección General de Escuelas.`;
+	}
+	if (provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Chubut, en el período común, son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución ME N.º 755/26. En el período especial el receso va del 14 de junio al 23 de julio.`;
+	}
+	if (provincia.slug === 'santa-cruz' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Santa Cruz, en el período común, son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el Acuerdo CPE N.º 262/26. En El Chaltén el receso escolar va del 1 al 30 de julio.`;
 	}
 	if (provincia.slug === 'corrientes' && jurisdiccion.estado !== 'oficial' && !jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Corrientes todavía no tienen fecha. La ministra Ana Miño no anunció el receso ni un turno el 1 de diciembre de 2026, y esta página no muestra un receso estimado.`;

@@ -62,16 +62,17 @@
 			"sinClases": []
 		},
 		"chubut": {
-			"estado": "a-confirmar",
-			"inicio": null,
+			"estado": "oficial",
+			"inicio": "2027-02-22",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-12",
+				"hasta": "2027-07-23"
 			},
-			"fin": null,
-			"fuente": null,
-			"notas": null,
-			"actualizado": "2026-11-30",
+			"fin": "2027-12-17",
+			"fuente": "https://chubut.edu.ar/chubut-aprobo-el-calendario-escolar-2027-las-clases-comenzaran-el-22-de-febrero/",
+			"notas": "Resolución ME N.º 755/26, firmada por el ministro José Luis Punta y la subsecretaria Adriana Di Sarli, publicada el 2/12/2026. Período común (Inicial, Primario, Secundario y Superior): los supervisores y equipos directivos se presentan el 10/2 y el personal docente el 17/2; las clases empiezan el 22/2; el receso de invierno va del 12 al 23/7; las actividades terminan el 17/12. Período especial (Inicial, Primario y Secundario): supervisores y directivos el 13/1, docentes el 18/1, inicio el 25/1, receso del 14/6 al 23/7 y fin de actividades también el 17/12. Son 186 días de clases. Alcanza a la gestión pública, privada y social.",
+			"vueltaDocentes": "2027-02-17",
+			"actualizado": "2026-12-02",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -273,16 +274,17 @@
 			"sinClases": []
 		},
 		"santa-cruz": {
-			"estado": "a-confirmar",
-			"inicio": null,
+			"estado": "oficial",
+			"inicio": "2027-03-01",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-12",
+				"hasta": "2027-07-23"
 			},
-			"fin": null,
-			"fuente": null,
-			"notas": null,
-			"actualizado": "2026-11-30",
+			"fin": "2027-12-17",
+			"fuente": "https://noticias.santacruz.gob.ar/organismos/educacion/el-consejo-provincial-de-educacion-anuncio-el-calendario-escolar-2027",
+			"notas": "Acuerdo CPE N.º 262/26, aprobado por unanimidad en la Sesión Ordinaria N.º 810 del 30/11/2026. Firman Verónica L. Muñoz, secretaria general, e Iris Adriana Rasgido, presidenta. Período escolar común: el 10/2 se presentan docentes, equipos de conducción y supervisores pedagógicos; el ciclo lectivo empieza el 1/3 en Inicial, Primario, Secundario y modalidades; el receso escolar va del 12 al 23/7; los actos de finalización y egreso son el 14–16/12; el 17/12 es la finalización del término lectivo, la presentación de la evaluación institucional y el último día de afectación. El preámbulo cita el piso federal de 190 días. Período especial de El Chaltén: presentación de equipos de conducción y docentes el 18/1; inicio del ciclo el 3/2; receso escolar del 1 al 30/7; a partir del 2/8 se rige por el calendario del período común.",
+			"vueltaDocentes": "2027-02-10",
+			"actualizado": "2026-12-02",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
