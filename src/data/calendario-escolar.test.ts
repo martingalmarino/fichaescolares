@@ -3,7 +3,7 @@ import { provincias } from './provincias';
 import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-escolar';
 
 describe('calendario escolar', () => {
-	it('carga 2027 con CABA, Córdoba y Mendoza oficiales y el resto a confirmar, sin fechas inventadas', () => {
+	it('carga 2027 con CABA, Córdoba, Mendoza, Chubut y Santa Cruz oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
 		expect(calendarioVigente.actualizado).toBe('2026-12-02');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
@@ -68,9 +68,35 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones.corrientes?.notas).toContain('no hay resolución');
 		expect(calendarioVigente.jurisdicciones.corrientes?.vueltaDocentes).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones.corrientes?.inicioSecundario).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones.chubut).toMatchObject({
+			estado: 'oficial',
+			inicio: '2027-02-22',
+			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
+			fin: '2027-12-17',
+			fuente: 'https://chubut.edu.ar/chubut-aprobo-el-calendario-escolar-2027-las-clases-comenzaran-el-22-de-febrero/',
+			vueltaDocentes: '2027-02-17',
+			actualizado: '2026-12-02',
+		});
+		expect(calendarioVigente.jurisdicciones.chubut?.notas).toContain('755/26');
+		expect(calendarioVigente.jurisdicciones.chubut?.notas).toContain('186');
+		expect(calendarioVigente.jurisdicciones.chubut?.notas).toContain('25/1');
+		expect(calendarioVigente.jurisdicciones.chubut?.notas).toContain('10/2');
+		expect(calendarioVigente.jurisdicciones['santa-cruz']).toMatchObject({
+			estado: 'oficial',
+			inicio: '2027-03-01',
+			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
+			fin: '2027-12-17',
+			fuente: 'https://noticias.santacruz.gob.ar/organismos/educacion/el-consejo-provincial-de-educacion-anuncio-el-calendario-escolar-2027',
+			vueltaDocentes: '2027-02-10',
+			actualizado: '2026-12-02',
+		});
+		expect(calendarioVigente.jurisdicciones['santa-cruz']?.notas).toContain('262/26');
+		expect(calendarioVigente.jurisdicciones['santa-cruz']?.notas).toContain('17/12');
+		expect(calendarioVigente.jurisdicciones['santa-cruz']?.notas).toContain('El Chaltén');
+		expect(calendarioVigente.jurisdicciones['santa-cruz']?.notas).toContain('190');
 		for (const provincia of provincias) {
 			expect(vecinasDe(provincia.slug).length).toBeGreaterThan(0);
-			if (provincia.slug === 'caba' || provincia.slug === 'cordoba' || provincia.slug === 'corrientes' || provincia.slug === 'santa-fe' || provincia.slug === 'mendoza') continue;
+			if (provincia.slug === 'caba' || provincia.slug === 'cordoba' || provincia.slug === 'corrientes' || provincia.slug === 'santa-fe' || provincia.slug === 'mendoza' || provincia.slug === 'chubut' || provincia.slug === 'santa-cruz') continue;
 			const jurisdiccion = calendarioVigente.jurisdicciones[provincia.slug];
 			expect(jurisdiccion?.estado, provincia.slug).toBe('a-confirmar');
 			expect(jurisdiccion?.inicio).toBeNull();

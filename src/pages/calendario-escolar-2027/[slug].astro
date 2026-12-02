@@ -7,7 +7,7 @@ import { efemerides } from '../../data/efemerides';
 import { provincias, type Provincia } from '../../data/provincias';
 import { MESES_SLUG, efemeridesDelMes, fechaDiaMes, feriadosDelAnio, isoDe, nombreMes } from '../../lib/calendario';
 import { h1CalendarioProvincia, metaCalendarioProvincia, nombreCalendario } from '../../lib/meta';
-import { eventosMendoza, faqJsonLd } from '../../lib/seo';
+import { eventosCicloOficial, eventosMendoza, faqJsonLd } from '../../lib/seo';
 import {
 	LEY_FERIADOS,
 	actualizadoVisible,
@@ -21,10 +21,12 @@ import {
 	introCordoba,
 	hitosMendoza,
 	introProvincia,
+	keywordsChubut,
 	keywordsCordoba,
 	keywordsCorrientes,
 	keywordsMendoza,
 	keywordsProvincia,
+	keywordsSantaCruz,
 	sujetoOrganismo,
 	marcasReceso,
 	ministerioDe,
@@ -64,6 +66,8 @@ const esSantaFeAnuncio = provincia.slug === 'santa-fe' && fechasAnunciadas(juris
 const esCorrientesAnuncio = provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion);
 const esMendoza = provincia.slug === 'mendoza' && Boolean(jurisdiccion.inicio);
 const esMendozaOficial = esMendoza && jurisdiccion.estado === 'oficial';
+const esChubutOficial = provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial';
+const esSantaCruzOficial = provincia.slug === 'santa-cruz' && jurisdiccion.estado === 'oficial';
 const preguntas = preguntasProvincia(provincia, jurisdiccion, anio);
 const cuadro = esPba ? cuadroBuenosAires(jurisdiccion) : [];
 const keywords = esPba
@@ -86,7 +90,11 @@ const keywords = esPba
 			? keywordsCordoba(anio).join(', ')
 			: esMendoza
 				? keywordsMendoza(anio).join(', ')
-				: esSantaFeAnuncio
+				: esChubutOficial
+					? keywordsChubut(anio).join(', ')
+					: esSantaCruzOficial
+					? keywordsSantaCruz(anio).join(', ')
+					: esSantaFeAnuncio
 				? [
 						'ciclo lectivo 2027 santa fe',
 						'inicio de clases 2027 santa fe',
@@ -147,6 +155,42 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 			recesoDesde: jurisdiccion.invierno.desde,
 			recesoHasta: jurisdiccion.invierno.hasta,
 			fin: jurisdiccion.fin,
+		}),
+	);
+} else if (esChubutOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	grafo.push(
+		...eventosCicloOficial({
+			url,
+			provincia: 'Chubut',
+			organizador: 'Ministerio de Educación del Chubut',
+			organizadorUrl: 'https://chubut.edu.ar/',
+			inicio: jurisdiccion.inicio,
+			inicioDetalle:
+				'Inicio oficial del período común 2027 en Chubut, el 22 de febrero, para Inicial, Primario, Secundario y Superior, según la Resolución ME N.º 755/26. El período especial empieza el 25 de enero.',
+			recesoDesde: jurisdiccion.invierno.desde,
+			recesoHasta: jurisdiccion.invierno.hasta,
+			recesoDetalle: 'Receso de invierno 2027 del período común en Chubut, del 12 al 23 de julio, según la Resolución ME N.º 755/26.',
+			fin: jurisdiccion.fin,
+			finDetalle: 'Fin de actividades del ciclo lectivo 2027 en Chubut, el 17 de diciembre, según la Resolución ME N.º 755/26.',
+			validFrom: '2026-12-02',
+		}),
+	);
+} else if (esSantaCruzOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	grafo.push(
+		...eventosCicloOficial({
+			url,
+			provincia: 'Santa Cruz',
+			organizador: 'Consejo Provincial de Educación de Santa Cruz',
+			organizadorUrl: 'https://noticias.santacruz.gob.ar/organismos/educacion/el-consejo-provincial-de-educacion-anuncio-el-calendario-escolar-2027',
+			inicio: jurisdiccion.inicio,
+			inicioDetalle:
+				'Inicio oficial del ciclo lectivo 2027 en Santa Cruz, el 1 de marzo, para Inicial, Primario, Secundario y modalidades, según el Acuerdo CPE N.º 262/26.',
+			recesoDesde: jurisdiccion.invierno.desde,
+			recesoHasta: jurisdiccion.invierno.hasta,
+			recesoDetalle: 'Receso escolar 2027 del período común en Santa Cruz, del 12 al 23 de julio, según el Acuerdo CPE N.º 262/26.',
+			fin: jurisdiccion.fin,
+			finDetalle: 'Finalización del término lectivo 2027 en Santa Cruz, el 17 de diciembre, según el Acuerdo CPE N.º 262/26.',
+			validFrom: '2026-12-02',
 		}),
 	);
 } else if (fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
@@ -239,9 +283,23 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 						<>
 							<p class="no-print mt-4">
 								<a class="inline-flex min-h-11 items-center rounded-full bg-sol px-4 text-sm font-bold text-azul" href={jurisdiccion.fuente} rel="noopener noreferrer">
-									{esMendozaOficial ? 'Resolución 7715-DGE' : 'Calendario oficial'}
+									{esMendozaOficial ? 'Resolución 7715-DGE' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : 'Calendario oficial'}
 								</a>
 							</p>
+							{esChubutOficial && (
+								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+									La norma es la Resolución ME N.º 755/26, firmada por el ministro José Luis Punta y la subsecretaria Adriana Di Sarli, publicada el 2 de diciembre de 2026. Rige para la gestión pública, privada y social.
+								</p>
+							)}
+							{esSantaCruzOficial && (
+								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+									El Consejo Provincial de Educación lo aprobó por unanimidad en la Sesión Ordinaria N.º 810 del 30 de noviembre de 2026. Firman Verónica L. Muñoz, secretaria general, e Iris Adriana Rasgido, presidenta. El texto del acuerdo está en el{' '}
+									<a class="text-celeste underline" href="https://noticias.santacruz.gob.ar/media/ssigallery/articulos/28582/attachments/AC%20262_26.pdf" rel="noopener noreferrer">
+										PDF del Acuerdo 262/26
+									</a>
+									.
+								</p>
+							)}
 							{esMendozaOficial && (
 								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
 									La norma es la Resolución 7715-DGE (RESOL-2026-7715-GDEMZA-DGE), del 30 de noviembre de 2026. También la citan{' '}
@@ -496,6 +554,38 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 								vacaciones de invierno {anio}
 							</a>
 						</li>
+					)
+				}
+				{
+					esChubutOficial && (
+						<>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+									vacaciones de invierno {anio}
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-chubut-con-departamentos/">
+									Mapa de Chubut
+								</a>
+							</li>
+						</>
+					)
+				}
+				{
+					esSantaCruzOficial && (
+						<>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+									vacaciones de invierno {anio}
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-santa-cruz-con-departamentos/">
+									Mapa de Santa Cruz
+								</a>
+							</li>
+						</>
 					)
 				}
 				{

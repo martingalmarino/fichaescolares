@@ -272,6 +272,82 @@ export function eventosMendoza(entrada: { url: string; inicio: string; recesoDes
 	];
 }
 
+/** Eventos de inicio, receso y fin para una jurisdicción con calendario oficial. */
+export function eventosCicloOficial(entrada: {
+	url: string;
+	provincia: string;
+	organizador: string;
+	organizadorUrl: string;
+	inicio: string;
+	inicioDetalle: string;
+	recesoDesde: string;
+	recesoHasta: string;
+	recesoDetalle: string;
+	fin: string;
+	finDetalle: string;
+	validFrom: string;
+}): Record<string, unknown>[] {
+	const lugar = {
+		'@type': 'Place',
+		name: entrada.provincia,
+		address: {
+			'@type': 'PostalAddress',
+			addressLocality: entrada.provincia,
+			addressRegion: entrada.provincia,
+			addressCountry: 'AR',
+		},
+	};
+	const organizador = {
+		'@type': 'Organization',
+		name: entrada.organizador,
+		url: entrada.organizadorUrl,
+	};
+	const oferta = {
+		'@type': 'Offer',
+		price: '0',
+		priceCurrency: 'ARS',
+		availability: 'https://schema.org/InStock',
+		url: entrada.url,
+		validFrom: entrada.validFrom,
+	};
+	const base = {
+		eventStatus: 'https://schema.org/EventScheduled',
+		eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+		location: lugar,
+		image: [IMAGEN_CALENDARIO_2027],
+		organizer: organizador,
+		performer: organizador,
+		offers: oferta,
+		url: entrada.url,
+	};
+	return [
+		{
+			'@type': 'Event',
+			name: `Inicio de clases 2027 en ${entrada.provincia}`,
+			startDate: entrada.inicio,
+			endDate: entrada.inicio,
+			description: entrada.inicioDetalle,
+			...base,
+		},
+		{
+			'@type': 'Event',
+			name: `Receso de invierno 2027 en ${entrada.provincia}`,
+			startDate: entrada.recesoDesde,
+			endDate: entrada.recesoHasta,
+			description: entrada.recesoDetalle,
+			...base,
+		},
+		{
+			'@type': 'Event',
+			name: `Fin del ciclo lectivo 2027 en ${entrada.provincia}`,
+			startDate: entrada.fin,
+			endDate: entrada.fin,
+			description: entrada.finDetalle,
+			...base,
+		},
+	];
+}
+
 export function fichaJsonLd(nombre: string, descripcion: string, path: string) {
 	return {
 		'@context': 'https://schema.org',
