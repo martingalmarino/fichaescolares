@@ -161,7 +161,7 @@ const jsonLd = {
 												<a class="text-celeste underline" href={fila.href}>
 													{nombreCalendario(fila.provincia)}
 												</a>
-												{fila.jurisdiccion.fuente && (
+												{(fila.oficial || fila.estado === 'Previsto') && fila.jurisdiccion.fuente && (
 													<>
 														{' '}
 														<a class="text-xs font-normal text-muted underline" href={fila.jurisdiccion.fuente} rel="noopener noreferrer">

@@ -548,6 +548,10 @@ export function h1CalendarioProvincia(provincia: Provincia, anio: number, jurisd
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones['santa-fe']?.inicio;
 		if (inicio) return 'Ciclo lectivo 2027 en Santa Fe: inicio de clases el 1 de marzo';
 	}
+	if (provincia.slug === 'corrientes' && anio === 2027 && estado !== 'oficial') {
+		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones.corrientes?.inicio;
+		if (inicio) return '¿Cuándo empiezan las clases en Corrientes 2027? El 1 de marzo';
+	}
 	if (provincia.slug === 'caba') return `Calendario escolar ${anio} en la Ciudad de Buenos Aires`;
 	if (provincia.slug === 'buenos-aires' && anio === 2027) return 'Calendario escolar 2027 de la Provincia de Buenos Aires: inicio de clases y ciclo lectivo';
 	if (provincia.slug === 'buenos-aires') return `Calendario escolar ${anio} en la provincia de Buenos Aires`;
@@ -681,6 +685,14 @@ export function metaCalendarioProvincia(provincia: Provincia, jurisdiccion: Juri
 			title: 'Inicio de clases 2027 Santa Fe: ciclo lectivo',
 			description:
 				'¿Cuándo empiezan las clases 2027 en Santa Fe? Anunciado: 1 de marzo. Receso de invierno previsto desde el 12 de julio. Fin del ciclo lectivo a definir.',
+		};
+	}
+	if (provincia.slug === 'corrientes' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio) {
+		return {
+			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
+			title: '¿Cuándo empiezan las clases en Corrientes 2027? 1 de marzo',
+			description:
+				'La ministra Ana Miño (prensa del 1/12/2026) anunció que las clases 2027 en Corrientes empiezan el 1 de marzo. Receso y fin sin fecha: falta la resolución.',
 		};
 	}
 	if (provincia.slug === 'buenos-aires' && anio === 2027) {

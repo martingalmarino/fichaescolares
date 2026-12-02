@@ -22,6 +22,7 @@ import {
 	hitosMendoza,
 	introProvincia,
 	keywordsCordoba,
+	keywordsCorrientes,
 	keywordsMendoza,
 	keywordsProvincia,
 	sujetoOrganismo,
@@ -60,6 +61,7 @@ const esPba = provincia.slug === 'buenos-aires';
 const esCaba = provincia.slug === 'caba';
 const esCordoba = provincia.slug === 'cordoba';
 const esSantaFeAnuncio = provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion);
+const esCorrientesAnuncio = provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion);
 const esMendoza = provincia.slug === 'mendoza' && Boolean(jurisdiccion.inicio);
 const esMendozaOficial = esMendoza && jurisdiccion.estado === 'oficial';
 const preguntas = preguntasProvincia(provincia, jurisdiccion, anio);
@@ -92,7 +94,9 @@ const keywords = esPba
 						'calendario escolar 2027 santa fe',
 						'vacaciones de invierno 2027 santa fe',
 					].join(', ')
-				: keywordsProvincia(provincia, anio).join(', ');
+				: esCorrientesAnuncio
+					? keywordsCorrientes(anio).join(', ')
+					: keywordsProvincia(provincia, anio).join(', ');
 const sitio = Astro.site ?? new URL('https://www.aulita.com.ar');
 const url = new URL(meta.ruta, sitio).href;
 const indice = new URL(`/calendario-escolar-${anio}/`, sitio).href;
@@ -153,7 +157,9 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 		eventStatus: 'https://schema.org/EventScheduled',
 		eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
 		location: { '@type': 'AdministrativeArea', name: provincia.nombre },
-		description: `Anunciado por el ${ministerioDe(provincia)}. Todavía no hay resolución.`,
+		description: esCorrientesAnuncio
+			? 'La ministra de Educación de Corrientes, CPN Ana Miño, confirmó el 1 de diciembre de 2026 que las clases empiezan el lunes 1 de marzo de 2027 en toda la provincia. No hay resolución ni calendario oficial. El receso de invierno y el fin del ciclo no se anunciaron.'
+			: `Anunciado por el ${ministerioDe(provincia)}. Todavía no hay resolución.`,
 		url,
 		organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
 	});
@@ -197,7 +203,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 								jurisdiccion.fuente && (
 									<p class="mt-2">
 										<a class="font-bold underline" href={jurisdiccion.fuente} rel="noopener noreferrer">
-											Fuente del anuncio
+											{esCorrientesAnuncio ? 'Cadena de Radios' : 'Fuente del anuncio'}
 										</a>
 										{esMendoza && !esMendozaOficial && (
 											<>
@@ -481,6 +487,15 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 								</a>
 							</li>
 						</>
+					)
+				}
+				{
+					esCorrientesAnuncio && (
+						<li>
+							<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+								vacaciones de invierno {anio}
+							</a>
+						</li>
 					)
 				}
 				{

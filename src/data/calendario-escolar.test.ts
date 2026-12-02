@@ -5,7 +5,7 @@ import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-es
 describe('calendario escolar', () => {
 	it('carga 2027 con CABA, Córdoba y Mendoza oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
-		expect(calendarioVigente.actualizado).toBe('2026-12-01');
+		expect(calendarioVigente.actualizado).toBe('2026-12-02');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
 		expect(Object.keys(calendarioVigente.jurisdicciones)).toHaveLength(24);
 		expect(calendarioVigente.jurisdicciones.caba).toMatchObject({
@@ -55,9 +55,22 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones.mendoza?.notas).toContain('no es el inicio de clases de los docentes');
 		expect(calendarioVigente.jurisdicciones.mendoza?.vueltaDocentes).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones.mendoza?.inicioSecundario).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones.corrientes).toMatchObject({
+			estado: 'a-confirmar',
+			inicio: '2027-03-01',
+			invierno: { desde: null, hasta: null },
+			fin: null,
+			fuente: 'https://www.cadenaderadios.com.ar/noticia/88823_mio-confirm-que-las-clases-comenzarn-el-1-de-marzo-en-corrientes.htm',
+			actualizado: '2026-12-02',
+		});
+		expect(calendarioVigente.jurisdicciones.corrientes?.notas).toContain('Ana Miño');
+		expect(calendarioVigente.jurisdicciones.corrientes?.notas).toContain('Cadena de Radios');
+		expect(calendarioVigente.jurisdicciones.corrientes?.notas).toContain('no hay resolución');
+		expect(calendarioVigente.jurisdicciones.corrientes?.vueltaDocentes).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones.corrientes?.inicioSecundario).toBeUndefined();
 		for (const provincia of provincias) {
 			expect(vecinasDe(provincia.slug).length).toBeGreaterThan(0);
-			if (provincia.slug === 'caba' || provincia.slug === 'cordoba' || provincia.slug === 'santa-fe' || provincia.slug === 'mendoza') continue;
+			if (provincia.slug === 'caba' || provincia.slug === 'cordoba' || provincia.slug === 'corrientes' || provincia.slug === 'santa-fe' || provincia.slug === 'mendoza') continue;
 			const jurisdiccion = calendarioVigente.jurisdicciones[provincia.slug];
 			expect(jurisdiccion?.estado, provincia.slug).toBe('a-confirmar');
 			expect(jurisdiccion?.inicio).toBeNull();
