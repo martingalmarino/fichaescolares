@@ -390,6 +390,9 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 	if (provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
 		return `¿Cuándo empiezan las clases en Corrientes ${anio}? El <time datetime="${jurisdiccion.inicio}">${fechaTarjeta(jurisdiccion.inicio)}</time>, en toda la provincia. Lo confirmó la ministra de Educación, CPN Ana Miño, el 1 de diciembre de 2026 en una entrevista con Cadena de Radios. No se anunciaron el receso de invierno, el fin del ciclo ni la vuelta de los docentes, y todavía no hay resolución ni calendario oficial.`;
 	}
+	if (provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `¿Cuándo empiezan las clases en Catamarca ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en el período común de Inicial, Primario y Secundario, según la Resolución RES-2026-34-E-CAT-SGE#MET. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}. El período especial empieza el 18 de enero.`;
+	}
 	if (provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `¿Cuándo empiezan las clases en Chubut ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en el período común de Inicial, Primario, Secundario y Superior, según la Resolución ME N.º 755/26. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las actividades terminan el ${fechaSinAnio(jurisdiccion.fin)}. Son 186 días de clase. El período especial empieza el 25 de enero.`;
 	}
@@ -410,6 +413,7 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'mendoza' && (jurisdiccion.estado === 'oficial' || fechasAnunciadas(jurisdiccion))) return preguntasMendoza(jurisdiccion, anio);
 	if (provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion)) return preguntasSantaFe(jurisdiccion, anio);
 	if (provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion)) return preguntasCorrientes(jurisdiccion, anio);
+	if (provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial') return preguntasCatamarca(jurisdiccion, anio);
 	if (provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial') return preguntasChubut(jurisdiccion, anio);
 	if (provincia.slug === 'santa-cruz' && jurisdiccion.estado === 'oficial') return preguntasSantaCruz(jurisdiccion, anio);
 	return preguntasGenericas(provincia, jurisdiccion, anio);
@@ -433,6 +437,16 @@ export function keywordsMendoza(anio: number): string[] {
 		`receso invernal ${anio} mendoza`,
 		`ciclo lectivo ${anio} mendoza`,
 		'resolución 7715-dge',
+	];
+}
+
+export function keywordsCatamarca(anio: number): string[] {
+	return [
+		`cuando empiezan las clases en catamarca ${anio}`,
+		`calendario escolar ${anio} catamarca`,
+		`inicio de clases ${anio} catamarca`,
+		`vacaciones de invierno ${anio} catamarca`,
+		'resolución res-2026-34',
 	];
 }
 
@@ -574,6 +588,37 @@ export function preguntasMendoza(jurisdiccion: Jurisdiccion, anio: number): { q:
 			a: oficial
 				? `No. El 10 de febrero no es el inicio de clases de los docentes. Según <a href="https://261noticias.com/nota/dge-confirmo-calendario-escolar-2027" rel="noopener noreferrer">261 Noticias</a>, que cita la resolución 2026-7715, ese día es la presentación de los lineamientos y de los directivos en las escuelas, y de los equipos de gestión en los institutos. El 11 y el 12 de febrero son jornadas institucionales de inicio. La intensificación de febrero de primario y secundario empieza el 15 de febrero. El 20 y el 21 de diciembre son jornadas de culminación. El 22 de diciembre terminan las actividades de docentes suplentes y titulares, directivos y equipos de gestión, y el 23 de diciembre cierran los supervisores.`
 				: 'No se informó cuándo vuelven los docentes. El anuncio no publica un inicio de clases docente.',
+		},
+	];
+}
+
+export function preguntasCatamarca(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const norma =
+		'Lo atribuye la prensa del 3 de diciembre de 2026 a la Resolución RES-2026-34-E-CAT-SGE#MET del Ministerio de Educación y Trabajo. El texto todavía no está en el Boletín Oficial.';
+	return [
+		{
+			q: `¿Cuándo empiezan las clases en Catamarca ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.inicio)}, en el período común de Inicial, Primario y Secundario. ${norma} El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en Catamarca?`,
+			a: `En el período común, del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}. En el período especial el receso va del ${fechaTarjeta('2027-05-31')} al ${fechaTarjeta('2027-07-23')}. ${norma} Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en Catamarca ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.fin)}, en el período común y también en el período especial. Del ${fechaTarjeta('2027-12-13')} al ${fechaTarjeta('2027-12-17')} hay intensificación y evaluaciones en Primario y Secundario. Las evaluaciones de materias pendientes son del ${fechaTarjeta('2027-12-20')} al ${fechaTarjeta('2027-12-22')} y el ${fechaTarjeta('2027-12-23')} se presentan el informe de gestión y la memoria anual.`,
+		},
+		{
+			q: `¿Cuándo vuelven los docentes en Catamarca ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.vueltaDocentes ?? null)} vuelven los docentes y auxiliares, junto con los equipos de conducción. El personal de servicios generales vuelve el ${fechaTarjeta('2027-02-10')}; esa fecha no es la vuelta de los docentes. El ${fechaTarjeta('2027-02-12')} es la jornada institucional.`,
+		},
+		{
+			q: `¿Qué es el período especial del calendario ${anio} de Catamarca?`,
+			a: `Es el cronograma de las instituciones de período especial. Las clases empiezan el ${fechaTarjeta('2027-01-18')} y el receso va del ${fechaTarjeta('2027-05-31')} al ${fechaTarjeta('2027-07-23')}. Terminan el ${fechaTarjeta(jurisdiccion.fin)}, igual que en el período común. ${norma}`,
+		},
+		{
+			q: `¿El calendario escolar ${anio} de Catamarca ya es oficial?`,
+			a: 'Sí, según El Ancasti, Extra Catamarca y La Unión Digital, que el 3 de diciembre de 2026 atribuyen el calendario a la Resolución RES-2026-34-E-CAT-SGE#MET. La Unión la fecha el 2 de diciembre. El texto de la resolución todavía no está en el Boletín Oficial.',
 		},
 	];
 }
@@ -1008,6 +1053,9 @@ function respuestaInviernoProvincia(calendario: CalendarioEscolar, slug: string,
 		if (slug === 'cordoba' && calendario.anio === 2027) {
 			return `Las vacaciones de invierno ${calendario.anio} en Córdoba van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Las clases vuelven el ${fechaSinAnio(VUELTA_CORDOBA_2027)}, según la Resolución 197/2026.`;
 		}
+		if (slug === 'catamarca' && calendario.anio === 2027) {
+			return `Las vacaciones de invierno ${calendario.anio} en Catamarca, en el período común, van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución RES-2026-34-E-CAT-SGE#MET. En el período especial el receso va del 31 de mayo al 23 de julio.`;
+		}
 		if (slug === 'chubut' && calendario.anio === 2027) {
 			return `Las vacaciones de invierno ${calendario.anio} en Chubut, en el período común, van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución ME N.º 755/26. En el período especial el receso va del 14 de junio al 23 de julio.`;
 		}
@@ -1055,6 +1103,7 @@ export function preguntasVacacionesInvierno(calendario: CalendarioEscolar): { q:
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Córdoba?`, a: respuestaInviernoProvincia(calendario, 'cordoba', 'Córdoba') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Mendoza?`, a: respuestaInviernoProvincia(calendario, 'mendoza', 'Mendoza') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Santa Fe?`, a: respuestaInviernoProvincia(calendario, 'santa-fe', 'Santa Fe') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Catamarca?`, a: respuestaInviernoProvincia(calendario, 'catamarca', 'Catamarca') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Chubut?`, a: respuestaInviernoProvincia(calendario, 'chubut', 'Chubut') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Santa Cruz?`, a: respuestaInviernoProvincia(calendario, 'santa-cruz', 'Santa Cruz') },
 		{
@@ -1082,6 +1131,9 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	}
 	if (provincia.slug === 'mendoza' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Mendoza son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución 7715-DGE de la Dirección General de Escuelas.`;
+	}
+	if (provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Catamarca, en el período común, son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución RES-2026-34-E-CAT-SGE#MET. En el período especial el receso va del 31 de mayo al 23 de julio.`;
 	}
 	if (provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Chubut, en el período común, son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución ME N.º 755/26. En el período especial el receso va del 14 de junio al 23 de julio.`;

@@ -1,6 +1,6 @@
 {
 	"anio": 2027,
-	"actualizado": "2026-12-02",
+	"actualizado": "2026-12-03",
 	"cfeInvierno": null,
 	"jurisdicciones": {
 		"buenos-aires": {
@@ -34,16 +34,17 @@
 			"sinClases": []
 		},
 		"catamarca": {
-			"estado": "a-confirmar",
-			"inicio": null,
+			"estado": "oficial",
+			"inicio": "2027-03-01",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-12",
+				"hasta": "2027-07-23"
 			},
-			"fin": null,
-			"fuente": null,
-			"notas": null,
-			"actualizado": "2026-11-30",
+			"fin": "2027-12-17",
+			"fuente": "https://www.elancasti.com.ar/informacion-general/el-gobierno-oficializo-el-calendario-escolar-2027-inicio-clases-el-1-marzo-n627315",
+			"notas": "Resolución RES-2026-34-E-CAT-SGE#MET del Ministerio de Educación y Trabajo, citada por la prensa el 3/12/2026. La Unión Digital la fecha el 2/12. El texto no está en el Boletín Oficial. Período común (Inicial, Primario, Secundario y modalidades): el personal de servicios generales vuelve el 10/2; docentes, auxiliares y equipos de conducción, el 11/2; jornada institucional el 12/2; las clases empiezan el 1/3; el receso de invierno va del 12 al 23/7; las clases terminan el 17/12. Trimestres: 1/3–31/5, 1/6–17/9 y 20/9–17/12. Intensificación y evaluaciones del 13 al 17/12 en Primario y Secundario; evaluaciones de materias pendientes del 20 al 22/12; el 23/12 se presentan el informe de gestión y la memoria anual. Período especial: inicio el 18/1, receso del 31/5 al 23/7 y fin el 17/12; servicios generales el 11/1 y equipos de gestión, docentes y auxiliares el 12/1. Nivel Superior: inicio y primer cuatrimestre el 29/3; personal no docente y equipos de gestión el 15/2; docentes el 16/2; primer cuatrimestre hasta el 8/7; segundo cuatrimestre del 9/8 al 19/11. También lo publican https://extracatamarca.com/catamarca-oficializa-calendario-escolar-2027-inicio-el-1-de-marzo y https://www.launion.digital/sociedad/catamarca-definio-calendario-escolar-2027-clases-comenzaran-1-marzo-n247399. La Unión indica una meta de 190 días efectivos de clase.",
+			"vueltaDocentes": "2027-02-11",
+			"actualizado": "2026-12-03",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},

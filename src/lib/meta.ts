@@ -552,6 +552,7 @@ export function h1CalendarioProvincia(provincia: Provincia, anio: number, jurisd
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones.corrientes?.inicio;
 		if (inicio) return '¿Cuándo empiezan las clases en Corrientes 2027? El 1 de marzo';
 	}
+	if (provincia.slug === 'catamarca' && anio === 2027 && estado === 'oficial') return '¿Cuándo empiezan las clases en Catamarca 2027? El 1 de marzo';
 	if (provincia.slug === 'chubut' && anio === 2027 && estado === 'oficial') return '¿Cuándo empiezan las clases en Chubut 2027? El 22 de febrero';
 	if (provincia.slug === 'santa-cruz' && anio === 2027 && estado === 'oficial') return '¿Cuándo empiezan las clases en Santa Cruz 2027? El 1 de marzo';
 	if (provincia.slug === 'caba') return `Calendario escolar ${anio} en la Ciudad de Buenos Aires`;
@@ -576,11 +577,12 @@ export function metaCalendarioEscolar(anio: number): MetaPagina {
 	const cabaOficial = calendario?.jurisdicciones.caba?.estado === 'oficial';
 	const cordobaOficial = calendario?.jurisdicciones.cordoba?.estado === 'oficial';
 	const mendozaOficial = calendario?.jurisdicciones.mendoza?.estado === 'oficial';
+	const catamarcaOficial = calendario?.jurisdicciones.catamarca?.estado === 'oficial';
 	const chubutOficial = calendario?.jurisdicciones.chubut?.estado === 'oficial';
 	const santaCruzOficial = calendario?.jurisdicciones['santa-cruz']?.estado === 'oficial';
 	const description =
-		anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && chubutOficial && santaCruzOficial
-			? '¿Cuándo empiezan las clases en 2027? CABA, Chubut, Córdoba, Mendoza y Santa Cruz ya tienen calendario oficial. Inicio, invierno y fin por provincia.'
+		anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial
+			? '¿Cuándo empiezan las clases en 2027? CABA, Catamarca, Chubut, Córdoba, Mendoza y Santa Cruz ya tienen calendario oficial. Fechas de inicio, invierno y fin.'
 			: anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial
 			? '¿Cuándo empiezan las clases en 2027? CABA, Córdoba y Mendoza publicaron el calendario oficial. Inicio, vacaciones de invierno y fin de ciclo por provincia.'
 			: anio === 2027 && cabaOficial && cordobaOficial
@@ -609,11 +611,13 @@ export function metaVacacionesInvierno(anio: number): MetaPagina {
 	const recesoCordoba = cordoba?.estado === 'oficial' ? recesoJulio(cordoba.invierno.desde, cordoba.invierno.hasta) : null;
 	const mendoza = calendario?.jurisdicciones.mendoza;
 	const recesoMendoza = mendoza?.estado === 'oficial' ? recesoJulio(mendoza.invierno.desde, mendoza.invierno.hasta) : null;
+	const catamarca = calendario?.jurisdicciones.catamarca;
 	const chubut = calendario?.jurisdicciones.chubut;
 	const santaCruz = calendario?.jurisdicciones['santa-cruz'];
+	const recesoCatamarca = catamarca?.estado === 'oficial' ? recesoJulio(catamarca.invierno.desde, catamarca.invierno.hasta) : null;
 	const recesoChubut = chubut?.estado === 'oficial' ? recesoJulio(chubut.invierno.desde, chubut.invierno.hasta) : null;
 	const recesoSantaCruz = santaCruz?.estado === 'oficial' ? recesoJulio(santaCruz.invierno.desde, santaCruz.invierno.hasta) : null;
-	if (recesoCaba && recesoCordoba && recesoMendoza && recesoChubut && recesoSantaCruz && recesoChubut === recesoCordoba && recesoSantaCruz === recesoCordoba) {
+	if (recesoCaba && recesoCordoba && recesoMendoza && recesoCatamarca && recesoChubut && recesoSantaCruz && recesoCatamarca === recesoCordoba && recesoChubut === recesoCordoba && recesoSantaCruz === recesoCordoba) {
 		const santaFe = calendario?.jurisdicciones['santa-fe'];
 		const desdeSantaFe =
 			santaFe && santaFe.estado !== 'oficial' && santaFe.invierno.desde?.startsWith(`${anio}-07-`) && !santaFe.invierno.hasta
@@ -622,8 +626,8 @@ export function metaVacacionesInvierno(anio: number): MetaPagina {
 		const cordobaCorto = recesoCordoba.replace(' de julio', '');
 		const mendozaCorto = recesoMendoza.replace(' de julio', '');
 		description = desdeSantaFe
-			? `¿Cuándo son las vacaciones de invierno ${anio}? CABA ${recesoCaba}; Córdoba, Chubut y Santa Cruz ${cordobaCorto}; Mendoza ${mendozaCorto}. Santa Fe, previsto desde el ${desdeSantaFe}.`
-			: `¿Cuándo son las vacaciones de invierno ${anio}? CABA ${recesoCaba}; Córdoba, Chubut y Santa Cruz ${cordobaCorto}; Mendoza ${mendozaCorto}. El resto, a confirmar.`;
+			? `¿Cuándo son las vacaciones de invierno ${anio}? CABA ${recesoCaba}; Catamarca, Chubut, Córdoba y Santa Cruz ${cordobaCorto}; Mendoza ${mendozaCorto}. Santa Fe, desde el ${desdeSantaFe}.`
+			: `¿Cuándo son las vacaciones de invierno ${anio}? CABA ${recesoCaba}; Catamarca, Chubut, Córdoba y Santa Cruz ${cordobaCorto}; Mendoza ${mendozaCorto}. El resto, a confirmar.`;
 	} else if (recesoCaba && recesoCordoba && recesoMendoza) {
 		const santaFe = calendario?.jurisdicciones['santa-fe'];
 		const desdeSantaFe =
@@ -714,6 +718,14 @@ export function metaCalendarioProvincia(provincia: Provincia, jurisdiccion: Juri
 			title: '¿Cuándo empiezan las clases en Corrientes 2027? 1 de marzo',
 			description:
 				'La ministra Ana Miño (prensa del 1/12/2026) anunció que las clases 2027 en Corrientes empiezan el 1 de marzo. Receso y fin sin fecha: falta la resolución.',
+		};
+	}
+	if (provincia.slug === 'catamarca' && anio === 2027 && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
+		return {
+			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
+			title: '¿Cuándo empiezan las clases en Catamarca 2027? 1 de marzo',
+			description:
+				'Prensa del 3/12/2026, RES-2026-34: en Catamarca las clases empiezan el 1 de marzo, el receso es del 12 al 23 de julio y terminan el 17 de diciembre.',
 		};
 	}
 	if (provincia.slug === 'chubut' && anio === 2027 && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
