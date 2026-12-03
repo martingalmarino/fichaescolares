@@ -21,6 +21,7 @@ import {
 	introCordoba,
 	hitosMendoza,
 	introProvincia,
+	keywordsCatamarca,
 	keywordsChubut,
 	keywordsCordoba,
 	keywordsCorrientes,
@@ -66,6 +67,7 @@ const esSantaFeAnuncio = provincia.slug === 'santa-fe' && fechasAnunciadas(juris
 const esCorrientesAnuncio = provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion);
 const esMendoza = provincia.slug === 'mendoza' && Boolean(jurisdiccion.inicio);
 const esMendozaOficial = esMendoza && jurisdiccion.estado === 'oficial';
+const esCatamarcaOficial = provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial';
 const esChubutOficial = provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial';
 const esSantaCruzOficial = provincia.slug === 'santa-cruz' && jurisdiccion.estado === 'oficial';
 const preguntas = preguntasProvincia(provincia, jurisdiccion, anio);
@@ -90,6 +92,8 @@ const keywords = esPba
 			? keywordsCordoba(anio).join(', ')
 			: esMendoza
 				? keywordsMendoza(anio).join(', ')
+				: esCatamarcaOficial
+					? keywordsCatamarca(anio).join(', ')
 				: esChubutOficial
 					? keywordsChubut(anio).join(', ')
 					: esSantaCruzOficial
@@ -155,6 +159,25 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 			recesoDesde: jurisdiccion.invierno.desde,
 			recesoHasta: jurisdiccion.invierno.hasta,
 			fin: jurisdiccion.fin,
+		}),
+	);
+} else if (esCatamarcaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	grafo.push(
+		...eventosCicloOficial({
+			url,
+			provincia: 'Catamarca',
+			organizador: 'Ministerio de Educación y Trabajo de Catamarca',
+			organizadorUrl: 'https://portal.catamarca.gob.ar/organismos/ministerio-de-educacion-y-trabajo',
+			inicio: jurisdiccion.inicio,
+			inicioDetalle:
+				'Inicio del período común 2027 en Catamarca, el 1 de marzo, para Inicial, Primario y Secundario. La prensa del 3 de diciembre de 2026 lo atribuye a la Resolución RES-2026-34-E-CAT-SGE#MET. El período especial empieza el 18 de enero. El texto no está en el Boletín Oficial.',
+			recesoDesde: jurisdiccion.invierno.desde,
+			recesoHasta: jurisdiccion.invierno.hasta,
+			recesoDetalle:
+				'Receso de invierno 2027 del período común en Catamarca, del 12 al 23 de julio, según la prensa que cita la Resolución RES-2026-34-E-CAT-SGE#MET. En el período especial el receso va del 31 de mayo al 23 de julio.',
+			fin: jurisdiccion.fin,
+			finDetalle: 'Fin de clases del ciclo lectivo 2027 en Catamarca, el 17 de diciembre, según la prensa que cita la Resolución RES-2026-34-E-CAT-SGE#MET.',
+			validFrom: '2026-12-03',
 		}),
 	);
 } else if (esChubutOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
@@ -283,9 +306,22 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 						<>
 							<p class="no-print mt-4">
 								<a class="inline-flex min-h-11 items-center rounded-full bg-sol px-4 text-sm font-bold text-azul" href={jurisdiccion.fuente} rel="noopener noreferrer">
-									{esMendozaOficial ? 'Resolución 7715-DGE' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : 'Calendario oficial'}
+									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'El Ancasti, 3/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : 'Calendario oficial'}
 								</a>
 							</p>
+							{esCatamarcaOficial && (
+								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+									El Ancasti, Extra Catamarca y La Unión Digital atribuyen estas fechas a la Resolución RES-2026-34-E-CAT-SGE#MET del Ministerio de Educación y Trabajo. La Unión la fecha el 2 de diciembre de 2026. El texto todavía no está en el Boletín Oficial. También lo publican{' '}
+									<a class="text-celeste underline" href="https://extracatamarca.com/catamarca-oficializa-calendario-escolar-2027-inicio-el-1-de-marzo" rel="noopener noreferrer">
+										Extra Catamarca
+									</a>{' '}
+									y{' '}
+									<a class="text-celeste underline" href="https://www.launion.digital/sociedad/catamarca-definio-calendario-escolar-2027-clases-comenzaran-1-marzo-n247399" rel="noopener noreferrer">
+										La Unión Digital
+									</a>
+									.
+								</p>
+							)}
 							{esChubutOficial && (
 								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
 									La norma es la Resolución ME N.º 755/26, firmada por el ministro José Luis Punta y la subsecretaria Adriana Di Sarli, publicada el 2 de diciembre de 2026. Rige para la gestión pública, privada y social.
@@ -554,6 +590,22 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 								vacaciones de invierno {anio}
 							</a>
 						</li>
+					)
+				}
+				{
+					esCatamarcaOficial && (
+						<>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+									vacaciones de invierno {anio}
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-catamarca-con-departamentos/">
+									Mapa de Catamarca
+								</a>
+							</li>
+						</>
 					)
 				}
 				{

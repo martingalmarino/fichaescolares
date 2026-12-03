@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { calendarioDe } from '../data/calendario-escolar';
 import { provincias } from '../data/provincias';
 import { contarPalabras } from './meta';
-import { cuadroBuenosAires, fechaCorta, filasResumen, filasVacacionesInvierno, hitosMendoza, introBuenosAires, introCaba, introCalendarioNacional, introCordoba, introProvincia, introVacacionesInvierno, inviernoCaba, keywordsChubut, keywordsCordoba, keywordsCorrientes, keywordsMendoza, keywordsProvincia, keywordsSantaCruz, preguntasBuenosAires, preguntasCaba, preguntasCordoba, preguntasNacional, preguntasProvincia, preguntasVacacionesInvierno, regionesEscolares, textoSeccionInvierno } from './texto-calendario';
+import { cuadroBuenosAires, fechaCorta, filasResumen, filasVacacionesInvierno, hitosMendoza, introBuenosAires, introCaba, introCalendarioNacional, introCordoba, introProvincia, introVacacionesInvierno, inviernoCaba, keywordsCatamarca, keywordsChubut, keywordsCordoba, keywordsCorrientes, keywordsMendoza, keywordsProvincia, keywordsSantaCruz, preguntasBuenosAires, preguntasCaba, preguntasCordoba, preguntasNacional, preguntasProvincia, preguntasVacacionesInvierno, regionesEscolares, textoSeccionInvierno } from './texto-calendario';
 
 describe('grilla del calendario', () => {
 	it('formatea la fecha corta de la tarjeta', () => {
@@ -18,16 +18,16 @@ describe('grilla del calendario', () => {
 		expect([...slugs].sort()).toEqual(provincias.map((provincia) => provincia.slug).sort());
 	});
 
-	it('responde el inicio 2027 con cinco calendarios oficiales y Santa Fe y Corrientes anunciadas', () => {
+	it('responde el inicio 2027 con seis calendarios oficiales y Santa Fe y Corrientes anunciadas', () => {
 		const calendario = calendarioDe(2027);
 		const intro = introCalendarioNacional(calendario);
 		const palabras = contarPalabras(intro);
 		expect(palabras).toBeGreaterThanOrEqual(40);
 		expect(palabras).toBeLessThanOrEqual(60);
 		expect(intro).toContain('Chubut, el lunes 22 de febrero de 2027');
-		expect(intro).toContain('CABA, Córdoba, Mendoza y Santa Cruz, el lunes 1 de marzo de 2027');
+		expect(intro).toContain('Catamarca, CABA, Córdoba, Mendoza y Santa Cruz, el lunes 1 de marzo de 2027');
 		expect(intro).toContain('Corrientes y Santa Fe anunciaron fechas, sin resolución');
-		expect(intro).toContain('17 jurisdicciones figuran como a confirmar, sin fechas estimadas');
+		expect(intro).toContain('16 jurisdicciones figuran como a confirmar, sin fechas estimadas');
 		expect(intro).not.toContain('solo CABA');
 
 		const filas = filasResumen(calendario);
@@ -81,7 +81,14 @@ describe('grilla del calendario', () => {
 			invierno: '12 al 23 de julio',
 			fin: 'viernes 17 de diciembre de 2027',
 		});
-		const pendientes = filas.filter((fila) => !['caba', 'cordoba', 'corrientes', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz'].includes(fila.provincia.slug));
+		const catamarca = filas.find((fila) => fila.provincia.slug === 'catamarca');
+		expect(catamarca).toMatchObject({
+			estado: 'Oficial',
+			inicio: 'lunes 1 de marzo de 2027',
+			invierno: '12 al 23 de julio',
+			fin: 'viernes 17 de diciembre de 2027',
+		});
+		const pendientes = filas.filter((fila) => !['caba', 'catamarca', 'cordoba', 'corrientes', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz'].includes(fila.provincia.slug));
 		expect(pendientes.every((fila) => fila.estado === 'A confirmar')).toBe(true);
 		expect(pendientes.every((fila) => fila.inicio === 'A confirmar' && fila.invierno === 'A confirmar' && fila.fin === 'A confirmar')).toBe(true);
 		expect(filas.map((fila) => fila.href).sort()).toEqual(provincias.map((provincia) => `/calendario-escolar-2027/${provincia.slug}/`).sort());
@@ -94,15 +101,15 @@ describe('grilla del calendario', () => {
 			'¿Cuándo se publica el calendario oficial?',
 			'¿Qué provincias ya publicaron el calendario escolar 2027?',
 		]);
-		expect(preguntas[0]?.a).toContain('Ya hay inicio oficial en Chubut, CABA, Córdoba, Mendoza y Santa Cruz');
+		expect(preguntas[0]?.a).toContain('Ya hay inicio oficial en Catamarca, Chubut, CABA, Córdoba, Mendoza y Santa Cruz');
 		expect(preguntas[0]?.a).not.toContain('Mendoza anunció');
 		expect(preguntas[0]?.a).toContain('Corrientes anunció el inicio el lunes 1 de marzo de 2027, sin resolución');
 		expect(preguntas[0]?.a).toContain('Santa Fe anunció el inicio el lunes 1 de marzo de 2027, sin resolución');
 		expect(preguntas[1]?.a).not.toContain('En Mendoza el receso anunciado');
-		expect(preguntas[1]?.a).toContain('publicadas en Chubut, CABA, Córdoba, Mendoza y Santa Cruz');
+		expect(preguntas[1]?.a).toContain('publicadas en Catamarca, Chubut, CABA, Córdoba, Mendoza y Santa Cruz');
 		expect(preguntas[1]?.a).toContain('En Santa Fe el receso está previsto desde el lunes 12 de julio de 2027, sin fecha de fin');
 		expect(preguntas.at(-1)?.a).toBe(
-			'Por ahora, Chubut (clases del 22 de febrero al 17 de diciembre), la Ciudad de Buenos Aires (clases del 1 de marzo al 17 de diciembre), Córdoba (clases del 1 de marzo al 17 de diciembre), Mendoza (clases del 1 de marzo al 17 de diciembre) y Santa Cruz (clases del 1 de marzo al 17 de diciembre). Corrientes y Santa Fe anunciaron fechas del ciclo y todavía no publicaron una resolución.',
+			'Por ahora, Catamarca (clases del 1 de marzo al 17 de diciembre), Chubut (clases del 22 de febrero al 17 de diciembre), la Ciudad de Buenos Aires (clases del 1 de marzo al 17 de diciembre), Córdoba (clases del 1 de marzo al 17 de diciembre), Mendoza (clases del 1 de marzo al 17 de diciembre) y Santa Cruz (clases del 1 de marzo al 17 de diciembre). Corrientes y Santa Fe anunciaron fechas del ciclo y todavía no publicaron una resolución.',
 		);
 	});
 
@@ -187,7 +194,7 @@ describe('grilla del calendario', () => {
 	it('responde el inicio de cada provincia sin fechas que el organismo no publicó', () => {
 		const calendario = calendarioDe(2027);
 		for (const provincia of provincias) {
-			if (['caba', 'buenos-aires', 'cordoba', 'corrientes', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz'].includes(provincia.slug)) continue;
+			if (['caba', 'buenos-aires', 'catamarca', 'cordoba', 'corrientes', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz'].includes(provincia.slug)) continue;
 			const jurisdiccion = calendario.jurisdicciones[provincia.slug]!;
 			const intro = introProvincia(provincia, jurisdiccion, 2027);
 			const palabras = contarPalabras(intro);
@@ -366,6 +373,37 @@ describe('grilla del calendario', () => {
 		]);
 	});
 
+	it('explica el calendario 2027 de Catamarca citado por la prensa como RES-2026-34', () => {
+		const catamarca = provincias.find((provincia) => provincia.slug === 'catamarca')!;
+		const jurisdiccion = calendarioDe(2027).jurisdicciones.catamarca!;
+		const intro = introProvincia(catamarca, jurisdiccion, 2027);
+		const palabras = contarPalabras(intro);
+		expect(palabras).toBeGreaterThanOrEqual(40);
+		expect(palabras).toBeLessThanOrEqual(60);
+		expect(intro).toContain('¿Cuándo empiezan las clases en Catamarca 2027?');
+		expect(intro).toContain('lunes 1 de marzo');
+		expect(intro).toContain('12 al 23 de julio');
+		expect(intro).toContain('17 de diciembre');
+		expect(intro).toContain('RES-2026-34-E-CAT-SGE#MET');
+		expect(intro).toContain('18 de enero');
+		expect(intro).not.toContain('todavía no publicó');
+		const preguntas = preguntasProvincia(catamarca, jurisdiccion, 2027);
+		expect(preguntas[0]?.a).toContain('href="/calendario-escolar-2027/"');
+		expect(preguntas[1]?.a).toContain('href="/vacaciones-de-invierno-2027/"');
+		expect(preguntas[1]?.a).toContain('31 de mayo');
+		expect(preguntas[3]?.a).toContain('11 de febrero');
+		expect(preguntas[3]?.a).toContain('10 de febrero');
+		expect(preguntas[3]?.a).toContain('no es la vuelta de los docentes');
+		expect(preguntas[3]?.a).toContain('12 de febrero');
+		expect(preguntas[4]?.a).toContain('18 de enero');
+		expect(preguntas[5]?.a).toContain('Boletín Oficial');
+		expect(preguntas[5]?.a).toContain('El Ancasti');
+		expect(textoSeccionInvierno(catamarca, jurisdiccion, 2027)).toContain('12 al 23 de julio');
+		expect(textoSeccionInvierno(catamarca, jurisdiccion, 2027)).toContain('31 de mayo');
+		expect(textoSeccionInvierno(catamarca, jurisdiccion, 2027)).not.toMatch(/^Las vacaciones de invierno 2027 en Catamarca son del 31 de mayo/);
+		expect(keywordsCatamarca(2027)).toContain('resolución res-2026-34');
+	});
+
 	it('explica el calendario oficial 2027 de Chubut por la Resolución ME 755/26', () => {
 		const chubut = provincias.find((provincia) => provincia.slug === 'chubut')!;
 		const jurisdiccion = calendarioDe(2027).jurisdicciones.chubut!;
@@ -451,7 +489,14 @@ describe('vacaciones de invierno 2027', () => {
 			receso: '12 al 23 de julio',
 			href: '/calendario-escolar-2027/cordoba/#invierno',
 		});
-		expect(filas.filter((fila) => fila.oficial)).toHaveLength(5);
+		expect(filas.filter((fila) => fila.oficial)).toHaveLength(6);
+		const catamarca = filas.find((fila) => fila.provincia.slug === 'catamarca');
+		expect(catamarca).toMatchObject({
+			oficial: true,
+			estado: 'Oficial',
+			receso: '12 al 23 de julio',
+			href: '/calendario-escolar-2027/catamarca/#invierno',
+		});
 		const chubut = filas.find((fila) => fila.provincia.slug === 'chubut');
 		expect(chubut).toMatchObject({
 			oficial: true,
@@ -494,6 +539,7 @@ describe('vacaciones de invierno 2027', () => {
 		expect(intro).toContain('Córdoba');
 		expect(intro).toContain('12 al 23 de julio');
 		expect(intro).toContain('Mendoza confirmó su receso del 5 al 16 de julio');
+		expect(intro).toContain('Catamarca confirmó su receso del 12 al 23 de julio');
 		expect(intro).toContain('Chubut confirmó su receso del 12 al 23 de julio');
 		expect(intro).toContain('Santa Cruz confirmó su receso del 12 al 23 de julio');
 		expect(intro).not.toContain('Mendoza tiene previsto');
@@ -507,6 +553,7 @@ describe('vacaciones de invierno 2027', () => {
 			'¿Cuándo son las vacaciones de invierno 2027 en Córdoba?',
 			'¿Cuándo son las vacaciones de invierno 2027 en Mendoza?',
 			'¿Cuándo son las vacaciones de invierno 2027 en Santa Fe?',
+			'¿Cuándo son las vacaciones de invierno 2027 en Catamarca?',
 			'¿Cuándo son las vacaciones de invierno 2027 en Chubut?',
 			'¿Cuándo son las vacaciones de invierno 2027 en Santa Cruz?',
 			'¿Cuánto duran las vacaciones de invierno?',
@@ -521,12 +568,16 @@ describe('vacaciones de invierno 2027', () => {
 		expect(preguntas.find((item) => item.q.includes('Mendoza'))?.a).toContain('5 al 16 de julio');
 		expect(preguntas.find((item) => item.q.includes('Mendoza'))?.a).toContain('la DGE');
 		expect(preguntas.find((item) => item.q.includes('Mendoza'))?.a).not.toMatch(/previsto|anunciado/i);
+		expect(preguntas.find((item) => item.q.includes('Catamarca'))?.a).toContain('12 al 23 de julio');
+		expect(preguntas.find((item) => item.q.includes('Catamarca'))?.a).toContain('31 de mayo');
+		expect(preguntas.find((item) => item.q.includes('Catamarca'))?.a).toContain('RES-2026-34');
 		expect(preguntas.find((item) => item.q.includes('Chubut'))?.a).toContain('12 al 23 de julio');
 		expect(preguntas.find((item) => item.q.includes('Chubut'))?.a).toContain('14 de junio');
 		expect(preguntas.find((item) => item.q.includes('Chubut'))?.a).toContain('755/26');
 		expect(preguntas.find((item) => item.q.includes('Santa Cruz'))?.a).toContain('12 al 23 de julio');
 		expect(preguntas.find((item) => item.q.includes('Santa Cruz'))?.a).toContain('El Chaltén');
 		expect(preguntas.find((item) => item.q.includes('Santa Cruz'))?.a).toContain('262/26');
+		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Catamarca');
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('CABA');
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Chubut');
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Córdoba');

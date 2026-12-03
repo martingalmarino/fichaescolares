@@ -3,9 +3,9 @@ import { provincias } from './provincias';
 import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-escolar';
 
 describe('calendario escolar', () => {
-	it('carga 2027 con CABA, Córdoba, Mendoza, Chubut y Santa Cruz oficiales y el resto a confirmar, sin fechas inventadas', () => {
+	it('carga 2027 con CABA, Catamarca, Córdoba, Mendoza, Chubut y Santa Cruz oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
-		expect(calendarioVigente.actualizado).toBe('2026-12-02');
+		expect(calendarioVigente.actualizado).toBe('2026-12-03');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
 		expect(Object.keys(calendarioVigente.jurisdicciones)).toHaveLength(24);
 		expect(calendarioVigente.jurisdicciones.caba).toMatchObject({
@@ -68,6 +68,23 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones.corrientes?.notas).toContain('no hay resolución');
 		expect(calendarioVigente.jurisdicciones.corrientes?.vueltaDocentes).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones.corrientes?.inicioSecundario).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones.catamarca).toMatchObject({
+			estado: 'oficial',
+			inicio: '2027-03-01',
+			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
+			fin: '2027-12-17',
+			fuente: 'https://www.elancasti.com.ar/informacion-general/el-gobierno-oficializo-el-calendario-escolar-2027-inicio-clases-el-1-marzo-n627315',
+			vueltaDocentes: '2027-02-11',
+			actualizado: '2026-12-03',
+		});
+		expect(calendarioVigente.jurisdicciones.catamarca?.notas).toContain('RES-2026-34-E-CAT-SGE#MET');
+		expect(calendarioVigente.jurisdicciones.catamarca?.notas).toContain('10/2');
+		expect(calendarioVigente.jurisdicciones.catamarca?.notas).toContain('12/2');
+		expect(calendarioVigente.jurisdicciones.catamarca?.notas).toContain('18/1');
+		expect(calendarioVigente.jurisdicciones.catamarca?.notas).toContain('31/5');
+		expect(calendarioVigente.jurisdicciones.catamarca?.notas).toContain('extracatamarca.com');
+		expect(calendarioVigente.jurisdicciones.catamarca?.notas).toContain('launion.digital');
+		expect(calendarioVigente.jurisdicciones.catamarca?.inicioSecundario).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones.chubut).toMatchObject({
 			estado: 'oficial',
 			inicio: '2027-02-22',
@@ -96,7 +113,7 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones['santa-cruz']?.notas).toContain('190');
 		for (const provincia of provincias) {
 			expect(vecinasDe(provincia.slug).length).toBeGreaterThan(0);
-			if (provincia.slug === 'caba' || provincia.slug === 'cordoba' || provincia.slug === 'corrientes' || provincia.slug === 'santa-fe' || provincia.slug === 'mendoza' || provincia.slug === 'chubut' || provincia.slug === 'santa-cruz') continue;
+			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz'].includes(provincia.slug)) continue;
 			const jurisdiccion = calendarioVigente.jurisdicciones[provincia.slug];
 			expect(jurisdiccion?.estado, provincia.slug).toBe('a-confirmar');
 			expect(jurisdiccion?.inicio).toBeNull();
