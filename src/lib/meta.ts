@@ -552,6 +552,10 @@ export function h1CalendarioProvincia(provincia: Provincia, anio: number, jurisd
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones.corrientes?.inicio;
 		if (inicio) return '¿Cuándo empiezan las clases en Corrientes 2027? El 1 de marzo';
 	}
+	if (provincia.slug === 'san-luis' && anio === 2027 && estado !== 'oficial') {
+		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones['san-luis']?.inicio;
+		if (inicio) return '¿Cuándo empiezan las clases en San Luis 2027? El 24 de febrero';
+	}
 	if (provincia.slug === 'catamarca' && anio === 2027 && estado === 'oficial') return '¿Cuándo empiezan las clases en Catamarca 2027? El 1 de marzo';
 	if (provincia.slug === 'chubut' && anio === 2027 && estado === 'oficial') return '¿Cuándo empiezan las clases en Chubut 2027? El 22 de febrero';
 	if (provincia.slug === 'santa-cruz' && anio === 2027 && estado === 'oficial') return '¿Cuándo empiezan las clases en Santa Cruz 2027? El 1 de marzo';
@@ -718,6 +722,14 @@ export function metaCalendarioProvincia(provincia: Provincia, jurisdiccion: Juri
 			title: '¿Cuándo empiezan las clases en Corrientes 2027? 1 de marzo',
 			description:
 				'La ministra Ana Miño (prensa del 1/12/2026) anunció que las clases 2027 en Corrientes empiezan el 1 de marzo. Receso y fin sin fecha: falta la resolución.',
+		};
+	}
+	if (provincia.slug === 'san-luis' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio) {
+		return {
+			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
+			title: '¿Cuándo empiezan las clases en San Luis 2027? 24 de febrero',
+			description:
+				'Prensa del 3/12/2026: clases en San Luis el 24 de febrero, receso del 12 al 23 de julio y fin el 17 de diciembre. El decreto de Poggi aún no se publicó.',
 		};
 	}
 	if (provincia.slug === 'catamarca' && anio === 2027 && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {

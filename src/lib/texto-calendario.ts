@@ -126,7 +126,9 @@ export function tarjetasFechas(provincia: Provincia, jurisdiccion: Jurisdiccion)
 						? 'Anunciado por la DGE'
 						: provincia.slug === 'corrientes'
 							? 'Anunciado por la ministra Ana Miño'
-							: `Anunciado por el ${ministerioDe(provincia)}`
+							: provincia.slug === 'san-luis'
+								? 'La prensa lo atribuye a un decreto'
+								: `Anunciado por el ${ministerioDe(provincia)}`
 					: null,
 		},
 		{
@@ -144,6 +146,15 @@ export function tarjetasFechas(provincia: Provincia, jurisdiccion: Jurisdiccion)
 
 /** Aviso de un anuncio que todavía no es resolución. */
 export function avisoAnuncio(provincia: Provincia, jurisdiccion: Jurisdiccion): string {
+	if (
+		provincia.slug === 'san-luis' &&
+		jurisdiccion.inicio &&
+		jurisdiccion.fin &&
+		jurisdiccion.invierno.desde &&
+		jurisdiccion.invierno.hasta
+	) {
+		return `La prensa atribuye el inicio del ${fechaTarjeta(jurisdiccion.inicio)}, el receso del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el fin del ${fechaTarjeta(jurisdiccion.fin)} a un decreto del gobernador Claudio Poggi firmado el 3 de diciembre de 2026. El texto oficial todavía no está publicado en el Boletín Oficial ni en sanluis.gov.ar. Estas fechas no son el calendario oficial.`;
+	}
 	if (provincia.slug === 'corrientes' && jurisdiccion.inicio && !jurisdiccion.invierno.desde && !jurisdiccion.fin) {
 		return `La ministra de Educación de Corrientes, CPN Ana Miño, confirmó el inicio de clases para el ${fechaTarjeta(jurisdiccion.inicio)}, en toda la provincia. No se anunciaron el receso de invierno ni el fin del ciclo, y todavía no hay resolución ni calendario oficial.`;
 	}
@@ -390,6 +401,9 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 	if (provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
 		return `¿Cuándo empiezan las clases en Corrientes ${anio}? El <time datetime="${jurisdiccion.inicio}">${fechaTarjeta(jurisdiccion.inicio)}</time>, en toda la provincia. Lo confirmó la ministra de Educación, CPN Ana Miño, el 1 de diciembre de 2026 en una entrevista con Cadena de Radios. No se anunciaron el receso de invierno, el fin del ciclo ni la vuelta de los docentes, y todavía no hay resolución ni calendario oficial.`;
 	}
+	if (provincia.slug === 'san-luis' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `¿Cuándo empiezan las clases en San Luis ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, para Inicial, Primaria y Secundaria. La prensa lo atribuye a un decreto de Claudio Poggi del 3 de diciembre de 2026. El receso iría del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminarían el ${fechaSinAnio(jurisdiccion.fin)}. El texto oficial todavía no está publicado.`;
+	}
 	if (provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `¿Cuándo empiezan las clases en Catamarca ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en el período común de Inicial, Primario y Secundario, según la Resolución RES-2026-34-E-CAT-SGE#MET. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}. El período especial empieza el 18 de enero.`;
 	}
@@ -413,6 +427,7 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'mendoza' && (jurisdiccion.estado === 'oficial' || fechasAnunciadas(jurisdiccion))) return preguntasMendoza(jurisdiccion, anio);
 	if (provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion)) return preguntasSantaFe(jurisdiccion, anio);
 	if (provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion)) return preguntasCorrientes(jurisdiccion, anio);
+	if (provincia.slug === 'san-luis' && fechasAnunciadas(jurisdiccion)) return preguntasSanLuis(jurisdiccion, anio);
 	if (provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial') return preguntasCatamarca(jurisdiccion, anio);
 	if (provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial') return preguntasChubut(jurisdiccion, anio);
 	if (provincia.slug === 'santa-cruz' && jurisdiccion.estado === 'oficial') return preguntasSantaCruz(jurisdiccion, anio);
@@ -426,6 +441,16 @@ export function keywordsCorrientes(anio: number): string[] {
 		`ciclo lectivo ${anio} corrientes`,
 		`calendario escolar ${anio} corrientes`,
 		`vacaciones de invierno ${anio} corrientes`,
+	];
+}
+
+export function keywordsSanLuis(anio: number): string[] {
+	return [
+		`cuando empiezan las clases en san luis ${anio}`,
+		`calendario escolar ${anio} san luis`,
+		`inicio de clases ${anio} san luis`,
+		`vacaciones de invierno ${anio} san luis`,
+		`ciclo lectivo ${anio} san luis`,
 	];
 }
 
@@ -710,6 +735,44 @@ export function preguntasCorrientes(jurisdiccion: Jurisdiccion, anio: number): {
 			a: `${listaFeriados(anio)}. Los fija la <a href="${LEY_FERIADOS}" rel="noopener noreferrer">Ley 27.399</a>. ${notaPuentes(anio) ?? ''}`,
 		},
 		{ q: `¿Dónde se publicó el anuncio del inicio de clases ${anio} en Corrientes?`, a: fuente },
+	];
+}
+
+export function preguntasSanLuis(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const fuente = jurisdiccion.fuente
+		? `La nota más completa está en <a href="${jurisdiccion.fuente}" rel="noopener noreferrer">Examedia</a>, que replica a Sanluis24. <a href="https://lavozdecuyo.com/nota/2026/12/03/poggi-firmo-el-decreto-del-calendario-educativo-2027-y-las-clases-arrancaran-el-24-de-febrero" rel="noopener noreferrer">La Voz de Cuyo</a> confirma la firma del decreto y el inicio el 24 de febrero, y dice que el Ministerio publicará el detalle. No hay texto oficial en el Boletín Oficial ni en sanluis.gov.ar.`
+		: 'No hay texto oficial en el Boletín Oficial ni en sanluis.gov.ar.';
+	const inicio = jurisdiccion.inicio
+		? `El <time datetime="${jurisdiccion.inicio}">${fechaTarjeta(jurisdiccion.inicio)}</time>, para Inicial, Primaria y Secundaria. La prensa lo atribuye a un decreto del gobernador Claudio Poggi del 3 de diciembre de 2026. Todavía no es la fecha oficial: el texto del decreto no está publicado. El resto del país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`
+		: 'La prensa todavía no informó el inicio de clases en San Luis.';
+	const invierno =
+		jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta
+			? `Están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. En Inicial, el segundo tramo empieza el ${fechaSinAnio('2027-07-26')}. El texto oficial todavía no está publicado. Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`
+			: `El receso de invierno ${anio} en San Luis sigue sin una fecha oficial.`;
+	const fin = jurisdiccion.fin
+		? `El fin anunciado es el ${fechaTarjeta(jurisdiccion.fin)}. El receso de verano de los trabajadores empezaría el sábado 18 de diciembre. La prensa lo atribuye al mismo decreto y el texto oficial todavía no está publicado.`
+		: `No hay una fecha oficial de fin de clases ${anio} en San Luis.`;
+	return [
+		{ q: `¿Cuándo empiezan las clases en San Luis ${anio}?`, a: inicio },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en San Luis?`, a: invierno },
+		{ q: `¿Cuándo terminan las clases ${anio} en San Luis?`, a: fin },
+		{
+			q: `¿Cuándo vuelven los docentes en San Luis en ${anio}?`,
+			a: 'La prensa dice que docentes y personal administrativo se presentan el miércoles 17 de febrero de 2027, siete días antes del inicio con alumnos. No es una fecha oficial.',
+		},
+		{
+			q: `¿El calendario escolar ${anio} de San Luis ya es oficial?`,
+			a: 'No. La prensa del 3 de diciembre de 2026 atribuye las fechas a un decreto del gobernador Claudio Poggi. El Boletín Oficial del 4 de diciembre (edición N.º 16.180) no lo incluye y sanluis.gov.ar sigue mostrando el calendario 2026.',
+		},
+		{
+			q: `¿Cuántos días de clase habría en San Luis en ${anio}?`,
+			a: 'La prensa habla de 190 días de clase. En Inicial hay adaptación del 24 de febrero al 8 de marzo. Primaria y Secundaria se organizan en tres trimestres. Esos datos salen de la nota y no de un texto oficial.',
+		},
+		{
+			q: `¿Qué feriados nacionales hay en ${anio}?`,
+			a: `${listaFeriados(anio)}. Los fija la <a href="${LEY_FERIADOS}" rel="noopener noreferrer">Ley 27.399</a>. ${notaPuentes(anio) ?? ''}`,
+		},
+		{ q: `¿Dónde se publicó el anuncio del calendario escolar ${anio} de San Luis?`, a: fuente },
 	];
 }
 
@@ -1049,6 +1112,9 @@ function respuestaInviernoProvincia(calendario: CalendarioEscolar, slug: string,
 	if (jurisdiccion && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta) {
 		return `El receso de invierno ${calendario.anio} en ${etiqueta} está previsto desde el ${fechaTarjeta(jurisdiccion.invierno.desde)}. No se anunció la fecha de fin y todavía no hay resolución.`;
 	}
+	if (slug === 'san-luis' && calendario.anio === 2027 && jurisdiccion?.estado !== 'oficial' && jurisdiccion?.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `El receso de invierno ${calendario.anio} en San Luis está previsto del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. La prensa lo atribuye a un decreto del gobernador Claudio Poggi del 3 de diciembre de 2026. El texto oficial todavía no está publicado. En Inicial, el segundo tramo empieza el ${fechaSinAnio('2027-07-26')}.`;
+	}
 	if (inviernoConfirmado(jurisdiccion) && jurisdiccion) {
 		if (slug === 'cordoba' && calendario.anio === 2027) {
 			return `Las vacaciones de invierno ${calendario.anio} en Córdoba van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Las clases vuelven el ${fechaSinAnio(VUELTA_CORDOBA_2027)}, según la Resolución 197/2026.`;
@@ -1103,6 +1169,7 @@ export function preguntasVacacionesInvierno(calendario: CalendarioEscolar): { q:
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Córdoba?`, a: respuestaInviernoProvincia(calendario, 'cordoba', 'Córdoba') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Mendoza?`, a: respuestaInviernoProvincia(calendario, 'mendoza', 'Mendoza') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Santa Fe?`, a: respuestaInviernoProvincia(calendario, 'santa-fe', 'Santa Fe') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en San Luis?`, a: respuestaInviernoProvincia(calendario, 'san-luis', 'San Luis') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Catamarca?`, a: respuestaInviernoProvincia(calendario, 'catamarca', 'Catamarca') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Chubut?`, a: respuestaInviernoProvincia(calendario, 'chubut', 'Chubut') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Santa Cruz?`, a: respuestaInviernoProvincia(calendario, 'santa-cruz', 'Santa Cruz') },
@@ -1143,6 +1210,9 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	}
 	if (provincia.slug === 'corrientes' && jurisdiccion.estado !== 'oficial' && !jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Corrientes todavía no tienen fecha. La ministra Ana Miño no anunció el receso ni un turno el 1 de diciembre de 2026, y esta página no muestra un receso estimado.`;
+	}
+	if (provincia.slug === 'san-luis' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en San Luis están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. La prensa lo atribuye a un decreto del 3 de diciembre de 2026 y el texto oficial todavía no está publicado. En Inicial, el segundo tramo empieza el ${fechaSinAnio('2027-07-26')}.`;
 	}
 	const lugar = lugarCalendario(provincia);
 	const segun = organismoCorto(provincia);

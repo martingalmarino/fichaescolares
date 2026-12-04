@@ -5,7 +5,7 @@ import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-es
 describe('calendario escolar', () => {
 	it('carga 2027 con CABA, Catamarca, Córdoba, Mendoza, Chubut y Santa Cruz oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
-		expect(calendarioVigente.actualizado).toBe('2026-12-03');
+		expect(calendarioVigente.actualizado).toBe('2026-12-04');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
 		expect(Object.keys(calendarioVigente.jurisdicciones)).toHaveLength(24);
 		expect(calendarioVigente.jurisdicciones.caba).toMatchObject({
@@ -111,9 +111,26 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones['santa-cruz']?.notas).toContain('17/12');
 		expect(calendarioVigente.jurisdicciones['santa-cruz']?.notas).toContain('El Chaltén');
 		expect(calendarioVigente.jurisdicciones['santa-cruz']?.notas).toContain('190');
+		expect(calendarioVigente.jurisdicciones['san-luis']).toMatchObject({
+			estado: 'a-confirmar',
+			inicio: '2027-02-24',
+			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
+			fin: '2027-12-17',
+			fuente: 'https://www.examedia.com.ar/portada/post/88359018',
+			actualizado: '2026-12-04',
+		});
+		expect(calendarioVigente.jurisdicciones['san-luis']?.notas).toContain('Poggi');
+		expect(calendarioVigente.jurisdicciones['san-luis']?.notas).toContain('3/12/2026');
+		expect(calendarioVigente.jurisdicciones['san-luis']?.notas).toContain('todavía no');
+		expect(calendarioVigente.jurisdicciones['san-luis']?.notas).toContain('17/2');
+		expect(calendarioVigente.jurisdicciones['san-luis']?.notas).toContain('190');
+		expect(calendarioVigente.jurisdicciones['san-luis']?.notas).toContain('8/3');
+		expect(calendarioVigente.jurisdicciones['san-luis']?.notas).toContain('trimestres');
+		expect(calendarioVigente.jurisdicciones['san-luis']?.vueltaDocentes).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones['san-luis']?.inicioSecundario).toBeUndefined();
 		for (const provincia of provincias) {
 			expect(vecinasDe(provincia.slug).length).toBeGreaterThan(0);
-			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz'].includes(provincia.slug)) continue;
+			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz', 'san-luis'].includes(provincia.slug)) continue;
 			const jurisdiccion = calendarioVigente.jurisdicciones[provincia.slug];
 			expect(jurisdiccion?.estado, provincia.slug).toBe('a-confirmar');
 			expect(jurisdiccion?.inicio).toBeNull();

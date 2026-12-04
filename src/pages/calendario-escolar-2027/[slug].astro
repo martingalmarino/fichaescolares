@@ -26,6 +26,7 @@ import {
 	keywordsCordoba,
 	keywordsCorrientes,
 	keywordsMendoza,
+	keywordsSanLuis,
 	keywordsProvincia,
 	keywordsSantaCruz,
 	sujetoOrganismo,
@@ -65,6 +66,7 @@ const esCaba = provincia.slug === 'caba';
 const esCordoba = provincia.slug === 'cordoba';
 const esSantaFeAnuncio = provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion);
 const esCorrientesAnuncio = provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion);
+const esSanLuisAnuncio = provincia.slug === 'san-luis' && fechasAnunciadas(jurisdiccion);
 const esMendoza = provincia.slug === 'mendoza' && Boolean(jurisdiccion.inicio);
 const esMendozaOficial = esMendoza && jurisdiccion.estado === 'oficial';
 const esCatamarcaOficial = provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial';
@@ -108,7 +110,9 @@ const keywords = esPba
 					].join(', ')
 				: esCorrientesAnuncio
 					? keywordsCorrientes(anio).join(', ')
-					: keywordsProvincia(provincia, anio).join(', ');
+					: esSanLuisAnuncio
+						? keywordsSanLuis(anio).join(', ')
+						: keywordsProvincia(provincia, anio).join(', ');
 const sitio = Astro.site ?? new URL('https://www.aulita.com.ar');
 const url = new URL(meta.ruta, sitio).href;
 const indice = new URL(`/calendario-escolar-${anio}/`, sitio).href;
@@ -216,6 +220,42 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 			validFrom: '2026-12-02',
 		}),
 	);
+} else if (esSanLuisAnuncio && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	const avisoSanLuis =
+		'La prensa del 3 de diciembre de 2026 lo atribuye a un decreto del gobernador Claudio Poggi. El texto oficial no está en el Boletín Oficial ni en sanluis.gov.ar.';
+	const baseSanLuis = {
+		eventStatus: 'https://schema.org/EventScheduled',
+		eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+		location: { '@type': 'AdministrativeArea', name: provincia.nombre },
+		url,
+		organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
+	};
+	grafo.push(
+		{
+			'@type': 'Event',
+			name: `Inicio de clases ${anio} en San Luis`,
+			startDate: jurisdiccion.inicio,
+			endDate: jurisdiccion.inicio,
+			description: `Inicio de clases 2027 en San Luis para Inicial, Primaria y Secundaria, el miércoles 24 de febrero. ${avisoSanLuis}`,
+			...baseSanLuis,
+		},
+		{
+			'@type': 'Event',
+			name: `Receso de invierno ${anio} en San Luis`,
+			startDate: jurisdiccion.invierno.desde,
+			endDate: jurisdiccion.invierno.hasta,
+			description: `Receso de invierno 2027 en San Luis, del lunes 12 al viernes 23 de julio. En Inicial, el segundo tramo empieza el 26 de julio. ${avisoSanLuis}`,
+			...baseSanLuis,
+		},
+		{
+			'@type': 'Event',
+			name: `Fin de clases ${anio} en San Luis`,
+			startDate: jurisdiccion.fin,
+			endDate: jurisdiccion.fin,
+			description: `Fin de clases 2027 en San Luis, el viernes 17 de diciembre. El receso de verano de los trabajadores empezaría el 18 de diciembre. ${avisoSanLuis}`,
+			...baseSanLuis,
+		},
+	);
 } else if (fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
 	grafo.push({
 		'@type': 'Event',
@@ -270,7 +310,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 								jurisdiccion.fuente && (
 									<p class="mt-2">
 										<a class="font-bold underline" href={jurisdiccion.fuente} rel="noopener noreferrer">
-											{esCorrientesAnuncio ? 'Cadena de Radios' : 'Fuente del anuncio'}
+											{esCorrientesAnuncio ? 'Cadena de Radios' : esSanLuisAnuncio ? 'Examedia (Sanluis24)' : 'Fuente del anuncio'}
 										</a>
 										{esMendoza && !esMendozaOficial && (
 											<>
@@ -590,6 +630,27 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 								vacaciones de invierno {anio}
 							</a>
 						</li>
+					)
+				}
+				{
+					esSanLuisAnuncio && (
+						<>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+									vacaciones de invierno {anio}
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-san-luis-con-departamentos/">
+									Mapa de San Luis
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="https://lavozdecuyo.com/nota/2026/12/03/poggi-firmo-el-decreto-del-calendario-educativo-2027-y-las-clases-arrancaran-el-24-de-febrero" rel="noopener noreferrer">
+									La Voz de Cuyo
+								</a>
+							</li>
+						</>
 					)
 				}
 				{

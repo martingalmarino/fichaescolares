@@ -1,6 +1,6 @@
 {
 	"anio": 2027,
-	"actualizado": "2026-12-03",
+	"actualizado": "2026-12-04",
 	"cfeInvierno": null,
 	"jurisdicciones": {
 		"buenos-aires": {
@@ -262,15 +262,15 @@
 		},
 		"san-luis": {
 			"estado": "a-confirmar",
-			"inicio": null,
+			"inicio": "2027-02-24",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-12",
+				"hasta": "2027-07-23"
 			},
-			"fin": null,
-			"fuente": null,
-			"notas": null,
-			"actualizado": "2026-11-30",
+			"fin": "2027-12-17",
+			"fuente": "https://www.examedia.com.ar/portada/post/88359018",
+			"notas": "La prensa atribuye estas fechas a un decreto del gobernador Claudio Poggi firmado el jueves 3/12/2026, después de una reunión con el ministro de Educación Guillermo Araujo. El texto oficial todavía no está publicado: la edición del viernes 4/12/2026 del Boletín Oficial (N.º 16.180) no lo incluye. Tampoco está en sanluis.gov.ar, donde el Ministerio de Educación sigue publicando el Calendario Escolar 2026 (Decreto N.º 22477-ME-2025). La Voz de Cuyo confirma la firma y el inicio, y dice que el Ministerio publicará el detalle en los próximos días: https://lavozdecuyo.com/nota/2026/12/03/poggi-firmo-el-decreto-del-calendario-educativo-2027-y-las-clases-arrancaran-el-24-de-febrero. Período común de Inicial, Primaria y Secundaria, según Examedia (réplica de Sanluis24): docentes y personal administrativo el miércoles 17/2; inicio de clases el miércoles 24/2; receso de invierno del lunes 12/7 al viernes 23/7; fin de clases el viernes 17/12; receso de verano de los trabajadores desde el sábado 18/12. Son 190 días de clase. En Inicial, la adaptación va del 24/2 al 8/3 (24 al 26/2, una hora; 1 al 5/3, dos horas; desde el 8/3, horario completo) y el segundo tramo empieza el 26/7. Primaria y Secundaria se organizan en tres trimestres: 24/2–31/5, 1/6–16/9 y 17/9–17/12.",
+			"actualizado": "2026-12-04",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
