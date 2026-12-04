@@ -11,6 +11,7 @@ export function ministerioDe(provincia: Provincia): string {
 	if (provincia.slug === 'buenos-aires') return 'Ministerio de Educación de la provincia de Buenos Aires';
 	if (provincia.slug === 'mendoza') return 'Dirección General de Escuelas (DGE)';
 	if (provincia.slug === 'santa-cruz') return 'Consejo Provincial de Educación de Santa Cruz';
+	if (provincia.slug === 'entre-rios') return 'Consejo General de Educación (CGE)';
 	return `Ministerio de Educación de ${nombreCalendario(provincia)}`;
 }
 
@@ -18,6 +19,7 @@ export function ministerioDe(provincia: Provincia): string {
 export function sujetoOrganismo(provincia: Provincia): string {
 	if (provincia.slug === 'mendoza') return 'La Dirección General de Escuelas (DGE)';
 	if (provincia.slug === 'santa-cruz') return 'El Consejo Provincial de Educación de Santa Cruz';
+	if (provincia.slug === 'entre-rios') return 'El Consejo General de Educación (CGE)';
 	if (provincia.slug === 'caba') return 'El Ministerio de Educación porteño';
 	if (provincia.slug === 'buenos-aires') return 'La Dirección General de Cultura y Educación (DGCyE)';
 	return `El Ministerio de Educación de ${nombreCalendario(provincia)}`;
@@ -26,6 +28,7 @@ export function sujetoOrganismo(provincia: Provincia): string {
 export function organismoCorto(provincia: Provincia): string {
 	if (provincia.slug === 'mendoza') return 'la DGE';
 	if (provincia.slug === 'santa-cruz') return 'el Consejo Provincial de Educación';
+	if (provincia.slug === 'entre-rios') return 'el Consejo General de Educación';
 	if (provincia.slug === 'caba') return 'el Ministerio de Educación porteño';
 	if (provincia.slug === 'buenos-aires') return 'la DGCyE';
 	return 'el Ministerio de Educación';
@@ -414,6 +417,14 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 		const docentes = jurisdiccion.vueltaDocentes ? ` Los docentes se presentan el ${fechaSinAnio(jurisdiccion.vueltaDocentes)}.` : '';
 		return `¿Cuándo empiezan las clases en Santa Cruz ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en Inicial, Primario, Secundario y modalidades, según el Acuerdo CPE N.º 262/26. El receso de invierno es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el término lectivo termina el ${fechaSinAnio(jurisdiccion.fin)}.${docentes}`;
 	}
+	if (provincia.slug === 'entre-rios' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		const docentes = jurisdiccion.vueltaDocentes ? ` Los docentes se presentan el ${fechaSinAnio(jurisdiccion.vueltaDocentes)}.` : '';
+		return `¿Cuándo empiezan las clases en Entre Ríos ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en Inicial, Primario y Secundario, según la Resolución CGE N.º 2242. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}.${docentes}`;
+	}
+	if (provincia.slug === 'corrientes' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		const docentes = jurisdiccion.vueltaDocentes ? ` Los docentes se presentan el ${fechaSinAnio(jurisdiccion.vueltaDocentes)}.` : '';
+		return `¿Cuándo empiezan las clases en Corrientes ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en Inicial, Primario y Secundario, según la Resolución Ministerial N.º 4379/26. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}.${docentes}`;
+	}
 	if (jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
 		return `¿Cuándo empiezan las clases en ${anio} en ${lugar}? ${sujeto} fijó el inicio el ${fechaTarjeta(jurisdiccion.inicio)}. En esta página están las vacaciones de invierno y el fin de clases de ese calendario oficial. No se adelantan fechas de otra fuente.`;
 	}
@@ -426,7 +437,8 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'cordoba' && jurisdiccion.estado === 'oficial') return preguntasCordoba(jurisdiccion, anio);
 	if (provincia.slug === 'mendoza' && (jurisdiccion.estado === 'oficial' || fechasAnunciadas(jurisdiccion))) return preguntasMendoza(jurisdiccion, anio);
 	if (provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion)) return preguntasSantaFe(jurisdiccion, anio);
-	if (provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion)) return preguntasCorrientes(jurisdiccion, anio);
+	if (provincia.slug === 'corrientes' && (jurisdiccion.estado === 'oficial' || fechasAnunciadas(jurisdiccion))) return preguntasCorrientes(jurisdiccion, anio);
+	if (provincia.slug === 'entre-rios' && jurisdiccion.estado === 'oficial') return preguntasEntreRios(jurisdiccion, anio);
 	if (provincia.slug === 'san-luis' && fechasAnunciadas(jurisdiccion)) return preguntasSanLuis(jurisdiccion, anio);
 	if (provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial') return preguntasCatamarca(jurisdiccion, anio);
 	if (provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial') return preguntasChubut(jurisdiccion, anio);
@@ -438,9 +450,19 @@ export function keywordsCorrientes(anio: number): string[] {
 	return [
 		`cuando empiezan las clases en corrientes ${anio}`,
 		`inicio de clases ${anio} corrientes`,
-		`ciclo lectivo ${anio} corrientes`,
 		`calendario escolar ${anio} corrientes`,
 		`vacaciones de invierno ${anio} corrientes`,
+		'resolución 4379/26',
+	];
+}
+
+export function keywordsEntreRios(anio: number): string[] {
+	return [
+		`cuando empiezan las clases en entre rios ${anio}`,
+		`calendario escolar ${anio} entre rios`,
+		`inicio de clases ${anio} entre rios`,
+		`vacaciones de invierno ${anio} entre rios`,
+		'resolución cge 2242',
 	];
 }
 
@@ -709,7 +731,39 @@ export function preguntasSantaCruz(jurisdiccion: Jurisdiccion, anio: number): { 
 	];
 }
 
+export function preguntasEntreRios(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const norma = 'Lo fija la Resolución CGE N.º 2242 del Consejo General de Educación, del 3 de diciembre de 2026.';
+	const pdf = 'https://cge.entrerios.gov.ar/wp-content/uploads/dlm_uploads/2026/12/Resolucion-2242_26-CGE.pdf';
+	return [
+		{
+			q: `¿Cuándo empiezan las clases en Entre Ríos ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.inicio)}, en Inicial, Primario y Secundario. ${norma} El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en Entre Ríos?`,
+			a: `Del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}. ${norma} Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en Entre Ríos ${anio}?`,
+			a: `Primario y Secundario terminan el ${fechaTarjeta(jurisdiccion.fin)}, con cierre diversificado de trayectorias. El Nivel Inicial termina el ${fechaTarjeta('2027-12-07')} y el receso de verano empieza el ${fechaTarjeta('2027-12-23')}. ${norma}`,
+		},
+		{
+			q: `¿Cuándo vuelven los docentes en Entre Ríos ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.vueltaDocentes ?? null)} se presentan los equipos de supervisión, directivos y docentes. Las jornadas regionales de educación son el ${fechaTarjeta('2027-02-16')} y la primera jornada institucional es el ${fechaTarjeta('2027-02-26')}.`,
+		},
+		{
+			q: `¿Cuándo empieza el nivel superior en Entre Ríos ${anio}?`,
+			a: `El año académico del Nivel Superior empieza el ${fechaTarjeta('2027-03-08')} y las clases terminan el ${fechaTarjeta('2027-11-26')}. El primer cuatrimestre va del ${fechaTarjeta('2027-03-22')} al ${fechaTarjeta('2027-07-08')} y el segundo, del ${fechaTarjeta('2027-08-09')} al ${fechaTarjeta('2027-11-26')}. ${norma}`,
+		},
+		{
+			q: `¿El calendario escolar ${anio} de Entre Ríos ya es oficial?`,
+			a: `Sí. El Consejo General de Educación lo aprobó por la Resolución CGE N.º 2242, en Paraná, el 3 de diciembre de 2026. El texto está en el <a href="${pdf}" rel="noopener noreferrer">PDF de la Resolución 2242/26 CGE</a>.`,
+		},
+	];
+}
+
 export function preguntasCorrientes(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	if (jurisdiccion.estado === 'oficial') return preguntasCorrientesOficial(jurisdiccion, anio);
 	const fuente = jurisdiccion.fuente
 		? `La nota primaria está en <a href="${jurisdiccion.fuente}" rel="noopener noreferrer">Cadena de Radios</a>, del 1 de diciembre de 2026. No hay una fuente oficial del gobierno ni del Ministerio de Educación de Corrientes.`
 		: 'No hay una fuente oficial del gobierno ni del Ministerio de Educación de Corrientes.';
@@ -735,6 +789,37 @@ export function preguntasCorrientes(jurisdiccion: Jurisdiccion, anio: number): {
 			a: `${listaFeriados(anio)}. Los fija la <a href="${LEY_FERIADOS}" rel="noopener noreferrer">Ley 27.399</a>. ${notaPuentes(anio) ?? ''}`,
 		},
 		{ q: `¿Dónde se publicó el anuncio del inicio de clases ${anio} en Corrientes?`, a: fuente },
+	];
+}
+
+function preguntasCorrientesOficial(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const norma = 'Lo fija la Resolución Ministerial N.º 4379/26 del 30 de noviembre de 2026.';
+	const pdf = jurisdiccion.fuente ?? 'https://superior.mec.gob.ar/documento/02-documentos/subidos/Calendario-2027.pdf';
+	return [
+		{
+			q: `¿Cuándo empiezan las clases en Corrientes ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.inicio)}, en Inicial, Primario y Secundario. ${norma} El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en Corrientes?`,
+			a: `Del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}, con suspensión total de actividades. Siguen los Centros de Educación Física, las escuelas agrotécnicas y las EFA. ${norma} Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en Corrientes ${anio}?`,
+			a: `El ciclo lectivo de Inicial, Primario y Secundario termina el ${fechaTarjeta(jurisdiccion.fin)}. El segundo cuatrimestre cierra el ${fechaTarjeta('2027-12-10')}. ${norma}`,
+		},
+		{
+			q: `¿Cuándo vuelven los docentes en Corrientes ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.vueltaDocentes ?? null)} se presenta el personal docente, en la primera jornada institucional. El ${fechaTarjeta('2027-02-10')} se presenta el personal de conducción, administrativo, preceptores y docentes con funciones administrativas; esa fecha no es la vuelta de los docentes.`,
+		},
+		{
+			q: `¿Cuándo empieza el nivel superior en Corrientes ${anio}?`,
+			a: `El ciclo lectivo del Nivel Superior va del ${fechaTarjeta('2027-03-29')} al ${fechaTarjeta('2027-11-27')}. El primer cuatrimestre termina el ${fechaTarjeta('2027-07-08')} y el segundo va del ${fechaTarjeta('2027-08-23')} al ${fechaTarjeta('2027-11-27')}. Esas fechas no son las del nivel común. ${norma}`,
+		},
+		{
+			q: `¿El calendario escolar ${anio} de Corrientes ya es oficial?`,
+			a: `Sí. La ministra de Educación lo aprobó por la Resolución Ministerial N.º 4379/26, el 30 de noviembre de 2026. El texto completo está en el <a href="${pdf}" rel="noopener noreferrer">PDF del Calendario Escolar 2027</a> del Centro de Documentación de la DGES.`,
+		},
 	];
 }
 
@@ -1128,6 +1213,12 @@ function respuestaInviernoProvincia(calendario: CalendarioEscolar, slug: string,
 		if (slug === 'santa-cruz' && calendario.anio === 2027) {
 			return `Las vacaciones de invierno ${calendario.anio} en Santa Cruz, en el período común, van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el Acuerdo CPE N.º 262/26. En El Chaltén el receso escolar va del 1 al 30 de julio.`;
 		}
+		if (slug === 'entre-rios' && calendario.anio === 2027) {
+			return `Las vacaciones de invierno ${calendario.anio} en Entre Ríos van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución CGE N.º 2242.`;
+		}
+		if (slug === 'corrientes' && calendario.anio === 2027) {
+			return `Las vacaciones de invierno ${calendario.anio} en Corrientes van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución Ministerial N.º 4379/26. Hay suspensión total de actividades, salvo Centros de Educación Física, escuelas agrotécnicas y EFA.`;
+		}
 		const segun = slug === 'caba' ? 'la Agenda Educativa' : organismoCorto(provincias.find((item) => item.slug === slug)!);
 		return `Las vacaciones de invierno ${calendario.anio} en ${etiqueta} van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según ${segun}.`;
 	}
@@ -1173,6 +1264,8 @@ export function preguntasVacacionesInvierno(calendario: CalendarioEscolar): { q:
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Catamarca?`, a: respuestaInviernoProvincia(calendario, 'catamarca', 'Catamarca') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Chubut?`, a: respuestaInviernoProvincia(calendario, 'chubut', 'Chubut') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Santa Cruz?`, a: respuestaInviernoProvincia(calendario, 'santa-cruz', 'Santa Cruz') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Entre Ríos?`, a: respuestaInviernoProvincia(calendario, 'entre-rios', 'Entre Ríos') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Corrientes?`, a: respuestaInviernoProvincia(calendario, 'corrientes', 'Corrientes') },
 		{
 			q: '¿Cuánto duran las vacaciones de invierno?',
 			a: 'Suelen durar dos semanas. Cada ministerio provincial fija las fechas exactas del receso; esta página no estima turnos ni adelanta fechas.',
@@ -1207,6 +1300,12 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	}
 	if (provincia.slug === 'santa-cruz' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Santa Cruz, en el período común, son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el Acuerdo CPE N.º 262/26. En El Chaltén el receso escolar va del 1 al 30 de julio.`;
+	}
+	if (provincia.slug === 'entre-rios' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Entre Ríos son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución CGE N.º 2242 del Consejo General de Educación.`;
+	}
+	if (provincia.slug === 'corrientes' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Corrientes son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución Ministerial N.º 4379/26. Hay suspensión total de actividades, salvo Centros de Educación Física, escuelas agrotécnicas y EFA.`;
 	}
 	if (provincia.slug === 'corrientes' && jurisdiccion.estado !== 'oficial' && !jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Corrientes todavía no tienen fecha. La ministra Ana Miño no anunció el receso ni un turno el 1 de diciembre de 2026, y esta página no muestra un receso estimado.`;
