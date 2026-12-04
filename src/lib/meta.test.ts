@@ -137,6 +137,7 @@ describe('títulos y descripciones', () => {
 			['cordoba', 'Calendario escolar 2027 Córdoba: inicio, vacaciones y fin'],
 			['santa-fe', 'Inicio de clases 2027 Santa Fe: ciclo lectivo'],
 			['corrientes', '¿Cuándo empiezan las clases en Corrientes 2027? 1 de marzo'],
+			['san-luis', '¿Cuándo empiezan las clases en San Luis 2027? 24 de febrero'],
 			['mendoza', '¿Cuándo empiezan las clases en Mendoza 2027? 1 de marzo'],
 			['catamarca', '¿Cuándo empiezan las clases en Catamarca 2027? 1 de marzo'],
 			['chubut', '¿Cuándo empiezan las clases en Chubut 2027? 22 de febrero'],
@@ -180,6 +181,15 @@ describe('títulos y descripciones', () => {
 				expect(meta.description).toContain('Ana Miño');
 				expect(meta.description).toContain('1/12/2026');
 				expect(meta.description).toContain('falta la resolución');
+			} else if (provincia.slug === 'san-luis') {
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en San Luis 2027? El 24 de febrero');
+				expect(meta.title.length).toBeLessThanOrEqual(60);
+				expect(meta.description).toBe(
+					'Prensa del 3/12/2026: clases en San Luis el 24 de febrero, receso del 12 al 23 de julio y fin el 17 de diciembre. El decreto de Poggi aún no se publicó.',
+				);
+				expect(meta.description).toContain('3/12/2026');
+				expect(meta.description).toContain('aún no se publicó');
+				expect(meta.description).not.toMatch(/oficial/i);
 			} else if (provincia.slug === 'mendoza') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Mendoza 2027? El 1 de marzo');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
