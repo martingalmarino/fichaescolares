@@ -548,10 +548,11 @@ export function h1CalendarioProvincia(provincia: Provincia, anio: number, jurisd
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones['santa-fe']?.inicio;
 		if (inicio) return 'Ciclo lectivo 2027 en Santa Fe: inicio de clases el 1 de marzo';
 	}
-	if (provincia.slug === 'corrientes' && anio === 2027 && estado !== 'oficial') {
+	if (provincia.slug === 'corrientes' && anio === 2027) {
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones.corrientes?.inicio;
 		if (inicio) return '¿Cuándo empiezan las clases en Corrientes 2027? El 1 de marzo';
 	}
+	if (provincia.slug === 'entre-rios' && anio === 2027 && estado === 'oficial') return '¿Cuándo empiezan las clases en Entre Ríos 2027? El 1 de marzo';
 	if (provincia.slug === 'san-luis' && anio === 2027 && estado !== 'oficial') {
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones['san-luis']?.inicio;
 		if (inicio) return '¿Cuándo empiezan las clases en San Luis 2027? El 24 de febrero';
@@ -584,8 +585,12 @@ export function metaCalendarioEscolar(anio: number): MetaPagina {
 	const catamarcaOficial = calendario?.jurisdicciones.catamarca?.estado === 'oficial';
 	const chubutOficial = calendario?.jurisdicciones.chubut?.estado === 'oficial';
 	const santaCruzOficial = calendario?.jurisdicciones['santa-cruz']?.estado === 'oficial';
+	const entreRiosOficial = calendario?.jurisdicciones['entre-rios']?.estado === 'oficial';
+	const corrientesOficial = calendario?.jurisdicciones.corrientes?.estado === 'oficial';
 	const description =
-		anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial
+		anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial && entreRiosOficial && corrientesOficial
+			? '¿Cuándo empiezan las clases en 2027? CABA, Catamarca, Chubut, Córdoba, Corrientes, Entre Ríos, Mendoza y Santa Cruz ya publicaron inicio, invierno y fin.'
+			: anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial
 			? '¿Cuándo empiezan las clases en 2027? CABA, Catamarca, Chubut, Córdoba, Mendoza y Santa Cruz ya tienen calendario oficial. Fechas de inicio, invierno y fin.'
 			: anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial
 			? '¿Cuándo empiezan las clases en 2027? CABA, Córdoba y Mendoza publicaron el calendario oficial. Inicio, vacaciones de invierno y fin de ciclo por provincia.'
@@ -621,7 +626,15 @@ export function metaVacacionesInvierno(anio: number): MetaPagina {
 	const recesoCatamarca = catamarca?.estado === 'oficial' ? recesoJulio(catamarca.invierno.desde, catamarca.invierno.hasta) : null;
 	const recesoChubut = chubut?.estado === 'oficial' ? recesoJulio(chubut.invierno.desde, chubut.invierno.hasta) : null;
 	const recesoSantaCruz = santaCruz?.estado === 'oficial' ? recesoJulio(santaCruz.invierno.desde, santaCruz.invierno.hasta) : null;
-	if (recesoCaba && recesoCordoba && recesoMendoza && recesoCatamarca && recesoChubut && recesoSantaCruz && recesoCatamarca === recesoCordoba && recesoChubut === recesoCordoba && recesoSantaCruz === recesoCordoba) {
+	const entreRios = calendario?.jurisdicciones['entre-rios'];
+	const corrientes = calendario?.jurisdicciones.corrientes;
+	const recesoEntreRios = entreRios?.estado === 'oficial' ? recesoJulio(entreRios.invierno.desde, entreRios.invierno.hasta) : null;
+	const recesoCorrientes = corrientes?.estado === 'oficial' ? recesoJulio(corrientes.invierno.desde, corrientes.invierno.hasta) : null;
+	const mismoRecesoCentro =
+		recesoCatamarca === recesoCordoba && recesoChubut === recesoCordoba && recesoSantaCruz === recesoCordoba && recesoEntreRios === recesoCordoba && recesoCorrientes === recesoCordoba;
+	if (recesoCaba && recesoCordoba && recesoMendoza && recesoCatamarca && recesoChubut && recesoSantaCruz && recesoEntreRios && recesoCorrientes && mismoRecesoCentro) {
+		description = `¿Cuándo son las vacaciones de invierno ${anio}? CABA ${recesoCaba}; Catamarca, Chubut, Córdoba, Corrientes, Entre Ríos y Santa Cruz ${recesoCordoba.replace(' de julio', '')}; Mendoza ${recesoMendoza.replace(' de julio', '')}.`;
+	} else if (recesoCaba && recesoCordoba && recesoMendoza && recesoCatamarca && recesoChubut && recesoSantaCruz && recesoCatamarca === recesoCordoba && recesoChubut === recesoCordoba && recesoSantaCruz === recesoCordoba) {
 		const santaFe = calendario?.jurisdicciones['santa-fe'];
 		const desdeSantaFe =
 			santaFe && santaFe.estado !== 'oficial' && santaFe.invierno.desde?.startsWith(`${anio}-07-`) && !santaFe.invierno.hasta
@@ -716,12 +729,28 @@ export function metaCalendarioProvincia(provincia: Provincia, jurisdiccion: Juri
 				'¿Cuándo empiezan las clases 2027 en Santa Fe? Anunciado: 1 de marzo. Receso de invierno previsto desde el 12 de julio. Fin del ciclo lectivo a definir.',
 		};
 	}
+	if (provincia.slug === 'corrientes' && anio === 2027 && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
+		return {
+			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
+			title: '¿Cuándo empiezan las clases en Corrientes 2027? 1 de marzo',
+			description:
+				'Oficial por la Res. 4379/26: en Corrientes las clases 2027 empiezan el 1 de marzo, el receso es del 12 al 23 de julio y terminan el 17 de diciembre.',
+		};
+	}
 	if (provincia.slug === 'corrientes' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio) {
 		return {
 			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
 			title: '¿Cuándo empiezan las clases en Corrientes 2027? 1 de marzo',
 			description:
 				'La ministra Ana Miño (prensa del 1/12/2026) anunció que las clases 2027 en Corrientes empiezan el 1 de marzo. Receso y fin sin fecha: falta la resolución.',
+		};
+	}
+	if (provincia.slug === 'entre-rios' && anio === 2027 && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
+		return {
+			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
+			title: '¿Cuándo empiezan las clases en Entre Ríos 2027? 1 de marzo',
+			description:
+				'Oficial por la Res. CGE 2242: en Entre Ríos las clases empiezan el 1 de marzo, el receso es del 12 al 23 de julio y terminan el 22 de diciembre.',
 		};
 	}
 	if (provincia.slug === 'san-luis' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio) {

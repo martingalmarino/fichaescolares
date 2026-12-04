@@ -25,6 +25,7 @@ import {
 	keywordsChubut,
 	keywordsCordoba,
 	keywordsCorrientes,
+	keywordsEntreRios,
 	keywordsMendoza,
 	keywordsSanLuis,
 	keywordsProvincia,
@@ -66,6 +67,8 @@ const esCaba = provincia.slug === 'caba';
 const esCordoba = provincia.slug === 'cordoba';
 const esSantaFeAnuncio = provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion);
 const esCorrientesAnuncio = provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion);
+const esCorrientesOficial = provincia.slug === 'corrientes' && jurisdiccion.estado === 'oficial';
+const esEntreRiosOficial = provincia.slug === 'entre-rios' && jurisdiccion.estado === 'oficial';
 const esSanLuisAnuncio = provincia.slug === 'san-luis' && fechasAnunciadas(jurisdiccion);
 const esMendoza = provincia.slug === 'mendoza' && Boolean(jurisdiccion.inicio);
 const esMendozaOficial = esMendoza && jurisdiccion.estado === 'oficial';
@@ -100,6 +103,10 @@ const keywords = esPba
 					? keywordsChubut(anio).join(', ')
 					: esSantaCruzOficial
 					? keywordsSantaCruz(anio).join(', ')
+					: esEntreRiosOficial
+						? keywordsEntreRios(anio).join(', ')
+						: esCorrientesOficial || esCorrientesAnuncio
+							? keywordsCorrientes(anio).join(', ')
 					: esSantaFeAnuncio
 				? [
 						'ciclo lectivo 2027 santa fe',
@@ -108,9 +115,7 @@ const keywords = esPba
 						'calendario escolar 2027 santa fe',
 						'vacaciones de invierno 2027 santa fe',
 					].join(', ')
-				: esCorrientesAnuncio
-					? keywordsCorrientes(anio).join(', ')
-					: esSanLuisAnuncio
+				: esSanLuisAnuncio
 						? keywordsSanLuis(anio).join(', ')
 						: keywordsProvincia(provincia, anio).join(', ');
 const sitio = Astro.site ?? new URL('https://www.aulita.com.ar');
@@ -218,6 +223,44 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 			fin: jurisdiccion.fin,
 			finDetalle: 'Finalización del término lectivo 2027 en Santa Cruz, el 17 de diciembre, según el Acuerdo CPE N.º 262/26.',
 			validFrom: '2026-12-02',
+		}),
+	);
+} else if (esEntreRiosOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	grafo.push(
+		...eventosCicloOficial({
+			url,
+			provincia: 'Entre Ríos',
+			organizador: 'Consejo General de Educación de Entre Ríos',
+			organizadorUrl: 'https://cge.entrerios.gov.ar/',
+			inicio: jurisdiccion.inicio,
+			inicioDetalle:
+				'Inicio oficial del ciclo lectivo 2027 en Entre Ríos, el lunes 1 de marzo, para Inicial, Primario y Secundario, según la Resolución CGE N.º 2242. Los docentes, directivos y supervisores se presentan el 11 de febrero.',
+			recesoDesde: jurisdiccion.invierno.desde,
+			recesoHasta: jurisdiccion.invierno.hasta,
+			recesoDetalle: 'Receso de invierno 2027 en Entre Ríos, del 12 al 23 de julio, según la Resolución CGE N.º 2242.',
+			fin: jurisdiccion.fin,
+			finDetalle:
+				'Fin de clases de Primario y Secundario del ciclo lectivo 2027 en Entre Ríos, el miércoles 22 de diciembre, según la Resolución CGE N.º 2242. El Nivel Inicial termina el 7 de diciembre.',
+			validFrom: '2026-12-04',
+		}),
+	);
+} else if (esCorrientesOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	grafo.push(
+		...eventosCicloOficial({
+			url,
+			provincia: 'Corrientes',
+			organizador: 'Ministerio de Educación de Corrientes',
+			organizadorUrl: 'https://www.mec.gob.ar/',
+			inicio: jurisdiccion.inicio,
+			inicioDetalle:
+				'Inicio oficial del ciclo lectivo 2027 en Corrientes, el lunes 1 de marzo, para Inicial, Primario y Secundario, según la Resolución Ministerial N.º 4379/26.',
+			recesoDesde: jurisdiccion.invierno.desde,
+			recesoHasta: jurisdiccion.invierno.hasta,
+			recesoDetalle:
+				'Receso de invierno 2027 en Corrientes, del 12 al 23 de julio, según la Resolución Ministerial N.º 4379/26. Hay suspensión total de actividades, salvo Centros de Educación Física, escuelas agrotécnicas y EFA.',
+			fin: jurisdiccion.fin,
+			finDetalle: 'Fin del ciclo lectivo 2027 en Corrientes, el viernes 17 de diciembre, para Inicial, Primario y Secundario, según la Resolución Ministerial N.º 4379/26.',
+			validFrom: '2026-12-04',
 		}),
 	);
 } else if (esSanLuisAnuncio && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
@@ -346,7 +389,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 						<>
 							<p class="no-print mt-4">
 								<a class="inline-flex min-h-11 items-center rounded-full bg-sol px-4 text-sm font-bold text-azul" href={jurisdiccion.fuente} rel="noopener noreferrer">
-									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'El Ancasti, 3/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : 'Calendario oficial'}
+									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'El Ancasti, 3/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : 'Calendario oficial'}
 								</a>
 							</p>
 							{esCatamarcaOficial && (
@@ -374,6 +417,24 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 										PDF del Acuerdo 262/26
 									</a>
 									.
+								</p>
+							)}
+							{esEntreRiosOficial && (
+								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+									La norma es la Resolución CGE N.º 2242, de Paraná, del 3 de diciembre de 2026. El texto completo está en el{' '}
+									<a class="text-celeste underline" href="https://cge.entrerios.gov.ar/wp-content/uploads/dlm_uploads/2026/12/Resolucion-2242_26-CGE.pdf" rel="noopener noreferrer">
+										PDF de la Resolución 2242/26 CGE
+									</a>
+									. También lo publicó el{' '}
+									<a class="text-celeste underline" href="https://portal.entrerios.gov.ar/noticias/81779" rel="noopener noreferrer">
+										portal del Gobierno de Entre Ríos
+									</a>
+									.
+								</p>
+							)}
+							{esCorrientesOficial && (
+								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+									La norma es la Resolución Ministerial N.º 4379/26, del 30 de noviembre de 2026. El texto completo, con los anexos del nivel común y del Nivel Superior, está en el Centro de Documentación de la DGES.
 								</p>
 							)}
 							{esMendozaOficial && (
@@ -696,6 +757,38 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 							<li>
 								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-santa-cruz-con-departamentos/">
 									Mapa de Santa Cruz
+								</a>
+							</li>
+						</>
+					)
+				}
+				{
+					esEntreRiosOficial && (
+						<>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+									vacaciones de invierno {anio}
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-entre-rios-con-departamentos/">
+									Mapa de Entre Ríos
+								</a>
+							</li>
+						</>
+					)
+				}
+				{
+					esCorrientesOficial && (
+						<>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+									vacaciones de invierno {anio}
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-corrientes-con-departamentos/">
+									Mapa de Corrientes
 								</a>
 							</li>
 						</>

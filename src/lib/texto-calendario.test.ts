@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { calendarioDe } from '../data/calendario-escolar';
 import { provincias } from '../data/provincias';
 import { contarPalabras } from './meta';
-import { cuadroBuenosAires, fechaCorta, filasResumen, filasVacacionesInvierno, hitosMendoza, introBuenosAires, introCaba, introCalendarioNacional, introCordoba, introProvincia, introVacacionesInvierno, inviernoCaba, keywordsCatamarca, keywordsChubut, keywordsCordoba, keywordsCorrientes, keywordsMendoza, keywordsProvincia, keywordsSanLuis, keywordsSantaCruz, preguntasBuenosAires, preguntasCaba, preguntasCordoba, preguntasNacional, preguntasProvincia, preguntasVacacionesInvierno, regionesEscolares, textoSeccionInvierno } from './texto-calendario';
+import { cuadroBuenosAires, fechaCorta, filasResumen, filasVacacionesInvierno, hitosMendoza, introBuenosAires, introCaba, introCalendarioNacional, introCordoba, introProvincia, introVacacionesInvierno, inviernoCaba, keywordsCatamarca, keywordsChubut, keywordsCordoba, keywordsCorrientes, keywordsEntreRios, keywordsMendoza, keywordsProvincia, keywordsSanLuis, keywordsSantaCruz, preguntasBuenosAires, preguntasCaba, preguntasCordoba, preguntasNacional, preguntasProvincia, preguntasVacacionesInvierno, regionesEscolares, textoSeccionInvierno } from './texto-calendario';
 
 describe('grilla del calendario', () => {
 	it('formatea la fecha corta de la tarjeta', () => {
@@ -18,16 +18,16 @@ describe('grilla del calendario', () => {
 		expect([...slugs].sort()).toEqual(provincias.map((provincia) => provincia.slug).sort());
 	});
 
-	it('responde el inicio 2027 con seis calendarios oficiales y Santa Fe y Corrientes anunciadas', () => {
+	it('responde el inicio 2027 con ocho calendarios oficiales y San Luis y Santa Fe anunciadas', () => {
 		const calendario = calendarioDe(2027);
 		const intro = introCalendarioNacional(calendario);
 		const palabras = contarPalabras(intro);
 		expect(palabras).toBeGreaterThanOrEqual(40);
 		expect(palabras).toBeLessThanOrEqual(60);
 		expect(intro).toContain('Chubut, el lunes 22 de febrero de 2027');
-		expect(intro).toContain('Catamarca, CABA, Córdoba, Mendoza y Santa Cruz, el lunes 1 de marzo de 2027');
-		expect(intro).toContain('Corrientes, San Luis y Santa Fe anunciaron fechas, sin resolución');
-		expect(intro).toContain('15 jurisdicciones figuran como a confirmar, sin fechas estimadas');
+		expect(intro).toContain('Catamarca, CABA, Córdoba, Corrientes, Entre Ríos, Mendoza y Santa Cruz, el lunes 1 de marzo de 2027');
+		expect(intro).toContain('San Luis y Santa Fe anunciaron fechas, sin resolución');
+		expect(intro).toContain('14 jurisdicciones figuran como a confirmar, sin fechas estimadas');
 		expect(intro).not.toContain('solo CABA');
 
 		const filas = filasResumen(calendario);
@@ -62,10 +62,17 @@ describe('grilla del calendario', () => {
 		});
 		const corrientes = filas.find((fila) => fila.provincia.slug === 'corrientes');
 		expect(corrientes).toMatchObject({
-			estado: 'Anunciado',
+			estado: 'Oficial',
 			inicio: 'lunes 1 de marzo de 2027',
-			invierno: 'A confirmar',
-			fin: 'A definir',
+			invierno: '12 al 23 de julio',
+			fin: 'viernes 17 de diciembre de 2027',
+		});
+		const entreRios = filas.find((fila) => fila.provincia.slug === 'entre-rios');
+		expect(entreRios).toMatchObject({
+			estado: 'Oficial',
+			inicio: 'lunes 1 de marzo de 2027',
+			invierno: '12 al 23 de julio',
+			fin: 'miércoles 22 de diciembre de 2027',
 		});
 		const chubut = filas.find((fila) => fila.provincia.slug === 'chubut');
 		expect(chubut).toMatchObject({
@@ -95,7 +102,7 @@ describe('grilla del calendario', () => {
 			invierno: '12 al 23 de julio',
 			fin: 'viernes 17 de diciembre de 2027',
 		});
-		const pendientes = filas.filter((fila) => !['caba', 'catamarca', 'cordoba', 'corrientes', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz', 'san-luis'].includes(fila.provincia.slug));
+		const pendientes = filas.filter((fila) => !['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz', 'san-luis'].includes(fila.provincia.slug));
 		expect(pendientes.every((fila) => fila.estado === 'A confirmar')).toBe(true);
 		expect(pendientes.every((fila) => fila.inicio === 'A confirmar' && fila.invierno === 'A confirmar' && fila.fin === 'A confirmar')).toBe(true);
 		expect(filas.map((fila) => fila.href).sort()).toEqual(provincias.map((provincia) => `/calendario-escolar-2027/${provincia.slug}/`).sort());
@@ -108,17 +115,17 @@ describe('grilla del calendario', () => {
 			'¿Cuándo se publica el calendario oficial?',
 			'¿Qué provincias ya publicaron el calendario escolar 2027?',
 		]);
-		expect(preguntas[0]?.a).toContain('Ya hay inicio oficial en Catamarca, Chubut, CABA, Córdoba, Mendoza y Santa Cruz');
+		expect(preguntas[0]?.a).toContain('Ya hay inicio oficial en Catamarca, Chubut, CABA, Córdoba, Corrientes, Entre Ríos, Mendoza y Santa Cruz');
 		expect(preguntas[0]?.a).not.toContain('Mendoza anunció');
-		expect(preguntas[0]?.a).toContain('Corrientes anunció el inicio el lunes 1 de marzo de 2027, sin resolución');
+		expect(preguntas[0]?.a).not.toContain('Corrientes anunció');
 		expect(preguntas[0]?.a).toContain('San Luis anunció el inicio el miércoles 24 de febrero de 2027, sin resolución');
 		expect(preguntas[0]?.a).toContain('Santa Fe anunció el inicio el lunes 1 de marzo de 2027, sin resolución');
 		expect(preguntas[1]?.a).not.toContain('En Mendoza el receso anunciado');
-		expect(preguntas[1]?.a).toContain('publicadas en Catamarca, Chubut, CABA, Córdoba, Mendoza y Santa Cruz');
+		expect(preguntas[1]?.a).toContain('publicadas en Catamarca, Chubut, CABA, Córdoba, Corrientes, Entre Ríos, Mendoza y Santa Cruz');
 		expect(preguntas[1]?.a).toContain('En San Luis el receso anunciado es del 12 al 23 de julio, sin resolución');
 		expect(preguntas[1]?.a).toContain('En Santa Fe el receso está previsto desde el lunes 12 de julio de 2027, sin fecha de fin');
 		expect(preguntas.at(-1)?.a).toBe(
-			'Por ahora, Catamarca (clases del 1 de marzo al 17 de diciembre), Chubut (clases del 22 de febrero al 17 de diciembre), la Ciudad de Buenos Aires (clases del 1 de marzo al 17 de diciembre), Córdoba (clases del 1 de marzo al 17 de diciembre), Mendoza (clases del 1 de marzo al 17 de diciembre) y Santa Cruz (clases del 1 de marzo al 17 de diciembre). Corrientes, San Luis y Santa Fe anunciaron fechas del ciclo y todavía no publicaron una resolución.',
+			'Por ahora, Catamarca (clases del 1 de marzo al 17 de diciembre), Chubut (clases del 22 de febrero al 17 de diciembre), la Ciudad de Buenos Aires (clases del 1 de marzo al 17 de diciembre), Córdoba (clases del 1 de marzo al 17 de diciembre), Corrientes (clases del 1 de marzo al 17 de diciembre), Entre Ríos (clases del 1 de marzo al 22 de diciembre), Mendoza (clases del 1 de marzo al 17 de diciembre) y Santa Cruz (clases del 1 de marzo al 17 de diciembre). San Luis y Santa Fe anunciaron fechas del ciclo y todavía no publicaron una resolución.',
 		);
 	});
 
@@ -203,7 +210,7 @@ describe('grilla del calendario', () => {
 	it('responde el inicio de cada provincia sin fechas que el organismo no publicó', () => {
 		const calendario = calendarioDe(2027);
 		for (const provincia of provincias) {
-			if (['caba', 'buenos-aires', 'catamarca', 'cordoba', 'corrientes', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz', 'san-luis'].includes(provincia.slug)) continue;
+			if (['caba', 'buenos-aires', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz', 'san-luis'].includes(provincia.slug)) continue;
 			const jurisdiccion = calendario.jurisdicciones[provincia.slug]!;
 			const intro = introProvincia(provincia, jurisdiccion, 2027);
 			const palabras = contarPalabras(intro);
@@ -250,40 +257,70 @@ describe('grilla del calendario', () => {
 		expect(preguntas.map((item) => item.a).join(' ')).not.toMatch(/es el calendario oficial/i);
 	});
 
-	it('explica el anuncio parcial del inicio de clases 2027 en Corrientes', () => {
+	it('explica el calendario oficial 2027 de Corrientes por la Resolución 4379/26', () => {
 		const corrientes = provincias.find((provincia) => provincia.slug === 'corrientes')!;
 		const jurisdiccion = calendarioDe(2027).jurisdicciones.corrientes!;
 		const intro = introProvincia(corrientes, jurisdiccion, 2027);
+		const palabras = contarPalabras(intro);
+		expect(palabras).toBeGreaterThanOrEqual(40);
+		expect(palabras).toBeLessThanOrEqual(60);
 		expect(intro).toContain('¿Cuándo empiezan las clases en Corrientes 2027?');
-		expect(intro).toContain('datetime="2027-03-01"');
-		expect(intro).toContain('lunes 1 de marzo de 2027');
-		expect(intro).toContain('Ana Miño');
-		expect(intro).toContain('Cadena de Radios');
-		expect(intro).toContain('No se anunciaron el receso de invierno');
-		expect(intro).toContain('vuelta de los docentes');
-		expect(intro).toContain('todavía no hay resolución');
-		expect(intro).not.toMatch(/12 de julio|17 de diciembre|turno/);
+		expect(intro).toContain('lunes 1 de marzo');
+		expect(intro).toContain('12 al 23 de julio');
+		expect(intro).toContain('viernes 17 de diciembre');
+		expect(intro).toContain('Resolución Ministerial N.º 4379/26');
+		expect(intro).toContain('12 de febrero');
+		expect(intro).not.toContain('todavía no hay resolución');
+		expect(intro).not.toContain('29 de marzo');
 		const preguntas = preguntasProvincia(corrientes, jurisdiccion, 2027);
-		expect(preguntas[0]?.q).toBe('¿Cuándo empiezan las clases en Corrientes 2027?');
-		expect(preguntas[0]?.a).toContain('lunes 1 de marzo de 2027');
 		expect(preguntas[0]?.a).toContain('href="/calendario-escolar-2027/"');
-		expect(preguntas[1]?.a).toContain('No se anunciaron');
+		expect(preguntas[1]?.a).toContain('12 de julio');
+		expect(preguntas[1]?.a).toContain('EFA');
 		expect(preguntas[1]?.a).toContain('href="/vacaciones-de-invierno-2027/"');
-		expect(preguntas[1]?.a).not.toMatch(/\d{1,2} de julio/);
-		expect(preguntas[2]?.a).toContain('No se anunció el fin del ciclo');
-		expect(preguntas[2]?.a).toContain('vuelta de los docentes');
-		expect(preguntas[3]?.a).toContain('No.');
-		expect(preguntas[5]?.a).toContain('cadenaderadios.com.ar');
-		expect(preguntas.map((item) => item.a).join(' ')).not.toMatch(/confirmado\.com\.ar|es el calendario oficial/i);
-		expect(textoSeccionInvierno(corrientes, jurisdiccion, 2027)).toContain('todavía no tienen fecha');
-		expect(textoSeccionInvierno(corrientes, jurisdiccion, 2027)).not.toMatch(/desde el|turno \d/i);
-		expect(keywordsCorrientes(2027)).toEqual([
-			'cuando empiezan las clases en corrientes 2027',
-			'inicio de clases 2027 corrientes',
-			'ciclo lectivo 2027 corrientes',
-			'calendario escolar 2027 corrientes',
-			'vacaciones de invierno 2027 corrientes',
-		]);
+		expect(preguntas[2]?.a).toContain('17 de diciembre de 2027');
+		expect(preguntas[2]?.a).toContain('10 de diciembre');
+		expect(preguntas[3]?.a).toContain('12 de febrero');
+		expect(preguntas[3]?.a).toContain('10 de febrero');
+		expect(preguntas[3]?.a).toContain('no es la vuelta de los docentes');
+		expect(preguntas[4]?.a).toContain('29 de marzo');
+		expect(preguntas[4]?.a).toContain('27 de noviembre');
+		expect(preguntas[5]?.a).toContain('4379/26');
+		expect(preguntas[5]?.a).toContain('Calendario-2027.pdf');
+		expect(textoSeccionInvierno(corrientes, jurisdiccion, 2027)).toContain('12 al 23 de julio');
+		expect(textoSeccionInvierno(corrientes, jurisdiccion, 2027)).toContain('EFA');
+		expect(keywordsCorrientes(2027)).toContain('resolución 4379/26');
+	});
+
+	it('explica el calendario oficial 2027 de Entre Ríos por la Resolución CGE 2242', () => {
+		const entreRios = provincias.find((provincia) => provincia.slug === 'entre-rios')!;
+		const jurisdiccion = calendarioDe(2027).jurisdicciones['entre-rios']!;
+		const intro = introProvincia(entreRios, jurisdiccion, 2027);
+		const palabras = contarPalabras(intro);
+		expect(palabras).toBeGreaterThanOrEqual(40);
+		expect(palabras).toBeLessThanOrEqual(60);
+		expect(intro).toContain('¿Cuándo empiezan las clases en Entre Ríos 2027?');
+		expect(intro).toContain('lunes 1 de marzo');
+		expect(intro).toContain('12 al 23 de julio');
+		expect(intro).toContain('miércoles 22 de diciembre');
+		expect(intro).toContain('Resolución CGE N.º 2242');
+		expect(intro).toContain('11 de febrero');
+		expect(intro).not.toContain('17 de diciembre');
+		expect(intro).not.toContain('7 de diciembre');
+		const preguntas = preguntasProvincia(entreRios, jurisdiccion, 2027);
+		expect(preguntas[0]?.a).toContain('href="/calendario-escolar-2027/"');
+		expect(preguntas[1]?.a).toContain('12 de julio');
+		expect(preguntas[1]?.a).toContain('href="/vacaciones-de-invierno-2027/"');
+		expect(preguntas[2]?.a).toContain('22 de diciembre de 2027');
+		expect(preguntas[2]?.a).toContain('7 de diciembre');
+		expect(preguntas[3]?.a).toContain('11 de febrero');
+		expect(preguntas[3]?.a).toContain('16 de febrero');
+		expect(preguntas[4]?.a).toContain('8 de marzo');
+		expect(preguntas[4]?.a).toContain('26 de noviembre');
+		expect(preguntas[5]?.a).toContain('2242');
+		expect(preguntas[5]?.a).toContain('Resolucion-2242_26-CGE.pdf');
+		expect(textoSeccionInvierno(entreRios, jurisdiccion, 2027)).toContain('12 al 23 de julio');
+		expect(textoSeccionInvierno(entreRios, jurisdiccion, 2027)).toContain('2242');
+		expect(keywordsEntreRios(2027)).toContain('resolución cge 2242');
 	});
 
 	it('explica el anuncio de prensa del calendario escolar 2027 de San Luis', () => {
@@ -539,7 +576,7 @@ describe('vacaciones de invierno 2027', () => {
 			receso: '12 al 23 de julio',
 			href: '/calendario-escolar-2027/cordoba/#invierno',
 		});
-		expect(filas.filter((fila) => fila.oficial)).toHaveLength(6);
+		expect(filas.filter((fila) => fila.oficial)).toHaveLength(8);
 		const catamarca = filas.find((fila) => fila.provincia.slug === 'catamarca');
 		expect(catamarca).toMatchObject({
 			oficial: true,
@@ -569,9 +606,17 @@ describe('vacaciones de invierno 2027', () => {
 		});
 		const corrientes = filas.find((fila) => fila.provincia.slug === 'corrientes');
 		expect(corrientes).toMatchObject({
-			oficial: false,
-			estado: 'A confirmar',
-			receso: 'A confirmar',
+			oficial: true,
+			estado: 'Oficial',
+			receso: '12 al 23 de julio',
+			href: '/calendario-escolar-2027/corrientes/#invierno',
+		});
+		const entreRios = filas.find((fila) => fila.provincia.slug === 'entre-rios');
+		expect(entreRios).toMatchObject({
+			oficial: true,
+			estado: 'Oficial',
+			receso: '12 al 23 de julio',
+			href: '/calendario-escolar-2027/entre-rios/#invierno',
 		});
 		const mendoza = filas.find((fila) => fila.provincia.slug === 'mendoza');
 		expect(mendoza).toMatchObject({
@@ -594,7 +639,9 @@ describe('vacaciones de invierno 2027', () => {
 		expect(intro).toContain('Santa Cruz confirmó su receso del 12 al 23 de julio');
 		expect(intro).not.toContain('Mendoza tiene previsto');
 		expect(intro).not.toMatch(/un solo turno|turno único nacional/);
-		expect(intro).not.toMatch(/Corrientes tiene previsto|Corrientes confirmó/);
+		expect(intro).toContain('Corrientes confirmó su receso del 12 al 23 de julio');
+		expect(intro).toContain('Entre Ríos confirmó su receso del 12 al 23 de julio');
+		expect(intro).not.toMatch(/Corrientes tiene previsto/);
 		expect(intro).toContain('San Luis tiene previsto el receso del 12 al 23 de julio');
 		expect(intro).not.toMatch(/San Luis confirmó/);
 		const preguntas = preguntasVacacionesInvierno(calendario);
@@ -609,6 +656,8 @@ describe('vacaciones de invierno 2027', () => {
 			'¿Cuándo son las vacaciones de invierno 2027 en Catamarca?',
 			'¿Cuándo son las vacaciones de invierno 2027 en Chubut?',
 			'¿Cuándo son las vacaciones de invierno 2027 en Santa Cruz?',
+			'¿Cuándo son las vacaciones de invierno 2027 en Entre Ríos?',
+			'¿Cuándo son las vacaciones de invierno 2027 en Corrientes?',
 			'¿Cuánto duran las vacaciones de invierno?',
 			'¿Qué provincias ya confirmaron las vacaciones de invierno 2027?',
 		]);
@@ -634,11 +683,18 @@ describe('vacaciones de invierno 2027', () => {
 		expect(preguntas.find((item) => item.q.includes('Santa Cruz'))?.a).toContain('12 al 23 de julio');
 		expect(preguntas.find((item) => item.q.includes('Santa Cruz'))?.a).toContain('El Chaltén');
 		expect(preguntas.find((item) => item.q.includes('Santa Cruz'))?.a).toContain('262/26');
+		expect(preguntas.find((item) => item.q.includes('Entre Ríos'))?.a).toContain('12 al 23 de julio');
+		expect(preguntas.find((item) => item.q.includes('Entre Ríos'))?.a).toContain('2242');
+		expect(preguntas.find((item) => item.q.includes('Corrientes'))?.a).toContain('12 al 23 de julio');
+		expect(preguntas.find((item) => item.q.includes('Corrientes'))?.a).toContain('EFA');
+		expect(preguntas.find((item) => item.q.includes('Corrientes'))?.a).toContain('4379/26');
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Catamarca');
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('CABA');
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Chubut');
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Córdoba');
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Mendoza');
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Santa Cruz');
+		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Entre Ríos');
+		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Corrientes');
 	});
 });

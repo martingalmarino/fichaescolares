@@ -120,13 +120,13 @@ describe('títulos y descripciones', () => {
 		expect(metaCalendarioEscolar(2027).title).toBe('Calendario escolar 2027 Argentina: inicio de clases');
 		expect(metaCalendarioEscolar(2027).title.length).toBeLessThanOrEqual(60);
 		expect(metaCalendarioEscolar(2027).description).toBe(
-			'¿Cuándo empiezan las clases en 2027? CABA, Catamarca, Chubut, Córdoba, Mendoza y Santa Cruz ya tienen calendario oficial. Fechas de inicio, invierno y fin.',
+			'¿Cuándo empiezan las clases en 2027? CABA, Catamarca, Chubut, Córdoba, Corrientes, Entre Ríos, Mendoza y Santa Cruz ya publicaron inicio, invierno y fin.',
 		);
 		expect(metaCalendarioEscolar(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaCalendarioEscolar(2027).description.length).toBeLessThanOrEqual(155);
 		expect(metaVacacionesInvierno(2027).title).toBe('Vacaciones de invierno 2027: fechas por provincia en Argentina');
 		expect(metaVacacionesInvierno(2027).description).toBe(
-			'¿Cuándo son las vacaciones de invierno 2027? CABA 19 al 30 de julio; Catamarca, Chubut, Córdoba y Santa Cruz 12 al 23; Mendoza 5 al 16. Santa Fe, desde el 12.',
+			'¿Cuándo son las vacaciones de invierno 2027? CABA 19 al 30 de julio; Catamarca, Chubut, Córdoba, Corrientes, Entre Ríos y Santa Cruz 12 al 23; Mendoza 5 al 16.',
 		);
 		expect(metaVacacionesInvierno(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaVacacionesInvierno(2027).description.length).toBeLessThanOrEqual(MAX_DESCRIPCION);
@@ -137,6 +137,7 @@ describe('títulos y descripciones', () => {
 			['cordoba', 'Calendario escolar 2027 Córdoba: inicio, vacaciones y fin'],
 			['santa-fe', 'Inicio de clases 2027 Santa Fe: ciclo lectivo'],
 			['corrientes', '¿Cuándo empiezan las clases en Corrientes 2027? 1 de marzo'],
+			['entre-rios', '¿Cuándo empiezan las clases en Entre Ríos 2027? 1 de marzo'],
 			['san-luis', '¿Cuándo empiezan las clases en San Luis 2027? 24 de febrero'],
 			['mendoza', '¿Cuándo empiezan las clases en Mendoza 2027? 1 de marzo'],
 			['catamarca', '¿Cuándo empiezan las clases en Catamarca 2027? 1 de marzo'],
@@ -176,11 +177,18 @@ describe('títulos y descripciones', () => {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Corrientes 2027? El 1 de marzo');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
 				expect(meta.description).toBe(
-					'La ministra Ana Miño (prensa del 1/12/2026) anunció que las clases 2027 en Corrientes empiezan el 1 de marzo. Receso y fin sin fecha: falta la resolución.',
+					'Oficial por la Res. 4379/26: en Corrientes las clases 2027 empiezan el 1 de marzo, el receso es del 12 al 23 de julio y terminan el 17 de diciembre.',
 				);
-				expect(meta.description).toContain('Ana Miño');
-				expect(meta.description).toContain('1/12/2026');
-				expect(meta.description).toContain('falta la resolución');
+				expect(meta.description).toContain('4379/26');
+				expect(meta.description).toContain('17 de diciembre');
+			} else if (provincia.slug === 'entre-rios') {
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Entre Ríos 2027? El 1 de marzo');
+				expect(meta.title.length).toBeLessThanOrEqual(60);
+				expect(meta.description).toBe(
+					'Oficial por la Res. CGE 2242: en Entre Ríos las clases empiezan el 1 de marzo, el receso es del 12 al 23 de julio y terminan el 22 de diciembre.',
+				);
+				expect(meta.description).toContain('2242');
+				expect(meta.description).toContain('22 de diciembre');
 			} else if (provincia.slug === 'san-luis') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en San Luis 2027? El 24 de febrero');
 				expect(meta.title.length).toBeLessThanOrEqual(60);

@@ -3,7 +3,7 @@ import { provincias } from './provincias';
 import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-escolar';
 
 describe('calendario escolar', () => {
-	it('carga 2027 con CABA, Catamarca, Córdoba, Mendoza, Chubut y Santa Cruz oficiales y el resto a confirmar, sin fechas inventadas', () => {
+	it('carga 2027 con ocho calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
 		expect(calendarioVigente.actualizado).toBe('2026-12-04');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
@@ -56,18 +56,37 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones.mendoza?.vueltaDocentes).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones.mendoza?.inicioSecundario).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones.corrientes).toMatchObject({
-			estado: 'a-confirmar',
+			estado: 'oficial',
 			inicio: '2027-03-01',
-			invierno: { desde: null, hasta: null },
-			fin: null,
-			fuente: 'https://www.cadenaderadios.com.ar/noticia/88823_mio-confirm-que-las-clases-comenzarn-el-1-de-marzo-en-corrientes.htm',
-			actualizado: '2026-12-02',
+			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
+			fin: '2027-12-17',
+			fuente: 'https://superior.mec.gob.ar/documento/02-documentos/subidos/Calendario-2027.pdf',
+			vueltaDocentes: '2027-02-12',
+			actualizado: '2026-12-04',
 		});
-		expect(calendarioVigente.jurisdicciones.corrientes?.notas).toContain('Ana Miño');
-		expect(calendarioVigente.jurisdicciones.corrientes?.notas).toContain('Cadena de Radios');
-		expect(calendarioVigente.jurisdicciones.corrientes?.notas).toContain('no hay resolución');
-		expect(calendarioVigente.jurisdicciones.corrientes?.vueltaDocentes).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones.corrientes?.notas).toContain('4379/26');
+		expect(calendarioVigente.jurisdicciones.corrientes?.notas).toContain('10/2');
+		expect(calendarioVigente.jurisdicciones.corrientes?.notas).toContain('12/2');
+		expect(calendarioVigente.jurisdicciones.corrientes?.notas).toContain('10/12');
+		expect(calendarioVigente.jurisdicciones.corrientes?.notas).toContain('EFA');
+		expect(calendarioVigente.jurisdicciones.corrientes?.notas).toContain('29/3');
+		expect(calendarioVigente.jurisdicciones.corrientes?.notas).toContain('27/11');
 		expect(calendarioVigente.jurisdicciones.corrientes?.inicioSecundario).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones['entre-rios']).toMatchObject({
+			estado: 'oficial',
+			inicio: '2027-03-01',
+			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
+			fin: '2027-12-22',
+			fuente: 'https://cge.entrerios.gov.ar/2026/12/el-cge-oficializo-el-calendario-escolar-2027-para-entre-rios/',
+			vueltaDocentes: '2027-02-11',
+			actualizado: '2026-12-04',
+		});
+		expect(calendarioVigente.jurisdicciones['entre-rios']?.notas).toContain('2242');
+		expect(calendarioVigente.jurisdicciones['entre-rios']?.notas).toContain('16/2');
+		expect(calendarioVigente.jurisdicciones['entre-rios']?.notas).toContain('22/12');
+		expect(calendarioVigente.jurisdicciones['entre-rios']?.notas).toContain('7/12');
+		expect(calendarioVigente.jurisdicciones['entre-rios']?.notas).toContain('26/11');
+		expect(calendarioVigente.jurisdicciones['entre-rios']?.inicioSecundario).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones.catamarca).toMatchObject({
 			estado: 'oficial',
 			inicio: '2027-03-01',
@@ -130,7 +149,7 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones['san-luis']?.inicioSecundario).toBeUndefined();
 		for (const provincia of provincias) {
 			expect(vecinasDe(provincia.slug).length).toBeGreaterThan(0);
-			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz', 'san-luis'].includes(provincia.slug)) continue;
+			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz', 'san-luis'].includes(provincia.slug)) continue;
 			const jurisdiccion = calendarioVigente.jurisdicciones[provincia.slug];
 			expect(jurisdiccion?.estado, provincia.slug).toBe('a-confirmar');
 			expect(jurisdiccion?.inicio).toBeNull();
