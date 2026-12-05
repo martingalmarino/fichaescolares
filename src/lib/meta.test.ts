@@ -120,13 +120,13 @@ describe('títulos y descripciones', () => {
 		expect(metaCalendarioEscolar(2027).title).toBe('Calendario escolar 2027 Argentina: inicio de clases');
 		expect(metaCalendarioEscolar(2027).title.length).toBeLessThanOrEqual(60);
 		expect(metaCalendarioEscolar(2027).description).toBe(
-			'¿Cuándo empiezan las clases en 2027? CABA, Catamarca, Chubut, Córdoba, Corrientes, Entre Ríos, Mendoza y Santa Cruz ya publicaron inicio, invierno y fin.',
+			'¿Cuándo empiezan las clases en 2027? CABA, Catamarca, Chubut, Córdoba, Corrientes, Entre Ríos, Mendoza, San Luis y Santa Cruz ya tienen calendario oficial.',
 		);
 		expect(metaCalendarioEscolar(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaCalendarioEscolar(2027).description.length).toBeLessThanOrEqual(155);
 		expect(metaVacacionesInvierno(2027).title).toBe('Vacaciones de invierno 2027: fechas por provincia en Argentina');
 		expect(metaVacacionesInvierno(2027).description).toBe(
-			'¿Cuándo son las vacaciones de invierno 2027? CABA 19 al 30 de julio; Catamarca, Chubut, Córdoba, Corrientes, Entre Ríos y Santa Cruz 12 al 23; Mendoza 5 al 16.',
+			'¿Cuándo son las vacaciones de invierno 2027? CABA 19 al 30 de julio; San Luis y seis provincias, 12 al 23; Mendoza, 5 al 16. Nueve ya confirmaron.',
 		);
 		expect(metaVacacionesInvierno(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaVacacionesInvierno(2027).description.length).toBeLessThanOrEqual(MAX_DESCRIPCION);
@@ -145,7 +145,7 @@ describe('títulos y descripciones', () => {
 			['santa-cruz', '¿Cuándo empiezan las clases en Santa Cruz 2027? 1 de marzo'],
 			['santiago-del-estero', 'Calendario 2027 Santiago del Estero: inicio de clases'],
 			['tierra-del-fuego', 'Calendario escolar 2027 Tierra del Fuego: inicio de clases'],
-			['tucuman', 'Calendario escolar 2027 Tucumán: inicio de clases'],
+			['tucuman', 'Inicio de clases 2027 Tucumán: ciclo lectivo'],
 		]);
 		for (const provincia of provincias) {
 			const meta = metaCalendarioProvincia(provincia, calendario.jurisdicciones[provincia.slug]!, 2027);
@@ -193,11 +193,20 @@ describe('títulos y descripciones', () => {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en San Luis 2027? El 24 de febrero');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
 				expect(meta.description).toBe(
-					'Prensa del 3/12/2026: clases en San Luis el 24 de febrero, receso del 12 al 23 de julio y fin el 17 de diciembre. El decreto de Poggi aún no se publicó.',
+					'Oficial por el Decreto 16807/2026: en San Luis las clases empiezan el 24 de febrero, el receso es del 12 al 23 de julio y terminan el 17 de diciembre.',
 				);
-				expect(meta.description).toContain('3/12/2026');
-				expect(meta.description).toContain('aún no se publicó');
-				expect(meta.description).not.toMatch(/oficial/i);
+				expect(meta.description).toContain('16807/2026');
+				expect(meta.description).toContain('Oficial');
+				expect(meta.description).toContain('17 de diciembre');
+			} else if (provincia.slug === 'tucuman') {
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Ciclo lectivo 2027 en Tucumán: inicio de clases el 1 de marzo');
+				expect(meta.title.length).toBeLessThanOrEqual(60);
+				expect(meta.description).toBe(
+					'¿Cuándo empiezan las clases 2027 en Tucumán? Anunciado por Montaldo el 3/11/2026: inicio el 1 de marzo. Receso de invierno y fin del ciclo, a definir.',
+				);
+				expect(meta.description).toContain('3/11/2026');
+				expect(meta.description).toContain('a definir');
+				expect(meta.description).not.toMatch(/17 de diciembre/);
 			} else if (provincia.slug === 'mendoza') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Mendoza 2027? El 1 de marzo');
 				expect(meta.title.length).toBeLessThanOrEqual(60);

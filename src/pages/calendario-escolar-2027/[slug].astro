@@ -28,6 +28,7 @@ import {
 	keywordsEntreRios,
 	keywordsMendoza,
 	keywordsSanLuis,
+	keywordsTucuman,
 	keywordsProvincia,
 	keywordsSantaCruz,
 	sujetoOrganismo,
@@ -69,7 +70,8 @@ const esSantaFeAnuncio = provincia.slug === 'santa-fe' && fechasAnunciadas(juris
 const esCorrientesAnuncio = provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion);
 const esCorrientesOficial = provincia.slug === 'corrientes' && jurisdiccion.estado === 'oficial';
 const esEntreRiosOficial = provincia.slug === 'entre-rios' && jurisdiccion.estado === 'oficial';
-const esSanLuisAnuncio = provincia.slug === 'san-luis' && fechasAnunciadas(jurisdiccion);
+const esSanLuisOficial = provincia.slug === 'san-luis' && jurisdiccion.estado === 'oficial';
+const esTucumanAnuncio = provincia.slug === 'tucuman' && fechasAnunciadas(jurisdiccion);
 const esMendoza = provincia.slug === 'mendoza' && Boolean(jurisdiccion.inicio);
 const esMendozaOficial = esMendoza && jurisdiccion.estado === 'oficial';
 const esCatamarcaOficial = provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial';
@@ -115,9 +117,11 @@ const keywords = esPba
 						'calendario escolar 2027 santa fe',
 						'vacaciones de invierno 2027 santa fe',
 					].join(', ')
-				: esSanLuisAnuncio
+				: esSanLuisOficial
 						? keywordsSanLuis(anio).join(', ')
-						: keywordsProvincia(provincia, anio).join(', ');
+						: esTucumanAnuncio
+							? keywordsTucuman(anio).join(', ')
+							: keywordsProvincia(provincia, anio).join(', ');
 const sitio = Astro.site ?? new URL('https://www.aulita.com.ar');
 const url = new URL(meta.ruta, sitio).href;
 const indice = new URL(`/calendario-escolar-${anio}/`, sitio).href;
@@ -263,42 +267,39 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 			validFrom: '2026-12-04',
 		}),
 	);
-} else if (esSanLuisAnuncio && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
-	const avisoSanLuis =
-		'La prensa del 3 de diciembre de 2026 lo atribuye a un decreto del gobernador Claudio Poggi. El texto oficial no está en el Boletín Oficial ni en sanluis.gov.ar.';
-	const baseSanLuis = {
+} else if (esSanLuisOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	grafo.push(
+		...eventosCicloOficial({
+			url,
+			provincia: 'San Luis',
+			organizador: 'Ministerio de Educación de San Luis',
+			organizadorUrl: 'https://agenciasanluis.com/2026/12/04/1239125-educacion-brindo-mas-detalles-sobre-el-desarrollo-del-proximo-ciclo-lectivo/',
+			inicio: jurisdiccion.inicio,
+			inicioDetalle:
+				'Inicio oficial del ciclo lectivo 2027 en San Luis, el miércoles 24 de febrero, para Inicial, Primario y Secundario, según el Decreto N.º 16807/2026. Los docentes se presentan el 17 de febrero. El texto del decreto todavía no está en el Boletín Oficial.',
+			recesoDesde: jurisdiccion.invierno.desde,
+			recesoHasta: jurisdiccion.invierno.hasta,
+			recesoDetalle:
+				'Receso de invierno 2027 en San Luis, del 12 al 23 de julio, según el Decreto N.º 16807/2026. El feriado nacional del 9 de julio queda fuera del receso. En Inicial, el segundo tramo empieza el 26 de julio.',
+			fin: jurisdiccion.fin,
+			finDetalle:
+				'Fin de clases y de actividades docentes del ciclo lectivo 2027 en San Luis, el viernes 17 de diciembre, según el Decreto N.º 16807/2026. El receso de verano del personal empieza el 18 de diciembre.',
+			validFrom: '2026-12-05',
+		}),
+	);
+} else if (esTucumanAnuncio && jurisdiccion.inicio) {
+	grafo.push({
+		'@type': 'Event',
+		name: `Inicio de clases ${anio} en Tucumán`,
+		startDate: jurisdiccion.inicio,
 		eventStatus: 'https://schema.org/EventScheduled',
 		eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
 		location: { '@type': 'AdministrativeArea', name: provincia.nombre },
+		description:
+			'La ministra de Educación de Tucumán, Susana Montaldo, anunció el 3 de noviembre de 2026 que las clases empiezan el lunes 1 de marzo de 2027. No hay resolución. El receso de invierno y el fin del ciclo 2027 no se anunciaron. El 18 de diciembre es el cierre de 2026, no el fin de 2027.',
 		url,
 		organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
-	};
-	grafo.push(
-		{
-			'@type': 'Event',
-			name: `Inicio de clases ${anio} en San Luis`,
-			startDate: jurisdiccion.inicio,
-			endDate: jurisdiccion.inicio,
-			description: `Inicio de clases 2027 en San Luis para Inicial, Primaria y Secundaria, el miércoles 24 de febrero. ${avisoSanLuis}`,
-			...baseSanLuis,
-		},
-		{
-			'@type': 'Event',
-			name: `Receso de invierno ${anio} en San Luis`,
-			startDate: jurisdiccion.invierno.desde,
-			endDate: jurisdiccion.invierno.hasta,
-			description: `Receso de invierno 2027 en San Luis, del lunes 12 al viernes 23 de julio. En Inicial, el segundo tramo empieza el 26 de julio. ${avisoSanLuis}`,
-			...baseSanLuis,
-		},
-		{
-			'@type': 'Event',
-			name: `Fin de clases ${anio} en San Luis`,
-			startDate: jurisdiccion.fin,
-			endDate: jurisdiccion.fin,
-			description: `Fin de clases 2027 en San Luis, el viernes 17 de diciembre. El receso de verano de los trabajadores empezaría el 18 de diciembre. ${avisoSanLuis}`,
-			...baseSanLuis,
-		},
-	);
+	});
 } else if (fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
 	grafo.push({
 		'@type': 'Event',
@@ -353,7 +354,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 								jurisdiccion.fuente && (
 									<p class="mt-2">
 										<a class="font-bold underline" href={jurisdiccion.fuente} rel="noopener noreferrer">
-											{esCorrientesAnuncio ? 'Cadena de Radios' : esSanLuisAnuncio ? 'Examedia (Sanluis24)' : 'Fuente del anuncio'}
+											{esCorrientesAnuncio ? 'Cadena de Radios' : esTucumanAnuncio ? 'La Papa' : 'Fuente del anuncio'}
 										</a>
 										{esMendoza && !esMendozaOficial && (
 											<>
@@ -389,7 +390,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 						<>
 							<p class="no-print mt-4">
 								<a class="inline-flex min-h-11 items-center rounded-full bg-sol px-4 text-sm font-bold text-azul" href={jurisdiccion.fuente} rel="noopener noreferrer">
-									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'El Ancasti, 3/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : 'Calendario oficial'}
+									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'El Ancasti, 3/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : esSanLuisOficial ? 'Agencia de Noticias San Luis' : 'Calendario oficial'}
 								</a>
 							</p>
 							{esCatamarcaOficial && (
@@ -435,6 +436,19 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 							{esCorrientesOficial && (
 								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
 									La norma es la Resolución Ministerial N.º 4379/26, del 30 de noviembre de 2026. El texto completo, con los anexos del nivel común y del Nivel Superior, está en el Centro de Documentación de la DGES.
+								</p>
+							)}
+							{esSanLuisOficial && (
+								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+									La Agencia de Noticias San Luis publicó el 4 de diciembre de 2026 la conferencia de Raquel Acosta, directora de Educación Obligatoria, tras la firma del Decreto N.º 16807/2026 del gobernador Claudio Poggi. El texto del decreto no está en el Boletín Oficial (edición N.º 16.180 del 4 de diciembre de 2026). En sanluis.gov.ar la página ya titula el calendario 2027, pero el PDF del articulado no quedó accesible. El detalle del 3 de diciembre está en{' '}
+									<a class="text-celeste underline" href="https://agenciasanluis.com/2026/12/03/1238537-san-luis-ya-definio-el-calendario-escolar-2027-las-clases-comenzaran-el-24-de-febrero/" rel="noopener noreferrer">
+										la nota previa de la Agencia
+									</a>
+									. También lo resumió{' '}
+									<a class="text-celeste underline" href="https://lavozdecuyo.com/nota/2026/12/03/poggi-firmo-el-decreto-del-calendario-educativo-2027-y-las-clases-arrancaran-el-24-de-febrero" rel="noopener noreferrer">
+										La Voz de Cuyo
+									</a>
+									.
 								</p>
 							)}
 							{esMendozaOficial && (
@@ -694,7 +708,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 					)
 				}
 				{
-					esSanLuisAnuncio && (
+					esSanLuisOficial && (
 						<>
 							<li>
 								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
@@ -712,6 +726,15 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 								</a>
 							</li>
 						</>
+					)
+				}
+				{
+					esTucumanAnuncio && (
+						<li>
+							<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+								vacaciones de invierno {anio}
+							</a>
+						</li>
 					)
 				}
 				{

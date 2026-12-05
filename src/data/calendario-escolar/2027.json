@@ -1,6 +1,6 @@
 {
 	"anio": 2027,
-	"actualizado": "2026-12-04",
+	"actualizado": "2026-12-05",
 	"cfeInvierno": null,
 	"jurisdicciones": {
 		"buenos-aires": {
@@ -263,16 +263,17 @@
 			"sinClases": []
 		},
 		"san-luis": {
-			"estado": "a-confirmar",
+			"estado": "oficial",
 			"inicio": "2027-02-24",
 			"invierno": {
 				"desde": "2027-07-12",
 				"hasta": "2027-07-23"
 			},
 			"fin": "2027-12-17",
-			"fuente": "https://www.examedia.com.ar/portada/post/88359018",
-			"notas": "La prensa atribuye estas fechas a un decreto del gobernador Claudio Poggi firmado el jueves 3/12/2026, después de una reunión con el ministro de Educación Guillermo Araujo. El texto oficial todavía no está publicado: la edición del viernes 4/12/2026 del Boletín Oficial (N.º 16.180) no lo incluye. Tampoco está en sanluis.gov.ar, donde el Ministerio de Educación sigue publicando el Calendario Escolar 2026 (Decreto N.º 22477-ME-2025). La Voz de Cuyo confirma la firma y el inicio, y dice que el Ministerio publicará el detalle en los próximos días: https://lavozdecuyo.com/nota/2026/12/03/poggi-firmo-el-decreto-del-calendario-educativo-2027-y-las-clases-arrancaran-el-24-de-febrero. Período común de Inicial, Primaria y Secundaria, según Examedia (réplica de Sanluis24): docentes y personal administrativo el miércoles 17/2; inicio de clases el miércoles 24/2; receso de invierno del lunes 12/7 al viernes 23/7; fin de clases el viernes 17/12; receso de verano de los trabajadores desde el sábado 18/12. Son 190 días de clase. En Inicial, la adaptación va del 24/2 al 8/3 (24 al 26/2, una hora; 1 al 5/3, dos horas; desde el 8/3, horario completo) y el segundo tramo empieza el 26/7. Primaria y Secundaria se organizan en tres trimestres: 24/2–31/5, 1/6–16/9 y 17/9–17/12.",
-			"actualizado": "2026-12-04",
+			"fuente": "https://agenciasanluis.com/2026/12/04/1239125-educacion-brindo-mas-detalles-sobre-el-desarrollo-del-proximo-ciclo-lectivo/",
+			"notas": "Decreto N.º 16807/2026, firmado por el gobernador Claudio Poggi. La Agencia de Noticias San Luis, medio oficial del gobierno provincial, lo publicó el 3/12/2026 (https://agenciasanluis.com/2026/12/03/1238537-san-luis-ya-definio-el-calendario-escolar-2027-las-clases-comenzaran-el-24-de-febrero/) y el 4/12/2026 la directora de Educación Obligatoria, Raquel Acosta, confirmó las fechas en conferencia de prensa. Período común de Inicial, Primario y Secundario: docentes y personal administrativo el 17/2; inicio el 24/2; receso de invierno del 12 al 23/7; el feriado nacional del 9/7 queda fuera del receso; las clases y las actividades docentes terminan el 17/12; el receso de verano del personal empieza el 18/12. Son 190 días de clase. En Inicial, la adaptación va del 24/2 al 8/3 (24 al 26/2, una hora; 1 al 5/3, dos horas; desde el 8/3, horario completo); el primer tramo termina el 2/7 y el segundo va del 26/7 al 17/12. Primario y Secundario se organizan en tres trimestres: 24/2–31/5, 1/6–16/9 y 17/9–17/12. Jóvenes y Adultos: primer cuatrimestre del 24/2 al 28/7 y segundo del 29/7 al 17/12. Hay tres jornadas de trabajo institucional, una por trimestre, sin asistencia presencial de los alumnos. Nivel Superior: actividades administrativas el 10/2, docentes el 17/2 e inicio del primer cuatrimestre el 15/3. En el Instituto Superior de Seguridad Pública, las actividades administrativas empiezan el 17/2 y el período de adaptación bajo guardia preventiva el 1/1; esas fechas no son el inicio del período común. La resolución N.º 75 sigue vigente hasta el nuevo régimen académico, cuya publicación está prevista durante 2027. El texto del decreto no está en el Boletín Oficial: la edición N.º 16.180 del 4/12/2026 no lo incluye. En https://sanluis.gov.ar/educacion/calendario/ la página ya titula el Calendario Escolar Único 2027 y el Decreto del Calendario Escolar 2027; el PDF del articulado no quedó accesible. También lo resume https://lavozdecuyo.com/nota/2026/12/03/poggi-firmo-el-decreto-del-calendario-educativo-2027-y-las-clases-arrancaran-el-24-de-febrero.",
+			"vueltaDocentes": "2027-02-17",
+			"actualizado": "2026-12-05",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -335,15 +336,15 @@
 		},
 		"tucuman": {
 			"estado": "a-confirmar",
-			"inicio": null,
+			"inicio": "2027-03-01",
 			"invierno": {
 				"desde": null,
 				"hasta": null
 			},
 			"fin": null,
-			"fuente": null,
-			"notas": null,
-			"actualizado": "2026-11-30",
+			"fuente": "https://lapapa.com.ar/nota/22568/montaldo-confirmo-el-calendario-2027-y-anticipo-mas-horas-de-clases-en-las-escuelas",
+			"notas": "La ministra de Educación Susana Montaldo anunció el 3/11/2026 que las clases de 2027 empiezan el 1 de marzo. No hay resolución del calendario 2027: en https://www.educaciontuc.gov.ar/a/calendario-escolar/ sigue publicado el calendario 2026 (Resolución 0030/5). La nota no fija el receso de invierno ni el fin del ciclo 2027. El 18 de diciembre es el cierre del ciclo lectivo 2026, no el fin de 2027. La ministra dijo que en 2026 se superan los 180 días y que aspiran a 190; esa cifra no es una fecha del calendario 2027. También adelantó que unas 300 escuelas podrían sumar una hora de clase. También lo publica https://infotucuman.com/montaldo-anticipo-que-pasara-con-las-horas-de-clase-en-las-escuelas-de-tucuman.",
+			"actualizado": "2026-12-05",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		}
