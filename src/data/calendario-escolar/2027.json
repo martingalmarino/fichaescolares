@@ -138,15 +138,15 @@
 		},
 		"jujuy": {
 			"estado": "a-confirmar",
-			"inicio": null,
+			"inicio": "2027-03-01",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-19",
+				"hasta": "2027-07-30"
 			},
-			"fin": null,
-			"fuente": null,
-			"notas": null,
-			"actualizado": "2026-11-30",
+			"fin": "2027-12-17",
+			"fuente": "https://www.somosjujuy.com.ar/educacion/las-clases-jujuy-comenzaran-1-marzo-2027-n128221",
+			"notas": "La ministra de Educación Daniela Teseira anunció las fechas el 5/12/2026, a las 17:16, en una entrevista con Canal 7. Todavía no hay resolución: educacion.jujuy.gob.ar no publicó el calendario 2027 y el Boletín Oficial sigue con el ciclo 2026 (Resolución N.º 105-E/2026, período común 2026 y período especial 2026-2027). Período común: los docentes vuelven a las escuelas el 15/2; las clases empiezan el 1/3; el receso de invierno va del 19 al 30/7, la misma ventana que CABA; el ciclo lectivo termina el 17/12/2027. Período especial, según la misma entrevista: las clases comienzan el 24 de agosto, el receso va del 27 de diciembre al 7 de enero y el ciclo termina el 16 de junio. La nota no precisa el año de esas tres fechas y no forman parte de las fechas del período común. También lo publica https://www.elmonterizo.com/jujuy-ya-tiene-calendario-escolar-2027-el-dia-que-vuelven-los-docentes-y-cuando-arrancan-las-clases.",
+			"actualizado": "2026-12-05",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},

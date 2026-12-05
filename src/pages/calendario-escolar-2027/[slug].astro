@@ -27,6 +27,7 @@ import {
 	keywordsCorrientes,
 	keywordsEntreRios,
 	keywordsMendoza,
+	keywordsJujuy,
 	keywordsSanLuis,
 	keywordsTucuman,
 	keywordsProvincia,
@@ -72,6 +73,7 @@ const esCorrientesOficial = provincia.slug === 'corrientes' && jurisdiccion.esta
 const esEntreRiosOficial = provincia.slug === 'entre-rios' && jurisdiccion.estado === 'oficial';
 const esSanLuisOficial = provincia.slug === 'san-luis' && jurisdiccion.estado === 'oficial';
 const esTucumanAnuncio = provincia.slug === 'tucuman' && fechasAnunciadas(jurisdiccion);
+const esJujuyAnuncio = provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion);
 const esMendoza = provincia.slug === 'mendoza' && Boolean(jurisdiccion.inicio);
 const esMendozaOficial = esMendoza && jurisdiccion.estado === 'oficial';
 const esCatamarcaOficial = provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial';
@@ -121,7 +123,9 @@ const keywords = esPba
 						? keywordsSanLuis(anio).join(', ')
 						: esTucumanAnuncio
 							? keywordsTucuman(anio).join(', ')
-							: keywordsProvincia(provincia, anio).join(', ');
+							: esJujuyAnuncio
+								? keywordsJujuy(anio).join(', ')
+								: keywordsProvincia(provincia, anio).join(', ');
 const sitio = Astro.site ?? new URL('https://www.aulita.com.ar');
 const url = new URL(meta.ruta, sitio).href;
 const indice = new URL(`/calendario-escolar-${anio}/`, sitio).href;
@@ -287,6 +291,48 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 			validFrom: '2026-12-05',
 		}),
 	);
+} else if (esJujuyAnuncio && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	grafo.push(
+		{
+			'@type': 'Event',
+			name: `Inicio de clases ${anio} en Jujuy`,
+			startDate: jurisdiccion.inicio,
+			endDate: jurisdiccion.inicio,
+			eventStatus: 'https://schema.org/EventScheduled',
+			eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+			location: { '@type': 'AdministrativeArea', name: provincia.nombre },
+			description:
+				'La ministra de Educación de Jujuy, Daniela Teseira, anunció el 5 de diciembre de 2026, en Canal 7, que las clases del período común empiezan el lunes 1 de marzo de 2027. Los docentes vuelven el 15 de febrero. No hay resolución ni calendario oficial.',
+			url,
+			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
+		},
+		{
+			'@type': 'Event',
+			name: `Receso de invierno ${anio} en Jujuy`,
+			startDate: jurisdiccion.invierno.desde,
+			endDate: jurisdiccion.invierno.hasta,
+			eventStatus: 'https://schema.org/EventScheduled',
+			eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+			location: { '@type': 'AdministrativeArea', name: provincia.nombre },
+			description:
+				'Receso de invierno 2027 en Jujuy, anunciado del 19 al 30 de julio por la ministra Daniela Teseira. Es la misma ventana que CABA. Todavía no hay resolución.',
+			url,
+			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
+		},
+		{
+			'@type': 'Event',
+			name: `Fin del ciclo lectivo ${anio} en Jujuy`,
+			startDate: jurisdiccion.fin,
+			endDate: jurisdiccion.fin,
+			eventStatus: 'https://schema.org/EventScheduled',
+			eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+			location: { '@type': 'AdministrativeArea', name: provincia.nombre },
+			description:
+				'Fin anunciado del período común 2027 en Jujuy, el viernes 17 de diciembre de 2027, según la entrevista de la ministra Daniela Teseira. No es una resolución.',
+			url,
+			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
+		},
+	);
 } else if (esTucumanAnuncio && jurisdiccion.inicio) {
 	grafo.push({
 		'@type': 'Event',
@@ -354,8 +400,17 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 								jurisdiccion.fuente && (
 									<p class="mt-2">
 										<a class="font-bold underline" href={jurisdiccion.fuente} rel="noopener noreferrer">
-											{esCorrientesAnuncio ? 'Cadena de Radios' : esTucumanAnuncio ? 'La Papa' : 'Fuente del anuncio'}
+											{esJujuyAnuncio ? 'Somos Jujuy' : esCorrientesAnuncio ? 'Cadena de Radios' : esTucumanAnuncio ? 'La Papa' : 'Fuente del anuncio'}
 										</a>
+										{esJujuyAnuncio && (
+											<>
+												{'. También lo publica '}
+												<a class="font-bold underline" href="https://www.elmonterizo.com/jujuy-ya-tiene-calendario-escolar-2027-el-dia-que-vuelven-los-docentes-y-cuando-arrancan-las-clases" rel="noopener noreferrer">
+													El Monterizo
+												</a>
+												.
+											</>
+										)}
 										{esMendoza && !esMendozaOficial && (
 											<>
 												{'. También lo publicaron '}
@@ -575,6 +630,14 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 					)
 				}
 				{
+					esJujuyAnuncio && (
+						<p class="mt-3 text-base leading-relaxed text-texto">
+							La ventana anunciada coincide con la de{' '}
+							<a class="text-celeste underline" href={`/calendario-escolar-${anio}/caba/`}>CABA</a>, del 19 al 30 de julio. En Jujuy todavía no es oficial.
+						</p>
+					)
+				}
+				{
 					esCordoba && (
 						<p class="mt-3 text-base leading-relaxed text-texto">
 							La Ciudad de Buenos Aires tiene otro calendario.{' '}
@@ -723,6 +786,27 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 							<li>
 								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="https://lavozdecuyo.com/nota/2026/12/03/poggi-firmo-el-decreto-del-calendario-educativo-2027-y-las-clases-arrancaran-el-24-de-febrero" rel="noopener noreferrer">
 									La Voz de Cuyo
+								</a>
+							</li>
+						</>
+					)
+				}
+				{
+					esJujuyAnuncio && (
+						<>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+									vacaciones de invierno {anio}
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-jujuy-con-departamentos/">
+									Mapa de Jujuy
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/calendario-escolar-${anio}/caba/`}>
+									Calendario escolar {anio} en CABA
 								</a>
 							</li>
 						</>
