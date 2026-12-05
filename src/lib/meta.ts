@@ -557,6 +557,10 @@ export function h1CalendarioProvincia(provincia: Provincia, anio: number, jurisd
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones['san-luis']?.inicio;
 		if (inicio) return '¿Cuándo empiezan las clases en San Luis 2027? El 24 de febrero';
 	}
+	if (provincia.slug === 'jujuy' && anio === 2027 && estado !== 'oficial') {
+		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones.jujuy?.inicio;
+		if (inicio) return '¿Cuándo empiezan las clases en Jujuy 2027? El 1 de marzo';
+	}
 	if (provincia.slug === 'tucuman' && anio === 2027 && estado !== 'oficial') {
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones.tucuman?.inicio;
 		if (inicio) return 'Ciclo lectivo 2027 en Tucumán: inicio de clases el 1 de marzo';
@@ -770,6 +774,14 @@ export function metaCalendarioProvincia(provincia: Provincia, jurisdiccion: Juri
 			title: '¿Cuándo empiezan las clases en San Luis 2027? 24 de febrero',
 			description:
 				'Oficial por el Decreto 16807/2026: en San Luis las clases empiezan el 24 de febrero, el receso es del 12 al 23 de julio y terminan el 17 de diciembre.',
+		};
+	}
+	if (provincia.slug === 'jujuy' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio) {
+		return {
+			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
+			title: '¿Cuándo empiezan las clases en Jujuy 2027? 1 de marzo',
+			description:
+				'¿Cuándo empiezan las clases 2027 en Jujuy? Anunciado por Teseira el 5/12: inicio el 1 de marzo, receso del 19 al 30 de julio y fin el 17 de diciembre.',
 		};
 	}
 	if (provincia.slug === 'tucuman' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio) {

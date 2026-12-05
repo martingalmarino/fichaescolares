@@ -133,7 +133,9 @@ export function tarjetasFechas(provincia: Provincia, jurisdiccion: Jurisdiccion)
 								? 'La prensa lo atribuye a un decreto'
 								: provincia.slug === 'tucuman'
 									? 'Anunciado por la ministra Susana Montaldo'
-									: `Anunciado por el ${ministerioDe(provincia)}`
+									: provincia.slug === 'jujuy'
+										? 'Anunciado por la ministra Daniela Teseira'
+										: `Anunciado por el ${ministerioDe(provincia)}`
 					: null,
 		},
 		{
@@ -151,6 +153,9 @@ export function tarjetasFechas(provincia: Provincia, jurisdiccion: Jurisdiccion)
 
 /** Aviso de un anuncio que todavía no es resolución. */
 export function avisoAnuncio(provincia: Provincia, jurisdiccion: Jurisdiccion): string {
+	if (provincia.slug === 'jujuy' && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+		return `La ministra de Educación de Jujuy, Daniela Teseira, anunció el 5 de diciembre de 2026, en una entrevista con Canal 7, las fechas del período común: los docentes vuelven el 15 de febrero, las clases empiezan el ${fechaTarjeta(jurisdiccion.inicio)}, el receso de invierno va del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el ciclo termina el ${fechaTarjeta(jurisdiccion.fin)}. El período especial que mencionó (inicio el 24 de agosto, receso del 27 de diciembre al 7 de enero y fin el 16 de junio) no entra en esas fechas. Todavía no hay resolución. Estas fechas no son el calendario oficial.`;
+	}
 	if (provincia.slug === 'tucuman' && jurisdiccion.inicio && !jurisdiccion.invierno.desde && !jurisdiccion.fin) {
 		return `La ministra de Educación de Tucumán, Susana Montaldo, anunció el 3 de noviembre de 2026 el inicio de clases para el ${fechaTarjeta(jurisdiccion.inicio)}. No se anunciaron el receso de invierno ni el fin del ciclo 2027. El 18 de diciembre es el cierre del ciclo lectivo 2026, no el fin de 2027. Todavía no hay resolución. Estas fechas no son el calendario oficial.`;
 	}
@@ -192,6 +197,13 @@ export const regionesEscolares = [
 
 export function fraseProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion, anio: number): string {
 	const lugar = lugarCalendario(provincia);
+	if (provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		const inicio = partesIso(jurisdiccion.inicio);
+		const fin = partesIso(jurisdiccion.fin);
+		const desde = partesIso(jurisdiccion.invierno.desde);
+		const hasta = partesIso(jurisdiccion.invierno.hasta);
+		return `En Jujuy las clases ${anio} empiezan el <time datetime="${jurisdiccion.inicio}">${fechaCompleta(inicio.anio, inicio.mes, inicio.dia)}</time>, anunciado por la ministra Daniela Teseira. El receso previsto es del <time datetime="${jurisdiccion.invierno.desde}">${fechaCompleta(desde.anio, desde.mes, desde.dia)}</time> al <time datetime="${jurisdiccion.invierno.hasta}">${fechaCompleta(hasta.anio, hasta.mes, hasta.dia)}</time> y el fin anunciado es el <time datetime="${jurisdiccion.fin}">${fechaCompleta(fin.anio, fin.mes, fin.dia)}</time>. Todavía no hay resolución.`;
+	}
 	if (fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
 		const inicio = partesIso(jurisdiccion.inicio);
 		const invierno =
@@ -389,6 +401,9 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 		const fin = partesIso(jurisdiccion.fin);
 		return `¿Cuándo empiezan las clases en Mendoza ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, anunciado por la ${ministerioDe(provincia)}. El receso de invierno es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el ciclo lectivo termina el ${fechaDiaMes(fin.dia, fin.mes)}. Son 190 días de clase. La resolución no está en mendoza.edu.ar. Fuente: Los Andes y MDZ. Actualizado: 30/11/2026.`;
 	}
+	if (provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `¿Cuándo empiezan las clases en Jujuy ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, anunciado por la ministra Daniela Teseira el 5 de diciembre de 2026 en Canal 7. Los docentes vuelven el 15 de febrero. El receso previsto es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}. Todavía no hay resolución.`;
+	}
 	if (provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
 		const invierno =
 			jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta
@@ -441,6 +456,7 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'entre-rios' && jurisdiccion.estado === 'oficial') return preguntasEntreRios(jurisdiccion, anio);
 	if (provincia.slug === 'san-luis' && jurisdiccion.estado === 'oficial') return preguntasSanLuis(jurisdiccion, anio);
 	if (provincia.slug === 'tucuman' && fechasAnunciadas(jurisdiccion)) return preguntasTucuman(jurisdiccion, anio);
+	if (provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion)) return preguntasJujuy(jurisdiccion, anio);
 	if (provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial') return preguntasCatamarca(jurisdiccion, anio);
 	if (provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial') return preguntasChubut(jurisdiccion, anio);
 	if (provincia.slug === 'santa-cruz' && jurisdiccion.estado === 'oficial') return preguntasSantaCruz(jurisdiccion, anio);
@@ -475,6 +491,16 @@ export function keywordsSanLuis(anio: number): string[] {
 		`vacaciones de invierno ${anio} san luis`,
 		`ciclo lectivo ${anio} san luis`,
 		'decreto 16807/2026',
+	];
+}
+
+export function keywordsJujuy(anio: number): string[] {
+	return [
+		`cuando empiezan las clases en jujuy ${anio}`,
+		`calendario escolar ${anio} jujuy`,
+		`inicio de clases ${anio} jujuy`,
+		`vacaciones de invierno ${anio} jujuy`,
+		`ciclo lectivo ${anio} jujuy`,
 	];
 }
 
@@ -874,6 +900,45 @@ export function preguntasSanLuis(jurisdiccion: Jurisdiccion, anio: number): { q:
 	];
 }
 
+export function preguntasJujuy(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const fuente = jurisdiccion.fuente ?? 'https://www.somosjujuy.com.ar/educacion/las-clases-jujuy-comenzaran-1-marzo-2027-n128221';
+	const monterizo = 'https://www.elmonterizo.com/jujuy-ya-tiene-calendario-escolar-2027-el-dia-que-vuelven-los-docentes-y-cuando-arrancan-las-clases';
+	return [
+		{
+			q: `¿Cuándo empiezan las clases en Jujuy ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.inicio)}, en el período común. Lo anunció la ministra de Educación Daniela Teseira el 5 de diciembre de 2026, en una entrevista con Canal 7. Todavía no hay resolución, así que no es la fecha oficial. El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en Jujuy?`,
+			a: `Están previstas del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}, la misma ventana que CABA y más tarde que el receso de la mayoría de las provincias. Lo anunció la ministra Daniela Teseira y todavía no hay resolución. Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en Jujuy ${anio}?`,
+			a: `El período común termina el ${fechaTarjeta(jurisdiccion.fin)}. Somos Jujuy fecha ese cierre como el 17 de diciembre de 2027. Todavía no hay resolución.`,
+		},
+		{
+			q: `¿Cuándo vuelven los docentes en Jujuy en ${anio}?`,
+			a: `El ${fechaTarjeta('2027-02-15')} vuelven los docentes a las escuelas, según el anuncio de la ministra Daniela Teseira. Esa fecha es el regreso anunciado de los docentes, no el inicio de clases. Todavía no hay resolución.`,
+		},
+		{
+			q: `¿Qué es el período especial del calendario ${anio} de Jujuy?`,
+			a: 'En la misma entrevista, la ministra dijo que el período especial empieza el 24 de agosto, el receso va del 27 de diciembre al 7 de enero y el ciclo termina el 16 de junio. La nota no precisa el año de esas tres fechas. No forman parte de las fechas del período común y todavía no hay resolución.',
+		},
+		{
+			q: `¿El calendario escolar ${anio} de Jujuy ya es oficial?`,
+			a: 'No. La ministra Daniela Teseira lo anunció el 5 de diciembre de 2026 en Canal 7. No hay resolución del Ministerio de Educación de Jujuy ni una publicación en el Boletín Oficial. En educacion.jujuy.gob.ar sigue el calendario 2026.',
+		},
+		{
+			q: `¿Qué feriados nacionales hay en ${anio}?`,
+			a: `${listaFeriados(anio)}. Los fija la <a href="${LEY_FERIADOS}" rel="noopener noreferrer">Ley 27.399</a>. ${notaPuentes(anio) ?? ''}`,
+		},
+		{
+			q: `¿Dónde se publicó el anuncio del calendario escolar ${anio} de Jujuy?`,
+			a: `La nota más completa está en <a href="${fuente}" rel="noopener noreferrer">Somos Jujuy</a>, del 5 de diciembre de 2026 a las 17:16. <a href="${monterizo}" rel="noopener noreferrer">El Monterizo</a> reproduce las mismas fechas. No hay una fuente oficial del gobierno.`,
+		},
+	];
+}
+
 export function preguntasTucuman(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
 	const fuente = jurisdiccion.fuente
 		? `El anuncio está en <a href="${jurisdiccion.fuente}" rel="noopener noreferrer">La Papa</a>. El calendario oficial lo publica el Ministerio de Educación de Tucumán y todavía no hay resolución del ciclo ${anio}.`
@@ -1239,6 +1304,9 @@ function respuestaInviernoProvincia(calendario: CalendarioEscolar, slug: string,
 	if (jurisdiccion && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta) {
 		return `El receso de invierno ${calendario.anio} en ${etiqueta} está previsto desde el ${fechaTarjeta(jurisdiccion.invierno.desde)}. No se anunció la fecha de fin y todavía no hay resolución.`;
 	}
+	if (slug === 'jujuy' && jurisdiccion && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `El receso de invierno ${calendario.anio} en Jujuy está previsto del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Lo anunció la ministra Daniela Teseira el 5 de diciembre de 2026, en Canal 7, y todavía no hay resolución. Es la misma ventana que CABA.`;
+	}
 	if (inviernoConfirmado(jurisdiccion) && jurisdiccion) {
 		if (slug === 'cordoba' && calendario.anio === 2027) {
 			return `Las vacaciones de invierno ${calendario.anio} en Córdoba van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Las clases vuelven el ${fechaSinAnio(VUELTA_CORDOBA_2027)}, según la Resolución 197/2026.`;
@@ -1308,6 +1376,7 @@ export function preguntasVacacionesInvierno(calendario: CalendarioEscolar): { q:
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Santa Cruz?`, a: respuestaInviernoProvincia(calendario, 'santa-cruz', 'Santa Cruz') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Entre Ríos?`, a: respuestaInviernoProvincia(calendario, 'entre-rios', 'Entre Ríos') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Corrientes?`, a: respuestaInviernoProvincia(calendario, 'corrientes', 'Corrientes') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Jujuy?`, a: respuestaInviernoProvincia(calendario, 'jujuy', 'Jujuy') },
 		{
 			q: '¿Cuánto duran las vacaciones de invierno?',
 			a: 'Suelen durar dos semanas. Cada ministerio provincial fija las fechas exactas del receso; esta página no estima turnos ni adelanta fechas.',
@@ -1354,6 +1423,9 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	}
 	if (provincia.slug === 'san-luis' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en San Luis son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el Decreto N.º 16807/2026. El feriado del 9 de julio queda fuera del receso. En Inicial, el segundo tramo empieza el ${fechaSinAnio('2027-07-26')}.`;
+	}
+	if (provincia.slug === 'jujuy' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Jujuy están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Lo anunció la ministra Daniela Teseira el 5 de diciembre de 2026 y todavía no hay resolución. Es la misma ventana que CABA, más tarde que el receso de la mayoría de las provincias.`;
 	}
 	if (provincia.slug === 'tucuman' && jurisdiccion.estado !== 'oficial' && !jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Tucumán todavía no tienen fecha. La ministra Susana Montaldo anunció el inicio de clases y no informó el receso. Esta página no muestra un receso estimado.`;

@@ -164,11 +164,29 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones.tucuman?.notas).toContain('18 de diciembre');
 		expect(calendarioVigente.jurisdicciones.tucuman?.notas).toContain('no el fin de 2027');
 		expect(calendarioVigente.jurisdicciones.tucuman?.vueltaDocentes).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones.jujuy).toMatchObject({
+			estado: 'a-confirmar',
+			inicio: '2027-03-01',
+			invierno: { desde: '2027-07-19', hasta: '2027-07-30' },
+			fin: '2027-12-17',
+			fuente: 'https://www.somosjujuy.com.ar/educacion/las-clases-jujuy-comenzaran-1-marzo-2027-n128221',
+			actualizado: '2026-12-05',
+		});
+		expect(calendarioVigente.jurisdicciones.jujuy?.notas).toContain('Teseira');
+		expect(calendarioVigente.jurisdicciones.jujuy?.notas).toContain('5/12/2026');
+		expect(calendarioVigente.jurisdicciones.jujuy?.notas).toContain('15/2');
+		expect(calendarioVigente.jurisdicciones.jujuy?.notas).toContain('17/12/2027');
+		expect(calendarioVigente.jurisdicciones.jujuy?.notas).toContain('24 de agosto');
+		expect(calendarioVigente.jurisdicciones.jujuy?.notas).toContain('16 de junio');
+		expect(calendarioVigente.jurisdicciones.jujuy?.notas).toContain('elmonterizo.com');
+		expect(calendarioVigente.jurisdicciones.jujuy?.notas).toContain('no precisa el año');
+		expect(calendarioVigente.jurisdicciones.jujuy?.vueltaDocentes).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones.jujuy?.inicioSecundario).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones['san-juan']?.inicio).toBeNull();
 		expect(calendarioVigente.jurisdicciones['san-juan']?.fuente).toBeNull();
 		for (const provincia of provincias) {
 			expect(vecinasDe(provincia.slug).length).toBeGreaterThan(0);
-			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz', 'san-luis', 'tucuman'].includes(provincia.slug)) continue;
+			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz', 'san-luis', 'tucuman'].includes(provincia.slug)) continue;
 			const jurisdiccion = calendarioVigente.jurisdicciones[provincia.slug];
 			expect(jurisdiccion?.estado, provincia.slug).toBe('a-confirmar');
 			expect(jurisdiccion?.inicio).toBeNull();
