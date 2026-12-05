@@ -43,6 +43,7 @@ const keywords = [
 	'vacaciones de invierno 2027 san luis',
 	'vacaciones de invierno 2027 entre rios',
 	'vacaciones de invierno 2027 corrientes',
+	'vacaciones de invierno 2027 tucuman',
 ];
 const sitio = Astro.site ?? new URL('https://www.aulita.com.ar');
 const url = new URL(meta.ruta, sitio).href;
@@ -76,25 +77,6 @@ const eventos = provincias
 			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
 		};
 	});
-const sanLuis = calendario.jurisdicciones['san-luis'];
-const eventoSanLuis =
-	sanLuis && sanLuis.estado !== 'oficial' && sanLuis.invierno.desde && sanLuis.invierno.hasta
-		? [
-				{
-					'@type': 'Event',
-					name: `Vacaciones de invierno ${anio} en San Luis (anuncio de prensa)`,
-					startDate: sanLuis.invierno.desde,
-					endDate: sanLuis.invierno.hasta,
-					eventStatus: 'https://schema.org/EventScheduled',
-					eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-					location: { '@type': 'AdministrativeArea', name: 'San Luis' },
-					description:
-						'Receso de invierno 2027 en San Luis, del 12 al 23 de julio, atribuido por la prensa a un decreto del 3 de diciembre de 2026. El texto oficial todavía no está publicado.',
-					url: new URL(`/calendario-escolar-${anio}/san-luis/#invierno`, sitio).href,
-					organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
-				},
-			]
-		: [];
 const jsonLd = {
 	'@context': 'https://schema.org',
 	'@graph': [
@@ -118,7 +100,6 @@ const jsonLd = {
 		{ '@type': 'FAQPage', mainEntity: faq.mainEntity },
 		{ '@type': 'ItemList', name: lista.name, numberOfItems: lista.numberOfItems, itemListElement: lista.itemListElement },
 		...eventos,
-		...eventoSanLuis,
 	],
 };
 ---
