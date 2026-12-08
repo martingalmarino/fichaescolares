@@ -555,7 +555,7 @@ describe('grilla del calendario', () => {
 		]);
 	});
 
-	it('explica el calendario 2027 de Catamarca citado por la prensa como RES-2026-34', () => {
+	it('explica el calendario oficial 2027 de Catamarca publicado en el Portal del Gobierno', () => {
 		const catamarca = provincias.find((provincia) => provincia.slug === 'catamarca')!;
 		const jurisdiccion = calendarioDe(2027).jurisdicciones.catamarca!;
 		const intro = introProvincia(catamarca, jurisdiccion, 2027);
@@ -571,6 +571,9 @@ describe('grilla del calendario', () => {
 		expect(intro).not.toContain('todavía no publicó');
 		const preguntas = preguntasProvincia(catamarca, jurisdiccion, 2027);
 		expect(preguntas[0]?.a).toContain('href="/calendario-escolar-2027/"');
+		expect(preguntas[0]?.a).toContain('Portal del Gobierno de Catamarca');
+		expect(preguntas[0]?.a).toContain('2 de diciembre de 2026');
+		expect(preguntas[0]?.a).not.toMatch(/atribuye la prensa/i);
 		expect(preguntas[1]?.a).toContain('href="/vacaciones-de-invierno-2027/"');
 		expect(preguntas[1]?.a).toContain('31 de mayo');
 		expect(preguntas[3]?.a).toContain('11 de febrero');
@@ -579,7 +582,10 @@ describe('grilla del calendario', () => {
 		expect(preguntas[3]?.a).toContain('12 de febrero');
 		expect(preguntas[4]?.a).toContain('18 de enero');
 		expect(preguntas[5]?.a).toContain('Boletín Oficial');
+		expect(preguntas[5]?.a).toContain('Portal del Gobierno de Catamarca');
 		expect(preguntas[5]?.a).toContain('El Ancasti');
+		expect(preguntas[5]?.a).toContain('respaldo de prensa');
+		expect(preguntas[5]?.a).not.toMatch(/según El Ancasti, Extra Catamarca y La Unión Digital, que el 3 de diciembre/);
 		expect(textoSeccionInvierno(catamarca, jurisdiccion, 2027)).toContain('12 al 23 de julio');
 		expect(textoSeccionInvierno(catamarca, jurisdiccion, 2027)).toContain('31 de mayo');
 		expect(textoSeccionInvierno(catamarca, jurisdiccion, 2027)).not.toMatch(/^Las vacaciones de invierno 2027 en Catamarca son del 31 de mayo/);

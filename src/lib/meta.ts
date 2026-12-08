@@ -797,7 +797,7 @@ export function metaCalendarioProvincia(provincia: Provincia, jurisdiccion: Juri
 			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
 			title: '¿Cuándo empiezan las clases en Catamarca 2027? 1 de marzo',
 			description:
-				'Prensa del 3/12/2026, RES-2026-34: en Catamarca las clases empiezan el 1 de marzo, el receso es del 12 al 23 de julio y terminan el 17 de diciembre.',
+				'Oficial, Portal del Gobierno 2/12/2026: en Catamarca las clases empiezan el 1 de marzo, el receso es del 12 al 23 de julio y terminan el 17 de diciembre.',
 		};
 	}
 	if (provincia.slug === 'chubut' && anio === 2027 && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {

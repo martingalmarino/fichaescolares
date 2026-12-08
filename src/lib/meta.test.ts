@@ -228,10 +228,11 @@ describe('títulos y descripciones', () => {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Catamarca 2027? El 1 de marzo');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
 				expect(meta.description).toBe(
-					'Prensa del 3/12/2026, RES-2026-34: en Catamarca las clases empiezan el 1 de marzo, el receso es del 12 al 23 de julio y terminan el 17 de diciembre.',
+					'Oficial, Portal del Gobierno 2/12/2026: en Catamarca las clases empiezan el 1 de marzo, el receso es del 12 al 23 de julio y terminan el 17 de diciembre.',
 				);
-				expect(meta.description).toContain('RES-2026-34');
-				expect(meta.description).toContain('3/12/2026');
+				expect(meta.description).toContain('Portal del Gobierno');
+				expect(meta.description).toContain('2/12/2026');
+				expect(meta.description).not.toMatch(/Prensa del 3\/12\/2026/);
 			} else if (provincia.slug === 'chubut') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Chubut 2027? El 22 de febrero');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
