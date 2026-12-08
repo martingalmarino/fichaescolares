@@ -187,14 +187,14 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 			organizadorUrl: 'https://portal.catamarca.gob.ar/organismos/ministerio-de-educacion-y-trabajo',
 			inicio: jurisdiccion.inicio,
 			inicioDetalle:
-				'Inicio del período común 2027 en Catamarca, el 1 de marzo, para Inicial, Primario y Secundario. La prensa del 3 de diciembre de 2026 lo atribuye a la Resolución RES-2026-34-E-CAT-SGE#MET. El período especial empieza el 18 de enero. El texto no está en el Boletín Oficial.',
+				'Inicio del período común 2027 en Catamarca, el 1 de marzo, para Inicial, Primario y Secundario. Lo publicó el Ministerio de Educación y Trabajo el 2 de diciembre de 2026 en el Portal del Gobierno de Catamarca. El período especial empieza el 18 de enero. El texto completo de la resolución no está en el Boletín Oficial.',
 			recesoDesde: jurisdiccion.invierno.desde,
 			recesoHasta: jurisdiccion.invierno.hasta,
 			recesoDetalle:
-				'Receso de invierno 2027 del período común en Catamarca, del 12 al 23 de julio, según la prensa que cita la Resolución RES-2026-34-E-CAT-SGE#MET. En el período especial el receso va del 31 de mayo al 23 de julio.',
+				'Receso de invierno 2027 del período común en Catamarca, del 12 al 23 de julio, según la publicación del Ministerio de Educación y Trabajo en el Portal del Gobierno del 2 de diciembre de 2026. En el período especial el receso va del 31 de mayo al 23 de julio.',
 			fin: jurisdiccion.fin,
-			finDetalle: 'Fin de clases del ciclo lectivo 2027 en Catamarca, el 17 de diciembre, según la prensa que cita la Resolución RES-2026-34-E-CAT-SGE#MET.',
-			validFrom: '2026-12-03',
+			finDetalle: 'Fin de clases del ciclo lectivo 2027 en Catamarca, el 17 de diciembre, según la publicación del Ministerio de Educación y Trabajo en el Portal del Gobierno del 2 de diciembre de 2026.',
+			validFrom: '2026-12-08',
 		}),
 	);
 } else if (esChubutOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
@@ -445,12 +445,16 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 						<>
 							<p class="no-print mt-4">
 								<a class="inline-flex min-h-11 items-center rounded-full bg-sol px-4 text-sm font-bold text-azul" href={jurisdiccion.fuente} rel="noopener noreferrer">
-									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'El Ancasti, 3/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : esSanLuisOficial ? 'Agencia de Noticias San Luis' : 'Calendario oficial'}
+									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'Portal del Gobierno, 2/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : esSanLuisOficial ? 'Agencia de Noticias San Luis' : 'Calendario oficial'}
 								</a>
 							</p>
 							{esCatamarcaOficial && (
 								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
-									El Ancasti, Extra Catamarca y La Unión Digital atribuyen estas fechas a la Resolución RES-2026-34-E-CAT-SGE#MET del Ministerio de Educación y Trabajo. La Unión la fecha el 2 de diciembre de 2026. El texto todavía no está en el Boletín Oficial. También lo publican{' '}
+									El Ministerio de Educación y Trabajo lo publicó el 2 de diciembre de 2026 en el Portal del Gobierno de Catamarca. La nota cita la resolución fechada ese día. El texto completo todavía no está en el Boletín Oficial. Como respaldo de prensa, también lo publican{' '}
+									<a class="text-celeste underline" href="https://www.elancasti.com.ar/informacion-general/el-gobierno-oficializo-el-calendario-escolar-2027-inicio-clases-el-1-marzo-n627315" rel="noopener noreferrer">
+										El Ancasti
+									</a>
+									,{' '}
 									<a class="text-celeste underline" href="https://extracatamarca.com/catamarca-oficializa-calendario-escolar-2027-inicio-el-1-de-marzo" rel="noopener noreferrer">
 										Extra Catamarca
 									</a>{' '}
@@ -458,7 +462,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 									<a class="text-celeste underline" href="https://www.launion.digital/sociedad/catamarca-definio-calendario-escolar-2027-clases-comenzaran-1-marzo-n247399" rel="noopener noreferrer">
 										La Unión Digital
 									</a>
-									.
+									, que la identifican como RES-2026-34-E-CAT-SGE#MET.
 								</p>
 							)}
 							{esChubutOficial && (

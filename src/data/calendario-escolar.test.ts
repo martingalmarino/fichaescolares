@@ -5,7 +5,7 @@ import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-es
 describe('calendario escolar', () => {
 	it('carga 2027 con nueve calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
-		expect(calendarioVigente.actualizado).toBe('2026-12-05');
+		expect(calendarioVigente.actualizado).toBe('2026-12-08');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
 		expect(Object.keys(calendarioVigente.jurisdicciones)).toHaveLength(24);
 		expect(calendarioVigente.jurisdicciones.caba).toMatchObject({
@@ -92,17 +92,21 @@ describe('calendario escolar', () => {
 			inicio: '2027-03-01',
 			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
 			fin: '2027-12-17',
-			fuente: 'https://www.elancasti.com.ar/informacion-general/el-gobierno-oficializo-el-calendario-escolar-2027-inicio-clases-el-1-marzo-n627315',
+			fuente: 'https://portal.catamarca.gob.ar/noticias/catamarca-establecio-el-calendario-escolar-2027-las-clases-comenzaran-el-1-de-marzo',
 			vueltaDocentes: '2027-02-11',
-			actualizado: '2026-12-03',
+			actualizado: '2026-12-08',
 		});
+		expect(calendarioVigente.jurisdicciones.catamarca?.notas).toContain('Portal del Gobierno de Catamarca');
+		expect(calendarioVigente.jurisdicciones.catamarca?.notas).toContain('2/12/2026');
 		expect(calendarioVigente.jurisdicciones.catamarca?.notas).toContain('RES-2026-34-E-CAT-SGE#MET');
 		expect(calendarioVigente.jurisdicciones.catamarca?.notas).toContain('10/2');
 		expect(calendarioVigente.jurisdicciones.catamarca?.notas).toContain('12/2');
 		expect(calendarioVigente.jurisdicciones.catamarca?.notas).toContain('18/1');
 		expect(calendarioVigente.jurisdicciones.catamarca?.notas).toContain('31/5');
+		expect(calendarioVigente.jurisdicciones.catamarca?.notas).toContain('elancasti.com.ar');
 		expect(calendarioVigente.jurisdicciones.catamarca?.notas).toContain('extracatamarca.com');
 		expect(calendarioVigente.jurisdicciones.catamarca?.notas).toContain('launion.digital');
+		expect(calendarioVigente.jurisdicciones.catamarca?.notas).not.toMatch(/citada por la prensa/i);
 		expect(calendarioVigente.jurisdicciones.catamarca?.inicioSecundario).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones.chubut).toMatchObject({
 			estado: 'oficial',

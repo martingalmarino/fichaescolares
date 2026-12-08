@@ -679,7 +679,7 @@ export function preguntasMendoza(jurisdiccion: Jurisdiccion, anio: number): { q:
 
 export function preguntasCatamarca(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
 	const norma =
-		'Lo atribuye la prensa del 3 de diciembre de 2026 a la Resolución RES-2026-34-E-CAT-SGE#MET del Ministerio de Educación y Trabajo. El texto todavía no está en el Boletín Oficial.';
+		'Lo publicó el Ministerio de Educación y Trabajo el 2 de diciembre de 2026 en el Portal del Gobierno de Catamarca. La nota cita la resolución fechada ese día. El Ancasti, Extra Catamarca y La Unión Digital quedan como respaldo de prensa y la identifican como RES-2026-34-E-CAT-SGE#MET. El texto completo todavía no está en el Boletín Oficial.';
 	return [
 		{
 			q: `¿Cuándo empiezan las clases en Catamarca ${anio}?`,
@@ -703,7 +703,7 @@ export function preguntasCatamarca(jurisdiccion: Jurisdiccion, anio: number): { 
 		},
 		{
 			q: `¿El calendario escolar ${anio} de Catamarca ya es oficial?`,
-			a: 'Sí, según El Ancasti, Extra Catamarca y La Unión Digital, que el 3 de diciembre de 2026 atribuyen el calendario a la Resolución RES-2026-34-E-CAT-SGE#MET. La Unión la fecha el 2 de diciembre. El texto de la resolución todavía no está en el Boletín Oficial.',
+			a: 'Sí. El Ministerio de Educación y Trabajo lo publicó el 2 de diciembre de 2026 en el Portal del Gobierno de Catamarca. La nota cita la resolución fechada ese día. El Ancasti, Extra Catamarca y La Unión Digital quedan como respaldo de prensa y la identifican como RES-2026-34-E-CAT-SGE#MET. El texto completo todavía no está en el Boletín Oficial.',
 		},
 	];
 }
