@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { calendarioDe } from '../data/calendario-escolar';
 import { provincias } from '../data/provincias';
 import { contarPalabras } from './meta';
-import { cuadroBuenosAires, fechaCorta, filasResumen, filasVacacionesInvierno, hitosMendoza, introBuenosAires, introCaba, introCalendarioNacional, introCordoba, introProvincia, introVacacionesInvierno, inviernoCaba, keywordsCatamarca, keywordsChubut, keywordsCordoba, keywordsCorrientes, keywordsEntreRios, keywordsMendoza, keywordsProvincia, keywordsSanLuis, keywordsSantaCruz, keywordsJujuy, keywordsTucuman, preguntasBuenosAires, preguntasCaba, preguntasCordoba, preguntasNacional, preguntasProvincia, preguntasVacacionesInvierno, regionesEscolares, textoSeccionInvierno } from './texto-calendario';
+import { cuadroBuenosAires, fechaCorta, filasResumen, filasVacacionesInvierno, hitosMendoza, introBuenosAires, introCaba, introCalendarioNacional, introCordoba, introProvincia, introVacacionesInvierno, inviernoCaba, keywordsCatamarca, keywordsChubut, keywordsCordoba, keywordsCorrientes, keywordsEntreRios, keywordsMendoza, keywordsProvincia, keywordsSanLuis, keywordsSantaCruz, keywordsJujuy, keywordsLaPampa, keywordsTucuman, preguntasBuenosAires, preguntasCaba, preguntasCordoba, preguntasNacional, preguntasProvincia, preguntasVacacionesInvierno, regionesEscolares, textoSeccionInvierno } from './texto-calendario';
 
 describe('grilla del calendario', () => {
 	it('formatea la fecha corta de la tarjeta', () => {
@@ -18,7 +18,7 @@ describe('grilla del calendario', () => {
 		expect([...slugs].sort()).toEqual(provincias.map((provincia) => provincia.slug).sort());
 	});
 
-	it('responde el inicio 2027 con nueve calendarios oficiales y Jujuy, Santa Fe y Tucumán anunciadas', () => {
+	it('responde el inicio 2027 con nueve calendarios oficiales y Jujuy, La Pampa, Santa Fe y Tucumán anunciadas', () => {
 		const calendario = calendarioDe(2027);
 		const intro = introCalendarioNacional(calendario);
 		const palabras = contarPalabras(intro);
@@ -26,8 +26,8 @@ describe('grilla del calendario', () => {
 		expect(palabras).toBeLessThanOrEqual(60);
 		expect(intro).toContain('lunes 22 de febrero de 2027');
 		expect(intro).toContain('lunes 1 de marzo de 2027');
-		expect(intro).toContain('Jujuy, Santa Fe y Tucumán anunciaron fechas, sin resolución');
-		expect(intro).toContain('12 jurisdicciones figuran como a confirmar, sin fechas estimadas');
+		expect(intro).toContain('Jujuy, La Pampa, Santa Fe y Tucumán anunciaron fechas, sin resolución');
+		expect(intro).toContain('11 jurisdicciones figuran como a confirmar, sin fechas estimadas');
 		expect(intro).not.toContain('San Luis y Santa Fe anunciaron');
 		expect(intro).not.toContain('solo CABA');
 
@@ -117,7 +117,14 @@ describe('grilla del calendario', () => {
 			invierno: '19 al 30 de julio',
 			fin: 'viernes 17 de diciembre de 2027',
 		});
-		const pendientes = filas.filter((fila) => !['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz', 'san-luis', 'tucuman'].includes(fila.provincia.slug));
+		const laPampa = filas.find((fila) => fila.provincia.slug === 'la-pampa');
+		expect(laPampa).toMatchObject({
+			estado: 'Anunciado',
+			inicio: 'lunes 1 de marzo de 2027',
+			invierno: '12 al 23 de julio',
+			fin: 'jueves 23 de diciembre de 2027',
+		});
+		const pendientes = filas.filter((fila) => !['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'la-pampa', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz', 'san-luis', 'tucuman'].includes(fila.provincia.slug));
 		expect(pendientes.every((fila) => fila.estado === 'A confirmar')).toBe(true);
 		expect(pendientes.every((fila) => fila.inicio === 'A confirmar' && fila.invierno === 'A confirmar' && fila.fin === 'A confirmar')).toBe(true);
 		expect(filas.map((fila) => fila.href).sort()).toEqual(provincias.map((provincia) => `/calendario-escolar-2027/${provincia.slug}/`).sort());
@@ -137,14 +144,16 @@ describe('grilla del calendario', () => {
 		expect(preguntas[0]?.a).toContain('Santa Fe anunció el inicio el lunes 1 de marzo de 2027, sin resolución');
 		expect(preguntas[0]?.a).toContain('Tucumán anunció el inicio el lunes 1 de marzo de 2027, sin resolución');
 		expect(preguntas[0]?.a).toContain('Jujuy anunció el inicio el lunes 1 de marzo de 2027, sin resolución');
+		expect(preguntas[0]?.a).toContain('La Pampa anunció el inicio el lunes 1 de marzo de 2027, sin resolución');
 		expect(preguntas[0]?.a).not.toMatch(/inicio oficial en [^.] *Jujuy/);
 		expect(preguntas[1]?.a).not.toContain('En Mendoza el receso anunciado');
 		expect(preguntas[1]?.a).not.toContain('En San Luis el receso anunciado');
 		expect(preguntas[1]?.a).toContain('publicadas en Catamarca, Chubut, CABA, Córdoba, Corrientes, Entre Ríos, Mendoza, San Luis y Santa Cruz');
 		expect(preguntas[1]?.a).toContain('En Santa Fe el receso está previsto desde el lunes 12 de julio de 2027, sin fecha de fin');
 		expect(preguntas[1]?.a).toContain('En Jujuy el receso anunciado es del 19 al 30 de julio, sin resolución');
+		expect(preguntas[1]?.a).toContain('En La Pampa el receso anunciado es del 12 al 23 de julio, sin resolución');
 		expect(preguntas.at(-1)?.a).toBe(
-			'Por ahora, Catamarca (clases del 1 de marzo al 17 de diciembre), Chubut (clases del 22 de febrero al 17 de diciembre), la Ciudad de Buenos Aires (clases del 1 de marzo al 17 de diciembre), Córdoba (clases del 1 de marzo al 17 de diciembre), Corrientes (clases del 1 de marzo al 17 de diciembre), Entre Ríos (clases del 1 de marzo al 22 de diciembre), Mendoza (clases del 1 de marzo al 17 de diciembre), San Luis (clases del 24 de febrero al 17 de diciembre) y Santa Cruz (clases del 1 de marzo al 17 de diciembre). Jujuy, Santa Fe y Tucumán anunciaron fechas del ciclo y todavía no publicaron una resolución.',
+			'Por ahora, Catamarca (clases del 1 de marzo al 17 de diciembre), Chubut (clases del 22 de febrero al 17 de diciembre), la Ciudad de Buenos Aires (clases del 1 de marzo al 17 de diciembre), Córdoba (clases del 1 de marzo al 17 de diciembre), Corrientes (clases del 1 de marzo al 17 de diciembre), Entre Ríos (clases del 1 de marzo al 22 de diciembre), Mendoza (clases del 1 de marzo al 17 de diciembre), San Luis (clases del 24 de febrero al 17 de diciembre) y Santa Cruz (clases del 1 de marzo al 17 de diciembre). Jujuy, La Pampa, Santa Fe y Tucumán anunciaron fechas del ciclo y todavía no publicaron una resolución.',
 		);
 	});
 
@@ -229,7 +238,7 @@ describe('grilla del calendario', () => {
 	it('responde el inicio de cada provincia sin fechas que el organismo no publicó', () => {
 		const calendario = calendarioDe(2027);
 		for (const provincia of provincias) {
-			if (['caba', 'buenos-aires', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz', 'san-luis', 'tucuman'].includes(provincia.slug)) continue;
+			if (['caba', 'buenos-aires', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'la-pampa', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz', 'san-luis', 'tucuman'].includes(provincia.slug)) continue;
 			const jurisdiccion = calendario.jurisdicciones[provincia.slug]!;
 			const intro = introProvincia(provincia, jurisdiccion, 2027);
 			const palabras = contarPalabras(intro);
@@ -426,6 +435,49 @@ describe('grilla del calendario', () => {
 		expect(textoSeccionInvierno(jujuy, jurisdiccion, 2027)).toContain('19 al 30 de julio');
 		expect(textoSeccionInvierno(jujuy, jurisdiccion, 2027)).toContain('todavía no hay resolución');
 		expect(keywordsJujuy(2027)).toContain('inicio de clases 2027 jujuy');
+		expect(jurisdiccion.vueltaDocentes).toBeUndefined();
+	});
+
+	it('explica el anuncio del calendario 2027 de La Pampa, todavía sin resolución', () => {
+		const laPampa = provincias.find((provincia) => provincia.slug === 'la-pampa')!;
+		const jurisdiccion = calendarioDe(2027).jurisdicciones['la-pampa']!;
+		const intro = introProvincia(laPampa, jurisdiccion, 2027);
+		const palabras = contarPalabras(intro);
+		expect(palabras).toBeGreaterThanOrEqual(40);
+		expect(palabras).toBeLessThanOrEqual(60);
+		expect(intro).toContain('¿Cuándo empiezan las clases en La Pampa 2027?');
+		expect(intro).toContain('lunes 1 de marzo');
+		expect(intro).toContain('todos los niveles');
+		expect(intro).toContain('9 de diciembre de 2026');
+		expect(intro).toContain('12 al 23 de julio');
+		expect(intro).toContain('jueves 23 de diciembre');
+		expect(intro).toContain('no hay resolución');
+		expect(intro).not.toMatch(/vuelven los docentes|15 de febrero|10 de febrero/);
+		const preguntas = preguntasProvincia(laPampa, jurisdiccion, 2027);
+		expect(preguntas[0]?.q).toBe('¿Cuándo empiezan las clases en La Pampa 2027?');
+		expect(preguntas[0]?.a).toContain('lunes 1 de marzo de 2027');
+		expect(preguntas[0]?.a).toContain('href="/calendario-escolar-2027/"');
+		expect(preguntas[0]?.a).toContain('Sandra Galvez');
+		expect(preguntas[0]?.a).toContain('no es la fecha oficial');
+		expect(preguntas[1]?.a).toContain('lunes 12 de julio de 2027');
+		expect(preguntas[1]?.a).toContain('viernes 23 de julio de 2027');
+		expect(preguntas[1]?.a).toContain('href="/vacaciones-de-invierno-2027/"');
+		expect(preguntas[2]?.a).toContain('jueves 23 de diciembre de 2027');
+		expect(preguntas[3]?.a).toContain('No se informó');
+		expect(preguntas[3]?.a).toContain('2 o 3 días de ambientación');
+		expect(preguntas[4]?.a).toContain('193');
+		expect(preguntas[4]?.a).toContain('598');
+		expect(preguntas[4]?.a).toContain('788');
+		expect(preguntas[4]?.a).toContain('984');
+		expect(preguntas[4]?.a).toContain('529/26');
+		expect(preguntas[5]?.a).toContain('No.');
+		expect(preguntas[5]?.a).toContain('educacion.lapampa.edu.ar');
+		expect(preguntas.at(-1)?.a).toContain('laarena.com.ar');
+		expect(preguntas.at(-1)?.a).toContain('diariopampero.com');
+		expect(preguntas.at(-1)?.a).toContain('infopico.com');
+		expect(textoSeccionInvierno(laPampa, jurisdiccion, 2027)).toContain('12 al 23 de julio');
+		expect(textoSeccionInvierno(laPampa, jurisdiccion, 2027)).toContain('todavía no hay resolución');
+		expect(keywordsLaPampa(2027)).toContain('inicio de clases 2027 la pampa');
 		expect(jurisdiccion.vueltaDocentes).toBeUndefined();
 	});
 
@@ -678,6 +730,13 @@ describe('vacaciones de invierno 2027', () => {
 			href: '/calendario-escolar-2027/cordoba/#invierno',
 		});
 		expect(filas.filter((fila) => fila.oficial)).toHaveLength(9);
+		const laPampa = filas.find((fila) => fila.provincia.slug === 'la-pampa');
+		expect(laPampa).toMatchObject({
+			oficial: false,
+			estado: 'Previsto',
+			receso: '12 al 23 de julio',
+			href: '/calendario-escolar-2027/la-pampa/#invierno',
+		});
 		const jujuy = filas.find((fila) => fila.provincia.slug === 'jujuy');
 		expect(jujuy).toMatchObject({
 			oficial: false,
@@ -769,6 +828,7 @@ describe('vacaciones de invierno 2027', () => {
 			'¿Cuándo son las vacaciones de invierno 2027 en Entre Ríos?',
 			'¿Cuándo son las vacaciones de invierno 2027 en Corrientes?',
 			'¿Cuándo son las vacaciones de invierno 2027 en Jujuy?',
+			'¿Cuándo son las vacaciones de invierno 2027 en La Pampa?',
 			'¿Cuánto duran las vacaciones de invierno?',
 			'¿Qué provincias ya confirmaron las vacaciones de invierno 2027?',
 		]);
@@ -804,6 +864,10 @@ describe('vacaciones de invierno 2027', () => {
 		expect(preguntas.find((item) => item.q.includes('Jujuy'))?.a).toContain('Teseira');
 		expect(preguntas.find((item) => item.q.includes('Jujuy'))?.a).toContain('todavía no hay resolución');
 		expect(preguntas.find((item) => item.q.includes('Jujuy'))?.a).not.toMatch(/oficial del 19/);
+		expect(preguntas.find((item) => item.q.includes('La Pampa'))?.a).toContain('previsto del 12 al 23 de julio');
+		expect(preguntas.find((item) => item.q.includes('La Pampa'))?.a).toContain('9 de diciembre de 2026');
+		expect(preguntas.find((item) => item.q.includes('La Pampa'))?.a).toContain('todavía no hay resolución');
+		expect(preguntas.find((item) => item.q.includes('La Pampa'))?.a).not.toMatch(/oficial del 12/);
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Catamarca');
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('CABA');
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Chubut');

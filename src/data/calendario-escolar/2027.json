@@ -1,6 +1,6 @@
 {
 	"anio": 2027,
-	"actualizado": "2026-12-08",
+	"actualizado": "2026-12-09",
 	"cfeInvierno": null,
 	"jurisdicciones": {
 		"buenos-aires": {
@@ -152,15 +152,15 @@
 		},
 		"la-pampa": {
 			"estado": "a-confirmar",
-			"inicio": null,
+			"inicio": "2027-03-01",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-12",
+				"hasta": "2027-07-23"
 			},
-			"fin": null,
-			"fuente": null,
-			"notas": null,
-			"actualizado": "2026-11-30",
+			"fin": "2027-12-23",
+			"fuente": "https://www.laarena.com.ar/la-pampa/educacion-anuncio-que-las-clases-comenzaran-el-1-de-marzo-202612912480",
+			"notas": "Fechas del comunicado oficial del Ministerio de Educación del 9/12/2026, difundido por la prensa. El documento completo del Calendario Escolar 2027 se publicará en los próximos días en educacion.lapampa.edu.ar y todavía no hay resolución. Inicio el 1/3 en todos los niveles; receso de invierno del 12 al 23/7, inclusive; fin el 23/12. Son 193 días de clase efectivos. Horas reloj: Inicial 598, Primario 788 y Secundario 984. Está encuadrado en la Res. CFE 529/26. Inicial y primario tienen 2 o 3 días de ambientación previos, que define cada escuela. La fecha de vuelta de los docentes no se informó. La subsecretaria de Educación Sandra Galvez confirmó el inicio y la ambientación en InfoPico Radio. Fuentes de respaldo: Diario Pampero (https://diariopampero.com/calendario-escolar-2027-fechas-clave-de-la-pampa/) e InfoPico (https://www.infopico.com/2026/12/09/clases-2027-en-la-pampa-el-ciclo-lectivo-arranca-el-lunes-1-de-marzo-en-todos-los-niveles/).",
+			"actualizado": "2026-12-09",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},

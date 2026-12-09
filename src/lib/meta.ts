@@ -561,6 +561,10 @@ export function h1CalendarioProvincia(provincia: Provincia, anio: number, jurisd
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones.jujuy?.inicio;
 		if (inicio) return '¿Cuándo empiezan las clases en Jujuy 2027? El 1 de marzo';
 	}
+	if (provincia.slug === 'la-pampa' && anio === 2027 && estado !== 'oficial') {
+		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones['la-pampa']?.inicio;
+		if (inicio) return '¿Cuándo empiezan las clases en La Pampa 2027? El 1 de marzo';
+	}
 	if (provincia.slug === 'tucuman' && anio === 2027 && estado !== 'oficial') {
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones.tucuman?.inicio;
 		if (inicio) return 'Ciclo lectivo 2027 en Tucumán: inicio de clases el 1 de marzo';
@@ -782,6 +786,14 @@ export function metaCalendarioProvincia(provincia: Provincia, jurisdiccion: Juri
 			title: '¿Cuándo empiezan las clases en Jujuy 2027? 1 de marzo',
 			description:
 				'¿Cuándo empiezan las clases 2027 en Jujuy? Anunciado por Teseira el 5/12: inicio el 1 de marzo, receso del 19 al 30 de julio y fin el 17 de diciembre.',
+		};
+	}
+	if (provincia.slug === 'la-pampa' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio) {
+		return {
+			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
+			title: '¿Cuándo empiezan las clases en La Pampa 2027? 1 de marzo',
+			description:
+				'¿Cuándo empiezan las clases 2027 en La Pampa? Anunciado por el Ministerio 9/12/2026: clases del 1/3 al 23/12, invierno 12 al 23/7. Falta la resolución.',
 		};
 	}
 	if (provincia.slug === 'tucuman' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio) {
