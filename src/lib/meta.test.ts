@@ -147,6 +147,7 @@ describe('títulos y descripciones', () => {
 			['tierra-del-fuego', 'Calendario escolar 2027 Tierra del Fuego: inicio de clases'],
 			['tucuman', 'Inicio de clases 2027 Tucumán: ciclo lectivo'],
 			['jujuy', '¿Cuándo empiezan las clases en Jujuy 2027? 1 de marzo'],
+			['la-pampa', '¿Cuándo empiezan las clases en La Pampa 2027? 1 de marzo'],
 		]);
 		for (const provincia of provincias) {
 			const meta = metaCalendarioProvincia(provincia, calendario.jurisdicciones[provincia.slug]!, 2027);
@@ -208,6 +209,18 @@ describe('títulos y descripciones', () => {
 				expect(meta.description).toContain('Anunciado');
 				expect(meta.description).toContain('5/12');
 				expect(meta.description).toContain('17 de diciembre');
+				expect(meta.description).not.toMatch(/oficial/i);
+			} else if (provincia.slug === 'la-pampa') {
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en La Pampa 2027? El 1 de marzo');
+				expect(meta.title.length).toBeLessThanOrEqual(60);
+				expect(meta.description).toBe(
+					'¿Cuándo empiezan las clases 2027 en La Pampa? Anunciado por el Ministerio 9/12/2026: clases del 1/3 al 23/12, invierno 12 al 23/7. Falta la resolución.',
+				);
+				expect(meta.description).toContain('Anunciado');
+				expect(meta.description).toContain('9/12/2026');
+				expect(meta.description).toContain('1/3');
+				expect(meta.description).toContain('23/12');
+				expect(meta.description).toContain('12 al 23/7');
 				expect(meta.description).not.toMatch(/oficial/i);
 			} else if (provincia.slug === 'tucuman') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Ciclo lectivo 2027 en Tucumán: inicio de clases el 1 de marzo');

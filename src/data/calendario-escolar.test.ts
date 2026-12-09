@@ -5,7 +5,7 @@ import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-es
 describe('calendario escolar', () => {
 	it('carga 2027 con nueve calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
-		expect(calendarioVigente.actualizado).toBe('2026-12-08');
+		expect(calendarioVigente.actualizado).toBe('2026-12-09');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
 		expect(Object.keys(calendarioVigente.jurisdicciones)).toHaveLength(24);
 		expect(calendarioVigente.jurisdicciones.caba).toMatchObject({
@@ -186,11 +186,36 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones.jujuy?.notas).toContain('no precisa el año');
 		expect(calendarioVigente.jurisdicciones.jujuy?.vueltaDocentes).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones.jujuy?.inicioSecundario).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones['la-pampa']).toMatchObject({
+			estado: 'a-confirmar',
+			inicio: '2027-03-01',
+			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
+			fin: '2027-12-23',
+			fuente: 'https://www.laarena.com.ar/la-pampa/educacion-anuncio-que-las-clases-comenzaran-el-1-de-marzo-202612912480',
+			actualizado: '2026-12-09',
+			feriadosProvinciales: [],
+			sinClases: [],
+		});
+		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('9/12/2026');
+		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('educacion.lapampa.edu.ar');
+		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('193');
+		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('598');
+		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('788');
+		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('984');
+		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('529/26');
+		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('Galvez');
+		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('ambientación');
+		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('vuelta de los docentes no se informó');
+		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('diariopampero.com');
+		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('infopico.com');
+		expect(calendarioVigente.jurisdicciones['la-pampa']?.vueltaDocentes).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones['la-pampa']?.inicioSecundario).toBeUndefined();
+		expect(provincias.filter((provincia) => calendarioVigente.jurisdicciones[provincia.slug]?.estado === 'oficial')).toHaveLength(9);
 		expect(calendarioVigente.jurisdicciones['san-juan']?.inicio).toBeNull();
 		expect(calendarioVigente.jurisdicciones['san-juan']?.fuente).toBeNull();
 		for (const provincia of provincias) {
 			expect(vecinasDe(provincia.slug).length).toBeGreaterThan(0);
-			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz', 'san-luis', 'tucuman'].includes(provincia.slug)) continue;
+			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'la-pampa', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz', 'san-luis', 'tucuman'].includes(provincia.slug)) continue;
 			const jurisdiccion = calendarioVigente.jurisdicciones[provincia.slug];
 			expect(jurisdiccion?.estado, provincia.slug).toBe('a-confirmar');
 			expect(jurisdiccion?.inicio).toBeNull();

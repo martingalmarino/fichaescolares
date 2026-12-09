@@ -28,6 +28,7 @@ import {
 	keywordsEntreRios,
 	keywordsMendoza,
 	keywordsJujuy,
+	keywordsLaPampa,
 	keywordsSanLuis,
 	keywordsTucuman,
 	keywordsProvincia,
@@ -74,6 +75,7 @@ const esEntreRiosOficial = provincia.slug === 'entre-rios' && jurisdiccion.estad
 const esSanLuisOficial = provincia.slug === 'san-luis' && jurisdiccion.estado === 'oficial';
 const esTucumanAnuncio = provincia.slug === 'tucuman' && fechasAnunciadas(jurisdiccion);
 const esJujuyAnuncio = provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion);
+const esLaPampaAnuncio = provincia.slug === 'la-pampa' && fechasAnunciadas(jurisdiccion);
 const esMendoza = provincia.slug === 'mendoza' && Boolean(jurisdiccion.inicio);
 const esMendozaOficial = esMendoza && jurisdiccion.estado === 'oficial';
 const esCatamarcaOficial = provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial';
@@ -125,7 +127,9 @@ const keywords = esPba
 							? keywordsTucuman(anio).join(', ')
 							: esJujuyAnuncio
 								? keywordsJujuy(anio).join(', ')
-								: keywordsProvincia(provincia, anio).join(', ');
+								: esLaPampaAnuncio
+									? keywordsLaPampa(anio).join(', ')
+									: keywordsProvincia(provincia, anio).join(', ');
 const sitio = Astro.site ?? new URL('https://www.aulita.com.ar');
 const url = new URL(meta.ruta, sitio).href;
 const indice = new URL(`/calendario-escolar-${anio}/`, sitio).href;
@@ -333,6 +337,48 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
 		},
 	);
+} else if (esLaPampaAnuncio && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	grafo.push(
+		{
+			'@type': 'Event',
+			name: `Inicio de clases ${anio} en La Pampa`,
+			startDate: jurisdiccion.inicio,
+			endDate: jurisdiccion.inicio,
+			eventStatus: 'https://schema.org/EventScheduled',
+			eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+			location: { '@type': 'AdministrativeArea', name: provincia.nombre },
+			description:
+				'El Ministerio de Educación de La Pampa anunció el 9 de diciembre de 2026 que las clases empiezan el lunes 1 de marzo de 2027 en todos los niveles. Todavía no hay resolución ni el documento completo del calendario.',
+			url,
+			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
+		},
+		{
+			'@type': 'Event',
+			name: `Receso de invierno ${anio} en La Pampa`,
+			startDate: jurisdiccion.invierno.desde,
+			endDate: jurisdiccion.invierno.hasta,
+			eventStatus: 'https://schema.org/EventScheduled',
+			eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+			location: { '@type': 'AdministrativeArea', name: provincia.nombre },
+			description:
+				'Receso de invierno 2027 en La Pampa, anunciado del 12 al 23 de julio, inclusive, por el Ministerio de Educación el 9 de diciembre de 2026. Todavía no hay resolución.',
+			url,
+			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
+		},
+		{
+			'@type': 'Event',
+			name: `Fin del ciclo lectivo ${anio} en La Pampa`,
+			startDate: jurisdiccion.fin,
+			endDate: jurisdiccion.fin,
+			eventStatus: 'https://schema.org/EventScheduled',
+			eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+			location: { '@type': 'AdministrativeArea', name: provincia.nombre },
+			description:
+				'Fin anunciado del ciclo lectivo 2027 en La Pampa, el jueves 23 de diciembre, según el comunicado del Ministerio de Educación del 9 de diciembre de 2026. No es una resolución.',
+			url,
+			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
+		},
+	);
 } else if (esTucumanAnuncio && jurisdiccion.inicio) {
 	grafo.push({
 		'@type': 'Event',
@@ -399,9 +445,22 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 							{
 								jurisdiccion.fuente && (
 									<p class="mt-2">
-										<a class="font-bold underline" href={jurisdiccion.fuente} rel="noopener noreferrer">
-											{esJujuyAnuncio ? 'Somos Jujuy' : esCorrientesAnuncio ? 'Cadena de Radios' : esTucumanAnuncio ? 'La Papa' : 'Fuente del anuncio'}
+											<a class="font-bold underline" href={jurisdiccion.fuente} rel="noopener noreferrer">
+											{esLaPampaAnuncio ? 'La Arena' : esJujuyAnuncio ? 'Somos Jujuy' : esCorrientesAnuncio ? 'Cadena de Radios' : esTucumanAnuncio ? 'La Papa' : 'Fuente del anuncio'}
 										</a>
+										{esLaPampaAnuncio && (
+											<>
+												{'. También lo publican '}
+												<a class="font-bold underline" href="https://diariopampero.com/calendario-escolar-2027-fechas-clave-de-la-pampa/" rel="noopener noreferrer">
+													Diario Pampero
+												</a>
+												{' y '}
+												<a class="font-bold underline" href="https://www.infopico.com/2026/12/09/clases-2027-en-la-pampa-el-ciclo-lectivo-arranca-el-lunes-1-de-marzo-en-todos-los-niveles/" rel="noopener noreferrer">
+													InfoPico
+												</a>
+												.
+											</>
+										)}
 										{esJujuyAnuncio && (
 											<>
 												{'. También lo publica '}
@@ -790,6 +849,22 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 							<li>
 								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="https://lavozdecuyo.com/nota/2026/12/03/poggi-firmo-el-decreto-del-calendario-educativo-2027-y-las-clases-arrancaran-el-24-de-febrero" rel="noopener noreferrer">
 									La Voz de Cuyo
+								</a>
+							</li>
+						</>
+					)
+				}
+				{
+					esLaPampaAnuncio && (
+						<>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+									vacaciones de invierno {anio}
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-la-pampa-con-departamentos/">
+									Mapa de La Pampa
 								</a>
 							</li>
 						</>

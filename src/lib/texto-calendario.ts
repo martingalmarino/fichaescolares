@@ -135,7 +135,9 @@ export function tarjetasFechas(provincia: Provincia, jurisdiccion: Jurisdiccion)
 									? 'Anunciado por la ministra Susana Montaldo'
 									: provincia.slug === 'jujuy'
 										? 'Anunciado por la ministra Daniela Teseira'
-										: `Anunciado por el ${ministerioDe(provincia)}`
+										: provincia.slug === 'la-pampa'
+											? 'Anunciado por el Ministerio el 9/12/2026'
+											: `Anunciado por el ${ministerioDe(provincia)}`
 					: null,
 		},
 		{
@@ -158,6 +160,9 @@ export function avisoAnuncio(provincia: Provincia, jurisdiccion: Jurisdiccion): 
 	}
 	if (provincia.slug === 'tucuman' && jurisdiccion.inicio && !jurisdiccion.invierno.desde && !jurisdiccion.fin) {
 		return `La ministra de Educación de Tucumán, Susana Montaldo, anunció el 3 de noviembre de 2026 el inicio de clases para el ${fechaTarjeta(jurisdiccion.inicio)}. No se anunciaron el receso de invierno ni el fin del ciclo 2027. El 18 de diciembre es el cierre del ciclo lectivo 2026, no el fin de 2027. Todavía no hay resolución. Estas fechas no son el calendario oficial.`;
+	}
+	if (provincia.slug === 'la-pampa' && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+		return `El Ministerio de Educación de La Pampa anunció el 9 de diciembre de 2026 que las clases empiezan el ${fechaTarjeta(jurisdiccion.inicio)} en todos los niveles, el receso de invierno va del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el ciclo termina el ${fechaTarjeta(jurisdiccion.fin)}. El documento completo se publicará en educacion.lapampa.edu.ar y todavía no hay resolución. Estas fechas no son el calendario oficial.`;
 	}
 	if (provincia.slug === 'corrientes' && jurisdiccion.inicio && !jurisdiccion.invierno.desde && !jurisdiccion.fin) {
 		return `La ministra de Educación de Corrientes, CPN Ana Miño, confirmó el inicio de clases para el ${fechaTarjeta(jurisdiccion.inicio)}, en toda la provincia. No se anunciaron el receso de invierno ni el fin del ciclo, y todavía no hay resolución ni calendario oficial.`;
@@ -404,6 +409,9 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 	if (provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `¿Cuándo empiezan las clases en Jujuy ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, anunciado por la ministra Daniela Teseira el 5 de diciembre de 2026 en Canal 7. Los docentes vuelven el 15 de febrero. El receso previsto es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}. Todavía no hay resolución.`;
 	}
+	if (provincia.slug === 'la-pampa' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `¿Cuándo empiezan las clases en La Pampa ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en todos los niveles, anunciado por el Ministerio de Educación el 9 de diciembre de 2026. El receso previsto es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}. El documento completo todavía no se publicó y no hay resolución.`;
+	}
 	if (provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
 		const invierno =
 			jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta
@@ -457,6 +465,7 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'san-luis' && jurisdiccion.estado === 'oficial') return preguntasSanLuis(jurisdiccion, anio);
 	if (provincia.slug === 'tucuman' && fechasAnunciadas(jurisdiccion)) return preguntasTucuman(jurisdiccion, anio);
 	if (provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion)) return preguntasJujuy(jurisdiccion, anio);
+	if (provincia.slug === 'la-pampa' && fechasAnunciadas(jurisdiccion)) return preguntasLaPampa(jurisdiccion, anio);
 	if (provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial') return preguntasCatamarca(jurisdiccion, anio);
 	if (provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial') return preguntasChubut(jurisdiccion, anio);
 	if (provincia.slug === 'santa-cruz' && jurisdiccion.estado === 'oficial') return preguntasSantaCruz(jurisdiccion, anio);
@@ -491,6 +500,16 @@ export function keywordsSanLuis(anio: number): string[] {
 		`vacaciones de invierno ${anio} san luis`,
 		`ciclo lectivo ${anio} san luis`,
 		'decreto 16807/2026',
+	];
+}
+
+export function keywordsLaPampa(anio: number): string[] {
+	return [
+		`cuando empiezan las clases en la pampa ${anio}`,
+		`calendario escolar ${anio} la pampa`,
+		`inicio de clases ${anio} la pampa`,
+		`vacaciones de invierno ${anio} la pampa`,
+		`ciclo lectivo ${anio} la pampa`,
 	];
 }
 
@@ -896,6 +915,46 @@ export function preguntasSanLuis(jurisdiccion: Jurisdiccion, anio: number): { q:
 		{
 			q: `¿Dónde se publicó el calendario escolar ${anio} de San Luis?`,
 			a: `La fuente es la <a href="${fuente}" rel="noopener noreferrer">Agencia de Noticias San Luis</a>, del 4 de diciembre de 2026. El detalle del 3 de diciembre está en <a href="https://agenciasanluis.com/2026/12/03/1238537-san-luis-ya-definio-el-calendario-escolar-2027-las-clases-comenzaran-el-24-de-febrero/" rel="noopener noreferrer">la nota previa de la misma agencia</a>. <a href="https://lavozdecuyo.com/nota/2026/12/03/poggi-firmo-el-decreto-del-calendario-educativo-2027-y-las-clases-arrancaran-el-24-de-febrero" rel="noopener noreferrer">La Voz de Cuyo</a> confirmó ese día la firma y el inicio el 24 de febrero.`,
+		},
+	];
+}
+
+export function preguntasLaPampa(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const fuente = jurisdiccion.fuente ?? 'https://www.laarena.com.ar/la-pampa/educacion-anuncio-que-las-clases-comenzaran-el-1-de-marzo-202612912480';
+	const pampero = 'https://diariopampero.com/calendario-escolar-2027-fechas-clave-de-la-pampa/';
+	const infopico = 'https://www.infopico.com/2026/12/09/clases-2027-en-la-pampa-el-ciclo-lectivo-arranca-el-lunes-1-de-marzo-en-todos-los-niveles/';
+	return [
+		{
+			q: `¿Cuándo empiezan las clases en La Pampa ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.inicio)}, en todos los niveles. Lo anunció el Ministerio de Educación de La Pampa el 9 de diciembre de 2026. La subsecretaria de Educación Sandra Galvez lo confirmó ese día en InfoPico Radio. Todavía no hay resolución ni el documento completo, así que no es la fecha oficial. El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en La Pampa?`,
+			a: `Están previstas del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}, inclusive. Lo anunció el Ministerio de Educación el 9 de diciembre de 2026 y todavía no hay resolución. Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en La Pampa ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.fin)}, según el comunicado del Ministerio de Educación del 9 de diciembre de 2026. El documento completo del calendario todavía no se publicó.`,
+		},
+		{
+			q: `¿Cuándo vuelven los docentes en La Pampa en ${anio}?`,
+			a: 'No se informó. El comunicado del 9 de diciembre de 2026 no publicó la fecha de vuelta de los docentes. En inicial y primario hay 2 o 3 días de ambientación previos, que define cada escuela.',
+		},
+		{
+			q: `¿Cuántos días de clase hay en La Pampa en ${anio}?`,
+			a: 'El comunicado anuncia 193 días de clase efectivos. Las horas reloj previstas son 598 en Inicial, 788 en Primario y 984 en Secundario. La planificación está encuadrada en la Resolución CFE N.º 529/26. Todavía no hay documento oficial del calendario.',
+		},
+		{
+			q: `¿El calendario escolar ${anio} de La Pampa ya es oficial?`,
+			a: 'No. El Ministerio de Educación lo anunció el 9 de diciembre de 2026. El documento completo se publicará en los próximos días en educacion.lapampa.edu.ar y todavía no hay resolución.',
+		},
+		{
+			q: `¿Qué feriados nacionales hay en ${anio}?`,
+			a: `${listaFeriados(anio)}. Los fija la <a href="${LEY_FERIADOS}" rel="noopener noreferrer">Ley 27.399</a>. ${notaPuentes(anio) ?? ''}`,
+		},
+		{
+			q: `¿Dónde se publicó el anuncio del calendario escolar ${anio} de La Pampa?`,
+			a: `La nota del comunicado está en <a href="${fuente}" rel="noopener noreferrer">La Arena</a>, del 9 de diciembre de 2026. También lo publican <a href="${pampero}" rel="noopener noreferrer">Diario Pampero</a> e <a href="${infopico}" rel="noopener noreferrer">InfoPico</a>. El documento oficial del calendario todavía no está en educacion.lapampa.edu.ar.`,
 		},
 	];
 }
@@ -1307,6 +1366,9 @@ function respuestaInviernoProvincia(calendario: CalendarioEscolar, slug: string,
 	if (slug === 'jujuy' && jurisdiccion && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `El receso de invierno ${calendario.anio} en Jujuy está previsto del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Lo anunció la ministra Daniela Teseira el 5 de diciembre de 2026, en Canal 7, y todavía no hay resolución. Es la misma ventana que CABA.`;
 	}
+	if (slug === 'la-pampa' && jurisdiccion && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `El receso de invierno ${calendario.anio} en La Pampa está previsto del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo anunció el Ministerio de Educación el 9 de diciembre de 2026 y todavía no hay resolución ni el documento completo del calendario.`;
+	}
 	if (inviernoConfirmado(jurisdiccion) && jurisdiccion) {
 		if (slug === 'cordoba' && calendario.anio === 2027) {
 			return `Las vacaciones de invierno ${calendario.anio} en Córdoba van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Las clases vuelven el ${fechaSinAnio(VUELTA_CORDOBA_2027)}, según la Resolución 197/2026.`;
@@ -1377,6 +1439,7 @@ export function preguntasVacacionesInvierno(calendario: CalendarioEscolar): { q:
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Entre Ríos?`, a: respuestaInviernoProvincia(calendario, 'entre-rios', 'Entre Ríos') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Corrientes?`, a: respuestaInviernoProvincia(calendario, 'corrientes', 'Corrientes') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Jujuy?`, a: respuestaInviernoProvincia(calendario, 'jujuy', 'Jujuy') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en La Pampa?`, a: respuestaInviernoProvincia(calendario, 'la-pampa', 'La Pampa') },
 		{
 			q: '¿Cuánto duran las vacaciones de invierno?',
 			a: 'Suelen durar dos semanas. Cada ministerio provincial fija las fechas exactas del receso; esta página no estima turnos ni adelanta fechas.',
@@ -1426,6 +1489,9 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	}
 	if (provincia.slug === 'jujuy' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Jujuy están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Lo anunció la ministra Daniela Teseira el 5 de diciembre de 2026 y todavía no hay resolución. Es la misma ventana que CABA, más tarde que el receso de la mayoría de las provincias.`;
+	}
+	if (provincia.slug === 'la-pampa' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en La Pampa están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo anunció el Ministerio de Educación el 9 de diciembre de 2026 y todavía no hay resolución. El documento completo del calendario se publicará en educacion.lapampa.edu.ar.`;
 	}
 	if (provincia.slug === 'tucuman' && jurisdiccion.estado !== 'oficial' && !jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Tucumán todavía no tienen fecha. La ministra Susana Montaldo anunció el inicio de clases y no informó el receso. Esta página no muestra un receso estimado.`;
