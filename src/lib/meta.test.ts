@@ -151,6 +151,7 @@ describe('títulos y descripciones', () => {
 			['tucuman', 'Inicio de clases 2027 Tucumán: ciclo lectivo'],
 			['jujuy', '¿Cuándo empiezan las clases en Jujuy 2027? 1 de marzo'],
 			['la-pampa', '¿Cuándo empiezan las clases en La Pampa 2027? 1 de marzo'],
+			['san-juan', '¿Cuándo empiezan las clases en San Juan 2027? 1 de marzo'],
 		]);
 		for (const provincia of provincias) {
 			const meta = metaCalendarioProvincia(provincia, calendario.jurisdicciones[provincia.slug]!, 2027);
@@ -256,6 +257,20 @@ describe('títulos y descripciones', () => {
 				expect(meta.description).toContain('1/3');
 				expect(meta.description).toContain('23/12');
 				expect(meta.description).toContain('12 al 23/7');
+				expect(meta.description).not.toMatch(/oficial/i);
+			} else if (provincia.slug === 'san-juan') {
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en San Juan 2027? El 1 de marzo');
+				expect(meta.title.length).toBeLessThanOrEqual(60);
+				expect(meta.description).toBe(
+					'¿Cuándo empiezan las clases 2027 en San Juan? Anunciado, Res. 23745-ME-2026 (prensa 10/12): inicio 1/3 (secundario 3/3), invierno 12 al 23/7 y fin 17/12.',
+				);
+				expect(meta.description).toContain('Anunciado');
+				expect(meta.description).toContain('23745-ME-2026');
+				expect(meta.description).toContain('10/12');
+				expect(meta.description).toContain('1/3');
+				expect(meta.description).toContain('secundario 3/3');
+				expect(meta.description).toContain('12 al 23/7');
+				expect(meta.description).toContain('17/12');
 				expect(meta.description).not.toMatch(/oficial/i);
 			} else if (provincia.slug === 'tucuman') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Ciclo lectivo 2027 en Tucumán: inicio de clases el 1 de marzo');

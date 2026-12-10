@@ -29,6 +29,7 @@ import {
 	keywordsMendoza,
 	keywordsJujuy,
 	keywordsLaPampa,
+	keywordsSanJuan,
 	keywordsMisiones,
 	keywordsRioNegro,
 	keywordsSalta,
@@ -82,6 +83,7 @@ const esRioNegroOficial = provincia.slug === 'rio-negro' && jurisdiccion.estado 
 const esTucumanAnuncio = provincia.slug === 'tucuman' && fechasAnunciadas(jurisdiccion);
 const esJujuyAnuncio = provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion);
 const esLaPampaAnuncio = provincia.slug === 'la-pampa' && fechasAnunciadas(jurisdiccion);
+const esSanJuanAnuncio = provincia.slug === 'san-juan' && fechasAnunciadas(jurisdiccion);
 const esMendoza = provincia.slug === 'mendoza' && Boolean(jurisdiccion.inicio);
 const esMendozaOficial = esMendoza && jurisdiccion.estado === 'oficial';
 const esCatamarcaOficial = provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial';
@@ -141,7 +143,9 @@ const keywords = esPba
 								? keywordsJujuy(anio).join(', ')
 								: esLaPampaAnuncio
 									? keywordsLaPampa(anio).join(', ')
-									: keywordsProvincia(provincia, anio).join(', ');
+									: esSanJuanAnuncio
+										? keywordsSanJuan(anio).join(', ')
+										: keywordsProvincia(provincia, anio).join(', ');
 const sitio = Astro.site ?? new URL('https://www.aulita.com.ar');
 const url = new URL(meta.ruta, sitio).href;
 const indice = new URL(`/calendario-escolar-${anio}/`, sitio).href;
@@ -448,6 +452,48 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
 		},
 	);
+} else if (esSanJuanAnuncio && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	grafo.push(
+		{
+			'@type': 'Event',
+			name: `Inicio de clases ${anio} en San Juan`,
+			startDate: jurisdiccion.inicio,
+			endDate: jurisdiccion.inicio,
+			eventStatus: 'https://schema.org/EventScheduled',
+			eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+			location: { '@type': 'AdministrativeArea', name: provincia.nombre },
+			description:
+				'Código Docente difundió el 10 de diciembre de 2026 las fechas de la Resolución N.º 23745-ME-2026: las clases empiezan el lunes 1 de marzo de 2027 en Inicial, Primaria y Especial, y el miércoles 3 de marzo en Secundaria. El Ministerio todavía no la publicó, así que figura como anunciada.',
+			url,
+			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
+		},
+		{
+			'@type': 'Event',
+			name: `Receso de invierno ${anio} en San Juan`,
+			startDate: jurisdiccion.invierno.desde,
+			endDate: jurisdiccion.invierno.hasta,
+			eventStatus: 'https://schema.org/EventScheduled',
+			eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+			location: { '@type': 'AdministrativeArea', name: provincia.nombre },
+			description:
+				'Receso de invierno 2027 en San Juan, anunciado del 12 al 23 de julio, inclusive, por la Resolución N.º 23745-ME-2026 difundida por Código Docente el 10 de diciembre de 2026. El Ministerio todavía no la publicó.',
+			url,
+			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
+		},
+		{
+			'@type': 'Event',
+			name: `Fin del ciclo lectivo ${anio} en San Juan`,
+			startDate: jurisdiccion.fin,
+			endDate: jurisdiccion.fin,
+			eventStatus: 'https://schema.org/EventScheduled',
+			eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+			location: { '@type': 'AdministrativeArea', name: provincia.nombre },
+			description:
+				'Fin anunciado del ciclo lectivo 2027 en San Juan, el viernes 17 de diciembre, en Primaria, Secundaria y modalidades, según la Resolución N.º 23745-ME-2026 difundida por la prensa. Figura como anunciada hasta que el Ministerio la publique.',
+			url,
+			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
+		},
+	);
 } else if (esTucumanAnuncio && jurisdiccion.inicio) {
 	grafo.push({
 		'@type': 'Event',
@@ -515,7 +561,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 								jurisdiccion.fuente && (
 									<p class="mt-2">
 											<a class="font-bold underline" href={jurisdiccion.fuente} rel="noopener noreferrer">
-											{esLaPampaAnuncio ? 'La Arena' : esJujuyAnuncio ? 'Somos Jujuy' : esCorrientesAnuncio ? 'Cadena de Radios' : esTucumanAnuncio ? 'La Papa' : 'Fuente del anuncio'}
+											{esLaPampaAnuncio ? 'La Arena' : esSanJuanAnuncio ? 'Código Docente' : esJujuyAnuncio ? 'Somos Jujuy' : esCorrientesAnuncio ? 'Cadena de Radios' : esTucumanAnuncio ? 'La Papa' : 'Fuente del anuncio'}
 										</a>
 										{esLaPampaAnuncio && (
 											<>
@@ -953,6 +999,22 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 							<li>
 								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-la-pampa-con-departamentos/">
 									Mapa de La Pampa
+								</a>
+							</li>
+						</>
+					)
+				}
+				{
+					esSanJuanAnuncio && (
+						<>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+									vacaciones de invierno {anio}
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-san-juan-con-departamentos/">
+									Mapa de San Juan
 								</a>
 							</li>
 						</>

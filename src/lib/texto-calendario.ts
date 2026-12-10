@@ -143,7 +143,9 @@ export function tarjetasFechas(provincia: Provincia, jurisdiccion: Jurisdiccion)
 										? 'Anunciado por la ministra Daniela Teseira'
 										: provincia.slug === 'la-pampa'
 											? 'Anunciado por el Ministerio el 9/12/2026'
-											: `Anunciado por el ${ministerioDe(provincia)}`
+											: provincia.slug === 'san-juan'
+												? 'Secundario el 3/3. Anunciado, prensa 10/12/2026'
+												: `Anunciado por el ${ministerioDe(provincia)}`
 					: null,
 		},
 		{
@@ -169,6 +171,10 @@ export function avisoAnuncio(provincia: Provincia, jurisdiccion: Jurisdiccion): 
 	}
 	if (provincia.slug === 'la-pampa' && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
 		return `El Ministerio de Educación de La Pampa anunció el 9 de diciembre de 2026 que las clases empiezan el ${fechaTarjeta(jurisdiccion.inicio)} en todos los niveles, el receso de invierno va del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el ciclo termina el ${fechaTarjeta(jurisdiccion.fin)}. El documento completo se publicará en educacion.lapampa.edu.ar y todavía no hay resolución. Estas fechas no son el calendario oficial.`;
+	}
+	if (provincia.slug === 'san-juan' && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+		const secundario = jurisdiccion.inicioSecundario ? fechaTarjeta(jurisdiccion.inicioSecundario) : 'el miércoles 3 de marzo de 2027';
+		return `Código Docente difundió el 10 de diciembre de 2026 las fechas de la Resolución N.º 23745-ME-2026 del Ministerio de Educación de San Juan, fechada el 30 de noviembre de 2026. El inicio es el ${fechaTarjeta(jurisdiccion.inicio)} en Inicial, Primaria y Especial, y el ${secundario} en Secundaria. El receso de invierno va del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el ciclo termina el ${fechaTarjeta(jurisdiccion.fin)} en Primaria, Secundaria y modalidades. Todavía no está en educacion.sanjuan.gob.ar ni en el Boletín Oficial, así que figura como anunciada. Estas fechas no son el calendario oficial.`;
 	}
 	if (provincia.slug === 'corrientes' && jurisdiccion.inicio && !jurisdiccion.invierno.desde && !jurisdiccion.fin) {
 		return `La ministra de Educación de Corrientes, CPN Ana Miño, confirmó el inicio de clases para el ${fechaTarjeta(jurisdiccion.inicio)}, en toda la provincia. No se anunciaron el receso de invierno ni el fin del ciclo, y todavía no hay resolución ni calendario oficial.`;
@@ -418,6 +424,10 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 	if (provincia.slug === 'la-pampa' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `¿Cuándo empiezan las clases en La Pampa ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en todos los niveles, anunciado por el Ministerio de Educación el 9 de diciembre de 2026. El receso previsto es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}. El documento completo todavía no se publicó y no hay resolución.`;
 	}
+	if (provincia.slug === 'san-juan' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		const secundario = jurisdiccion.inicioSecundario ? fechaSinAnio(jurisdiccion.inicioSecundario) : 'miércoles 3 de marzo';
+		return `¿Cuándo empiezan las clases en San Juan ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)} en Inicial, Primaria y Especial; el secundario, el ${secundario}. Código Docente difundió el 10 de diciembre de 2026 la Res. 23745-ME-2026. Receso del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y fin el ${fechaSinAnio(jurisdiccion.fin)}. Figura como anunciada: el Ministerio todavía no la publicó.`;
+	}
 	if (provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
 		const invierno =
 			jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta
@@ -482,6 +492,7 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'tucuman' && fechasAnunciadas(jurisdiccion)) return preguntasTucuman(jurisdiccion, anio);
 	if (provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion)) return preguntasJujuy(jurisdiccion, anio);
 	if (provincia.slug === 'la-pampa' && fechasAnunciadas(jurisdiccion)) return preguntasLaPampa(jurisdiccion, anio);
+	if (provincia.slug === 'san-juan' && fechasAnunciadas(jurisdiccion)) return preguntasSanJuan(jurisdiccion, anio);
 	if (provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial') return preguntasCatamarca(jurisdiccion, anio);
 	if (provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial') return preguntasChubut(jurisdiccion, anio);
 	if (provincia.slug === 'santa-cruz' && jurisdiccion.estado === 'oficial') return preguntasSantaCruz(jurisdiccion, anio);
@@ -550,6 +561,16 @@ export function keywordsSanLuis(anio: number): string[] {
 		`vacaciones de invierno ${anio} san luis`,
 		`ciclo lectivo ${anio} san luis`,
 		'decreto 16807/2026',
+	];
+}
+
+export function keywordsSanJuan(anio: number): string[] {
+	return [
+		`cuando empiezan las clases en san juan ${anio}`,
+		`calendario escolar ${anio} san juan`,
+		`inicio de clases ${anio} san juan`,
+		`vacaciones de invierno ${anio} san juan`,
+		'resolución 23745-me-2026',
 	];
 }
 
@@ -1074,6 +1095,45 @@ export function preguntasSanLuis(jurisdiccion: Jurisdiccion, anio: number): { q:
 	];
 }
 
+export function preguntasSanJuan(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const fuente = jurisdiccion.fuente ?? 'https://codigodocente.com.ar/2026/12/10/calendario-escolar-2027-san-juan-inicio-clases-receso-invernal/';
+	const secundario = fechaTarjeta(jurisdiccion.inicioSecundario ?? '2027-03-03');
+	return [
+		{
+			q: `¿Cuándo empiezan las clases en San Juan ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.inicio)} en Inicial, Primaria y Educación Especial. En Secundaria orientada, artística y técnica el inicio es el ${secundario}. Las fechas salen de la Resolución N.º 23745-ME-2026, difundida por Código Docente el 10 de diciembre de 2026. El Ministerio todavía no la publicó, así que no es la fecha oficial. El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en San Juan?`,
+			a: `Están previstas del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}, inclusive (art. 3). Lo difundió la prensa citando la Resolución N.º 23745-ME-2026 y el Ministerio todavía no la publicó. Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en San Juan ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.fin)} en Primaria, Secundaria y modalidades (art. 4). En Inicial y Educación Especial el ciclo termina el ${fechaTarjeta('2027-12-10')}. La resolución figura como anunciada hasta que el Ministerio la publique.`,
+		},
+		{
+			q: `¿Cuándo vuelven los docentes en San Juan en ${anio}?`,
+			a: `El ${fechaTarjeta('2027-02-16')} se presentan los docentes, según la Resolución N.º 23745-ME-2026 difundida por Código Docente. Esa fecha está en las notas del anuncio y no es el inicio de clases. El Ministerio todavía no publicó la resolución.`,
+		},
+		{
+			q: `¿Cuándo empiezan los otros niveles en San Juan en ${anio}?`,
+			a: `Educación No Formal privada empieza el ${fechaTarjeta('2027-03-08')}. El Nivel Superior empieza el ${fechaTarjeta('2027-03-22')} (2.º a 4.º año) y el ${fechaTarjeta('2027-03-29')} (1.º año). Esas fechas salen de la misma resolución difundida por la prensa y no son el inicio del nivel común.`,
+		},
+		{
+			q: `¿El calendario escolar ${anio} de San Juan ya es oficial?`,
+			a: 'No. Código Docente difundió el 10 de diciembre de 2026 las fechas de la Resolución N.º 23745-ME-2026, fechada el 30 de noviembre de 2026. Todavía no está publicada en educacion.sanjuan.gob.ar ni en el Boletín Oficial, por eso figura como anunciada. Coincide con el precalendario que anunció la ministra Silvia Fuentes el 19 de noviembre de 2026.',
+		},
+		{
+			q: `¿Qué feriados nacionales hay en ${anio}?`,
+			a: `${listaFeriados(anio)}. Los fija la <a href="${LEY_FERIADOS}" rel="noopener noreferrer">Ley 27.399</a>. ${notaPuentes(anio) ?? ''}`,
+		},
+		{
+			q: `¿Dónde se publicó el anuncio del calendario escolar ${anio} de San Juan?`,
+			a: `La nota está en <a href="${fuente}" rel="noopener noreferrer">Código Docente</a>, del 10 de diciembre de 2026. Cita la Resolución N.º 23745-ME-2026. No hay publicación en educacion.sanjuan.gob.ar ni en sisanjuan.gob.ar.`,
+		},
+	];
+}
+
 export function preguntasLaPampa(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
 	const fuente = jurisdiccion.fuente ?? 'https://www.laarena.com.ar/la-pampa/educacion-anuncio-que-las-clases-comenzaran-el-1-de-marzo-202612912480';
 	const pampero = 'https://diariopampero.com/calendario-escolar-2027-fechas-clave-de-la-pampa/';
@@ -1524,6 +1584,9 @@ function respuestaInviernoProvincia(calendario: CalendarioEscolar, slug: string,
 	if (slug === 'la-pampa' && jurisdiccion && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `El receso de invierno ${calendario.anio} en La Pampa está previsto del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo anunció el Ministerio de Educación el 9 de diciembre de 2026 y todavía no hay resolución ni el documento completo del calendario.`;
 	}
+	if (slug === 'san-juan' && jurisdiccion && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `El receso de invierno ${calendario.anio} en San Juan está previsto del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo difundió Código Docente el 10 de diciembre de 2026, citando la Resolución N.º 23745-ME-2026, y el Ministerio todavía no la publicó.`;
+	}
 	if (inviernoConfirmado(jurisdiccion) && jurisdiccion) {
 		if (slug === 'cordoba' && calendario.anio === 2027) {
 			return `Las vacaciones de invierno ${calendario.anio} en Córdoba van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Las clases vuelven el ${fechaSinAnio(VUELTA_CORDOBA_2027)}, según la Resolución 197/2026.`;
@@ -1607,6 +1670,7 @@ export function preguntasVacacionesInvierno(calendario: CalendarioEscolar): { q:
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Río Negro?`, a: respuestaInviernoProvincia(calendario, 'rio-negro', 'Río Negro') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Jujuy?`, a: respuestaInviernoProvincia(calendario, 'jujuy', 'Jujuy') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en La Pampa?`, a: respuestaInviernoProvincia(calendario, 'la-pampa', 'La Pampa') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en San Juan?`, a: respuestaInviernoProvincia(calendario, 'san-juan', 'San Juan') },
 		{
 			q: '¿Cuánto duran las vacaciones de invierno?',
 			a: 'Suelen durar dos semanas. Cada ministerio provincial fija las fechas exactas del receso; esta página no estima turnos ni adelanta fechas.',
@@ -1668,6 +1732,9 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	}
 	if (provincia.slug === 'la-pampa' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en La Pampa están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo anunció el Ministerio de Educación el 9 de diciembre de 2026 y todavía no hay resolución. El documento completo del calendario se publicará en educacion.lapampa.edu.ar.`;
+	}
+	if (provincia.slug === 'san-juan' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en San Juan están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo difundió Código Docente el 10 de diciembre de 2026, citando la Resolución N.º 23745-ME-2026, y el Ministerio todavía no la publicó.`;
 	}
 	if (provincia.slug === 'tucuman' && jurisdiccion.estado !== 'oficial' && !jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Tucumán todavía no tienen fecha. La ministra Susana Montaldo anunció el inicio de clases y no informó el receso. Esta página no muestra un receso estimado.`;
