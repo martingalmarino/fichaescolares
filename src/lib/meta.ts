@@ -554,6 +554,8 @@ export function h1CalendarioProvincia(provincia: Provincia, anio: number, jurisd
 	}
 	if (provincia.slug === 'entre-rios' && anio === 2027 && estado === 'oficial') return '¿Cuándo empiezan las clases en Entre Ríos 2027? El 1 de marzo';
 	if (provincia.slug === 'misiones' && anio === 2027 && estado === 'oficial') return '¿Cuándo empiezan las clases en Misiones 2027? El 1 de marzo';
+	if (provincia.slug === 'salta' && anio === 2027 && estado === 'oficial') return '¿Cuándo empiezan las clases en Salta 2027? El 1 de marzo';
+	if (provincia.slug === 'rio-negro' && anio === 2027 && estado === 'oficial') return '¿Cuándo empiezan las clases en Río Negro 2027? El 1 de marzo';
 	if (provincia.slug === 'san-luis' && anio === 2027) {
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones['san-luis']?.inicio;
 		if (inicio) return '¿Cuándo empiezan las clases en San Luis 2027? El 24 de febrero';
@@ -602,8 +604,12 @@ export function metaCalendarioEscolar(anio: number): MetaPagina {
 	const corrientesOficial = calendario?.jurisdicciones.corrientes?.estado === 'oficial';
 	const sanLuisOficial = calendario?.jurisdicciones['san-luis']?.estado === 'oficial';
 	const misionesOficial = calendario?.jurisdicciones.misiones?.estado === 'oficial';
+	const saltaOficial = calendario?.jurisdicciones.salta?.estado === 'oficial';
+	const rioNegroOficial = calendario?.jurisdicciones['rio-negro']?.estado === 'oficial';
 	const description =
-		anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial && entreRiosOficial && corrientesOficial && sanLuisOficial && misionesOficial
+		anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial && entreRiosOficial && corrientesOficial && sanLuisOficial && misionesOficial && saltaOficial && rioNegroOficial
+			? '¿Cuándo empiezan las clases en 2027? Ya es oficial en 12 de 24 provincias: CABA, Córdoba, Mendoza, Misiones, Río Negro, Salta, San Luis y Santa Cruz.'
+			: anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial && entreRiosOficial && corrientesOficial && sanLuisOficial && misionesOficial
 			? '¿Cuándo empiezan las clases en 2027? Ya es oficial en CABA, Catamarca, Chubut, Córdoba, Corrientes, Entre Ríos, Mendoza, Misiones, San Luis y Santa Cruz.'
 			: anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial && entreRiosOficial && corrientesOficial && sanLuisOficial
 			? '¿Cuándo empiezan las clases en 2027? CABA, Catamarca, Chubut, Córdoba, Corrientes, Entre Ríos, Mendoza, San Luis y Santa Cruz ya tienen calendario oficial.'
@@ -653,9 +659,29 @@ export function metaVacacionesInvierno(anio: number): MetaPagina {
 	const recesoSanLuis = sanLuis?.estado === 'oficial' ? recesoJulio(sanLuis.invierno.desde, sanLuis.invierno.hasta) : null;
 	const misiones = calendario?.jurisdicciones.misiones;
 	const recesoMisiones = misiones?.estado === 'oficial' ? recesoJulio(misiones.invierno.desde, misiones.invierno.hasta) : null;
+	const salta = calendario?.jurisdicciones.salta;
+	const rioNegro = calendario?.jurisdicciones['rio-negro'];
+	const recesoSalta = salta?.estado === 'oficial' ? recesoJulio(salta.invierno.desde, salta.invierno.hasta) : null;
+	const recesoRioNegro = rioNegro?.estado === 'oficial' ? recesoJulio(rioNegro.invierno.desde, rioNegro.invierno.hasta) : null;
 	const mismoRecesoCentro =
 		recesoCatamarca === recesoCordoba && recesoChubut === recesoCordoba && recesoSantaCruz === recesoCordoba && recesoEntreRios === recesoCordoba && recesoCorrientes === recesoCordoba;
-	if (recesoCaba && recesoCordoba && recesoMendoza && recesoCatamarca && recesoChubut && recesoSantaCruz && recesoEntreRios && recesoCorrientes && mismoRecesoCentro && recesoSanLuis === recesoCordoba && recesoMisiones === recesoCordoba) {
+	if (
+		recesoCaba &&
+		recesoCordoba &&
+		recesoMendoza &&
+		recesoCatamarca &&
+		recesoChubut &&
+		recesoSantaCruz &&
+		recesoEntreRios &&
+		recesoCorrientes &&
+		mismoRecesoCentro &&
+		recesoSanLuis === recesoCordoba &&
+		recesoMisiones === recesoCordoba &&
+		recesoSalta === recesoCordoba &&
+		recesoRioNegro === recesoCordoba
+	) {
+		description = `¿Cuándo son las vacaciones de invierno ${anio}? CABA ${recesoCaba}; San Luis y nueve provincias, ${recesoCordoba.replace(' de julio', '')}; Mendoza, ${recesoMendoza.replace(' de julio', '')}. Doce ya confirmaron.`;
+	} else if (recesoCaba && recesoCordoba && recesoMendoza && recesoCatamarca && recesoChubut && recesoSantaCruz && recesoEntreRios && recesoCorrientes && mismoRecesoCentro && recesoSanLuis === recesoCordoba && recesoMisiones === recesoCordoba) {
 		description = `¿Cuándo son las vacaciones de invierno ${anio}? CABA ${recesoCaba}; San Luis y siete provincias, ${recesoCordoba.replace(' de julio', '')}; Mendoza, ${recesoMendoza.replace(' de julio', '')}. Diez ya confirmaron.`;
 	} else if (recesoCaba && recesoCordoba && recesoMendoza && recesoCatamarca && recesoChubut && recesoSantaCruz && recesoEntreRios && recesoCorrientes && mismoRecesoCentro && recesoSanLuis === recesoCordoba) {
 		description = `¿Cuándo son las vacaciones de invierno ${anio}? CABA ${recesoCaba}; San Luis y seis provincias, ${recesoCordoba.replace(' de julio', '')}; Mendoza, ${recesoMendoza.replace(' de julio', '')}. Nueve ya confirmaron.`;
@@ -794,6 +820,22 @@ export function metaCalendarioProvincia(provincia: Provincia, jurisdiccion: Juri
 			title: '¿Cuándo empiezan las clases en Misiones 2027? 1 de marzo',
 			description:
 				'Oficial, Res. 821/26 y CGE 8053/26: en Misiones las clases van del 1/3 al 3/12, el invierno del 12 al 23/7 y los docentes vuelven el 23/2. Cierre el 16/12.',
+		};
+	}
+	if (provincia.slug === 'salta' && anio === 2027 && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
+		return {
+			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
+			title: '¿Cuándo empiezan las clases en Salta 2027? 1 de marzo',
+			description:
+				'Oficial por la Res. 093/26: en Salta las clases empiezan el 1 de marzo, el invierno va del 12 al 23 de julio y terminan el 17 de diciembre. Son 190 días.',
+		};
+	}
+	if (provincia.slug === 'rio-negro' && anio === 2027 && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
+		return {
+			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
+			title: '¿Cuándo empiezan las clases en Río Negro 2027? 1 de marzo',
+			description:
+				'Oficial, Res. 6550/26: período común en Río Negro del 1 de marzo al 15 de diciembre, invierno del 12 al 23 de julio. El RIE empieza el 16 de febrero.',
 		};
 	}
 	if (provincia.slug === 'jujuy' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio) {

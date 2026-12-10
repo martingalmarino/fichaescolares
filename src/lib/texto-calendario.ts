@@ -13,6 +13,7 @@ export function ministerioDe(provincia: Provincia): string {
 	if (provincia.slug === 'santa-cruz') return 'Consejo Provincial de Educación de Santa Cruz';
 	if (provincia.slug === 'entre-rios') return 'Consejo General de Educación (CGE)';
 	if (provincia.slug === 'misiones') return 'Consejo General de Educación (CGE)';
+	if (provincia.slug === 'salta') return 'Ministerio de Educación y Cultura de Salta';
 	return `Ministerio de Educación de ${nombreCalendario(provincia)}`;
 }
 
@@ -22,6 +23,7 @@ export function sujetoOrganismo(provincia: Provincia): string {
 	if (provincia.slug === 'santa-cruz') return 'El Consejo Provincial de Educación de Santa Cruz';
 	if (provincia.slug === 'entre-rios') return 'El Consejo General de Educación (CGE)';
 	if (provincia.slug === 'misiones') return 'El Consejo General de Educación (CGE)';
+	if (provincia.slug === 'salta') return 'El Ministerio de Educación y Cultura de Salta';
 	if (provincia.slug === 'caba') return 'El Ministerio de Educación porteño';
 	if (provincia.slug === 'buenos-aires') return 'La Dirección General de Cultura y Educación (DGCyE)';
 	return `El Ministerio de Educación de ${nombreCalendario(provincia)}`;
@@ -32,6 +34,7 @@ export function organismoCorto(provincia: Provincia): string {
 	if (provincia.slug === 'santa-cruz') return 'el Consejo Provincial de Educación';
 	if (provincia.slug === 'entre-rios') return 'el Consejo General de Educación';
 	if (provincia.slug === 'misiones') return 'el Consejo General de Educación';
+	if (provincia.slug === 'salta') return 'el Ministerio de Educación y Cultura';
 	if (provincia.slug === 'caba') return 'el Ministerio de Educación porteño';
 	if (provincia.slug === 'buenos-aires') return 'la DGCyE';
 	return 'el Ministerio de Educación';
@@ -455,6 +458,12 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 		const docentes = jurisdiccion.vueltaDocentes ? ` Los docentes se presentan el ${fechaSinAnio(jurisdiccion.vueltaDocentes)}.` : '';
 		return `¿Cuándo empiezan las clases en Misiones ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en Inicial, Primario, Secundario y modalidades, según la Resolución N.º 821/26 y la Resolución CGE N.º 8053/26. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el cierre administrativo es el ${fechaSinAnio(jurisdiccion.fin)}.${docentes}`;
 	}
+	if (provincia.slug === 'salta' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `¿Cuándo empiezan las clases en Salta ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en el régimen común de Inicial, Primaria, Secundaria y modalidades, según la Resolución N.º 093/26. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}. Son 190 días efectivos. El régimen de verano empieza el 23 de agosto.`;
+	}
+	if (provincia.slug === 'rio-negro' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `¿Cuándo empiezan las clases en Río Negro ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en el período común, según la Resolución N.º 6550/26 del Consejo Provincial de Educación. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el ciclo termina el ${fechaSinAnio(jurisdiccion.fin)}. El período RIE empieza el 16 de febrero.`;
+	}
 	if (jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
 		return `¿Cuándo empiezan las clases en ${anio} en ${lugar}? ${sujeto} fijó el inicio el ${fechaTarjeta(jurisdiccion.inicio)}. En esta página están las vacaciones de invierno y el fin de clases de ese calendario oficial. No se adelantan fechas de otra fuente.`;
 	}
@@ -477,6 +486,8 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial') return preguntasChubut(jurisdiccion, anio);
 	if (provincia.slug === 'santa-cruz' && jurisdiccion.estado === 'oficial') return preguntasSantaCruz(jurisdiccion, anio);
 	if (provincia.slug === 'misiones' && jurisdiccion.estado === 'oficial') return preguntasMisiones(jurisdiccion, anio);
+	if (provincia.slug === 'salta' && jurisdiccion.estado === 'oficial') return preguntasSalta(jurisdiccion, anio);
+	if (provincia.slug === 'rio-negro' && jurisdiccion.estado === 'oficial') return preguntasRioNegro(jurisdiccion, anio);
 	return preguntasGenericas(provincia, jurisdiccion, anio);
 }
 
@@ -498,6 +509,26 @@ export function keywordsMisiones(anio: number): string[] {
 		`vacaciones de invierno ${anio} misiones`,
 		'resolución 821/26',
 		'resolución cge 8053/26',
+	];
+}
+
+export function keywordsSalta(anio: number): string[] {
+	return [
+		`cuando empiezan las clases en salta ${anio}`,
+		`calendario escolar ${anio} salta`,
+		`inicio de clases ${anio} salta`,
+		`vacaciones de invierno ${anio} salta`,
+		'resolución 093/26',
+	];
+}
+
+export function keywordsRioNegro(anio: number): string[] {
+	return [
+		`cuando empiezan las clases en rio negro ${anio}`,
+		`calendario escolar ${anio} rio negro`,
+		`inicio de clases ${anio} rio negro`,
+		`vacaciones de invierno ${anio} rio negro`,
+		'resolución 6550/26',
 	];
 }
 
@@ -866,6 +897,79 @@ export function preguntasMisiones(jurisdiccion: Jurisdiccion, anio: number): { q
 		{
 			q: `¿El calendario escolar ${anio} de Misiones ya es oficial?`,
 			a: `Sí. El Ministerio de Educación, Ciencia y Tecnología lo aprobó por la Resolución N.º 821/26 y el Consejo General de Educación lo adhirió con la Resolución N.º 8053/26. El CGE lo difundió el 2 de diciembre de 2026. La placa está en el <a href="${fuente}" rel="noopener noreferrer">posteo del CGE</a>. <a href="${prensa}" rel="noopener noreferrer">Revista Códigos</a> lo publicó como respaldo de prensa. La provincia vecina está en el <a href="/calendario-escolar-${anio}/corrientes/">calendario escolar ${anio} de Corrientes</a>.`,
+		},
+	];
+}
+
+export function preguntasSalta(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const norma =
+		'Lo fija la Resolución N.º 093/26 de la Coordinación Estratégica de Planeamiento y Desarrollo Educativo, publicada por el Ministerio de Educación y Cultura de Salta el 10 de diciembre de 2026.';
+	const fuente =
+		jurisdiccion.fuente ??
+		'https://www.salta.gob.ar/prensa/noticias/calendario-escolar-2027-las-clases-comenzaran-el-1-de-marzo-y-finalizaran-el-17-de-diciembre-111522';
+	return [
+		{
+			q: `¿Cuándo empiezan las clases en Salta ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.inicio)}, en el régimen común de Inicial, Primaria, Secundaria y modalidades. ${norma} El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en Salta?`,
+			a: `En el régimen común, del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}. ${norma} Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en Salta ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.fin)}, en el régimen común de Inicial, Primaria, Secundaria y modalidades. ${norma} Son 190 días efectivos de clase.`,
+		},
+		{
+			q: `¿Cuándo empieza el nivel superior en Salta ${anio}?`,
+			a: `El cursado del Nivel Superior va del ${fechaTarjeta('2027-03-08')} al ${fechaTarjeta('2027-12-03')}. Esas fechas no son las del régimen común, que empieza el ${fechaTarjeta(jurisdiccion.inicio)} y termina el ${fechaTarjeta(jurisdiccion.fin)}. ${norma}`,
+		},
+		{
+			q: `¿Qué es el régimen de verano del calendario ${anio} de Salta?`,
+			a: `Es el cronograma de Inicial, Primaria y Secundaria que empieza el ${fechaTarjeta('2027-08-23')} y termina el ${fechaTarjeta('2028-06-09')}. El receso de verano va del ${fechaTarjeta('2027-12-27')} al ${fechaTarjeta('2028-01-07')}. ${norma}`,
+		},
+		{
+			q: `¿Cuántos días de clase tiene el ciclo lectivo ${anio} en Salta?`,
+			a: 'La Resolución N.º 093/26 garantiza 190 días efectivos de clase. El piso mínimo federal de horas reloj es de 570 en Inicial, 760 en Primario y 900 en Secundario.',
+		},
+		{
+			q: `¿Cuándo vuelven los docentes en Salta ${anio}?`,
+			a: 'No se informó. La nota del Ministerio de Educación y Cultura de Salta del 10 de diciembre de 2026 no publica la vuelta de los docentes.',
+		},
+		{
+			q: `¿El calendario escolar ${anio} de Salta ya es oficial?`,
+			a: `Sí. El Ministerio de Educación y Cultura lo oficializó por la Resolución N.º 093/26 de la Coordinación Estratégica de Planeamiento y Desarrollo Educativo, publicada el 10 de diciembre de 2026 a las 10:58. La nota está en <a href="${fuente}" rel="noopener noreferrer">prensa de Salta</a>. La provincia vecina está en el <a href="/calendario-escolar-${anio}/jujuy/">calendario escolar ${anio} de Jujuy</a>.`,
+		},
+	];
+}
+
+export function preguntasRioNegro(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const norma = 'Lo fija la Resolución N.º 6550/26 del Consejo Provincial de Educación, publicada por el Ministerio de Educación de Río Negro el 10 de diciembre de 2026.';
+	const fuente = jurisdiccion.fuente ?? 'https://educacion.rionegro.gov.ar/nota/10705';
+	return [
+		{
+			q: `¿Cuándo empiezan las clases en Río Negro ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.inicio)}, en el período común. El período RIE empieza el ${fechaTarjeta('2027-02-16')}. ${norma} El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en Río Negro?`,
+			a: `En el período común, del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}. En el período RIE el receso va del ${fechaTarjeta('2027-07-01')} al ${fechaTarjeta('2027-07-30')}. ${norma} Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en Río Negro ${anio}?`,
+			a: `El ciclo lectivo del período común y del período RIE termina el ${fechaTarjeta(jurisdiccion.fin)}. ${norma}`,
+		},
+		{
+			q: `¿Qué es el período RIE del calendario ${anio} de Río Negro?`,
+			a: `El Receso Invernal Extendido es el cronograma que empieza el ${fechaTarjeta('2027-02-16')}. El receso va del ${fechaTarjeta('2027-07-01')} al ${fechaTarjeta('2027-07-30')} y el ciclo termina el ${fechaTarjeta(jurisdiccion.fin)}, igual que en el período común. ${norma}`,
+		},
+		{
+			q: `¿Cuándo vuelven los docentes en Río Negro ${anio}?`,
+			a: 'No se informó. La nota del Ministerio de Educación de Río Negro del 10 de diciembre de 2026 no publica la vuelta de los docentes.',
+		},
+		{
+			q: `¿El calendario escolar ${anio} de Río Negro ya es oficial?`,
+			a: `Sí. El Consejo Provincial de Educación lo aprobó por la Resolución N.º 6550/26 y el Ministerio de Educación lo publicó el 10 de diciembre de 2026. El lema es «Territorios que habitamos, historias que nos identifican, caminos que construimos, futuros que proyectamos». La nota está en <a href="${fuente}" rel="noopener noreferrer">educacion.rionegro.gov.ar</a>. La provincia vecina está en el <a href="/calendario-escolar-${anio}/chubut/">calendario escolar ${anio} de Chubut</a>.`,
 		},
 	];
 }
@@ -1445,6 +1549,12 @@ function respuestaInviernoProvincia(calendario: CalendarioEscolar, slug: string,
 		if (slug === 'misiones' && calendario.anio === 2027) {
 			return `Las vacaciones de invierno ${calendario.anio} en Misiones van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución N.º 821/26, adherida por el CGE con la Resolución N.º 8053/26.`;
 		}
+		if (slug === 'salta' && calendario.anio === 2027) {
+			return `Las vacaciones de invierno ${calendario.anio} en Salta, en el régimen común, van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución N.º 093/26 del Ministerio de Educación y Cultura.`;
+		}
+		if (slug === 'rio-negro' && calendario.anio === 2027) {
+			return `Las vacaciones de invierno ${calendario.anio} en Río Negro, en el período común, van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución N.º 6550/26. En el período RIE el receso va del 1 al 30 de julio.`;
+		}
 		const segun = slug === 'caba' ? 'la Agenda Educativa' : organismoCorto(provincias.find((item) => item.slug === slug)!);
 		return `Las vacaciones de invierno ${calendario.anio} en ${etiqueta} van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según ${segun}.`;
 	}
@@ -1493,6 +1603,8 @@ export function preguntasVacacionesInvierno(calendario: CalendarioEscolar): { q:
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Entre Ríos?`, a: respuestaInviernoProvincia(calendario, 'entre-rios', 'Entre Ríos') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Corrientes?`, a: respuestaInviernoProvincia(calendario, 'corrientes', 'Corrientes') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Misiones?`, a: respuestaInviernoProvincia(calendario, 'misiones', 'Misiones') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Salta?`, a: respuestaInviernoProvincia(calendario, 'salta', 'Salta') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Río Negro?`, a: respuestaInviernoProvincia(calendario, 'rio-negro', 'Río Negro') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Jujuy?`, a: respuestaInviernoProvincia(calendario, 'jujuy', 'Jujuy') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en La Pampa?`, a: respuestaInviernoProvincia(calendario, 'la-pampa', 'La Pampa') },
 		{
@@ -1544,6 +1656,12 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	}
 	if (provincia.slug === 'misiones' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Misiones son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución N.º 821/26, adherida por el Consejo General de Educación con la Resolución N.º 8053/26.`;
+	}
+	if (provincia.slug === 'salta' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Salta, en el régimen común, son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución N.º 093/26 del Ministerio de Educación y Cultura.`;
+	}
+	if (provincia.slug === 'rio-negro' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Río Negro, en el período común, son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución N.º 6550/26. En el período RIE el receso va del 1 al 30 de julio.`;
 	}
 	if (provincia.slug === 'jujuy' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Jujuy están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Lo anunció la ministra Daniela Teseira el 5 de diciembre de 2026 y todavía no hay resolución. Es la misma ventana que CABA, más tarde que el receso de la mayoría de las provincias.`;

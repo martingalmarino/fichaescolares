@@ -3,7 +3,7 @@ import { provincias } from './provincias';
 import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-escolar';
 
 describe('calendario escolar', () => {
-	it('carga 2027 con diez calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
+	it('carga 2027 con doce calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
 		expect(calendarioVigente.actualizado).toBe('2026-12-10');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
@@ -230,12 +230,54 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones.misiones?.notas).toContain('revistacodigos.com');
 		expect(calendarioVigente.jurisdicciones.misiones?.notas).not.toMatch(/15\/12|acompañamiento/i);
 		expect(calendarioVigente.jurisdicciones.misiones?.inicioSecundario).toBeUndefined();
-		expect(provincias.filter((provincia) => calendarioVigente.jurisdicciones[provincia.slug]?.estado === 'oficial')).toHaveLength(10);
+		expect(calendarioVigente.jurisdicciones.salta).toMatchObject({
+			estado: 'oficial',
+			inicio: '2027-03-01',
+			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
+			fin: '2027-12-17',
+			fuente: 'https://www.salta.gob.ar/prensa/noticias/calendario-escolar-2027-las-clases-comenzaran-el-1-de-marzo-y-finalizaran-el-17-de-diciembre-111522',
+			actualizado: '2026-12-10',
+			feriadosProvinciales: [],
+			sinClases: [],
+		});
+		expect(calendarioVigente.jurisdicciones.salta?.notas).toContain('093/26');
+		expect(calendarioVigente.jurisdicciones.salta?.notas).toContain('190');
+		expect(calendarioVigente.jurisdicciones.salta?.notas).toContain('8/3');
+		expect(calendarioVigente.jurisdicciones.salta?.notas).toContain('3/12/2027');
+		expect(calendarioVigente.jurisdicciones.salta?.notas).toContain('23/8/2027');
+		expect(calendarioVigente.jurisdicciones.salta?.notas).toContain('7/1/2028');
+		expect(calendarioVigente.jurisdicciones.salta?.notas).toContain('9/6/2028');
+		expect(calendarioVigente.jurisdicciones.salta?.notas).toContain('570');
+		expect(calendarioVigente.jurisdicciones.salta?.notas).toContain('760');
+		expect(calendarioVigente.jurisdicciones.salta?.notas).toContain('900');
+		expect(calendarioVigente.jurisdicciones.salta?.notas).toContain('No se informó la vuelta de los docentes');
+		expect(calendarioVigente.jurisdicciones.salta?.vueltaDocentes).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones.salta?.inicioSecundario).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones['rio-negro']).toMatchObject({
+			estado: 'oficial',
+			inicio: '2027-03-01',
+			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
+			fin: '2027-12-15',
+			fuente: 'https://educacion.rionegro.gov.ar/nota/10705',
+			actualizado: '2026-12-10',
+			feriadosProvinciales: [],
+			sinClases: [],
+		});
+		expect(calendarioVigente.jurisdicciones['rio-negro']?.notas).toContain('6550/26');
+		expect(calendarioVigente.jurisdicciones['rio-negro']?.notas).toContain('Territorios que habitamos');
+		expect(calendarioVigente.jurisdicciones['rio-negro']?.notas).toContain('16/2/2027');
+		expect(calendarioVigente.jurisdicciones['rio-negro']?.notas).toContain('1/7');
+		expect(calendarioVigente.jurisdicciones['rio-negro']?.notas).toContain('30/7');
+		expect(calendarioVigente.jurisdicciones['rio-negro']?.notas).toContain('15/12');
+		expect(calendarioVigente.jurisdicciones['rio-negro']?.notas).toContain('No se informó la vuelta de los docentes');
+		expect(calendarioVigente.jurisdicciones['rio-negro']?.vueltaDocentes).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones['rio-negro']?.inicioSecundario).toBeUndefined();
+		expect(provincias.filter((provincia) => calendarioVigente.jurisdicciones[provincia.slug]?.estado === 'oficial')).toHaveLength(12);
 		expect(calendarioVigente.jurisdicciones['san-juan']?.inicio).toBeNull();
 		expect(calendarioVigente.jurisdicciones['san-juan']?.fuente).toBeNull();
 		for (const provincia of provincias) {
 			expect(vecinasDe(provincia.slug).length).toBeGreaterThan(0);
-			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'la-pampa', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'tucuman'].includes(provincia.slug)) continue;
+			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'la-pampa', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'salta', 'rio-negro', 'tucuman'].includes(provincia.slug)) continue;
 			const jurisdiccion = calendarioVigente.jurisdicciones[provincia.slug];
 			expect(jurisdiccion?.estado, provincia.slug).toBe('a-confirmar');
 			expect(jurisdiccion?.inicio).toBeNull();
