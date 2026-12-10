@@ -120,13 +120,13 @@ describe('títulos y descripciones', () => {
 		expect(metaCalendarioEscolar(2027).title).toBe('Calendario escolar 2027 Argentina: inicio de clases');
 		expect(metaCalendarioEscolar(2027).title.length).toBeLessThanOrEqual(60);
 		expect(metaCalendarioEscolar(2027).description).toBe(
-			'¿Cuándo empiezan las clases en 2027? CABA, Catamarca, Chubut, Córdoba, Corrientes, Entre Ríos, Mendoza, San Luis y Santa Cruz ya tienen calendario oficial.',
+			'¿Cuándo empiezan las clases en 2027? Ya es oficial en CABA, Catamarca, Chubut, Córdoba, Corrientes, Entre Ríos, Mendoza, Misiones, San Luis y Santa Cruz.',
 		);
 		expect(metaCalendarioEscolar(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaCalendarioEscolar(2027).description.length).toBeLessThanOrEqual(155);
 		expect(metaVacacionesInvierno(2027).title).toBe('Vacaciones de invierno 2027: fechas por provincia en Argentina');
 		expect(metaVacacionesInvierno(2027).description).toBe(
-			'¿Cuándo son las vacaciones de invierno 2027? CABA 19 al 30 de julio; San Luis y seis provincias, 12 al 23; Mendoza, 5 al 16. Nueve ya confirmaron.',
+			'¿Cuándo son las vacaciones de invierno 2027? CABA 19 al 30 de julio; San Luis y siete provincias, 12 al 23; Mendoza, 5 al 16. Diez ya confirmaron.',
 		);
 		expect(metaVacacionesInvierno(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaVacacionesInvierno(2027).description.length).toBeLessThanOrEqual(MAX_DESCRIPCION);
@@ -139,6 +139,7 @@ describe('títulos y descripciones', () => {
 			['corrientes', '¿Cuándo empiezan las clases en Corrientes 2027? 1 de marzo'],
 			['entre-rios', '¿Cuándo empiezan las clases en Entre Ríos 2027? 1 de marzo'],
 			['san-luis', '¿Cuándo empiezan las clases en San Luis 2027? 24 de febrero'],
+			['misiones', '¿Cuándo empiezan las clases en Misiones 2027? 1 de marzo'],
 			['mendoza', '¿Cuándo empiezan las clases en Mendoza 2027? 1 de marzo'],
 			['catamarca', '¿Cuándo empiezan las clases en Catamarca 2027? 1 de marzo'],
 			['chubut', '¿Cuándo empiezan las clases en Chubut 2027? 22 de febrero'],
@@ -200,6 +201,17 @@ describe('títulos y descripciones', () => {
 				expect(meta.description).toContain('16807/2026');
 				expect(meta.description).toContain('Oficial');
 				expect(meta.description).toContain('17 de diciembre');
+			} else if (provincia.slug === 'misiones') {
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Misiones 2027? El 1 de marzo');
+				expect(meta.title.length).toBeLessThanOrEqual(60);
+				expect(meta.description).toBe(
+					'Oficial, Res. 821/26 y CGE 8053/26: en Misiones las clases van del 1/3 al 3/12, el invierno del 12 al 23/7 y los docentes vuelven el 23/2. Cierre el 16/12.',
+				);
+				expect(meta.description).toContain('821/26');
+				expect(meta.description).toContain('8053/26');
+				expect(meta.description).toContain('1/3');
+				expect(meta.description).toContain('3/12');
+				expect(meta.description).toContain('23/2');
 			} else if (provincia.slug === 'jujuy') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Jujuy 2027? El 1 de marzo');
 				expect(meta.title.length).toBeLessThanOrEqual(60);

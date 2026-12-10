@@ -3,9 +3,9 @@ import { provincias } from './provincias';
 import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-escolar';
 
 describe('calendario escolar', () => {
-	it('carga 2027 con nueve calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
+	it('carga 2027 con diez calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
-		expect(calendarioVigente.actualizado).toBe('2026-12-09');
+		expect(calendarioVigente.actualizado).toBe('2026-12-10');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
 		expect(Object.keys(calendarioVigente.jurisdicciones)).toHaveLength(24);
 		expect(calendarioVigente.jurisdicciones.caba).toMatchObject({
@@ -210,12 +210,32 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('infopico.com');
 		expect(calendarioVigente.jurisdicciones['la-pampa']?.vueltaDocentes).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones['la-pampa']?.inicioSecundario).toBeUndefined();
-		expect(provincias.filter((provincia) => calendarioVigente.jurisdicciones[provincia.slug]?.estado === 'oficial')).toHaveLength(9);
+		expect(calendarioVigente.jurisdicciones.misiones).toMatchObject({
+			estado: 'oficial',
+			inicio: '2027-03-01',
+			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
+			fin: '2027-12-16',
+			fuente: 'https://x.com/CGEMisiones/status/2128216451827880009',
+			vueltaDocentes: '2027-02-23',
+			actualizado: '2026-12-10',
+			feriadosProvinciales: [],
+			sinClases: [],
+		});
+		expect(calendarioVigente.jurisdicciones.misiones?.notas).toContain('821/26');
+		expect(calendarioVigente.jurisdicciones.misiones?.notas).toContain('8053/26');
+		expect(calendarioVigente.jurisdicciones.misiones?.notas).toContain('3/12');
+		expect(calendarioVigente.jurisdicciones.misiones?.notas).toContain('16/12');
+		expect(calendarioVigente.jurisdicciones.misiones?.notas).toContain('25/2');
+		expect(calendarioVigente.jurisdicciones.misiones?.notas).toContain('29/3');
+		expect(calendarioVigente.jurisdicciones.misiones?.notas).toContain('revistacodigos.com');
+		expect(calendarioVigente.jurisdicciones.misiones?.notas).not.toMatch(/15\/12|acompañamiento/i);
+		expect(calendarioVigente.jurisdicciones.misiones?.inicioSecundario).toBeUndefined();
+		expect(provincias.filter((provincia) => calendarioVigente.jurisdicciones[provincia.slug]?.estado === 'oficial')).toHaveLength(10);
 		expect(calendarioVigente.jurisdicciones['san-juan']?.inicio).toBeNull();
 		expect(calendarioVigente.jurisdicciones['san-juan']?.fuente).toBeNull();
 		for (const provincia of provincias) {
 			expect(vecinasDe(provincia.slug).length).toBeGreaterThan(0);
-			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'la-pampa', 'santa-fe', 'mendoza', 'chubut', 'santa-cruz', 'san-luis', 'tucuman'].includes(provincia.slug)) continue;
+			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'la-pampa', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'tucuman'].includes(provincia.slug)) continue;
 			const jurisdiccion = calendarioVigente.jurisdicciones[provincia.slug];
 			expect(jurisdiccion?.estado, provincia.slug).toBe('a-confirmar');
 			expect(jurisdiccion?.inicio).toBeNull();

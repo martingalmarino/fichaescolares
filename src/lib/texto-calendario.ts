@@ -12,6 +12,7 @@ export function ministerioDe(provincia: Provincia): string {
 	if (provincia.slug === 'mendoza') return 'Dirección General de Escuelas (DGE)';
 	if (provincia.slug === 'santa-cruz') return 'Consejo Provincial de Educación de Santa Cruz';
 	if (provincia.slug === 'entre-rios') return 'Consejo General de Educación (CGE)';
+	if (provincia.slug === 'misiones') return 'Consejo General de Educación (CGE)';
 	return `Ministerio de Educación de ${nombreCalendario(provincia)}`;
 }
 
@@ -20,6 +21,7 @@ export function sujetoOrganismo(provincia: Provincia): string {
 	if (provincia.slug === 'mendoza') return 'La Dirección General de Escuelas (DGE)';
 	if (provincia.slug === 'santa-cruz') return 'El Consejo Provincial de Educación de Santa Cruz';
 	if (provincia.slug === 'entre-rios') return 'El Consejo General de Educación (CGE)';
+	if (provincia.slug === 'misiones') return 'El Consejo General de Educación (CGE)';
 	if (provincia.slug === 'caba') return 'El Ministerio de Educación porteño';
 	if (provincia.slug === 'buenos-aires') return 'La Dirección General de Cultura y Educación (DGCyE)';
 	return `El Ministerio de Educación de ${nombreCalendario(provincia)}`;
@@ -29,6 +31,7 @@ export function organismoCorto(provincia: Provincia): string {
 	if (provincia.slug === 'mendoza') return 'la DGE';
 	if (provincia.slug === 'santa-cruz') return 'el Consejo Provincial de Educación';
 	if (provincia.slug === 'entre-rios') return 'el Consejo General de Educación';
+	if (provincia.slug === 'misiones') return 'el Consejo General de Educación';
 	if (provincia.slug === 'caba') return 'el Ministerio de Educación porteño';
 	if (provincia.slug === 'buenos-aires') return 'la DGCyE';
 	return 'el Ministerio de Educación';
@@ -148,7 +151,7 @@ export function tarjetasFechas(provincia: Provincia, jurisdiccion: Jurisdiccion)
 		{
 			etiqueta: 'Fin del ciclo lectivo',
 			valor: jurisdiccion.fin ? fechaTarjeta(jurisdiccion.fin) : anunciado ? 'A definir' : 'A confirmar',
-			detalle: null,
+			detalle: provincia.slug === 'misiones' && jurisdiccion.estado === 'oficial' ? 'Cierre administrativo' : null,
 		},
 	];
 }
@@ -448,6 +451,10 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 		const docentes = jurisdiccion.vueltaDocentes ? ` Los docentes se presentan el ${fechaSinAnio(jurisdiccion.vueltaDocentes)}.` : '';
 		return `¿Cuándo empiezan las clases en Corrientes ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en Inicial, Primario y Secundario, según la Resolución Ministerial N.º 4379/26. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}.${docentes}`;
 	}
+	if (provincia.slug === 'misiones' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		const docentes = jurisdiccion.vueltaDocentes ? ` Los docentes se presentan el ${fechaSinAnio(jurisdiccion.vueltaDocentes)}.` : '';
+		return `¿Cuándo empiezan las clases en Misiones ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en Inicial, Primario, Secundario y modalidades, según la Resolución N.º 821/26 y la Resolución CGE N.º 8053/26. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el cierre administrativo es el ${fechaSinAnio(jurisdiccion.fin)}.${docentes}`;
+	}
 	if (jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
 		return `¿Cuándo empiezan las clases en ${anio} en ${lugar}? ${sujeto} fijó el inicio el ${fechaTarjeta(jurisdiccion.inicio)}. En esta página están las vacaciones de invierno y el fin de clases de ese calendario oficial. No se adelantan fechas de otra fuente.`;
 	}
@@ -469,6 +476,7 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial') return preguntasCatamarca(jurisdiccion, anio);
 	if (provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial') return preguntasChubut(jurisdiccion, anio);
 	if (provincia.slug === 'santa-cruz' && jurisdiccion.estado === 'oficial') return preguntasSantaCruz(jurisdiccion, anio);
+	if (provincia.slug === 'misiones' && jurisdiccion.estado === 'oficial') return preguntasMisiones(jurisdiccion, anio);
 	return preguntasGenericas(provincia, jurisdiccion, anio);
 }
 
@@ -479,6 +487,17 @@ export function keywordsCorrientes(anio: number): string[] {
 		`calendario escolar ${anio} corrientes`,
 		`vacaciones de invierno ${anio} corrientes`,
 		'resolución 4379/26',
+	];
+}
+
+export function keywordsMisiones(anio: number): string[] {
+	return [
+		`cuando empiezan las clases en misiones ${anio}`,
+		`calendario escolar ${anio} misiones`,
+		`inicio de clases ${anio} misiones`,
+		`vacaciones de invierno ${anio} misiones`,
+		'resolución 821/26',
+		'resolución cge 8053/26',
 	];
 }
 
@@ -815,6 +834,38 @@ export function preguntasEntreRios(jurisdiccion: Jurisdiccion, anio: number): { 
 		{
 			q: `¿El calendario escolar ${anio} de Entre Ríos ya es oficial?`,
 			a: `Sí. El Consejo General de Educación lo aprobó por la Resolución CGE N.º 2242, en Paraná, el 3 de diciembre de 2026. El texto está en el <a href="${pdf}" rel="noopener noreferrer">PDF de la Resolución 2242/26 CGE</a>.`,
+		},
+	];
+}
+
+export function preguntasMisiones(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const norma = 'Lo aprueba la Resolución N.º 821/26 del Ministerio de Educación, Ciencia y Tecnología y lo adhiere el Consejo General de Educación (CGE) con la Resolución N.º 8053/26.';
+	const fuente = jurisdiccion.fuente ?? 'https://x.com/CGEMisiones/status/2128216451827880009';
+	const prensa = 'https://revistacodigos.com/misiones-ratifico-el-calendario-escolar-2027-las-clases-comenzaran-el-1-de-marzo/';
+	return [
+		{
+			q: `¿Cuándo empiezan las clases en Misiones ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.inicio)}, en Nivel Inicial, Primario, Secundario y modalidades. ${norma} El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en Misiones?`,
+			a: `Del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}. ${norma} Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en Misiones ${anio}?`,
+			a: `Las clases regulares terminan el ${fechaTarjeta('2027-12-03')}. El cierre administrativo es el ${fechaTarjeta(jurisdiccion.fin)}. ${norma}`,
+		},
+		{
+			q: `¿Cuándo vuelven los docentes en Misiones ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.vueltaDocentes ?? null)} se presenta el personal docente y no docente. El ${fechaTarjeta('2027-02-25')} es la primera jornada institucional PEI del CGE. Esas fechas no son el inicio de clases.`,
+		},
+		{
+			q: `¿Cuándo empieza el nivel superior en Misiones ${anio}?`,
+			a: `El Nivel Superior empieza el ${fechaTarjeta('2027-03-29')}. Esa fecha no es el inicio de Inicial, Primario, Secundario y modalidades, que es el ${fechaTarjeta(jurisdiccion.inicio)}. ${norma}`,
+		},
+		{
+			q: `¿El calendario escolar ${anio} de Misiones ya es oficial?`,
+			a: `Sí. El Ministerio de Educación, Ciencia y Tecnología lo aprobó por la Resolución N.º 821/26 y el Consejo General de Educación lo adhirió con la Resolución N.º 8053/26. El CGE lo difundió el 2 de diciembre de 2026. La placa está en el <a href="${fuente}" rel="noopener noreferrer">posteo del CGE</a>. <a href="${prensa}" rel="noopener noreferrer">Revista Códigos</a> lo publicó como respaldo de prensa. La provincia vecina está en el <a href="/calendario-escolar-${anio}/corrientes/">calendario escolar ${anio} de Corrientes</a>.`,
 		},
 	];
 }
@@ -1391,6 +1442,9 @@ function respuestaInviernoProvincia(calendario: CalendarioEscolar, slug: string,
 		if (slug === 'san-luis' && calendario.anio === 2027) {
 			return `Las vacaciones de invierno ${calendario.anio} en San Luis van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el Decreto N.º 16807/2026. El feriado del 9 de julio queda fuera del receso. En Inicial, el segundo tramo empieza el ${fechaSinAnio('2027-07-26')}.`;
 		}
+		if (slug === 'misiones' && calendario.anio === 2027) {
+			return `Las vacaciones de invierno ${calendario.anio} en Misiones van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución N.º 821/26, adherida por el CGE con la Resolución N.º 8053/26.`;
+		}
 		const segun = slug === 'caba' ? 'la Agenda Educativa' : organismoCorto(provincias.find((item) => item.slug === slug)!);
 		return `Las vacaciones de invierno ${calendario.anio} en ${etiqueta} van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según ${segun}.`;
 	}
@@ -1438,6 +1492,7 @@ export function preguntasVacacionesInvierno(calendario: CalendarioEscolar): { q:
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Santa Cruz?`, a: respuestaInviernoProvincia(calendario, 'santa-cruz', 'Santa Cruz') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Entre Ríos?`, a: respuestaInviernoProvincia(calendario, 'entre-rios', 'Entre Ríos') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Corrientes?`, a: respuestaInviernoProvincia(calendario, 'corrientes', 'Corrientes') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Misiones?`, a: respuestaInviernoProvincia(calendario, 'misiones', 'Misiones') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Jujuy?`, a: respuestaInviernoProvincia(calendario, 'jujuy', 'Jujuy') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en La Pampa?`, a: respuestaInviernoProvincia(calendario, 'la-pampa', 'La Pampa') },
 		{
@@ -1486,6 +1541,9 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	}
 	if (provincia.slug === 'san-luis' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en San Luis son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el Decreto N.º 16807/2026. El feriado del 9 de julio queda fuera del receso. En Inicial, el segundo tramo empieza el ${fechaSinAnio('2027-07-26')}.`;
+	}
+	if (provincia.slug === 'misiones' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Misiones son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución N.º 821/26, adherida por el Consejo General de Educación con la Resolución N.º 8053/26.`;
 	}
 	if (provincia.slug === 'jujuy' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Jujuy están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Lo anunció la ministra Daniela Teseira el 5 de diciembre de 2026 y todavía no hay resolución. Es la misma ventana que CABA, más tarde que el receso de la mayoría de las provincias.`;
