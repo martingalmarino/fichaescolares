@@ -30,6 +30,8 @@ import {
 	keywordsJujuy,
 	keywordsLaPampa,
 	keywordsMisiones,
+	keywordsRioNegro,
+	keywordsSalta,
 	keywordsSanLuis,
 	keywordsTucuman,
 	keywordsProvincia,
@@ -75,6 +77,8 @@ const esCorrientesOficial = provincia.slug === 'corrientes' && jurisdiccion.esta
 const esEntreRiosOficial = provincia.slug === 'entre-rios' && jurisdiccion.estado === 'oficial';
 const esSanLuisOficial = provincia.slug === 'san-luis' && jurisdiccion.estado === 'oficial';
 const esMisionesOficial = provincia.slug === 'misiones' && jurisdiccion.estado === 'oficial';
+const esSaltaOficial = provincia.slug === 'salta' && jurisdiccion.estado === 'oficial';
+const esRioNegroOficial = provincia.slug === 'rio-negro' && jurisdiccion.estado === 'oficial';
 const esTucumanAnuncio = provincia.slug === 'tucuman' && fechasAnunciadas(jurisdiccion);
 const esJujuyAnuncio = provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion);
 const esLaPampaAnuncio = provincia.slug === 'la-pampa' && fechasAnunciadas(jurisdiccion);
@@ -127,6 +131,10 @@ const keywords = esPba
 						? keywordsSanLuis(anio).join(', ')
 						: esMisionesOficial
 							? keywordsMisiones(anio).join(', ')
+						: esSaltaOficial
+							? keywordsSalta(anio).join(', ')
+						: esRioNegroOficial
+							? keywordsRioNegro(anio).join(', ')
 						: esTucumanAnuncio
 							? keywordsTucuman(anio).join(', ')
 							: esJujuyAnuncio
@@ -315,6 +323,44 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 			fin: jurisdiccion.fin,
 			finDetalle:
 				'Cierre administrativo del ciclo lectivo 2027 en Misiones, el jueves 16 de diciembre, según la Resolución CGE N.º 8053/26. Las clases regulares terminan el 3 de diciembre.',
+			validFrom: '2026-12-10',
+		}),
+	);
+} else if (esSaltaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	grafo.push(
+		...eventosCicloOficial({
+			url,
+			provincia: 'Salta',
+			organizador: 'Ministerio de Educación y Cultura de Salta',
+			organizadorUrl: 'https://www.salta.gob.ar/prensa/noticias/calendario-escolar-2027-las-clases-comenzaran-el-1-de-marzo-y-finalizaran-el-17-de-diciembre-111522',
+			inicio: jurisdiccion.inicio,
+			inicioDetalle:
+				'Inicio oficial del régimen común 2027 en Salta, el lunes 1 de marzo, para Inicial, Primaria, Secundaria y modalidades, según la Resolución N.º 093/26 de la Coordinación Estratégica de Planeamiento y Desarrollo Educativo. El Nivel Superior empieza el 8 de marzo. El régimen de verano empieza el 23 de agosto.',
+			recesoDesde: jurisdiccion.invierno.desde,
+			recesoHasta: jurisdiccion.invierno.hasta,
+			recesoDetalle: 'Receso de invierno 2027 del régimen común en Salta, del 12 al 23 de julio, según la Resolución N.º 093/26.',
+			fin: jurisdiccion.fin,
+			finDetalle:
+				'Fin de clases del régimen común 2027 en Salta, el viernes 17 de diciembre, según la Resolución N.º 093/26. Son 190 días efectivos. El Nivel Superior termina el 3 de diciembre.',
+			validFrom: '2026-12-10',
+		}),
+	);
+} else if (esRioNegroOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	grafo.push(
+		...eventosCicloOficial({
+			url,
+			provincia: 'Río Negro',
+			organizador: 'Ministerio de Educación de Río Negro',
+			organizadorUrl: 'https://educacion.rionegro.gov.ar/nota/10705',
+			inicio: jurisdiccion.inicio,
+			inicioDetalle:
+				'Inicio oficial del período común 2027 en Río Negro, el lunes 1 de marzo, según la Resolución N.º 6550/26 del Consejo Provincial de Educación. El período RIE empieza el 16 de febrero.',
+			recesoDesde: jurisdiccion.invierno.desde,
+			recesoHasta: jurisdiccion.invierno.hasta,
+			recesoDetalle:
+				'Receso de invierno 2027 del período común en Río Negro, del 12 al 23 de julio, según la Resolución N.º 6550/26. En el período RIE el receso va del 1 al 30 de julio.',
+			fin: jurisdiccion.fin,
+			finDetalle: 'Fin del ciclo lectivo 2027 en Río Negro, el miércoles 15 de diciembre, para el período común y el período RIE, según la Resolución N.º 6550/26.',
 			validFrom: '2026-12-10',
 		}),
 	);
@@ -527,7 +573,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 						<>
 							<p class="no-print mt-4">
 								<a class="inline-flex min-h-11 items-center rounded-full bg-sol px-4 text-sm font-bold text-azul" href={jurisdiccion.fuente} rel="noopener noreferrer">
-									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'Portal del Gobierno, 2/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : esSanLuisOficial ? 'Agencia de Noticias San Luis' : esMisionesOficial ? 'Resolución CGE 8053/26' : 'Calendario oficial'}
+									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'Portal del Gobierno, 2/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : esSanLuisOficial ? 'Agencia de Noticias San Luis' : esMisionesOficial ? 'Resolución CGE 8053/26' : esSaltaOficial ? 'Resolución 093/26' : esRioNegroOficial ? 'Resolución 6550/26' : 'Calendario oficial'}
 								</a>
 							</p>
 							{esCatamarcaOficial && (
@@ -586,6 +632,16 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 										Revista Códigos
 									</a>
 									.
+								</p>
+							)}
+							{esSaltaOficial && (
+								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+									El Ministerio de Educación y Cultura de Salta lo publicó el 10 de diciembre de 2026, a las 10:58. La norma es la Resolución N.º 093/26 de la Coordinación Estratégica de Planeamiento y Desarrollo Educativo. El régimen común de Inicial, Primaria, Secundaria y modalidades tiene 190 días efectivos. El Nivel Superior cursa del 8 de marzo al 3 de diciembre. El régimen de verano empieza el 23 de agosto de 2027 y termina el 9 de junio de 2028.
+								</p>
+							)}
+							{esRioNegroOficial && (
+								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+									El Ministerio de Educación de Río Negro lo publicó el 10 de diciembre de 2026. La norma es la Resolución N.º 6550/26 del Consejo Provincial de Educación. El período común empieza el 1 de marzo y el RIE el 16 de febrero. El ciclo lectivo de ambos períodos termina el 15 de diciembre. El lema es «Territorios que habitamos, historias que nos identifican, caminos que construimos, futuros que proyectamos».
 								</p>
 							)}
 							{esSanLuisOficial && (
@@ -1028,6 +1084,38 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 							<li>
 								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="https://revistacodigos.com/misiones-ratifico-el-calendario-escolar-2027-las-clases-comenzaran-el-1-de-marzo/" rel="noopener noreferrer">
 									Revista Códigos
+								</a>
+							</li>
+						</>
+					)
+				}
+				{
+					esSaltaOficial && (
+						<>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+									vacaciones de invierno {anio}
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-salta-con-departamentos/">
+									Mapa de Salta
+								</a>
+							</li>
+						</>
+					)
+				}
+				{
+					esRioNegroOficial && (
+						<>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+									vacaciones de invierno {anio}
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-rio-negro-con-departamentos/">
+									Mapa de Río Negro
 								</a>
 							</li>
 						</>

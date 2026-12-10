@@ -120,13 +120,13 @@ describe('títulos y descripciones', () => {
 		expect(metaCalendarioEscolar(2027).title).toBe('Calendario escolar 2027 Argentina: inicio de clases');
 		expect(metaCalendarioEscolar(2027).title.length).toBeLessThanOrEqual(60);
 		expect(metaCalendarioEscolar(2027).description).toBe(
-			'¿Cuándo empiezan las clases en 2027? Ya es oficial en CABA, Catamarca, Chubut, Córdoba, Corrientes, Entre Ríos, Mendoza, Misiones, San Luis y Santa Cruz.',
+			'¿Cuándo empiezan las clases en 2027? Ya es oficial en 12 de 24 provincias: CABA, Córdoba, Mendoza, Misiones, Río Negro, Salta, San Luis y Santa Cruz.',
 		);
 		expect(metaCalendarioEscolar(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaCalendarioEscolar(2027).description.length).toBeLessThanOrEqual(155);
 		expect(metaVacacionesInvierno(2027).title).toBe('Vacaciones de invierno 2027: fechas por provincia en Argentina');
 		expect(metaVacacionesInvierno(2027).description).toBe(
-			'¿Cuándo son las vacaciones de invierno 2027? CABA 19 al 30 de julio; San Luis y siete provincias, 12 al 23; Mendoza, 5 al 16. Diez ya confirmaron.',
+			'¿Cuándo son las vacaciones de invierno 2027? CABA 19 al 30 de julio; San Luis y nueve provincias, 12 al 23; Mendoza, 5 al 16. Doce ya confirmaron.',
 		);
 		expect(metaVacacionesInvierno(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaVacacionesInvierno(2027).description.length).toBeLessThanOrEqual(MAX_DESCRIPCION);
@@ -140,6 +140,8 @@ describe('títulos y descripciones', () => {
 			['entre-rios', '¿Cuándo empiezan las clases en Entre Ríos 2027? 1 de marzo'],
 			['san-luis', '¿Cuándo empiezan las clases en San Luis 2027? 24 de febrero'],
 			['misiones', '¿Cuándo empiezan las clases en Misiones 2027? 1 de marzo'],
+			['salta', '¿Cuándo empiezan las clases en Salta 2027? 1 de marzo'],
+			['rio-negro', '¿Cuándo empiezan las clases en Río Negro 2027? 1 de marzo'],
 			['mendoza', '¿Cuándo empiezan las clases en Mendoza 2027? 1 de marzo'],
 			['catamarca', '¿Cuándo empiezan las clases en Catamarca 2027? 1 de marzo'],
 			['chubut', '¿Cuándo empiezan las clases en Chubut 2027? 22 de febrero'],
@@ -212,6 +214,27 @@ describe('títulos y descripciones', () => {
 				expect(meta.description).toContain('1/3');
 				expect(meta.description).toContain('3/12');
 				expect(meta.description).toContain('23/2');
+			} else if (provincia.slug === 'salta') {
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Salta 2027? El 1 de marzo');
+				expect(meta.title.length).toBeLessThanOrEqual(60);
+				expect(meta.description).toBe(
+					'Oficial por la Res. 093/26: en Salta las clases empiezan el 1 de marzo, el invierno va del 12 al 23 de julio y terminan el 17 de diciembre. Son 190 días.',
+				);
+				expect(meta.description).toContain('093/26');
+				expect(meta.description).toContain('1 de marzo');
+				expect(meta.description).toContain('12 al 23 de julio');
+				expect(meta.description).toContain('17 de diciembre');
+				expect(meta.description).toContain('190');
+			} else if (provincia.slug === 'rio-negro') {
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Río Negro 2027? El 1 de marzo');
+				expect(meta.title.length).toBeLessThanOrEqual(60);
+				expect(meta.description).toBe(
+					'Oficial, Res. 6550/26: período común en Río Negro del 1 de marzo al 15 de diciembre, invierno del 12 al 23 de julio. El RIE empieza el 16 de febrero.',
+				);
+				expect(meta.description).toContain('6550/26');
+				expect(meta.description).toContain('1 de marzo');
+				expect(meta.description).toContain('15 de diciembre');
+				expect(meta.description).toContain('16 de febrero');
 			} else if (provincia.slug === 'jujuy') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Jujuy 2027? El 1 de marzo');
 				expect(meta.title.length).toBeLessThanOrEqual(60);

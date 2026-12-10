@@ -222,30 +222,30 @@
 			"sinClases": []
 		},
 		"rio-negro": {
-			"estado": "a-confirmar",
-			"inicio": null,
+			"estado": "oficial",
+			"inicio": "2027-03-01",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-12",
+				"hasta": "2027-07-23"
 			},
-			"fin": null,
-			"fuente": null,
-			"notas": null,
-			"actualizado": "2026-11-30",
+			"fin": "2027-12-15",
+			"fuente": "https://educacion.rionegro.gov.ar/nota/10705",
+			"notas": "Resolución N.º 6550/26 del Consejo Provincial de Educación, publicada por el Ministerio de Educación de Río Negro el 10/12/2026. Lema: «Territorios que habitamos, historias que nos identifican, caminos que construimos, futuros que proyectamos». Período común: las clases empiezan el 1/3 y el receso de invierno va del 12 al 23/7. El ciclo lectivo de ambos períodos termina el 15/12. Período RIE (Receso Invernal Extendido): inicio el 16/2/2027 y receso del 1/7 al 30/7. No se informó la vuelta de los docentes.",
+			"actualizado": "2026-12-10",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
 		"salta": {
-			"estado": "a-confirmar",
-			"inicio": null,
+			"estado": "oficial",
+			"inicio": "2027-03-01",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-12",
+				"hasta": "2027-07-23"
 			},
-			"fin": null,
-			"fuente": null,
-			"notas": null,
-			"actualizado": "2026-11-30",
+			"fin": "2027-12-17",
+			"fuente": "https://www.salta.gob.ar/prensa/noticias/calendario-escolar-2027-las-clases-comenzaran-el-1-de-marzo-y-finalizaran-el-17-de-diciembre-111522",
+			"notas": "Resolución N.º 093/26 de la Coordinación Estratégica de Planeamiento y Desarrollo Educativo, publicada por el Ministerio de Educación y Cultura de Salta el 10/12/2026 a las 10:58. Régimen común de Inicial, Primaria, Secundaria y modalidades: las clases empiezan el 1/3, el receso de invierno va del 12 al 23/7 y terminan el 17/12. Son 190 días efectivos. Nivel Superior: el cursado va del 8/3 al 3/12/2027. Régimen de Verano de Inicial, Primaria y Secundaria: inicio el 23/8/2027, receso de verano del 27/12/2027 al 7/1/2028 y fin el 9/6/2028. Horas reloj federales: Inicial 570, Primario 760 y Secundario 900. No se informó la vuelta de los docentes.",
+			"actualizado": "2026-12-10",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
