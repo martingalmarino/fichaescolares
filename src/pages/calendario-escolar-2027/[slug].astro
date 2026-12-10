@@ -29,6 +29,7 @@ import {
 	keywordsMendoza,
 	keywordsJujuy,
 	keywordsLaPampa,
+	keywordsMisiones,
 	keywordsSanLuis,
 	keywordsTucuman,
 	keywordsProvincia,
@@ -73,6 +74,7 @@ const esCorrientesAnuncio = provincia.slug === 'corrientes' && fechasAnunciadas(
 const esCorrientesOficial = provincia.slug === 'corrientes' && jurisdiccion.estado === 'oficial';
 const esEntreRiosOficial = provincia.slug === 'entre-rios' && jurisdiccion.estado === 'oficial';
 const esSanLuisOficial = provincia.slug === 'san-luis' && jurisdiccion.estado === 'oficial';
+const esMisionesOficial = provincia.slug === 'misiones' && jurisdiccion.estado === 'oficial';
 const esTucumanAnuncio = provincia.slug === 'tucuman' && fechasAnunciadas(jurisdiccion);
 const esJujuyAnuncio = provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion);
 const esLaPampaAnuncio = provincia.slug === 'la-pampa' && fechasAnunciadas(jurisdiccion);
@@ -123,6 +125,8 @@ const keywords = esPba
 					].join(', ')
 				: esSanLuisOficial
 						? keywordsSanLuis(anio).join(', ')
+						: esMisionesOficial
+							? keywordsMisiones(anio).join(', ')
 						: esTucumanAnuncio
 							? keywordsTucuman(anio).join(', ')
 							: esJujuyAnuncio
@@ -293,6 +297,25 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 			finDetalle:
 				'Fin de clases y de actividades docentes del ciclo lectivo 2027 en San Luis, el viernes 17 de diciembre, según el Decreto N.º 16807/2026. El receso de verano del personal empieza el 18 de diciembre.',
 			validFrom: '2026-12-05',
+		}),
+	);
+} else if (esMisionesOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	grafo.push(
+		...eventosCicloOficial({
+			url,
+			provincia: 'Misiones',
+			organizador: 'Consejo General de Educación de Misiones',
+			organizadorUrl: 'https://x.com/CGEMisiones',
+			inicio: jurisdiccion.inicio,
+			inicioDetalle:
+				'Inicio oficial de clases 2027 en Misiones, el lunes 1 de marzo, para Nivel Inicial, Primario, Secundario y modalidades, según la Resolución N.º 821/26 del Ministerio de Educación, Ciencia y Tecnología, adherida por el CGE con la Resolución N.º 8053/26. El personal docente y no docente se presenta el 23 de febrero.',
+			recesoDesde: jurisdiccion.invierno.desde,
+			recesoHasta: jurisdiccion.invierno.hasta,
+			recesoDetalle: 'Receso escolar de invierno 2027 en Misiones, del 12 al 23 de julio, según la Resolución N.º 821/26, adherida por el CGE con la Resolución N.º 8053/26.',
+			fin: jurisdiccion.fin,
+			finDetalle:
+				'Cierre administrativo del ciclo lectivo 2027 en Misiones, el jueves 16 de diciembre, según la Resolución CGE N.º 8053/26. Las clases regulares terminan el 3 de diciembre.',
+			validFrom: '2026-12-10',
 		}),
 	);
 } else if (esJujuyAnuncio && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
@@ -504,7 +527,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 						<>
 							<p class="no-print mt-4">
 								<a class="inline-flex min-h-11 items-center rounded-full bg-sol px-4 text-sm font-bold text-azul" href={jurisdiccion.fuente} rel="noopener noreferrer">
-									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'Portal del Gobierno, 2/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : esSanLuisOficial ? 'Agencia de Noticias San Luis' : 'Calendario oficial'}
+									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'Portal del Gobierno, 2/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : esSanLuisOficial ? 'Agencia de Noticias San Luis' : esMisionesOficial ? 'Resolución CGE 8053/26' : 'Calendario oficial'}
 								</a>
 							</p>
 							{esCatamarcaOficial && (
@@ -554,6 +577,15 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 							{esCorrientesOficial && (
 								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
 									La norma es la Resolución Ministerial N.º 4379/26, del 30 de noviembre de 2026. El texto completo, con los anexos del nivel común y del Nivel Superior, está en el Centro de Documentación de la DGES.
+								</p>
+							)}
+							{esMisionesOficial && (
+								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+									El Consejo General de Educación difundió el 2 de diciembre de 2026 las fechas del Calendario Escolar 2027, aprobado por la Resolución N.º 821/26 del Ministerio de Educación, Ciencia y Tecnología y adherido por el CGE con la Resolución N.º 8053/26. Las clases regulares terminan el 3 de diciembre y el cierre administrativo es el 16 de diciembre. Como respaldo de prensa, también lo publicó{' '}
+									<a class="text-celeste underline" href="https://revistacodigos.com/misiones-ratifico-el-calendario-escolar-2027-las-clases-comenzaran-el-1-de-marzo/" rel="noopener noreferrer">
+										Revista Códigos
+									</a>
+									.
 								</p>
 							)}
 							{esSanLuisOficial && (
@@ -975,6 +1007,27 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 							<li>
 								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-corrientes-con-departamentos/">
 									Mapa de Corrientes
+								</a>
+							</li>
+						</>
+					)
+				}
+				{
+					esMisionesOficial && (
+						<>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+									vacaciones de invierno {anio}
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-misiones-con-departamentos/">
+									Mapa de Misiones
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="https://revistacodigos.com/misiones-ratifico-el-calendario-escolar-2027-las-clases-comenzaran-el-1-de-marzo/" rel="noopener noreferrer">
+									Revista Códigos
 								</a>
 							</li>
 						</>

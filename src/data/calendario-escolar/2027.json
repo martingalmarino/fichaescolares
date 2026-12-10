@@ -1,6 +1,6 @@
 {
 	"anio": 2027,
-	"actualizado": "2026-12-09",
+	"actualizado": "2026-12-10",
 	"cfeInvierno": null,
 	"jurisdicciones": {
 		"buenos-aires": {
@@ -193,16 +193,17 @@
 			"sinClases": []
 		},
 		"misiones": {
-			"estado": "a-confirmar",
-			"inicio": null,
+			"estado": "oficial",
+			"inicio": "2027-03-01",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-12",
+				"hasta": "2027-07-23"
 			},
-			"fin": null,
-			"fuente": null,
-			"notas": null,
-			"actualizado": "2026-11-30",
+			"fin": "2027-12-16",
+			"fuente": "https://x.com/CGEMisiones/status/2128216451827880009",
+			"notas": "Calendario Escolar 2027 aprobado por Res. N.º 821/26 del Ministerio de Educación, Ciencia y Tecnología y adherido por el CGE con la Res. N.º 8053/26 (difundido por el CGE el 2/12/2026). Clases regulares hasta el 3/12; cierre administrativo 16/12. Jornada institucional PEI 25/2. Nivel Superior inicia el 29/3. Respaldo de prensa: Revista Códigos https://revistacodigos.com/misiones-ratifico-el-calendario-escolar-2027-las-clases-comenzaran-el-1-de-marzo/.",
+			"vueltaDocentes": "2027-02-23",
+			"actualizado": "2026-12-10",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
