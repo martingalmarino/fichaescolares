@@ -3,9 +3,11 @@
  * (src/data/calendario-escolar/2027.json): estado "oficial", inicio,
  * invierno.desde, invierno.hasta, fin, fuente (https) y actualizado con la
  * fecha de hoy. El título, la descripción, el banner y las respuestas
- * salen de esos campos. inicioSecundario y vueltaDocentes son opcionales
- * y solo valen con estado oficial. Los cortes de período son opcionales y solo
- * valen con estado oficial: cortes.trimestres son el fin del primero y
+ * salen de esos campos. vueltaDocentes es opcional y solo vale con estado
+ * oficial. inicioSecundario es opcional: vale con estado oficial y también en
+ * un anuncio parcial, si la fecha es del año y hay fuente https. Los cortes de
+ * período son opcionales y solo valen con estado oficial: cortes.trimestres son
+ * el fin del primero y
  * del segundo, y cortes.cuatrimestres el fin del primero. Si no están,
  * el planificador reparte los días hábiles en partes parejas.
  * Un calendario a-confirmar puede traer un anuncio parcial (inicio,
@@ -222,11 +224,13 @@ export function erroresCalendario(datos: unknown, slugs: string[]): string[] {
 			}
 		}
 		if (item.notas !== null && typeof item.notas !== 'string') errores.push(`${anio}/${slug}: notas inválidas`);
-		for (const clave of ['inicioSecundario', 'vueltaDocentes'] as const) {
-			const extra = item[clave];
-			if (extra == null) continue;
-			if (!oficial) errores.push(`${anio}/${slug}: a-confirmar no puede tener ${clave}`);
-			else if (!fechaIso(extra, anio)) errores.push(`${anio}/${slug}: ${clave} inválido`);
+		if (item.inicioSecundario != null) {
+			if (!fechaIso(item.inicioSecundario, anio)) errores.push(`${anio}/${slug}: inicioSecundario inválido`);
+			else if (!oficial && !https(item.fuente)) errores.push(`${anio}/${slug}: inicioSecundario en a-confirmar exige fuente https`);
+		}
+		if (item.vueltaDocentes != null) {
+			if (!oficial) errores.push(`${anio}/${slug}: a-confirmar no puede tener vueltaDocentes`);
+			else if (!fechaIso(item.vueltaDocentes, anio)) errores.push(`${anio}/${slug}: vueltaDocentes inválido`);
 		}
 		if (item.actualizado !== undefined && !fechaIso(item.actualizado)) errores.push(`${anio}/${slug}: actualizado inválido`);
 		if (!Array.isArray(item.feriadosProvinciales) || item.feriadosProvinciales.some((feriado) => !fechaNombrada(feriado, anio))) {

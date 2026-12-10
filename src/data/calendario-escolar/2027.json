@@ -251,15 +251,16 @@
 		},
 		"san-juan": {
 			"estado": "a-confirmar",
-			"inicio": null,
+			"inicio": "2027-03-01",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-12",
+				"hasta": "2027-07-23"
 			},
-			"fin": null,
-			"fuente": null,
-			"notas": null,
-			"actualizado": "2026-11-30",
+			"fin": "2027-12-17",
+			"fuente": "https://codigodocente.com.ar/2026/12/10/calendario-escolar-2027-san-juan-inicio-clases-receso-invernal/",
+			"notas": "Fechas de la Resolución N.º 23745-ME-2026 del Ministerio de Educación de San Juan, fechada el 30/11/2026, difundida por Código Docente el 10/12/2026. Todavía no está publicada en educacion.sanjuan.gob.ar ni en el Boletín Oficial, por eso figura como anunciada. Los docentes se presentan el 16/2/2027. Inicio de clases: 1/3 en Inicial, Primaria y Especial; 3/3 en Secundaria (orientada, artística y técnica); 8/3 en Educación No Formal privada; Nivel Superior el 22/3 (2.º a 4.º año) y el 29/3 (1.º año). Receso invernal del 12 al 23/7, inclusive (art. 3). Fin del ciclo: 10/12 en Inicial y Educación Especial; 17/12 en Primaria, Secundaria y modalidades (art. 4). Coincide con el precalendario anunciado por la ministra Silvia Fuentes el 19/11/2026.",
+			"inicioSecundario": "2027-03-03",
+			"actualizado": "2026-12-10",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},

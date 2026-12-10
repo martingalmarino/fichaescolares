@@ -210,6 +210,28 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('infopico.com');
 		expect(calendarioVigente.jurisdicciones['la-pampa']?.vueltaDocentes).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones['la-pampa']?.inicioSecundario).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones['san-juan']).toMatchObject({
+			estado: 'a-confirmar',
+			inicio: '2027-03-01',
+			inicioSecundario: '2027-03-03',
+			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
+			fin: '2027-12-17',
+			fuente: 'https://codigodocente.com.ar/2026/12/10/calendario-escolar-2027-san-juan-inicio-clases-receso-invernal/',
+			actualizado: '2026-12-10',
+			feriadosProvinciales: [],
+			sinClases: [],
+		});
+		expect(calendarioVigente.jurisdicciones['san-juan']?.notas).toContain('23745-ME-2026');
+		expect(calendarioVigente.jurisdicciones['san-juan']?.notas).toContain('30/11/2026');
+		expect(calendarioVigente.jurisdicciones['san-juan']?.notas).toContain('10/12/2026');
+		expect(calendarioVigente.jurisdicciones['san-juan']?.notas).toContain('educacion.sanjuan.gob.ar');
+		expect(calendarioVigente.jurisdicciones['san-juan']?.notas).toContain('16/2/2027');
+		expect(calendarioVigente.jurisdicciones['san-juan']?.notas).toContain('8/3');
+		expect(calendarioVigente.jurisdicciones['san-juan']?.notas).toContain('22/3');
+		expect(calendarioVigente.jurisdicciones['san-juan']?.notas).toContain('29/3');
+		expect(calendarioVigente.jurisdicciones['san-juan']?.notas).toContain('10/12');
+		expect(calendarioVigente.jurisdicciones['san-juan']?.notas).toContain('Silvia Fuentes');
+		expect(calendarioVigente.jurisdicciones['san-juan']?.vueltaDocentes).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones.misiones).toMatchObject({
 			estado: 'oficial',
 			inicio: '2027-03-01',
@@ -273,11 +295,9 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones['rio-negro']?.vueltaDocentes).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones['rio-negro']?.inicioSecundario).toBeUndefined();
 		expect(provincias.filter((provincia) => calendarioVigente.jurisdicciones[provincia.slug]?.estado === 'oficial')).toHaveLength(12);
-		expect(calendarioVigente.jurisdicciones['san-juan']?.inicio).toBeNull();
-		expect(calendarioVigente.jurisdicciones['san-juan']?.fuente).toBeNull();
 		for (const provincia of provincias) {
 			expect(vecinasDe(provincia.slug).length).toBeGreaterThan(0);
-			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'la-pampa', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'salta', 'rio-negro', 'tucuman'].includes(provincia.slug)) continue;
+			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'la-pampa', 'san-juan', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'salta', 'rio-negro', 'tucuman'].includes(provincia.slug)) continue;
 			const jurisdiccion = calendarioVigente.jurisdicciones[provincia.slug];
 			expect(jurisdiccion?.estado, provincia.slug).toBe('a-confirmar');
 			expect(jurisdiccion?.inicio).toBeNull();
@@ -304,6 +324,12 @@ describe('calendario escolar', () => {
 		expect(erroresCalendario(copia, slugs).some((error) => error.includes('entre-rios') && error.includes('fuente'))).toBe(true);
 		copia.jurisdicciones['entre-rios']!.fuente = 'https://www.ejemplo.test/anuncio';
 		expect(erroresCalendario(copia, slugs)).toEqual([]);
+		copia.jurisdicciones['entre-rios']!.inicioSecundario = '2027-03-03';
+		expect(erroresCalendario(copia, slugs)).toEqual([]);
+		copia.jurisdicciones['entre-rios']!.vueltaDocentes = '2027-02-16';
+		expect(erroresCalendario(copia, slugs).some((error) => error.includes('vueltaDocentes'))).toBe(true);
+		delete copia.jurisdicciones['entre-rios']!.vueltaDocentes;
+		delete copia.jurisdicciones['entre-rios']!.inicioSecundario;
 		copia.jurisdicciones['entre-rios']!.invierno = { desde: null, hasta: '2027-07-23' };
 		expect(erroresCalendario(copia, slugs).some((error) => error.includes('entre-rios'))).toBe(true);
 	});

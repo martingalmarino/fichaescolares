@@ -568,6 +568,10 @@ export function h1CalendarioProvincia(provincia: Provincia, anio: number, jurisd
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones['la-pampa']?.inicio;
 		if (inicio) return '¿Cuándo empiezan las clases en La Pampa 2027? El 1 de marzo';
 	}
+	if (provincia.slug === 'san-juan' && anio === 2027 && estado !== 'oficial') {
+		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones['san-juan']?.inicio;
+		if (inicio) return '¿Cuándo empiezan las clases en San Juan 2027? El 1 de marzo';
+	}
 	if (provincia.slug === 'tucuman' && anio === 2027 && estado !== 'oficial') {
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones.tucuman?.inicio;
 		if (inicio) return 'Ciclo lectivo 2027 en Tucumán: inicio de clases el 1 de marzo';
@@ -852,6 +856,14 @@ export function metaCalendarioProvincia(provincia: Provincia, jurisdiccion: Juri
 			title: '¿Cuándo empiezan las clases en La Pampa 2027? 1 de marzo',
 			description:
 				'¿Cuándo empiezan las clases 2027 en La Pampa? Anunciado por el Ministerio 9/12/2026: clases del 1/3 al 23/12, invierno 12 al 23/7. Falta la resolución.',
+		};
+	}
+	if (provincia.slug === 'san-juan' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio) {
+		return {
+			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
+			title: '¿Cuándo empiezan las clases en San Juan 2027? 1 de marzo',
+			description:
+				'¿Cuándo empiezan las clases 2027 en San Juan? Anunciado, Res. 23745-ME-2026 (prensa 10/12): inicio 1/3 (secundario 3/3), invierno 12 al 23/7 y fin 17/12.',
 		};
 	}
 	if (provincia.slug === 'tucuman' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio) {
