@@ -3,9 +3,9 @@ import { provincias } from './provincias';
 import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-escolar';
 
 describe('calendario escolar', () => {
-	it('carga 2027 con doce calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
+	it('carga 2027 con trece calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
-		expect(calendarioVigente.actualizado).toBe('2026-12-10');
+		expect(calendarioVigente.actualizado).toBe('2026-12-12');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
 		expect(Object.keys(calendarioVigente.jurisdicciones)).toHaveLength(24);
 		expect(calendarioVigente.jurisdicciones.caba).toMatchObject({
@@ -34,13 +34,25 @@ describe('calendario escolar', () => {
 			sinClases: [],
 		});
 		expect(calendarioVigente.jurisdicciones['santa-fe']).toMatchObject({
-			estado: 'a-confirmar',
+			estado: 'oficial',
 			inicio: '2027-03-01',
-			invierno: { desde: '2027-07-12', hasta: null },
-			fin: null,
-			fuente: 'https://www.rafaelanoticias.com/educacion/ya-tiene-fecha-el-inicio-de-clases-2027-en-santa-fe-pero-falta-un-dato-clave.htm',
-			actualizado: '2026-11-25',
+			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
+			fin: '2027-12-17',
+			fuente: 'https://www.santafe.gov.ar/noticias/noticia/288168/',
+			actualizado: '2026-12-12',
+			feriadosProvinciales: [],
+			sinClases: [],
 		});
+		expect(calendarioVigente.jurisdicciones['santa-fe']?.notas).toContain('José Goity');
+		expect(calendarioVigente.jurisdicciones['santa-fe']?.notas).toContain('11/12/2026');
+		expect(calendarioVigente.jurisdicciones['santa-fe']?.notas).toContain('190');
+		expect(calendarioVigente.jurisdicciones['santa-fe']?.notas).toContain('EEMPA');
+		expect(calendarioVigente.jurisdicciones['santa-fe']?.notas).toContain('8/3');
+		expect(calendarioVigente.jurisdicciones['santa-fe']?.notas).toContain('10/12');
+		expect(calendarioVigente.jurisdicciones['santa-fe']?.notas).toContain('22/3');
+		expect(calendarioVigente.jurisdicciones['santa-fe']?.notas).toContain('No se publicó fecha de regreso de docentes ni número de resolución');
+		expect(calendarioVigente.jurisdicciones['santa-fe']?.vueltaDocentes).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones['santa-fe']?.inicioSecundario).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones.mendoza).toMatchObject({
 			estado: 'oficial',
 			inicio: '2027-03-01',
@@ -294,7 +306,7 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones['rio-negro']?.notas).toContain('No se informó la vuelta de los docentes');
 		expect(calendarioVigente.jurisdicciones['rio-negro']?.vueltaDocentes).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones['rio-negro']?.inicioSecundario).toBeUndefined();
-		expect(provincias.filter((provincia) => calendarioVigente.jurisdicciones[provincia.slug]?.estado === 'oficial')).toHaveLength(12);
+		expect(provincias.filter((provincia) => calendarioVigente.jurisdicciones[provincia.slug]?.estado === 'oficial')).toHaveLength(13);
 		for (const provincia of provincias) {
 			expect(vecinasDe(provincia.slug).length).toBeGreaterThan(0);
 			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'la-pampa', 'san-juan', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'salta', 'rio-negro', 'tucuman'].includes(provincia.slug)) continue;

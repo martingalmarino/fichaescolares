@@ -120,41 +120,47 @@ describe('títulos y descripciones', () => {
 		expect(metaCalendarioEscolar(2027).title).toBe('Calendario escolar 2027 Argentina: inicio de clases');
 		expect(metaCalendarioEscolar(2027).title.length).toBeLessThanOrEqual(60);
 		expect(metaCalendarioEscolar(2027).description).toBe(
-			'¿Cuándo empiezan las clases en 2027? Ya es oficial en 12 de 24 provincias: CABA, Córdoba, Mendoza, Misiones, Río Negro, Salta, San Luis y Santa Cruz.',
+			'¿Cuándo empiezan las clases en 2027? Oficial en 13 de 24 provincias, incluida Santa Fe. CABA, Córdoba, Mendoza, Salta, San Luis y Santa Cruz también.',
 		);
 		expect(metaCalendarioEscolar(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaCalendarioEscolar(2027).description.length).toBeLessThanOrEqual(155);
 		expect(metaVacacionesInvierno(2027).title).toBe('Vacaciones de invierno 2027: fechas por provincia en Argentina');
 		expect(metaVacacionesInvierno(2027).description).toBe(
-			'¿Cuándo son las vacaciones de invierno 2027? CABA 19 al 30 de julio; San Luis y nueve provincias, 12 al 23; Mendoza, 5 al 16. Doce ya confirmaron.',
+			'¿Cuándo son las vacaciones de invierno 2027? CABA 19 al 30 de julio; San Luis y diez provincias, 12 al 23; Mendoza, 5 al 16. Trece ya confirmaron.',
 		);
 		expect(metaVacacionesInvierno(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaVacacionesInvierno(2027).description.length).toBeLessThanOrEqual(MAX_DESCRIPCION);
 		const calendario = calendarioDe(2027);
 		const esperado = new Map<string, string>([
-			['buenos-aires', 'Inicio de clases 2027 en Buenos Aires: calendario escolar'],
-			['caba', 'Agenda Educativa 2027 CABA: clases del 1 de marzo al 17 de diciembre'],
-			['cordoba', 'Calendario escolar 2027 Córdoba: inicio, vacaciones y fin'],
-			['santa-fe', 'Inicio de clases 2027 Santa Fe: ciclo lectivo'],
-			['corrientes', '¿Cuándo empiezan las clases en Corrientes 2027? 1 de marzo'],
-			['entre-rios', '¿Cuándo empiezan las clases en Entre Ríos 2027? 1 de marzo'],
-			['san-luis', '¿Cuándo empiezan las clases en San Luis 2027? 24 de febrero'],
-			['misiones', '¿Cuándo empiezan las clases en Misiones 2027? 1 de marzo'],
-			['salta', '¿Cuándo empiezan las clases en Salta 2027? 1 de marzo'],
-			['rio-negro', '¿Cuándo empiezan las clases en Río Negro 2027? 1 de marzo'],
-			['mendoza', '¿Cuándo empiezan las clases en Mendoza 2027? 1 de marzo'],
-			['catamarca', '¿Cuándo empiezan las clases en Catamarca 2027? 1 de marzo'],
-			['chubut', '¿Cuándo empiezan las clases en Chubut 2027? 22 de febrero'],
-			['santa-cruz', '¿Cuándo empiezan las clases en Santa Cruz 2027? 1 de marzo'],
-			['santiago-del-estero', 'Calendario 2027 Santiago del Estero: inicio de clases'],
-			['tierra-del-fuego', 'Calendario escolar 2027 Tierra del Fuego: inicio de clases'],
-			['tucuman', 'Inicio de clases 2027 Tucumán: ciclo lectivo'],
-			['jujuy', '¿Cuándo empiezan las clases en Jujuy 2027? 1 de marzo'],
-			['la-pampa', '¿Cuándo empiezan las clases en La Pampa 2027? 1 de marzo'],
-			['san-juan', '¿Cuándo empiezan las clases en San Juan 2027? 1 de marzo'],
+			['buenos-aires', 'Calendario Escolar 2027 Buenos Aires: inicio de clases'],
+			['caba', 'Calendario Escolar 2027 CABA: clases desde el 1/3'],
+			['catamarca', 'Calendario Escolar 2027 Catamarca: clases desde el 1/3'],
+			['chaco', 'Calendario Escolar 2027 Chaco: inicio de clases'],
+			['chubut', 'Calendario Escolar 2027 Chubut: clases desde el 22/2'],
+			['cordoba', 'Calendario Escolar 2027 Córdoba: clases desde el 1/3'],
+			['corrientes', 'Calendario Escolar 2027 Corrientes: clases desde el 1/3'],
+			['entre-rios', 'Calendario Escolar 2027 Entre Ríos: clases desde el 1/3'],
+			['formosa', 'Calendario Escolar 2027 Formosa: inicio de clases'],
+			['jujuy', 'Calendario Escolar 2027 Jujuy: clases desde el 1/3'],
+			['la-pampa', 'Calendario Escolar 2027 La Pampa: clases desde el 1/3'],
+			['la-rioja', 'Calendario Escolar 2027 La Rioja: inicio de clases'],
+			['mendoza', 'Calendario Escolar 2027 Mendoza: clases desde el 1/3'],
+			['misiones', 'Calendario Escolar 2027 Misiones: clases desde el 1/3'],
+			['neuquen', 'Calendario Escolar 2027 Neuquén: inicio de clases'],
+			['rio-negro', 'Calendario Escolar 2027 Río Negro: clases desde el 1/3'],
+			['salta', 'Calendario Escolar 2027 Salta: clases desde el 1/3'],
+			['san-juan', 'Calendario Escolar 2027 San Juan: clases desde el 1/3'],
+			['san-luis', 'Calendario Escolar 2027 San Luis: clases desde el 24/2'],
+			['santa-cruz', 'Calendario Escolar 2027 Santa Cruz: clases desde el 1/3'],
+			['santa-fe', 'Calendario Escolar 2027 Santa Fe: clases desde el 1/3'],
+			['santiago-del-estero', 'Calendario Escolar 2027 Santiago del Estero'],
+			['tierra-del-fuego', 'Calendario Escolar 2027 Tierra del Fuego: inicio de clases'],
+			['tucuman', 'Calendario Escolar 2027 Tucumán: clases desde el 1/3'],
 		]);
 		for (const provincia of provincias) {
 			const meta = metaCalendarioProvincia(provincia, calendario.jurisdicciones[provincia.slug]!, 2027);
+			expect(meta.title.startsWith('Calendario Escolar 2027 '), meta.title).toBe(true);
+			expect(meta.title, meta.title).not.toContain('¿Cuándo empiezan');
 			if (!meta.tituloLibre) expect(meta.title.length, meta.title).toBeLessThanOrEqual(60);
 			if (provincia.slug === 'buenos-aires') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Calendario escolar 2027 de la Provincia de Buenos Aires: inicio de clases y ciclo lectivo');
@@ -166,19 +172,22 @@ describe('títulos y descripciones', () => {
 				expect(meta.description).toBe(
 					'Oficial: en CABA las clases 2027 empiezan el lunes 1 de marzo (secundario el 3), el receso de invierno es del 19 al 30 de julio y terminan el 17 de diciembre.',
 				);
-				expect(meta.tituloLibre).toBe(true);
+				expect(meta.tituloLibre).toBeUndefined();
 			} else if (provincia.slug === 'cordoba') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Calendario escolar 2027 en Córdoba (oficial)');
 				expect(meta.description).toBe(
 					'Calendario escolar 2027 oficial de Córdoba: inicio el 1 de marzo, vacaciones de invierno del 12 al 23 de julio y fin el 17 de diciembre. Resolución 197/2026.',
 				);
 			} else if (provincia.slug === 'santa-fe') {
-				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Ciclo lectivo 2027 en Santa Fe: inicio de clases el 1 de marzo');
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Santa Fe 2027? El 1 de marzo');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
 				expect(meta.description).toBe(
-					'¿Cuándo empiezan las clases 2027 en Santa Fe? Anunciado: 1 de marzo. Receso de invierno previsto desde el 12 de julio. Fin del ciclo lectivo a definir.',
+					'Oficial, ministro José Goity, 11/12/2026: en Santa Fe las clases empiezan el 1 de marzo, el receso es del 12 al 23 de julio y terminan el 17 de diciembre.',
 				);
-				expect(meta.description.length).toBeLessThanOrEqual(158);
+				expect(meta.description).toContain('José Goity');
+				expect(meta.description).toContain('11/12/2026');
+				expect(meta.description).toContain('17 de diciembre');
+				expect(meta.description).not.toMatch(/a definir|anunciado/i);
 			} else if (provincia.slug === 'corrientes') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Corrientes 2027? El 1 de marzo');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
@@ -322,8 +331,9 @@ describe('títulos y descripciones', () => {
 			expect(meta.description.length, `${meta.ruta} ${meta.description}`).toBeLessThanOrEqual(provincia.slug === 'caba' || provincia.slug === 'cordoba' ? MAX_DESCRIPCION : 155);
 		}
 		expect(metaCalendarioProvincia(provincias.find((provincia) => provincia.slug === 'caba')!, calendario.jurisdicciones.caba!, 2027).title).toBe(
-			'Agenda Educativa 2027 CABA: clases del 1 de marzo al 17 de diciembre',
+			'Calendario Escolar 2027 CABA: clases desde el 1/3',
 		);
+		expect(metaCalendarioProvincia(provincias.find((provincia) => provincia.slug === 'santiago-del-estero')!, calendario.jurisdicciones['santiago-del-estero']!, 2027).title.length).toBeLessThanOrEqual(60);
 		expect(metaCalendarioProvincia(provincias.find((provincia) => provincia.slug === 'buenos-aires')!, calendario.jurisdicciones['buenos-aires']!, 2027).title.length).toBeLessThanOrEqual(60);
 	});
 

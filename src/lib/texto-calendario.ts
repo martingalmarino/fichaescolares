@@ -428,13 +428,8 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 		const secundario = jurisdiccion.inicioSecundario ? fechaSinAnio(jurisdiccion.inicioSecundario) : 'miércoles 3 de marzo';
 		return `¿Cuándo empiezan las clases en San Juan ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)} en Inicial, Primaria y Especial; el secundario, el ${secundario}. Código Docente difundió el 10 de diciembre de 2026 la Res. 23745-ME-2026. Receso del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y fin el ${fechaSinAnio(jurisdiccion.fin)}. Figura como anunciada: el Ministerio todavía no la publicó.`;
 	}
-	if (provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
-		const invierno =
-			jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta
-				? ` El receso de invierno está previsto desde el ${fechaTarjeta(jurisdiccion.invierno.desde)}; no se anunció el fin.`
-				: '';
-		const fin = jurisdiccion.fin ? '' : ' El fin del ciclo lectivo está a definir.';
-		return `¿Cuándo empiezan las clases ${anio} en Santa Fe? El ${fechaTarjeta(jurisdiccion.inicio)}, anunciado por el ${ministerioDe(provincia)}.${invierno}${fin} Todavía no hay resolución.`;
+	if (provincia.slug === 'santa-fe' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `¿Cuándo empiezan las clases en Santa Fe ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en Inicial, Primario y Especial, según el Ministerio de Educación. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}. Son 190 días de clase. El ministro José Goity lo anunció el 11 de diciembre de 2026.`;
 	}
 	if (provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
 		return `¿Cuándo empiezan las clases en Corrientes ${anio}? El <time datetime="${jurisdiccion.inicio}">${fechaTarjeta(jurisdiccion.inicio)}</time>, en toda la provincia. Lo confirmó la ministra de Educación, CPN Ana Miño, el 1 de diciembre de 2026 en una entrevista con Cadena de Radios. No se anunciaron el receso de invierno, el fin del ciclo ni la vuelta de los docentes, y todavía no hay resolución ni calendario oficial.`;
@@ -485,7 +480,7 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'caba') return preguntasCaba(jurisdiccion, anio);
 	if (provincia.slug === 'cordoba' && jurisdiccion.estado === 'oficial') return preguntasCordoba(jurisdiccion, anio);
 	if (provincia.slug === 'mendoza' && (jurisdiccion.estado === 'oficial' || fechasAnunciadas(jurisdiccion))) return preguntasMendoza(jurisdiccion, anio);
-	if (provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion)) return preguntasSantaFe(jurisdiccion, anio);
+	if (provincia.slug === 'santa-fe' && jurisdiccion.estado === 'oficial') return preguntasSantaFe(jurisdiccion, anio);
 	if (provincia.slug === 'corrientes' && (jurisdiccion.estado === 'oficial' || fechasAnunciadas(jurisdiccion))) return preguntasCorrientes(jurisdiccion, anio);
 	if (provincia.slug === 'entre-rios' && jurisdiccion.estado === 'oficial') return preguntasEntreRios(jurisdiccion, anio);
 	if (provincia.slug === 'san-luis' && jurisdiccion.estado === 'oficial') return preguntasSanLuis(jurisdiccion, anio);
@@ -530,6 +525,16 @@ export function keywordsSalta(anio: number): string[] {
 		`inicio de clases ${anio} salta`,
 		`vacaciones de invierno ${anio} salta`,
 		'resolución 093/26',
+	];
+}
+
+export function keywordsSantaFe(anio: number): string[] {
+	return [
+		`cuando empiezan las clases en santa fe ${anio}`,
+		`calendario escolar ${anio} santa fe`,
+		`inicio de clases ${anio} santa fe`,
+		`vacaciones de invierno ${anio} santa fe`,
+		`ciclo lectivo ${anio} santa fe`,
 	];
 }
 
@@ -1243,31 +1248,32 @@ export function preguntasTucuman(jurisdiccion: Jurisdiccion, anio: number): { q:
 }
 
 export function preguntasSantaFe(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
-	const fuente = jurisdiccion.fuente
-		? `El anuncio está en <a href="${jurisdiccion.fuente}" rel="noopener noreferrer">Rafaela Noticias</a>. El calendario oficial lo publica el Ministerio de Educación de Santa Fe y todavía no hay resolución.`
-		: 'El Ministerio de Educación de Santa Fe publica el calendario oficial. Todavía no hay resolución.';
-	const invierno = jurisdiccion.invierno.desde
-		? `Están previstas desde el ${fechaTarjeta(jurisdiccion.invierno.desde)}, la semana posterior al 9 de julio. No se anunció la fecha de fin del receso y la oficialización sigue pendiente.`
-		: `El Ministerio de Educación de Santa Fe todavía no anunció las vacaciones de invierno ${anio}.`;
+	const fuente = jurisdiccion.fuente ?? 'https://www.santafe.gov.ar/noticias/noticia/288168/';
 	return [
 		{
-			q: `¿Cuándo empiezan las clases ${anio} en Santa Fe?`,
-			a: `El ${fechaTarjeta(jurisdiccion.inicio)}. Lo anunció el Ministerio de Educación de Santa Fe el 24 de noviembre de 2026. Todavía no hay resolución, así que no es la fecha oficial del calendario.`,
+			q: `¿Cuándo empiezan las clases en Santa Fe ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.inicio)}, en Inicial, Primario, Especial y el 1.º año de Secundario. De 2.º al último año de Secundario empiezan el ${fechaTarjeta('2027-03-08')}. Lo anunció el Gobierno de Santa Fe el 11 de diciembre de 2026. El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
 		},
-		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Santa Fe?`, a: invierno },
 		{
-			q: `¿Cuándo terminan las clases ${anio} en Santa Fe?`,
-			a: `El fin del ciclo lectivo ${anio} en Santa Fe está a definir. La meta anunciada son 190 días de clase y el Ministerio todavía no publicó la fecha de cierre.`,
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en Santa Fe?`,
+			a: `Del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}. Lo anunció el Ministerio de Educación, con el ministro José Goity, el 11 de diciembre de 2026. Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en Santa Fe ${anio}?`,
+			a: `Inicial, Primario, Especial y EEMPA terminan el ${fechaTarjeta(jurisdiccion.fin)}. El Secundario termina el ${fechaTarjeta('2027-12-10')}. El Nivel Superior también termina el ${fechaTarjeta(jurisdiccion.fin)}. Son 190 días de clase.`,
+		},
+		{
+			q: `¿Cuándo empieza el nivel superior en Santa Fe ${anio}?`,
+			a: `El Nivel Superior va del ${fechaTarjeta('2027-03-22')} al ${fechaTarjeta(jurisdiccion.fin)}. EEMPA va del ${fechaTarjeta(jurisdiccion.inicio)} al ${fechaTarjeta(jurisdiccion.fin)}. Esas fechas no cambian el inicio de Inicial, Primario y Especial, que es el ${fechaTarjeta(jurisdiccion.inicio)}.`,
+		},
+		{
+			q: `¿Cuándo vuelven los docentes en Santa Fe ${anio}?`,
+			a: 'No se publicó. El anuncio del Gobierno de Santa Fe del 11 de diciembre de 2026 no informa la fecha de regreso de los docentes.',
 		},
 		{
 			q: `¿El calendario escolar ${anio} de Santa Fe ya es oficial?`,
-			a: 'No. El ministro de Educación José Goity anunció el inicio el 24 de noviembre de 2026, en la inauguración de la EETP N.º 481. El receso de invierno quedó previsto y todavía no hay resolución.',
+			a: `Sí. El Gobierno de Santa Fe (Ministerio de Educación, ministro José Goity) lo anunció el 11 de diciembre de 2026, con 190 días de clase. No se publicó número de resolución. La nota está en <a href="${fuente}" rel="noopener noreferrer">santafe.gov.ar</a>. La provincia vecina está en el <a href="/calendario-escolar-${anio}/cordoba/">calendario escolar ${anio} de Córdoba</a>.`,
 		},
-		{
-			q: `¿Qué feriados nacionales hay en ${anio}?`,
-			a: `${listaFeriados(anio)}. Los fija la <a href="${LEY_FERIADOS}" rel="noopener noreferrer">Ley 27.399</a>. ${notaPuentes(anio) ?? ''}`,
-		},
-		{ q: `¿Dónde se publicó el anuncio del ciclo lectivo ${anio} de Santa Fe?`, a: fuente },
 	];
 }
 
@@ -1618,6 +1624,9 @@ function respuestaInviernoProvincia(calendario: CalendarioEscolar, slug: string,
 		if (slug === 'rio-negro' && calendario.anio === 2027) {
 			return `Las vacaciones de invierno ${calendario.anio} en Río Negro, en el período común, van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución N.º 6550/26. En el período RIE el receso va del 1 al 30 de julio.`;
 		}
+		if (slug === 'santa-fe' && calendario.anio === 2027) {
+			return `Las vacaciones de invierno ${calendario.anio} en Santa Fe van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el anuncio del Ministerio de Educación del 11 de diciembre de 2026. No se publicó número de resolución.`;
+		}
 		const segun = slug === 'caba' ? 'la Agenda Educativa' : organismoCorto(provincias.find((item) => item.slug === slug)!);
 		return `Las vacaciones de invierno ${calendario.anio} en ${etiqueta} van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según ${segun}.`;
 	}
@@ -1726,6 +1735,9 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	}
 	if (provincia.slug === 'rio-negro' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Río Negro, en el período común, son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución N.º 6550/26. En el período RIE el receso va del 1 al 30 de julio.`;
+	}
+	if (provincia.slug === 'santa-fe' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Santa Fe son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el anuncio del Ministerio de Educación del 11 de diciembre de 2026. No se publicó número de resolución.`;
 	}
 	if (provincia.slug === 'jujuy' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Jujuy están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Lo anunció la ministra Daniela Teseira el 5 de diciembre de 2026 y todavía no hay resolución. Es la misma ventana que CABA, más tarde que el receso de la mayoría de las provincias.`;

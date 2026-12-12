@@ -544,9 +544,9 @@ export function h1CalendarioProvincia(provincia: Provincia, anio: number, jurisd
 		if (inicio && estado === 'oficial') return '¿Cuándo empiezan las clases en Mendoza 2027? El 1 de marzo';
 		if (inicio) return '¿Cuándo empiezan las clases en Mendoza 2027?';
 	}
-	if (provincia.slug === 'santa-fe' && anio === 2027 && estado !== 'oficial') {
+	if (provincia.slug === 'santa-fe' && anio === 2027 && estado === 'oficial') {
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones['santa-fe']?.inicio;
-		if (inicio) return 'Ciclo lectivo 2027 en Santa Fe: inicio de clases el 1 de marzo';
+		if (inicio) return '¿Cuándo empiezan las clases en Santa Fe 2027? El 1 de marzo';
 	}
 	if (provincia.slug === 'corrientes' && anio === 2027) {
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones.corrientes?.inicio;
@@ -610,8 +610,11 @@ export function metaCalendarioEscolar(anio: number): MetaPagina {
 	const misionesOficial = calendario?.jurisdicciones.misiones?.estado === 'oficial';
 	const saltaOficial = calendario?.jurisdicciones.salta?.estado === 'oficial';
 	const rioNegroOficial = calendario?.jurisdicciones['rio-negro']?.estado === 'oficial';
+	const santaFeOficial = calendario?.jurisdicciones['santa-fe']?.estado === 'oficial';
 	const description =
-		anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial && entreRiosOficial && corrientesOficial && sanLuisOficial && misionesOficial && saltaOficial && rioNegroOficial
+		anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial && entreRiosOficial && corrientesOficial && sanLuisOficial && misionesOficial && saltaOficial && rioNegroOficial && santaFeOficial
+			? '¿Cuándo empiezan las clases en 2027? Oficial en 13 de 24 provincias, incluida Santa Fe. CABA, Córdoba, Mendoza, Salta, San Luis y Santa Cruz también.'
+			: anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial && entreRiosOficial && corrientesOficial && sanLuisOficial && misionesOficial && saltaOficial && rioNegroOficial
 			? '¿Cuándo empiezan las clases en 2027? Ya es oficial en 12 de 24 provincias: CABA, Córdoba, Mendoza, Misiones, Río Negro, Salta, San Luis y Santa Cruz.'
 			: anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial && entreRiosOficial && corrientesOficial && sanLuisOficial && misionesOficial
 			? '¿Cuándo empiezan las clases en 2027? Ya es oficial en CABA, Catamarca, Chubut, Córdoba, Corrientes, Entre Ríos, Mendoza, Misiones, San Luis y Santa Cruz.'
@@ -667,9 +670,28 @@ export function metaVacacionesInvierno(anio: number): MetaPagina {
 	const rioNegro = calendario?.jurisdicciones['rio-negro'];
 	const recesoSalta = salta?.estado === 'oficial' ? recesoJulio(salta.invierno.desde, salta.invierno.hasta) : null;
 	const recesoRioNegro = rioNegro?.estado === 'oficial' ? recesoJulio(rioNegro.invierno.desde, rioNegro.invierno.hasta) : null;
+	const santaFeOficial = calendario?.jurisdicciones['santa-fe'];
+	const recesoSantaFe = santaFeOficial?.estado === 'oficial' ? recesoJulio(santaFeOficial.invierno.desde, santaFeOficial.invierno.hasta) : null;
 	const mismoRecesoCentro =
 		recesoCatamarca === recesoCordoba && recesoChubut === recesoCordoba && recesoSantaCruz === recesoCordoba && recesoEntreRios === recesoCordoba && recesoCorrientes === recesoCordoba;
 	if (
+		recesoCaba &&
+		recesoCordoba &&
+		recesoMendoza &&
+		recesoCatamarca &&
+		recesoChubut &&
+		recesoSantaCruz &&
+		recesoEntreRios &&
+		recesoCorrientes &&
+		mismoRecesoCentro &&
+		recesoSanLuis === recesoCordoba &&
+		recesoMisiones === recesoCordoba &&
+		recesoSalta === recesoCordoba &&
+		recesoRioNegro === recesoCordoba &&
+		recesoSantaFe === recesoCordoba
+	) {
+		description = `¿Cuándo son las vacaciones de invierno ${anio}? CABA ${recesoCaba}; San Luis y diez provincias, ${recesoCordoba.replace(' de julio', '')}; Mendoza, ${recesoMendoza.replace(' de julio', '')}. Trece ya confirmaron.`;
+	} else if (
 		recesoCaba &&
 		recesoCordoba &&
 		recesoMendoza &&
@@ -736,7 +758,25 @@ export function metaVacacionesInvierno(anio: number): MetaPagina {
 	return { ruta: `/vacaciones-de-invierno-${anio}/`, title, description, tituloLibre: true };
 }
 
+/** Título de cada jurisdicción: siempre arranca con «Calendario Escolar {año} {provincia}» y no usa la pregunta. */
+export function tituloCalendarioProvincia(provincia: Provincia, jurisdiccion: Pick<Jurisdiccion, 'inicio'>, anio: number): Pick<MetaPagina, 'title' | 'tituloLibre'> {
+	const base = `Calendario Escolar ${anio} ${nombreCalendario(provincia)}`;
+	const conInicio = jurisdiccion.inicio ? `${base}: clases desde el ${diaMesCorto(jurisdiccion.inicio)}` : null;
+	const pendiente = `${base}: inicio de clases`;
+	const vacaciones = `${base}: inicio y vacaciones`;
+	const candidatos = conInicio ? [conInicio, vacaciones, pendiente, base] : [pendiente, base];
+	const title = candidatos.find((texto) => texto.length <= MAX_TITULO) ?? candidatos[0]!;
+	return title.length > MAX_TITULO ? { title, tituloLibre: true } : { title };
+}
+
 export function metaCalendarioProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion, anio: number): MetaPagina {
+	const detalle = detalleMetaCalendarioProvincia(provincia, jurisdiccion, anio);
+	const encabezado = tituloCalendarioProvincia(provincia, jurisdiccion, anio);
+	const { tituloLibre: _anterior, title: _titulo, ...resto } = detalle;
+	return encabezado.tituloLibre ? { ...resto, title: encabezado.title, tituloLibre: true } : { ...resto, title: encabezado.title };
+}
+
+function detalleMetaCalendarioProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion, anio: number): MetaPagina {
 	if (provincia.slug === 'caba' && anio === 2027 && jurisdiccion.estado === 'oficial') {
 		return {
 			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
@@ -778,12 +818,12 @@ export function metaCalendarioProvincia(provincia: Provincia, jurisdiccion: Juri
 				'La DGE anunció el calendario 2027 de Mendoza: inicio el 1 de marzo, receso del 5 al 16 de julio y fin el 17 de diciembre. La resolución sigue pendiente.',
 		};
 	}
-	if (provincia.slug === 'santa-fe' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio) {
+	if (provincia.slug === 'santa-fe' && anio === 2027 && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
 		return {
 			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
-			title: 'Inicio de clases 2027 Santa Fe: ciclo lectivo',
+			title: 'Calendario Escolar 2027 Santa Fe: clases desde el 1/3',
 			description:
-				'¿Cuándo empiezan las clases 2027 en Santa Fe? Anunciado: 1 de marzo. Receso de invierno previsto desde el 12 de julio. Fin del ciclo lectivo a definir.',
+				'Oficial, ministro José Goity, 11/12/2026: en Santa Fe las clases empiezan el 1 de marzo, el receso es del 12 al 23 de julio y terminan el 17 de diciembre.',
 		};
 	}
 	if (provincia.slug === 'corrientes' && anio === 2027 && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
