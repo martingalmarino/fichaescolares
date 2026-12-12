@@ -33,6 +33,7 @@ import {
 	keywordsMisiones,
 	keywordsRioNegro,
 	keywordsSalta,
+	keywordsSantaFe,
 	keywordsSanLuis,
 	keywordsTucuman,
 	keywordsProvincia,
@@ -72,7 +73,7 @@ const actualizado = actualizadoVisible(calendario, jurisdiccion);
 const esPba = provincia.slug === 'buenos-aires';
 const esCaba = provincia.slug === 'caba';
 const esCordoba = provincia.slug === 'cordoba';
-const esSantaFeAnuncio = provincia.slug === 'santa-fe' && fechasAnunciadas(jurisdiccion);
+const esSantaFeOficial = provincia.slug === 'santa-fe' && jurisdiccion.estado === 'oficial';
 const esCorrientesAnuncio = provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion);
 const esCorrientesOficial = provincia.slug === 'corrientes' && jurisdiccion.estado === 'oficial';
 const esEntreRiosOficial = provincia.slug === 'entre-rios' && jurisdiccion.estado === 'oficial';
@@ -121,14 +122,8 @@ const keywords = esPba
 						? keywordsEntreRios(anio).join(', ')
 						: esCorrientesOficial || esCorrientesAnuncio
 							? keywordsCorrientes(anio).join(', ')
-					: esSantaFeAnuncio
-				? [
-						'ciclo lectivo 2027 santa fe',
-						'inicio de clases 2027 santa fe',
-						'cuando empiezan las clases 2027 en santa fe',
-						'calendario escolar 2027 santa fe',
-						'vacaciones de invierno 2027 santa fe',
-					].join(', ')
+					: esSantaFeOficial
+				? keywordsSantaFe(anio).join(', ')
 				: esSanLuisOficial
 						? keywordsSanLuis(anio).join(', ')
 						: esMisionesOficial
@@ -347,6 +342,26 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 			finDetalle:
 				'Fin de clases del régimen común 2027 en Salta, el viernes 17 de diciembre, según la Resolución N.º 093/26. Son 190 días efectivos. El Nivel Superior termina el 3 de diciembre.',
 			validFrom: '2026-12-10',
+		}),
+	);
+} else if (esSantaFeOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	grafo.push(
+		...eventosCicloOficial({
+			url,
+			provincia: 'Santa Fe',
+			organizador: 'Ministerio de Educación de Santa Fe',
+			organizadorUrl: 'https://www.santafe.gov.ar/noticias/noticia/288168/',
+			inicio: jurisdiccion.inicio,
+			inicioDetalle:
+				'Inicio oficial del calendario escolar 2027 en Santa Fe, el lunes 1 de marzo, para Inicial, Primario, Especial, EEMPA y el 1.º año de Secundario. De 2.º al último año de Secundario empiezan el 8 de marzo. El Nivel Superior empieza el 22 de marzo. Lo anunció el Gobierno de Santa Fe el 11 de diciembre de 2026, con el ministro de Educación José Goity. Son 190 días de clase. No se publicó número de resolución ni la fecha de regreso de los docentes.',
+			recesoDesde: jurisdiccion.invierno.desde,
+			recesoHasta: jurisdiccion.invierno.hasta,
+			recesoDetalle:
+				'Receso de invierno 2027 en Santa Fe, del 12 al 23 de julio, anunciado por el Ministerio de Educación el 11 de diciembre de 2026. No se publicó número de resolución.',
+			fin: jurisdiccion.fin,
+			finDetalle:
+				'Fin del calendario escolar 2027 en Santa Fe, el viernes 17 de diciembre, para Inicial, Primario, Especial, EEMPA y Nivel Superior. El Secundario termina el 10 de diciembre. Lo anunció el Gobierno de Santa Fe el 11 de diciembre de 2026. Son 190 días de clase.',
+			validFrom: '2026-12-12',
 		}),
 	);
 } else if (esRioNegroOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
@@ -619,7 +634,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 						<>
 							<p class="no-print mt-4">
 								<a class="inline-flex min-h-11 items-center rounded-full bg-sol px-4 text-sm font-bold text-azul" href={jurisdiccion.fuente} rel="noopener noreferrer">
-									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'Portal del Gobierno, 2/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : esSanLuisOficial ? 'Agencia de Noticias San Luis' : esMisionesOficial ? 'Resolución CGE 8053/26' : esSaltaOficial ? 'Resolución 093/26' : esRioNegroOficial ? 'Resolución 6550/26' : 'Calendario oficial'}
+									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'Portal del Gobierno, 2/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : esSanLuisOficial ? 'Agencia de Noticias San Luis' : esMisionesOficial ? 'Resolución CGE 8053/26' : esSaltaOficial ? 'Resolución 093/26' : esRioNegroOficial ? 'Resolución 6550/26' : esSantaFeOficial ? 'Gobierno de Santa Fe' : 'Calendario oficial'}
 								</a>
 							</p>
 							{esCatamarcaOficial && (
@@ -683,6 +698,11 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 							{esSaltaOficial && (
 								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
 									El Ministerio de Educación y Cultura de Salta lo publicó el 10 de diciembre de 2026, a las 10:58. La norma es la Resolución N.º 093/26 de la Coordinación Estratégica de Planeamiento y Desarrollo Educativo. El régimen común de Inicial, Primaria, Secundaria y modalidades tiene 190 días efectivos. El Nivel Superior cursa del 8 de marzo al 3 de diciembre. El régimen de verano empieza el 23 de agosto de 2027 y termina el 9 de junio de 2028.
+								</p>
+							)}
+							{esSantaFeOficial && (
+								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+									El Gobierno de Santa Fe lo publicó el 11 de diciembre de 2026. El ministro de Educación José Goity anunció el calendario escolar 2027 oficial, con 190 días de clase. Inicial, Primario y Especial van del 1 de marzo al 17 de diciembre. En Secundario, 1.º año empieza el 1 de marzo y de 2.º al último año el 8 de marzo, con fin el 10 de diciembre. EEMPA va del 1 de marzo al 17 de diciembre y el Nivel Superior, del 22 de marzo al 17 de diciembre. El receso de invierno es del 12 al 23 de julio. No se publicó fecha de regreso de docentes ni número de resolución.
 								</p>
 							)}
 							{esRioNegroOficial && (
@@ -1162,6 +1182,22 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 							<li>
 								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-salta-con-departamentos/">
 									Mapa de Salta
+								</a>
+							</li>
+						</>
+					)
+				}
+				{
+					esSantaFeOficial && (
+						<>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+									vacaciones de invierno {anio}
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-santa-fe-con-departamentos/">
+									Mapa de Santa Fe
 								</a>
 							</li>
 						</>
