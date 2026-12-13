@@ -17,4 +17,10 @@ describe('pie', () => {
 		expect(proximasFooter).toHaveLength(6);
 		expect(columnas).toHaveLength(4);
 	});
+
+	it('marca el generador de hojas como enlace externo', () => {
+		const fichas = columnas.find((columna) => columna.titulo === 'Fichas para imprimir');
+		const enlace = fichas?.links.find((item) => item.href === 'https://www.papelapunto.com.ar/');
+		expect(enlace).toEqual({ label: 'Generador de hojas para imprimir', href: 'https://www.papelapunto.com.ar/', externo: true });
+	});
 });
