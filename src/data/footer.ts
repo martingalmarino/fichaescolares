@@ -60,6 +60,7 @@ export const columnas: ColumnaFooter[] = [
 			{ label: 'Tablas y operaciones', href: '/tablas-y-operaciones/' },
 			{ label: 'Láminas para colorear', href: '/laminas/' },
 			{ label: 'Etiquetas escolares', href: '/etiquetas-escolares/' },
+			{ label: 'Generador de hojas para imprimir', href: 'https://www.papelapunto.com.ar/', externo: true },
 		],
 	},
 	{

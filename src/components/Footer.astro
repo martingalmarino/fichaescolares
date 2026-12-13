@@ -20,6 +20,10 @@ const enlaceFranja = primera?.fichas ?? primera?.href ?? '/efemerides/';
 const textoEnlace = primera?.fichas ? 'Ver fichas' : 'Ver la fecha';
 const claseLink =
 	'inline-flex min-h-11 items-center rounded-sm text-sm text-[#edf3f8] underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+
+function attrsExternos(externo?: boolean) {
+	return externo ? { target: '_blank', rel: 'noopener' } : {};
+}
 ---
 
 <footer class="bg-azul text-[#edf3f8]">
@@ -62,7 +66,7 @@ const claseLink =
 								))}
 							{columna.links.map((enlace) => (
 								<li>
-									<a class={claseLink} href={enlace.href}>
+									<a class={claseLink} href={enlace.href} {...attrsExternos(enlace.externo)}>
 										{enlace.label}
 										{enlace.label === 'Calendario completo' ? ' →' : ''}
 									</a>
@@ -87,7 +91,7 @@ const claseLink =
 					{
 						legales.map((enlace) => (
 							<li>
-								<a class={claseLink} href={enlace.href}>
+								<a class={claseLink} href={enlace.href} {...attrsExternos(enlace.externo)}>
 									{enlace.label}
 								</a>
 							</li>
