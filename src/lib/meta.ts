@@ -572,6 +572,10 @@ export function h1CalendarioProvincia(provincia: Provincia, anio: number, jurisd
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones['san-juan']?.inicio;
 		if (inicio) return '¿Cuándo empiezan las clases en San Juan 2027? El 1 de marzo';
 	}
+	if (provincia.slug === 'la-rioja' && anio === 2027 && estado !== 'oficial') {
+		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones['la-rioja']?.inicio;
+		if (inicio) return 'Calendario escolar 2027 de La Rioja: inicio anunciado el 2 de marzo';
+	}
 	if (provincia.slug === 'tucuman' && anio === 2027 && estado !== 'oficial') {
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones.tucuman?.inicio;
 		if (inicio) return 'Ciclo lectivo 2027 en Tucumán: inicio de clases el 1 de marzo';
@@ -904,6 +908,14 @@ function detalleMetaCalendarioProvincia(provincia: Provincia, jurisdiccion: Juri
 			title: '¿Cuándo empiezan las clases en San Juan 2027? 1 de marzo',
 			description:
 				'¿Cuándo empiezan las clases 2027 en San Juan? Anunciado, Res. 23745-ME-2026 (prensa 10/12): inicio 1/3 (secundario 3/3), invierno 12 al 23/7 y fin 17/12.',
+		};
+	}
+	if (provincia.slug === 'la-rioja' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return {
+			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
+			title: 'Calendario Escolar 2027 La Rioja: clases desde el 2/3',
+			description:
+				'Prensa del 15/12/2026, a confirmar hasta la publicación oficial: en La Rioja, inicio el 2 de marzo, invierno del 12 al 23 de julio y fin el 3 de diciembre.',
 		};
 	}
 	if (provincia.slug === 'tucuman' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio) {

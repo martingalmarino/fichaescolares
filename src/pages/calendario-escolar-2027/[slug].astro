@@ -29,6 +29,7 @@ import {
 	keywordsMendoza,
 	keywordsJujuy,
 	keywordsLaPampa,
+	keywordsLaRioja,
 	keywordsSanJuan,
 	keywordsMisiones,
 	keywordsRioNegro,
@@ -84,6 +85,7 @@ const esRioNegroOficial = provincia.slug === 'rio-negro' && jurisdiccion.estado 
 const esTucumanAnuncio = provincia.slug === 'tucuman' && fechasAnunciadas(jurisdiccion);
 const esJujuyAnuncio = provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion);
 const esLaPampaAnuncio = provincia.slug === 'la-pampa' && fechasAnunciadas(jurisdiccion);
+const esLaRiojaAnuncio = provincia.slug === 'la-rioja' && fechasAnunciadas(jurisdiccion);
 const esSanJuanAnuncio = provincia.slug === 'san-juan' && fechasAnunciadas(jurisdiccion);
 const esMendoza = provincia.slug === 'mendoza' && Boolean(jurisdiccion.inicio);
 const esMendozaOficial = esMendoza && jurisdiccion.estado === 'oficial';
@@ -138,9 +140,11 @@ const keywords = esPba
 								? keywordsJujuy(anio).join(', ')
 								: esLaPampaAnuncio
 									? keywordsLaPampa(anio).join(', ')
-									: esSanJuanAnuncio
-										? keywordsSanJuan(anio).join(', ')
-										: keywordsProvincia(provincia, anio).join(', ');
+									: esLaRiojaAnuncio
+										? keywordsLaRioja(anio).join(', ')
+										: esSanJuanAnuncio
+											? keywordsSanJuan(anio).join(', ')
+											: keywordsProvincia(provincia, anio).join(', ');
 const sitio = Astro.site ?? new URL('https://www.aulita.com.ar');
 const url = new URL(meta.ruta, sitio).href;
 const indice = new URL(`/calendario-escolar-${anio}/`, sitio).href;
@@ -509,6 +513,48 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
 		},
 	);
+} else if (esLaRiojaAnuncio && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	grafo.push(
+		{
+			'@type': 'Event',
+			name: `Inicio de clases ${anio} en La Rioja`,
+			startDate: jurisdiccion.inicio,
+			endDate: jurisdiccion.inicio,
+			eventStatus: 'https://schema.org/EventScheduled',
+			eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+			location: { '@type': 'AdministrativeArea', name: provincia.nombre },
+			description:
+				'La prensa difundió el 15 de diciembre de 2026 que las clases en La Rioja empiezan el martes 2 de marzo de 2027. No hay resolución del Ministerio de Educación. Las fechas están anunciadas y a confirmar.',
+			url,
+			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
+		},
+		{
+			'@type': 'Event',
+			name: `Receso de invierno ${anio} en La Rioja`,
+			startDate: jurisdiccion.invierno.desde,
+			endDate: jurisdiccion.invierno.hasta,
+			eventStatus: 'https://schema.org/EventScheduled',
+			eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+			location: { '@type': 'AdministrativeArea', name: provincia.nombre },
+			description:
+				'Receso de invierno 2027 en La Rioja, anunciado del 12 al 23 de julio por la prensa del 15 de diciembre de 2026. El segundo cuatrimestre arranca el 26 de julio. No es una fecha oficial.',
+			url,
+			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
+		},
+		{
+			'@type': 'Event',
+			name: `Fin del ciclo lectivo ${anio} en La Rioja`,
+			startDate: jurisdiccion.fin,
+			endDate: jurisdiccion.fin,
+			eventStatus: 'https://schema.org/EventScheduled',
+			eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+			location: { '@type': 'AdministrativeArea', name: provincia.nombre },
+			description:
+				'Fin anunciado de las clases 2027 en La Rioja, el viernes 3 de diciembre, difundido por la prensa el 15 de diciembre de 2026. Pendiente de confirmación oficial del Ministerio de Educación.',
+			url,
+			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
+		},
+	);
 } else if (esTucumanAnuncio && jurisdiccion.inicio) {
 	grafo.push({
 		'@type': 'Event',
@@ -576,7 +622,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 								jurisdiccion.fuente && (
 									<p class="mt-2">
 											<a class="font-bold underline" href={jurisdiccion.fuente} rel="noopener noreferrer">
-											{esLaPampaAnuncio ? 'La Arena' : esSanJuanAnuncio ? 'Código Docente' : esJujuyAnuncio ? 'Somos Jujuy' : esCorrientesAnuncio ? 'Cadena de Radios' : esTucumanAnuncio ? 'La Papa' : 'Fuente del anuncio'}
+											{esLaPampaAnuncio ? 'La Arena' : esLaRiojaAnuncio ? 'Nueva Rioja' : esSanJuanAnuncio ? 'Código Docente' : esJujuyAnuncio ? 'Somos Jujuy' : esCorrientesAnuncio ? 'Cadena de Radios' : esTucumanAnuncio ? 'La Papa' : 'Fuente del anuncio'}
 										</a>
 										{esLaPampaAnuncio && (
 											<>
@@ -589,6 +635,15 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 													InfoPico
 												</a>
 												.
+											</>
+										)}
+										{esLaRiojaAnuncio && (
+											<>
+												{'. También lo publica '}
+												<a class="font-bold underline" href="https://riojavirtual.com.ar/en-2027-las-clases-en-la-rioja-inician-el-dia-3-de-marzo/" rel="noopener noreferrer">
+													Rioja Virtual
+												</a>
+												. La URL dice «3 de marzo», pero el título y el texto dicen 2 de marzo.
 											</>
 										)}
 										{esJujuyAnuncio && (
@@ -1019,6 +1074,22 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 							<li>
 								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-la-pampa-con-departamentos/">
 									Mapa de La Pampa
+								</a>
+							</li>
+						</>
+					)
+				}
+				{
+					esLaRiojaAnuncio && (
+						<>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+									vacaciones de invierno {anio}
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-la-rioja-con-departamentos/">
+									Mapa de La Rioja
 								</a>
 							</li>
 						</>

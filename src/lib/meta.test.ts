@@ -143,7 +143,7 @@ describe('títulos y descripciones', () => {
 			['formosa', 'Calendario Escolar 2027 Formosa: inicio de clases'],
 			['jujuy', 'Calendario Escolar 2027 Jujuy: clases desde el 1/3'],
 			['la-pampa', 'Calendario Escolar 2027 La Pampa: clases desde el 1/3'],
-			['la-rioja', 'Calendario Escolar 2027 La Rioja: inicio de clases'],
+			['la-rioja', 'Calendario Escolar 2027 La Rioja: clases desde el 2/3'],
 			['mendoza', 'Calendario Escolar 2027 Mendoza: clases desde el 1/3'],
 			['misiones', 'Calendario Escolar 2027 Misiones: clases desde el 1/3'],
 			['neuquen', 'Calendario Escolar 2027 Neuquén: inicio de clases'],
@@ -267,6 +267,21 @@ describe('títulos y descripciones', () => {
 				expect(meta.description).toContain('23/12');
 				expect(meta.description).toContain('12 al 23/7');
 				expect(meta.description).not.toMatch(/oficial/i);
+			} else if (provincia.slug === 'la-rioja') {
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Calendario escolar 2027 de La Rioja: inicio anunciado el 2 de marzo');
+				expect(meta.title.length).toBeLessThanOrEqual(60);
+				expect(meta.title.startsWith('Calendario Escolar 2027 La Rioja')).toBe(true);
+				expect(meta.title).not.toContain('¿');
+				expect(meta.description).toBe(
+					'Prensa del 15/12/2026, a confirmar hasta la publicación oficial: en La Rioja, inicio el 2 de marzo, invierno del 12 al 23 de julio y fin el 3 de diciembre.',
+				);
+				expect(meta.description).toContain('15/12/2026');
+				expect(meta.description).toContain('a confirmar');
+				expect(meta.description).toContain('2 de marzo');
+				expect(meta.description).toContain('12 al 23 de julio');
+				expect(meta.description).toContain('3 de diciembre');
+				expect(meta.description).toContain('publicación oficial');
+				expect(meta.description).not.toMatch(/no hay fecha/i);
 			} else if (provincia.slug === 'san-juan') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en San Juan 2027? El 1 de marzo');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
