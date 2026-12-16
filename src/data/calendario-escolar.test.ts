@@ -5,7 +5,7 @@ import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-es
 describe('calendario escolar', () => {
 	it('carga 2027 con trece calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
-		expect(calendarioVigente.actualizado).toBe('2026-12-12');
+		expect(calendarioVigente.actualizado).toBe('2026-12-16');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
 		expect(Object.keys(calendarioVigente.jurisdicciones)).toHaveLength(24);
 		expect(calendarioVigente.jurisdicciones.caba).toMatchObject({
@@ -306,10 +306,42 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones['rio-negro']?.notas).toContain('No se informó la vuelta de los docentes');
 		expect(calendarioVigente.jurisdicciones['rio-negro']?.vueltaDocentes).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones['rio-negro']?.inicioSecundario).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones['la-rioja']).toMatchObject({
+			estado: 'a-confirmar',
+			inicio: '2027-03-02',
+			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
+			fin: '2027-12-03',
+			fuente: 'https://nuevarioja.com.ar/sociedad/las-clases-comenzaran-el-2-de-marzo-en-la-provincia.htm',
+			actualizado: '2026-12-16',
+			feriadosProvinciales: [],
+			sinClases: [],
+		});
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('15/12/2026');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('No hay resolución');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('Ministerio de Educación de La Rioja');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('2/3/2027');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('12 al 23/7');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('3/12/2027');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('1/2 al 21/12');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('14 al 17/12');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('2/3 al 2/7');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('26/7 al 26/11');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('equipos técnicos y supervisores el 1/2');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('directivos el 10/2');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('docentes el 15/2');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('22 al 26/2');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('2 al 31/3');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('29/11 al 3/12');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('6 al 13/12');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('16 al 19/2');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('riojavirtual.com.ar');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('3 de marzo');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.vueltaDocentes).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.inicioSecundario).toBeUndefined();
 		expect(provincias.filter((provincia) => calendarioVigente.jurisdicciones[provincia.slug]?.estado === 'oficial')).toHaveLength(13);
 		for (const provincia of provincias) {
 			expect(vecinasDe(provincia.slug).length).toBeGreaterThan(0);
-			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'la-pampa', 'san-juan', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'salta', 'rio-negro', 'tucuman'].includes(provincia.slug)) continue;
+			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'la-pampa', 'la-rioja', 'san-juan', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'salta', 'rio-negro', 'tucuman'].includes(provincia.slug)) continue;
 			const jurisdiccion = calendarioVigente.jurisdicciones[provincia.slug];
 			expect(jurisdiccion?.estado, provincia.slug).toBe('a-confirmar');
 			expect(jurisdiccion?.inicio).toBeNull();

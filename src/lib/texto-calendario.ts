@@ -145,7 +145,9 @@ export function tarjetasFechas(provincia: Provincia, jurisdiccion: Jurisdiccion)
 											? 'Anunciado por el Ministerio el 9/12/2026'
 											: provincia.slug === 'san-juan'
 												? 'Secundario el 3/3. Anunciado, prensa 10/12/2026'
-												: `Anunciado por el ${ministerioDe(provincia)}`
+												: provincia.slug === 'la-rioja'
+													? 'Anunciado por la prensa el 15/12/2026'
+													: `Anunciado por el ${ministerioDe(provincia)}`
 					: null,
 		},
 		{
@@ -175,6 +177,9 @@ export function avisoAnuncio(provincia: Provincia, jurisdiccion: Jurisdiccion): 
 	if (provincia.slug === 'san-juan' && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
 		const secundario = jurisdiccion.inicioSecundario ? fechaTarjeta(jurisdiccion.inicioSecundario) : 'el miércoles 3 de marzo de 2027';
 		return `Código Docente difundió el 10 de diciembre de 2026 las fechas de la Resolución N.º 23745-ME-2026 del Ministerio de Educación de San Juan, fechada el 30 de noviembre de 2026. El inicio es el ${fechaTarjeta(jurisdiccion.inicio)} en Inicial, Primaria y Especial, y el ${secundario} en Secundaria. El receso de invierno va del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el ciclo termina el ${fechaTarjeta(jurisdiccion.fin)} en Primaria, Secundaria y modalidades. Todavía no está en educacion.sanjuan.gob.ar ni en el Boletín Oficial, así que figura como anunciada. Estas fechas no son el calendario oficial.`;
+	}
+	if (provincia.slug === 'la-rioja' && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+		return `La prensa difundió el 15 de diciembre de 2026 que en La Rioja las clases empiezan el ${fechaTarjeta(jurisdiccion.inicio)}, el receso de invierno va del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y terminan el ${fechaTarjeta(jurisdiccion.fin)}. El segundo cuatrimestre arranca el 26 de julio. No hay resolución del Ministerio de Educación de La Rioja. Estas fechas no son el calendario oficial.`;
 	}
 	if (provincia.slug === 'corrientes' && jurisdiccion.inicio && !jurisdiccion.invierno.desde && !jurisdiccion.fin) {
 		return `La ministra de Educación de Corrientes, CPN Ana Miño, confirmó el inicio de clases para el ${fechaTarjeta(jurisdiccion.inicio)}, en toda la provincia. No se anunciaron el receso de invierno ni el fin del ciclo, y todavía no hay resolución ni calendario oficial.`;
@@ -214,6 +219,13 @@ export const regionesEscolares = [
 
 export function fraseProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion, anio: number): string {
 	const lugar = lugarCalendario(provincia);
+	if (provincia.slug === 'la-rioja' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		const inicio = partesIso(jurisdiccion.inicio);
+		const fin = partesIso(jurisdiccion.fin);
+		const desde = partesIso(jurisdiccion.invierno.desde);
+		const hasta = partesIso(jurisdiccion.invierno.hasta);
+		return `En La Rioja el inicio anunciado de las clases ${anio} es el <time datetime="${jurisdiccion.inicio}">${fechaCompleta(inicio.anio, inicio.mes, inicio.dia)}</time>. El invierno va del <time datetime="${jurisdiccion.invierno.desde}">${fechaCompleta(desde.anio, desde.mes, desde.dia)}</time> al <time datetime="${jurisdiccion.invierno.hasta}">${fechaCompleta(hasta.anio, hasta.mes, hasta.dia)}</time> y el fin anunciado es el <time datetime="${jurisdiccion.fin}">${fechaCompleta(fin.anio, fin.mes, fin.dia)}</time>. Lo difundió la prensa el 15 de diciembre de 2026 y está pendiente de confirmación oficial.`;
+	}
 	if (provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		const inicio = partesIso(jurisdiccion.inicio);
 		const fin = partesIso(jurisdiccion.fin);
@@ -428,6 +440,9 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 		const secundario = jurisdiccion.inicioSecundario ? fechaSinAnio(jurisdiccion.inicioSecundario) : 'miércoles 3 de marzo';
 		return `¿Cuándo empiezan las clases en San Juan ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)} en Inicial, Primaria y Especial; el secundario, el ${secundario}. Código Docente difundió el 10 de diciembre de 2026 la Res. 23745-ME-2026. Receso del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y fin el ${fechaSinAnio(jurisdiccion.fin)}. Figura como anunciada: el Ministerio todavía no la publicó.`;
 	}
+	if (provincia.slug === 'la-rioja' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `¿Cuándo empiezan las clases en La Rioja ${anio}? El inicio anunciado es el ${fechaTarjeta(jurisdiccion.inicio)}, difundido por la prensa el 15 de diciembre de 2026. El invierno va del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el fin es el ${fechaSinAnio(jurisdiccion.fin)}. Pendiente de confirmación oficial.`;
+	}
 	if (provincia.slug === 'santa-fe' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `¿Cuándo empiezan las clases en Santa Fe ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en Inicial, Primario y Especial, según el Ministerio de Educación. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}. Son 190 días de clase. El ministro José Goity lo anunció el 11 de diciembre de 2026.`;
 	}
@@ -488,6 +503,7 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion)) return preguntasJujuy(jurisdiccion, anio);
 	if (provincia.slug === 'la-pampa' && fechasAnunciadas(jurisdiccion)) return preguntasLaPampa(jurisdiccion, anio);
 	if (provincia.slug === 'san-juan' && fechasAnunciadas(jurisdiccion)) return preguntasSanJuan(jurisdiccion, anio);
+	if (provincia.slug === 'la-rioja' && fechasAnunciadas(jurisdiccion)) return preguntasLaRioja(jurisdiccion, anio);
 	if (provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial') return preguntasCatamarca(jurisdiccion, anio);
 	if (provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial') return preguntasChubut(jurisdiccion, anio);
 	if (provincia.slug === 'santa-cruz' && jurisdiccion.estado === 'oficial') return preguntasSantaCruz(jurisdiccion, anio);
@@ -576,6 +592,16 @@ export function keywordsSanJuan(anio: number): string[] {
 		`inicio de clases ${anio} san juan`,
 		`vacaciones de invierno ${anio} san juan`,
 		'resolución 23745-me-2026',
+	];
+}
+
+export function keywordsLaRioja(anio: number): string[] {
+	return [
+		`cuando empiezan las clases en la rioja ${anio}`,
+		`calendario escolar ${anio} la rioja`,
+		`inicio de clases ${anio} la rioja`,
+		`vacaciones de invierno ${anio} la rioja`,
+		`ciclo lectivo ${anio} la rioja`,
 	];
 }
 
@@ -1100,6 +1126,45 @@ export function preguntasSanLuis(jurisdiccion: Jurisdiccion, anio: number): { q:
 	];
 }
 
+export function preguntasLaRioja(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const fuente = jurisdiccion.fuente ?? 'https://nuevarioja.com.ar/sociedad/las-clases-comenzaran-el-2-de-marzo-en-la-provincia.htm';
+	const riojaVirtual = 'https://riojavirtual.com.ar/en-2027-las-clases-en-la-rioja-inician-el-dia-3-de-marzo/';
+	return [
+		{
+			q: `¿Cuándo empiezan las clases en La Rioja ${anio}?`,
+			a: `El inicio anunciado es el ${fechaTarjeta(jurisdiccion.inicio)}. Lo difundió la prensa el 15 de diciembre de 2026. No hay resolución del Ministerio de Educación de La Rioja, así que no es la fecha oficial y queda a confirmar. El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en La Rioja?`,
+			a: `Están previstas del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}, inclusive. Lo difundió la prensa el 15 de diciembre de 2026 y todavía no hay resolución. El segundo cuatrimestre arranca el ${fechaTarjeta('2027-07-26')}. Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en La Rioja ${anio}?`,
+			a: `El fin anunciado es el ${fechaTarjeta(jurisdiccion.fin)}. La evaluación va del ${fechaTarjeta('2027-11-29')} al ${fechaTarjeta(jurisdiccion.fin)} y el fortalecimiento de cierre, del ${fechaTarjeta('2027-12-06')} al ${fechaTarjeta('2027-12-13')}. Lo difundió la prensa y no es una fecha oficial.`,
+		},
+		{
+			q: `¿Cuándo se presentan docentes y directivos en La Rioja en ${anio}?`,
+			a: `El ${fechaTarjeta('2027-02-01')} se presentan equipos técnicos y supervisores; el ${fechaTarjeta('2027-02-10')}, los directivos; el ${fechaTarjeta('2027-02-15')}, los docentes. Esas fechas no son el inicio de clases. El fortalecimiento de trayectorias previo va del 22 al 26 de febrero. Lo difundió la prensa y no hay resolución.`,
+		},
+		{
+			q: `¿Cuáles son los cuatrimestres del calendario ${anio} de La Rioja?`,
+			a: `El primer cuatrimestre va del ${fechaTarjeta(jurisdiccion.inicio)} al ${fechaTarjeta('2027-07-02')}. El segundo va del ${fechaTarjeta('2027-07-26')} al ${fechaTarjeta('2027-11-26')}. El ciclo institucional va del ${fechaTarjeta('2027-02-01')} al ${fechaTarjeta('2027-12-21')}, con actos de cierre del 14 al 17 de diciembre. La intensificación de la enseñanza va del 2 al 31 de marzo. Las jornadas institucionales anunciadas son del 16 al 19 de febrero, del 5 al 9 de abril, el 7 de julio y el 20 de diciembre. Lo difundió la prensa y está pendiente de confirmación oficial.`,
+		},
+		{
+			q: `¿El calendario escolar ${anio} de La Rioja ya es oficial?`,
+			a: 'No. Las fechas las difundió la prensa el 15 de diciembre de 2026. No hay resolución publicada por el Ministerio de Educación de La Rioja. Por eso el calendario figura como anunciado y a confirmar.',
+		},
+		{
+			q: `¿Qué feriados nacionales hay en ${anio}?`,
+			a: `${listaFeriados(anio)}. Los fija la <a href="${LEY_FERIADOS}" rel="noopener noreferrer">Ley 27.399</a>. ${notaPuentes(anio) ?? ''}`,
+		},
+		{
+			q: `¿Dónde se publicó el anuncio del calendario escolar ${anio} de La Rioja?`,
+			a: `La nota está en <a href="${fuente}" rel="noopener noreferrer">Nueva Rioja</a>, del 15 de diciembre de 2026. También lo publica <a href="${riojaVirtual}" rel="noopener noreferrer">Rioja Virtual</a>. La URL de Rioja Virtual dice «3 de marzo», pero el título y el texto dicen 2 de marzo. No hay una fuente del Ministerio.`,
+		},
+	];
+}
+
 export function preguntasSanJuan(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
 	const fuente = jurisdiccion.fuente ?? 'https://codigodocente.com.ar/2026/12/10/calendario-escolar-2027-san-juan-inicio-clases-receso-invernal/';
 	const secundario = fechaTarjeta(jurisdiccion.inicioSecundario ?? '2027-03-03');
@@ -1593,6 +1658,9 @@ function respuestaInviernoProvincia(calendario: CalendarioEscolar, slug: string,
 	if (slug === 'san-juan' && jurisdiccion && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `El receso de invierno ${calendario.anio} en San Juan está previsto del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo difundió Código Docente el 10 de diciembre de 2026, citando la Resolución N.º 23745-ME-2026, y el Ministerio todavía no la publicó.`;
 	}
+	if (slug === 'la-rioja' && jurisdiccion && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `El receso de invierno ${calendario.anio} en La Rioja está previsto del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo difundió la prensa el 15 de diciembre de 2026 y el Ministerio de Educación todavía no publicó una resolución. El segundo cuatrimestre arranca el 26 de julio.`;
+	}
 	if (inviernoConfirmado(jurisdiccion) && jurisdiccion) {
 		if (slug === 'cordoba' && calendario.anio === 2027) {
 			return `Las vacaciones de invierno ${calendario.anio} en Córdoba van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Las clases vuelven el ${fechaSinAnio(VUELTA_CORDOBA_2027)}, según la Resolución 197/2026.`;
@@ -1680,6 +1748,7 @@ export function preguntasVacacionesInvierno(calendario: CalendarioEscolar): { q:
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Jujuy?`, a: respuestaInviernoProvincia(calendario, 'jujuy', 'Jujuy') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en La Pampa?`, a: respuestaInviernoProvincia(calendario, 'la-pampa', 'La Pampa') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en San Juan?`, a: respuestaInviernoProvincia(calendario, 'san-juan', 'San Juan') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en La Rioja?`, a: respuestaInviernoProvincia(calendario, 'la-rioja', 'La Rioja') },
 		{
 			q: '¿Cuánto duran las vacaciones de invierno?',
 			a: 'Suelen durar dos semanas. Cada ministerio provincial fija las fechas exactas del receso; esta página no estima turnos ni adelanta fechas.',
@@ -1747,6 +1816,9 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	}
 	if (provincia.slug === 'san-juan' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en San Juan están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo difundió Código Docente el 10 de diciembre de 2026, citando la Resolución N.º 23745-ME-2026, y el Ministerio todavía no la publicó.`;
+	}
+	if (provincia.slug === 'la-rioja' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en La Rioja están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo difundió la prensa el 15 de diciembre de 2026 y el Ministerio de Educación todavía no publicó una resolución. El segundo cuatrimestre arranca el 26 de julio.`;
 	}
 	if (provincia.slug === 'tucuman' && jurisdiccion.estado !== 'oficial' && !jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Tucumán todavía no tienen fecha. La ministra Susana Montaldo anunció el inicio de clases y no informó el receso. Esta página no muestra un receso estimado.`;
