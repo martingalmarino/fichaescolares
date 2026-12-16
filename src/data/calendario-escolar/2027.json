@@ -49,16 +49,17 @@
 			"sinClases": []
 		},
 		"chaco": {
-			"estado": "a-confirmar",
-			"inicio": null,
+			"estado": "oficial",
+			"inicio": "2027-03-01",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-19",
+				"hasta": "2027-07-30"
 			},
-			"fin": null,
-			"fuente": null,
-			"notas": null,
-			"actualizado": "2026-11-30",
+			"fin": "2027-12-17",
+			"fuente": "https://dirdocumentacion.educacion.chaco.gob.ar/2026/12/16/calendario-escolar-basico-2027/",
+			"notas": "Resolución N.º 6188-26 (RES-2026-6188-29-1610) del Ministerio de Educación, Cultura, Ciencia y Tecnología del Chaco, firmada por la ministra Sofía Elizabeth Petcoff Naidenoff el 15/12/2026 y publicada por el Centro de Documentación el 16/12/2026. El PDF está en https://dirdocumentacion.educacion.chaco.gob.ar/wp-content/uploads/2026/12/RESOLUCION-06188-26-CALENDARIO-ESCOLAR-BASICO-2027.pdf. Inicio del período escolar el 22/2: presentación de supervisores, personal directivo, docentes, bibliotecarios, administrativos y no docentes de todos los niveles y modalidades. Inicio del ciclo lectivo: Nivel Primario y modalidades el 1/3; Nivel Inicial y modalidades el 2/3; Nivel Secundario y modalidades el 9/3; Nivel Superior el 5/4. Receso de invierno del 19/7 al 30/7. Fin del ciclo lectivo el 17/12 en todos los niveles y modalidades. Fin del período escolar (evaluación y cierre) el 22/12.",
+			"inicioSecundario": "2027-03-09",
+			"actualizado": "2026-12-16",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},

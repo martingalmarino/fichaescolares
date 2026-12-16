@@ -120,13 +120,13 @@ describe('títulos y descripciones', () => {
 		expect(metaCalendarioEscolar(2027).title).toBe('Calendario escolar 2027 Argentina: inicio de clases');
 		expect(metaCalendarioEscolar(2027).title.length).toBeLessThanOrEqual(60);
 		expect(metaCalendarioEscolar(2027).description).toBe(
-			'¿Cuándo empiezan las clases en 2027? Oficial en 13 de 24 provincias, incluida Santa Fe. CABA, Córdoba, Mendoza, Salta, San Luis y Santa Cruz también.',
+			'¿Cuándo empiezan las clases en 2027? Oficial en 14 de 24 provincias, incluido Chaco. CABA, Córdoba, Mendoza, Salta, San Luis y Santa Cruz también.',
 		);
 		expect(metaCalendarioEscolar(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaCalendarioEscolar(2027).description.length).toBeLessThanOrEqual(155);
 		expect(metaVacacionesInvierno(2027).title).toBe('Vacaciones de invierno 2027: fechas por provincia en Argentina');
 		expect(metaVacacionesInvierno(2027).description).toBe(
-			'¿Cuándo son las vacaciones de invierno 2027? CABA 19 al 30 de julio; San Luis y diez provincias, 12 al 23; Mendoza, 5 al 16. Trece ya confirmaron.',
+			'¿Cuándo son las vacaciones de invierno 2027? CABA y Chaco, 19 al 30 de julio; San Luis y diez provincias, 12 al 23; Mendoza, 5 al 16. Catorce ya confirmaron.',
 		);
 		expect(metaVacacionesInvierno(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaVacacionesInvierno(2027).description.length).toBeLessThanOrEqual(MAX_DESCRIPCION);
@@ -135,7 +135,7 @@ describe('títulos y descripciones', () => {
 			['buenos-aires', 'Calendario Escolar 2027 Buenos Aires: inicio de clases'],
 			['caba', 'Calendario Escolar 2027 CABA: clases desde el 1/3'],
 			['catamarca', 'Calendario Escolar 2027 Catamarca: clases desde el 1/3'],
-			['chaco', 'Calendario Escolar 2027 Chaco: inicio de clases'],
+			['chaco', 'Calendario Escolar 2027 Chaco: clases desde el 1/3'],
 			['chubut', 'Calendario Escolar 2027 Chubut: clases desde el 22/2'],
 			['cordoba', 'Calendario Escolar 2027 Córdoba: clases desde el 1/3'],
 			['corrientes', 'Calendario Escolar 2027 Corrientes: clases desde el 1/3'],
@@ -328,6 +328,19 @@ describe('títulos y descripciones', () => {
 				);
 				expect(meta.description).toContain('755/26');
 				expect(meta.description).toContain('25 de enero');
+			} else if (provincia.slug === 'chaco') {
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Chaco 2027? El 1 de marzo');
+				expect(meta.title).toBe('Calendario Escolar 2027 Chaco: clases desde el 1/3');
+				expect(meta.title.startsWith('Calendario Escolar 2027 Chaco')).toBe(true);
+				expect(meta.title).not.toContain('¿');
+				expect(meta.title.length).toBeLessThanOrEqual(60);
+				expect(meta.description).toBe(
+					'Oficial, Res. 6188-26: en Chaco el Primario empieza el 1 de marzo, el invierno va del 19 al 30 de julio y las clases terminan el 17 de diciembre.',
+				);
+				expect(meta.description).toContain('6188-26');
+				expect(meta.description).toContain('1 de marzo');
+				expect(meta.description).toContain('19 al 30 de julio');
+				expect(meta.description).toContain('17 de diciembre');
 			} else if (provincia.slug === 'santa-cruz') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Santa Cruz 2027? El 1 de marzo');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
