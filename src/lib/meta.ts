@@ -583,6 +583,7 @@ export function h1CalendarioProvincia(provincia: Provincia, anio: number, jurisd
 	if (provincia.slug === 'catamarca' && anio === 2027 && estado === 'oficial') return '¿Cuándo empiezan las clases en Catamarca 2027? El 1 de marzo';
 	if (provincia.slug === 'chubut' && anio === 2027 && estado === 'oficial') return '¿Cuándo empiezan las clases en Chubut 2027? El 22 de febrero';
 	if (provincia.slug === 'santa-cruz' && anio === 2027 && estado === 'oficial') return '¿Cuándo empiezan las clases en Santa Cruz 2027? El 1 de marzo';
+	if (provincia.slug === 'chaco' && anio === 2027 && estado === 'oficial') return '¿Cuándo empiezan las clases en Chaco 2027? El 1 de marzo';
 	if (provincia.slug === 'caba') return `Calendario escolar ${anio} en la Ciudad de Buenos Aires`;
 	if (provincia.slug === 'buenos-aires' && anio === 2027) return 'Calendario escolar 2027 de la Provincia de Buenos Aires: inicio de clases y ciclo lectivo';
 	if (provincia.slug === 'buenos-aires') return `Calendario escolar ${anio} en la provincia de Buenos Aires`;
@@ -615,8 +616,11 @@ export function metaCalendarioEscolar(anio: number): MetaPagina {
 	const saltaOficial = calendario?.jurisdicciones.salta?.estado === 'oficial';
 	const rioNegroOficial = calendario?.jurisdicciones['rio-negro']?.estado === 'oficial';
 	const santaFeOficial = calendario?.jurisdicciones['santa-fe']?.estado === 'oficial';
+	const chacoOficial = calendario?.jurisdicciones.chaco?.estado === 'oficial';
 	const description =
-		anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial && entreRiosOficial && corrientesOficial && sanLuisOficial && misionesOficial && saltaOficial && rioNegroOficial && santaFeOficial
+		anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial && entreRiosOficial && corrientesOficial && sanLuisOficial && misionesOficial && saltaOficial && rioNegroOficial && santaFeOficial && chacoOficial
+			? '¿Cuándo empiezan las clases en 2027? Oficial en 14 de 24 provincias, incluido Chaco. CABA, Córdoba, Mendoza, Salta, San Luis y Santa Cruz también.'
+			: anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial && entreRiosOficial && corrientesOficial && sanLuisOficial && misionesOficial && saltaOficial && rioNegroOficial && santaFeOficial
 			? '¿Cuándo empiezan las clases en 2027? Oficial en 13 de 24 provincias, incluida Santa Fe. CABA, Córdoba, Mendoza, Salta, San Luis y Santa Cruz también.'
 			: anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial && entreRiosOficial && corrientesOficial && sanLuisOficial && misionesOficial && saltaOficial && rioNegroOficial
 			? '¿Cuándo empiezan las clases en 2027? Ya es oficial en 12 de 24 provincias: CABA, Córdoba, Mendoza, Misiones, Río Negro, Salta, San Luis y Santa Cruz.'
@@ -676,9 +680,29 @@ export function metaVacacionesInvierno(anio: number): MetaPagina {
 	const recesoRioNegro = rioNegro?.estado === 'oficial' ? recesoJulio(rioNegro.invierno.desde, rioNegro.invierno.hasta) : null;
 	const santaFeOficial = calendario?.jurisdicciones['santa-fe'];
 	const recesoSantaFe = santaFeOficial?.estado === 'oficial' ? recesoJulio(santaFeOficial.invierno.desde, santaFeOficial.invierno.hasta) : null;
+	const chaco = calendario?.jurisdicciones.chaco;
+	const recesoChaco = chaco?.estado === 'oficial' ? recesoJulio(chaco.invierno.desde, chaco.invierno.hasta) : null;
 	const mismoRecesoCentro =
 		recesoCatamarca === recesoCordoba && recesoChubut === recesoCordoba && recesoSantaCruz === recesoCordoba && recesoEntreRios === recesoCordoba && recesoCorrientes === recesoCordoba;
 	if (
+		recesoCaba &&
+		recesoChaco === recesoCaba &&
+		recesoCordoba &&
+		recesoMendoza &&
+		recesoCatamarca &&
+		recesoChubut &&
+		recesoSantaCruz &&
+		recesoEntreRios &&
+		recesoCorrientes &&
+		mismoRecesoCentro &&
+		recesoSanLuis === recesoCordoba &&
+		recesoMisiones === recesoCordoba &&
+		recesoSalta === recesoCordoba &&
+		recesoRioNegro === recesoCordoba &&
+		recesoSantaFe === recesoCordoba
+	) {
+		description = `¿Cuándo son las vacaciones de invierno ${anio}? CABA y Chaco, ${recesoCaba}; San Luis y diez provincias, ${recesoCordoba.replace(' de julio', '')}; Mendoza, ${recesoMendoza.replace(' de julio', '')}. Catorce ya confirmaron.`;
+	} else if (
 		recesoCaba &&
 		recesoCordoba &&
 		recesoMendoza &&
@@ -884,6 +908,14 @@ function detalleMetaCalendarioProvincia(provincia: Provincia, jurisdiccion: Juri
 			title: '¿Cuándo empiezan las clases en Río Negro 2027? 1 de marzo',
 			description:
 				'Oficial, Res. 6550/26: período común en Río Negro del 1 de marzo al 15 de diciembre, invierno del 12 al 23 de julio. El RIE empieza el 16 de febrero.',
+		};
+	}
+	if (provincia.slug === 'chaco' && anio === 2027 && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
+		return {
+			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
+			title: 'Calendario Escolar 2027 Chaco: clases desde el 1/3',
+			description:
+				'Oficial, Res. 6188-26: en Chaco el Primario empieza el 1 de marzo, el invierno va del 19 al 30 de julio y las clases terminan el 17 de diciembre.',
 		};
 	}
 	if (provincia.slug === 'jujuy' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio) {

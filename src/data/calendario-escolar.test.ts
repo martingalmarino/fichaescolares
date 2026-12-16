@@ -3,7 +3,7 @@ import { provincias } from './provincias';
 import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-escolar';
 
 describe('calendario escolar', () => {
-	it('carga 2027 con trece calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
+	it('carga 2027 con catorce calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
 		expect(calendarioVigente.actualizado).toBe('2026-12-16');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
@@ -338,10 +338,34 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('3 de marzo');
 		expect(calendarioVigente.jurisdicciones['la-rioja']?.vueltaDocentes).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones['la-rioja']?.inicioSecundario).toBeUndefined();
-		expect(provincias.filter((provincia) => calendarioVigente.jurisdicciones[provincia.slug]?.estado === 'oficial')).toHaveLength(13);
+		expect(calendarioVigente.jurisdicciones.chaco).toMatchObject({
+			estado: 'oficial',
+			inicio: '2027-03-01',
+			invierno: { desde: '2027-07-19', hasta: '2027-07-30' },
+			fin: '2027-12-17',
+			fuente: 'https://dirdocumentacion.educacion.chaco.gob.ar/2026/12/16/calendario-escolar-basico-2027/',
+			inicioSecundario: '2027-03-09',
+			actualizado: '2026-12-16',
+			feriadosProvinciales: [],
+			sinClases: [],
+		});
+		expect(calendarioVigente.jurisdicciones.chaco?.notas).toContain('6188-26');
+		expect(calendarioVigente.jurisdicciones.chaco?.notas).toContain('RES-2026-6188-29-1610');
+		expect(calendarioVigente.jurisdicciones.chaco?.notas).toContain('Sofía Elizabeth Petcoff Naidenoff');
+		expect(calendarioVigente.jurisdicciones.chaco?.notas).toContain('15/12/2026');
+		expect(calendarioVigente.jurisdicciones.chaco?.notas).toContain('16/12/2026');
+		expect(calendarioVigente.jurisdicciones.chaco?.notas).toContain('22/2');
+		expect(calendarioVigente.jurisdicciones.chaco?.notas).toContain('2/3');
+		expect(calendarioVigente.jurisdicciones.chaco?.notas).toContain('9/3');
+		expect(calendarioVigente.jurisdicciones.chaco?.notas).toContain('5/4');
+		expect(calendarioVigente.jurisdicciones.chaco?.notas).toContain('19/7 al 30/7');
+		expect(calendarioVigente.jurisdicciones.chaco?.notas).toContain('17/12');
+		expect(calendarioVigente.jurisdicciones.chaco?.notas).toContain('22/12');
+		expect(calendarioVigente.jurisdicciones.chaco?.vueltaDocentes).toBeUndefined();
+		expect(provincias.filter((provincia) => calendarioVigente.jurisdicciones[provincia.slug]?.estado === 'oficial')).toHaveLength(14);
 		for (const provincia of provincias) {
 			expect(vecinasDe(provincia.slug).length).toBeGreaterThan(0);
-			if (['caba', 'catamarca', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'la-pampa', 'la-rioja', 'san-juan', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'salta', 'rio-negro', 'tucuman'].includes(provincia.slug)) continue;
+			if (['caba', 'catamarca', 'chaco', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'la-pampa', 'la-rioja', 'san-juan', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'salta', 'rio-negro', 'tucuman'].includes(provincia.slug)) continue;
 			const jurisdiccion = calendarioVigente.jurisdicciones[provincia.slug];
 			expect(jurisdiccion?.estado, provincia.slug).toBe('a-confirmar');
 			expect(jurisdiccion?.inicio).toBeNull();

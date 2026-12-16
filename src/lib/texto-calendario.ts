@@ -14,6 +14,7 @@ export function ministerioDe(provincia: Provincia): string {
 	if (provincia.slug === 'entre-rios') return 'Consejo General de Educación (CGE)';
 	if (provincia.slug === 'misiones') return 'Consejo General de Educación (CGE)';
 	if (provincia.slug === 'salta') return 'Ministerio de Educación y Cultura de Salta';
+	if (provincia.slug === 'chaco') return 'Ministerio de Educación, Cultura, Ciencia y Tecnología del Chaco';
 	return `Ministerio de Educación de ${nombreCalendario(provincia)}`;
 }
 
@@ -24,6 +25,7 @@ export function sujetoOrganismo(provincia: Provincia): string {
 	if (provincia.slug === 'entre-rios') return 'El Consejo General de Educación (CGE)';
 	if (provincia.slug === 'misiones') return 'El Consejo General de Educación (CGE)';
 	if (provincia.slug === 'salta') return 'El Ministerio de Educación y Cultura de Salta';
+	if (provincia.slug === 'chaco') return 'El Ministerio de Educación, Cultura, Ciencia y Tecnología del Chaco';
 	if (provincia.slug === 'caba') return 'El Ministerio de Educación porteño';
 	if (provincia.slug === 'buenos-aires') return 'La Dirección General de Cultura y Educación (DGCyE)';
 	return `El Ministerio de Educación de ${nombreCalendario(provincia)}`;
@@ -148,7 +150,9 @@ export function tarjetasFechas(provincia: Provincia, jurisdiccion: Jurisdiccion)
 												: provincia.slug === 'la-rioja'
 													? 'Anunciado por la prensa el 15/12/2026'
 													: `Anunciado por el ${ministerioDe(provincia)}`
-					: null,
+					: provincia.slug === 'chaco' && jurisdiccion.estado === 'oficial'
+						? 'Primario. Inicial el 2/3, Secundario el 9/3 y Superior el 5/4'
+						: null,
 		},
 		{
 			etiqueta: 'Vacaciones de invierno',
@@ -158,7 +162,12 @@ export function tarjetasFechas(provincia: Provincia, jurisdiccion: Jurisdiccion)
 		{
 			etiqueta: 'Fin del ciclo lectivo',
 			valor: jurisdiccion.fin ? fechaTarjeta(jurisdiccion.fin) : anunciado ? 'A definir' : 'A confirmar',
-			detalle: provincia.slug === 'misiones' && jurisdiccion.estado === 'oficial' ? 'Cierre administrativo' : null,
+			detalle:
+				provincia.slug === 'misiones' && jurisdiccion.estado === 'oficial'
+					? 'Cierre administrativo'
+					: provincia.slug === 'chaco' && jurisdiccion.estado === 'oficial'
+						? 'Período escolar hasta el 22/12'
+						: null,
 		},
 	];
 }
@@ -484,6 +493,10 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 	if (provincia.slug === 'rio-negro' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `¿Cuándo empiezan las clases en Río Negro ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en el período común, según la Resolución N.º 6550/26 del Consejo Provincial de Educación. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el ciclo termina el ${fechaSinAnio(jurisdiccion.fin)}. El período RIE empieza el 16 de febrero.`;
 	}
+	if (provincia.slug === 'chaco' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		const secundario = jurisdiccion.inicioSecundario ? fechaSinAnio(jurisdiccion.inicioSecundario) : 'martes 9 de marzo';
+		return `¿Cuándo empiezan las clases en Chaco ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)} en Primario, según la Resolución N.º 6188-26. Inicial empieza el ${fechaSinAnio('2027-03-02')}, Secundario el ${secundario} y Superior el ${fechaSinAnio('2027-04-05')}. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}.`;
+	}
 	if (jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
 		return `¿Cuándo empiezan las clases en ${anio} en ${lugar}? ${sujeto} fijó el inicio el ${fechaTarjeta(jurisdiccion.inicio)}. En esta página están las vacaciones de invierno y el fin de clases de ese calendario oficial. No se adelantan fechas de otra fuente.`;
 	}
@@ -510,6 +523,7 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'misiones' && jurisdiccion.estado === 'oficial') return preguntasMisiones(jurisdiccion, anio);
 	if (provincia.slug === 'salta' && jurisdiccion.estado === 'oficial') return preguntasSalta(jurisdiccion, anio);
 	if (provincia.slug === 'rio-negro' && jurisdiccion.estado === 'oficial') return preguntasRioNegro(jurisdiccion, anio);
+	if (provincia.slug === 'chaco' && jurisdiccion.estado === 'oficial') return preguntasChaco(jurisdiccion, anio);
 	return preguntasGenericas(provincia, jurisdiccion, anio);
 }
 
@@ -551,6 +565,16 @@ export function keywordsSantaFe(anio: number): string[] {
 		`inicio de clases ${anio} santa fe`,
 		`vacaciones de invierno ${anio} santa fe`,
 		`ciclo lectivo ${anio} santa fe`,
+	];
+}
+
+export function keywordsChaco(anio: number): string[] {
+	return [
+		`cuando empiezan las clases en chaco ${anio}`,
+		`calendario escolar ${anio} chaco`,
+		`inicio de clases ${anio} chaco`,
+		`vacaciones de invierno ${anio} chaco`,
+		'resolución 6188-26',
 	];
 }
 
@@ -1022,6 +1046,38 @@ export function preguntasRioNegro(jurisdiccion: Jurisdiccion, anio: number): { q
 		{
 			q: `¿El calendario escolar ${anio} de Río Negro ya es oficial?`,
 			a: `Sí. El Consejo Provincial de Educación lo aprobó por la Resolución N.º 6550/26 y el Ministerio de Educación lo publicó el 10 de diciembre de 2026. El lema es «Territorios que habitamos, historias que nos identifican, caminos que construimos, futuros que proyectamos». La nota está en <a href="${fuente}" rel="noopener noreferrer">educacion.rionegro.gov.ar</a>. La provincia vecina está en el <a href="/calendario-escolar-${anio}/chubut/">calendario escolar ${anio} de Chubut</a>.`,
+		},
+	];
+}
+
+export function preguntasChaco(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const norma = 'Lo fija la Resolución N.º 6188-26 (RES-2026-6188-29-1610) del Ministerio de Educación, Cultura, Ciencia y Tecnología del Chaco, firmada por la ministra Sofía Elizabeth Petcoff Naidenoff el 15 de diciembre de 2026 y publicada por el Centro de Documentación el 16 de diciembre de 2026.';
+	const fuente = jurisdiccion.fuente ?? 'https://dirdocumentacion.educacion.chaco.gob.ar/2026/12/16/calendario-escolar-basico-2027/';
+	const secundario = fechaTarjeta(jurisdiccion.inicioSecundario ?? '2027-03-09');
+	return [
+		{
+			q: `¿Cuándo empiezan las clases en Chaco ${anio}?`,
+			a: `En Chaco el ciclo lectivo ${anio} empieza el 1 de marzo en Primario (Inicial 2 de marzo, Secundario 9 de marzo, Superior 5 de abril), el receso de invierno es del 19 al 30 de julio y termina el 17 de diciembre, según la Resolución 6188-26. El inicio de Primario es el ${fechaTarjeta(jurisdiccion.inicio)}. El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en Chaco?`,
+			a: `Del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}. ${norma} Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en Chaco ${anio}?`,
+			a: `El ciclo lectivo termina el ${fechaTarjeta(jurisdiccion.fin)} en todos los niveles y modalidades. El período escolar, de evaluación y cierre, termina el ${fechaTarjeta('2027-12-22')}. ${norma}`,
+		},
+		{
+			q: `¿Cuándo empieza cada nivel en Chaco ${anio}?`,
+			a: `Primario y modalidades el ${fechaTarjeta(jurisdiccion.inicio)}. Inicial y modalidades el ${fechaTarjeta('2027-03-02')}. Secundario y modalidades el ${secundario}. Nivel Superior el ${fechaTarjeta('2027-04-05')}. ${norma}`,
+		},
+		{
+			q: `¿Cuándo se presenta el personal en Chaco ${anio}?`,
+			a: `El ${fechaTarjeta('2027-02-22')} es el inicio del período escolar: se presentan supervisores, personal directivo, docentes, bibliotecarios, administrativos y no docentes de todos los niveles y modalidades. ${norma}`,
+		},
+		{
+			q: `¿El calendario escolar ${anio} de Chaco ya es oficial?`,
+			a: `Sí. ${norma} La página está en el <a href="${fuente}" rel="noopener noreferrer">Centro de Documentación</a>. La provincia vecina está en el <a href="/calendario-escolar-${anio}/corrientes/">calendario escolar ${anio} de Corrientes</a>.`,
 		},
 	];
 }
@@ -1695,6 +1751,9 @@ function respuestaInviernoProvincia(calendario: CalendarioEscolar, slug: string,
 		if (slug === 'santa-fe' && calendario.anio === 2027) {
 			return `Las vacaciones de invierno ${calendario.anio} en Santa Fe van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el anuncio del Ministerio de Educación del 11 de diciembre de 2026. No se publicó número de resolución.`;
 		}
+		if (slug === 'chaco' && calendario.anio === 2027) {
+			return `Las vacaciones de invierno ${calendario.anio} en Chaco van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución N.º 6188-26 del Ministerio de Educación, Cultura, Ciencia y Tecnología.`;
+		}
 		const segun = slug === 'caba' ? 'la Agenda Educativa' : organismoCorto(provincias.find((item) => item.slug === slug)!);
 		return `Las vacaciones de invierno ${calendario.anio} en ${etiqueta} van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según ${segun}.`;
 	}
@@ -1745,6 +1804,7 @@ export function preguntasVacacionesInvierno(calendario: CalendarioEscolar): { q:
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Misiones?`, a: respuestaInviernoProvincia(calendario, 'misiones', 'Misiones') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Salta?`, a: respuestaInviernoProvincia(calendario, 'salta', 'Salta') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Río Negro?`, a: respuestaInviernoProvincia(calendario, 'rio-negro', 'Río Negro') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Chaco?`, a: respuestaInviernoProvincia(calendario, 'chaco', 'Chaco') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Jujuy?`, a: respuestaInviernoProvincia(calendario, 'jujuy', 'Jujuy') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en La Pampa?`, a: respuestaInviernoProvincia(calendario, 'la-pampa', 'La Pampa') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en San Juan?`, a: respuestaInviernoProvincia(calendario, 'san-juan', 'San Juan') },
@@ -1807,6 +1867,9 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	}
 	if (provincia.slug === 'santa-fe' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Santa Fe son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el anuncio del Ministerio de Educación del 11 de diciembre de 2026. No se publicó número de resolución.`;
+	}
+	if (provincia.slug === 'chaco' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Chaco son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución N.º 6188-26 del Ministerio de Educación, Cultura, Ciencia y Tecnología.`;
 	}
 	if (provincia.slug === 'jujuy' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Jujuy están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Lo anunció la ministra Daniela Teseira el 5 de diciembre de 2026 y todavía no hay resolución. Es la misma ventana que CABA, más tarde que el receso de la mayoría de las provincias.`;
