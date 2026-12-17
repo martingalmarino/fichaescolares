@@ -1144,7 +1144,11 @@ function preguntasCorrientesOficial(jurisdiccion: Jurisdiccion, anio: number): {
 }
 
 export function preguntasSanLuis(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
-	const fuente = jurisdiccion.fuente ?? 'https://agenciasanluis.com/2026/12/04/1239125-educacion-brindo-mas-detalles-sobre-el-desarrollo-del-proximo-ciclo-lectivo/';
+	const decreto = 'https://sanluis.gov.ar/_uploads/educacion/Decreto%20Calendario%202027.pdf';
+	const calendarioUnico = 'https://sanluis.gov.ar/_uploads/educacion/Calendario%202027_100038.pdf';
+	const agencia4 = 'https://agenciasanluis.com/2026/12/04/1239125-educacion-brindo-mas-detalles-sobre-el-desarrollo-del-proximo-ciclo-lectivo/';
+	const agencia3 = 'https://agenciasanluis.com/2026/12/03/1238537-san-luis-ya-definio-el-calendario-escolar-2027-las-clases-comenzaran-el-24-de-febrero/';
+	const fuente = jurisdiccion.fuente ?? decreto;
 	const norma = 'Lo fija el Decreto N.º 16807/2026, firmado por el gobernador Claudio Poggi.';
 	return [
 		{
@@ -1165,7 +1169,7 @@ export function preguntasSanLuis(jurisdiccion: Jurisdiccion, anio: number): { q:
 		},
 		{
 			q: `¿El calendario escolar ${anio} de San Luis ya es oficial?`,
-			a: `Sí. El gobernador Claudio Poggi lo firmó por el Decreto N.º 16807/2026 y la <a href="${fuente}" rel="noopener noreferrer">Agencia de Noticias San Luis</a> publicó el 4 de diciembre de 2026 la confirmación de Raquel Acosta. El texto del decreto todavía no está en el Boletín Oficial: la edición N.º 16.180 del 4 de diciembre de 2026 no lo incluye. En sanluis.gov.ar la página del calendario ya titula el ciclo 2027, pero el PDF del articulado no quedó accesible.`,
+			a: `Sí. El gobernador Claudio Poggi lo firmó por el Decreto N.º 16807/2026. El Ministerio de Educación lo publicó en el <a href="${fuente}" rel="noopener noreferrer">PDF del decreto</a>. El texto del decreto todavía no está en el Boletín Oficial: la edición N.º 16.180 del 4 de diciembre de 2026 no lo incluye. Como respaldo, la <a href="${agencia4}" rel="noopener noreferrer">Agencia de Noticias San Luis</a> publicó el 4 de diciembre de 2026 la confirmación de Raquel Acosta.`,
 		},
 		{
 			q: `¿Cuántos días de clase hay en San Luis en ${anio}?`,
@@ -1177,7 +1181,7 @@ export function preguntasSanLuis(jurisdiccion: Jurisdiccion, anio: number): { q:
 		},
 		{
 			q: `¿Dónde se publicó el calendario escolar ${anio} de San Luis?`,
-			a: `La fuente es la <a href="${fuente}" rel="noopener noreferrer">Agencia de Noticias San Luis</a>, del 4 de diciembre de 2026. El detalle del 3 de diciembre está en <a href="https://agenciasanluis.com/2026/12/03/1238537-san-luis-ya-definio-el-calendario-escolar-2027-las-clases-comenzaran-el-24-de-febrero/" rel="noopener noreferrer">la nota previa de la misma agencia</a>. <a href="https://lavozdecuyo.com/nota/2026/12/03/poggi-firmo-el-decreto-del-calendario-educativo-2027-y-las-clases-arrancaran-el-24-de-febrero" rel="noopener noreferrer">La Voz de Cuyo</a> confirmó ese día la firma y el inicio el 24 de febrero.`,
+			a: `La fuente es el <a href="${fuente}" rel="noopener noreferrer">Decreto N.º 16807-ME-2026</a>, publicado por el Ministerio de Educación de San Luis. El <a href="${calendarioUnico}" rel="noopener noreferrer">Calendario Escolar Único 2027</a> está en la misma página. Como respaldo, la <a href="${agencia4}" rel="noopener noreferrer">Agencia de Noticias San Luis</a> lo confirmó el 4 de diciembre de 2026. El detalle del 3 de diciembre está en <a href="${agencia3}" rel="noopener noreferrer">la nota previa de la misma agencia</a>. <a href="https://lavozdecuyo.com/nota/2026/12/03/poggi-firmo-el-decreto-del-calendario-educativo-2027-y-las-clases-arrancaran-el-24-de-febrero" rel="noopener noreferrer">La Voz de Cuyo</a> confirmó ese día la firma y el inicio el 24 de febrero.`,
 		},
 	];
 }

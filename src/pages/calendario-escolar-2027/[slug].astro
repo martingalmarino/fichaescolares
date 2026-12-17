@@ -178,6 +178,15 @@ if (jurisdiccion.fuente) {
 	webPage.citation = jurisdiccion.fuente;
 	webPage.isBasedOn = jurisdiccion.fuente;
 }
+if (esSanLuisOficial && jurisdiccion.fuente) {
+	webPage.citation = jurisdiccion.fuente;
+	webPage.isBasedOn = [
+		jurisdiccion.fuente,
+		'https://sanluis.gov.ar/_uploads/educacion/Calendario%202027_100038.pdf',
+		'https://agenciasanluis.com/2026/12/04/1239125-educacion-brindo-mas-detalles-sobre-el-desarrollo-del-proximo-ciclo-lectivo/',
+		'https://agenciasanluis.com/2026/12/03/1238537-san-luis-ya-definio-el-calendario-escolar-2027-las-clases-comenzaran-el-24-de-febrero/',
+	];
+}
 const faq = faqJsonLd(preguntas.map((item) => ({ q: item.q, a: textoPlano(item.a) })));
 const grafo: Record<string, unknown>[] = [
 	webPage,
@@ -300,10 +309,10 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 			url,
 			provincia: 'San Luis',
 			organizador: 'Ministerio de Educación de San Luis',
-			organizadorUrl: 'https://agenciasanluis.com/2026/12/04/1239125-educacion-brindo-mas-detalles-sobre-el-desarrollo-del-proximo-ciclo-lectivo/',
+			organizadorUrl: 'https://sanluis.gov.ar/_uploads/educacion/Decreto%20Calendario%202027.pdf',
 			inicio: jurisdiccion.inicio,
 			inicioDetalle:
-				'Inicio oficial del ciclo lectivo 2027 en San Luis, el miércoles 24 de febrero, para Inicial, Primario y Secundario, según el Decreto N.º 16807/2026. Los docentes se presentan el 17 de febrero. El texto del decreto todavía no está en el Boletín Oficial.',
+				'Inicio oficial del ciclo lectivo 2027 en San Luis, el miércoles 24 de febrero, para Inicial, Primario y Secundario, según el Decreto N.º 16807/2026. Los docentes se presentan el 17 de febrero. El Ministerio de Educación publicó el PDF del decreto. El texto todavía no está en el Boletín Oficial.',
 			recesoDesde: jurisdiccion.invierno.desde,
 			recesoHasta: jurisdiccion.invierno.hasta,
 			recesoDetalle:
@@ -712,7 +721,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 						<>
 							<p class="no-print mt-4">
 								<a class="inline-flex min-h-11 items-center rounded-full bg-sol px-4 text-sm font-bold text-azul" href={jurisdiccion.fuente} rel="noopener noreferrer">
-									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'Portal del Gobierno, 2/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : esSanLuisOficial ? 'Agencia de Noticias San Luis' : esMisionesOficial ? 'Resolución CGE 8053/26' : esSaltaOficial ? 'Resolución 093/26' : esRioNegroOficial ? 'Resolución 6550/26' : esSantaFeOficial ? 'Gobierno de Santa Fe' : esChacoOficial ? 'Resolución 6188-26' : 'Calendario oficial'}
+									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'Portal del Gobierno, 2/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : esSanLuisOficial ? 'Decreto 16807-ME-2026' : esMisionesOficial ? 'Resolución CGE 8053/26' : esSaltaOficial ? 'Resolución 093/26' : esRioNegroOficial ? 'Resolución 6550/26' : esSantaFeOficial ? 'Gobierno de Santa Fe' : esChacoOficial ? 'Resolución 6188-26' : 'Calendario oficial'}
 								</a>
 							</p>
 							{esCatamarcaOficial && (
@@ -799,7 +808,15 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 							)}
 							{esSanLuisOficial && (
 								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
-									La Agencia de Noticias San Luis publicó el 4 de diciembre de 2026 la conferencia de Raquel Acosta, directora de Educación Obligatoria, tras la firma del Decreto N.º 16807/2026 del gobernador Claudio Poggi. El texto del decreto no está en el Boletín Oficial (edición N.º 16.180 del 4 de diciembre de 2026). En sanluis.gov.ar la página ya titula el calendario 2027, pero el PDF del articulado no quedó accesible. El detalle del 3 de diciembre está en{' '}
+									El Ministerio de Educación de San Luis publicó el Decreto N.º 16807-ME-2026, firmado por el gobernador Claudio Poggi. La fuente es el PDF del decreto. También publicó el{' '}
+									<a class="text-celeste underline" href="https://sanluis.gov.ar/_uploads/educacion/Calendario%202027_100038.pdf" rel="noopener noreferrer">
+										PDF del Calendario Escolar Único 2027
+									</a>
+									. El texto del decreto no está en el Boletín Oficial (edición N.º 16.180 del 4 de diciembre de 2026). Como respaldo, la Agencia de Noticias San Luis publicó el 4 de diciembre de 2026 la conferencia de Raquel Acosta, directora de Educación Obligatoria, en{' '}
+									<a class="text-celeste underline" href="https://agenciasanluis.com/2026/12/04/1239125-educacion-brindo-mas-detalles-sobre-el-desarrollo-del-proximo-ciclo-lectivo/" rel="noopener noreferrer">
+										esta nota
+									</a>
+									. El detalle del 3 de diciembre está en{' '}
 									<a class="text-celeste underline" href="https://agenciasanluis.com/2026/12/03/1238537-san-luis-ya-definio-el-calendario-escolar-2027-las-clases-comenzaran-el-24-de-febrero/" rel="noopener noreferrer">
 										la nota previa de la Agencia
 									</a>

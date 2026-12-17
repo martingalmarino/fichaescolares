@@ -5,7 +5,7 @@ import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-es
 describe('calendario escolar', () => {
 	it('carga 2027 con catorce calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
-		expect(calendarioVigente.actualizado).toBe('2026-12-16');
+		expect(calendarioVigente.actualizado).toBe('2026-12-17');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
 		expect(Object.keys(calendarioVigente.jurisdicciones)).toHaveLength(24);
 		expect(calendarioVigente.jurisdicciones.caba).toMatchObject({
@@ -151,11 +151,16 @@ describe('calendario escolar', () => {
 			inicio: '2027-02-24',
 			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
 			fin: '2027-12-17',
-			fuente: 'https://agenciasanluis.com/2026/12/04/1239125-educacion-brindo-mas-detalles-sobre-el-desarrollo-del-proximo-ciclo-lectivo/',
+			fuente: 'https://sanluis.gov.ar/_uploads/educacion/Decreto%20Calendario%202027.pdf',
 			vueltaDocentes: '2027-02-17',
-			actualizado: '2026-12-05',
+			actualizado: '2026-12-17',
 		});
 		expect(calendarioVigente.jurisdicciones['san-luis']?.notas).toContain('16807/2026');
+		expect(calendarioVigente.jurisdicciones['san-luis']?.notas).toContain('16807-ME-2026');
+		expect(calendarioVigente.jurisdicciones['san-luis']?.notas).toContain('https://sanluis.gov.ar/_uploads/educacion/Calendario%202027_100038.pdf');
+		expect(calendarioVigente.jurisdicciones['san-luis']?.notas).toContain('https://agenciasanluis.com/2026/12/03/1238537-san-luis-ya-definio-el-calendario-escolar-2027-las-clases-comenzaran-el-24-de-febrero/');
+		expect(calendarioVigente.jurisdicciones['san-luis']?.notas).toContain('https://agenciasanluis.com/2026/12/04/1239125-educacion-brindo-mas-detalles-sobre-el-desarrollo-del-proximo-ciclo-lectivo/');
+		expect(calendarioVigente.jurisdicciones['san-luis']?.notas).not.toContain('no quedó accesible');
 		expect(calendarioVigente.jurisdicciones['san-luis']?.notas).toContain('Poggi');
 		expect(calendarioVigente.jurisdicciones['san-luis']?.notas).toContain('Raquel Acosta');
 		expect(calendarioVigente.jurisdicciones['san-luis']?.notas).toContain('4/12/2026');

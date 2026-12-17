@@ -637,9 +637,13 @@ describe('grilla del calendario', () => {
 		expect(preguntas[3]?.a).toContain('miércoles 17 de febrero de 2027');
 		expect(preguntas[4]?.a).toContain('Sí.');
 		expect(preguntas[4]?.a).toContain('16.180');
+		expect(preguntas[4]?.a).toContain('Decreto%20Calendario%202027.pdf');
 		expect(preguntas[4]?.a).toContain('agenciasanluis.com');
+		expect(preguntas[4]?.a).not.toContain('no quedó accesible');
 		expect(preguntas[5]?.a).toContain('190');
 		expect(preguntas[5]?.a).toContain('8 de marzo');
+		expect(preguntas.at(-1)?.a).toContain('Decreto%20Calendario%202027.pdf');
+		expect(preguntas.at(-1)?.a).toContain('Calendario%202027_100038.pdf');
 		expect(preguntas.at(-1)?.a).toContain('agenciasanluis.com');
 		expect(preguntas.at(-1)?.a).toContain('lavozdecuyo.com');
 		expect(textoSeccionInvierno(sanLuis, jurisdiccion, 2027)).toContain('12 al 23 de julio');
