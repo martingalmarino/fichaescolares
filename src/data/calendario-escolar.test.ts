@@ -3,9 +3,9 @@ import { provincias } from './provincias';
 import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-escolar';
 
 describe('calendario escolar', () => {
-	it('carga 2027 con catorce calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
+	it('carga 2027 con quince calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
-		expect(calendarioVigente.actualizado).toBe('2026-12-17');
+		expect(calendarioVigente.actualizado).toBe('2026-12-18');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
 		expect(Object.keys(calendarioVigente.jurisdicciones)).toHaveLength(24);
 		expect(calendarioVigente.jurisdicciones.caba).toMatchObject({
@@ -367,10 +367,32 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones.chaco?.notas).toContain('17/12');
 		expect(calendarioVigente.jurisdicciones.chaco?.notas).toContain('22/12');
 		expect(calendarioVigente.jurisdicciones.chaco?.vueltaDocentes).toBeUndefined();
-		expect(provincias.filter((provincia) => calendarioVigente.jurisdicciones[provincia.slug]?.estado === 'oficial')).toHaveLength(14);
+		expect(calendarioVigente.jurisdicciones.formosa).toMatchObject({
+			estado: 'oficial',
+			inicio: '2027-03-02',
+			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
+			fin: '2027-12-17',
+			fuente: 'https://www.instagram.com/p/DhEggi9m_IX/',
+			vueltaDocentes: '2027-02-15',
+			actualizado: '2026-12-18',
+			feriadosProvinciales: [],
+			sinClases: [],
+		});
+		expect(calendarioVigente.jurisdicciones.formosa?.notas).toContain('3963/26');
+		expect(calendarioVigente.jurisdicciones.formosa?.notas).toContain('17/12/2026');
+		expect(calendarioVigente.jurisdicciones.formosa?.notas).toContain('2/3/2027');
+		expect(calendarioVigente.jurisdicciones.formosa?.notas).toContain('17/12/2027');
+		expect(calendarioVigente.jurisdicciones.formosa?.notas).toContain('15/3/2027');
+		expect(calendarioVigente.jurisdicciones.formosa?.notas).toContain('4/12/2027');
+		expect(calendarioVigente.jurisdicciones.formosa?.notas).toContain('12 al 23/7/2027');
+		expect(calendarioVigente.jurisdicciones.formosa?.notas).toContain('15/2/2027');
+		expect(calendarioVigente.jurisdicciones.formosa?.notas).toContain('1/1 al 14/2/2027');
+		expect(calendarioVigente.jurisdicciones.formosa?.notas).toContain('NEA HOY');
+		expect(calendarioVigente.jurisdicciones.formosa?.inicioSecundario).toBeUndefined();
+		expect(provincias.filter((provincia) => calendarioVigente.jurisdicciones[provincia.slug]?.estado === 'oficial')).toHaveLength(15);
 		for (const provincia of provincias) {
 			expect(vecinasDe(provincia.slug).length).toBeGreaterThan(0);
-			if (['caba', 'catamarca', 'chaco', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'la-pampa', 'la-rioja', 'san-juan', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'salta', 'rio-negro', 'tucuman'].includes(provincia.slug)) continue;
+			if (['caba', 'catamarca', 'chaco', 'cordoba', 'corrientes', 'entre-rios', 'formosa', 'jujuy', 'la-pampa', 'la-rioja', 'san-juan', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'salta', 'rio-negro', 'tucuman'].includes(provincia.slug)) continue;
 			const jurisdiccion = calendarioVigente.jurisdicciones[provincia.slug];
 			expect(jurisdiccion?.estado, provincia.slug).toBe('a-confirmar');
 			expect(jurisdiccion?.inicio).toBeNull();

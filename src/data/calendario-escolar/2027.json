@@ -1,6 +1,6 @@
 {
 	"anio": 2027,
-	"actualizado": "2026-12-17",
+	"actualizado": "2026-12-18",
 	"cfeInvierno": null,
 	"jurisdicciones": {
 		"buenos-aires": {
@@ -124,16 +124,17 @@
 			"sinClases": []
 		},
 		"formosa": {
-			"estado": "a-confirmar",
-			"inicio": null,
+			"estado": "oficial",
+			"inicio": "2027-03-02",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-12",
+				"hasta": "2027-07-23"
 			},
-			"fin": null,
-			"fuente": null,
-			"notas": null,
-			"actualizado": "2026-11-30",
+			"fin": "2027-12-17",
+			"fuente": "https://www.instagram.com/p/DhEggi9m_IX/",
+			"notas": "Resolución N.º 3963/26 del Ministerio de Cultura y Educación de Formosa, publicada el 17/12/2026 en la cuenta oficial de Instagram. Inicial, Primario y Secundario: inicio martes 2/3/2027 y fin viernes 17/12/2027. Nivel Superior: inicio lunes 15/3/2027 y fin sábado 4/12/2027. Receso de invierno para todos los niveles del 12 al 23/7/2027. El 15/2/2027 se presentan autoridades, supervisores, directivos y docentes; ese día también se exhiben las listas de puntaje 2027. Licencia anual ordinaria del 1/1 al 14/2/2027. Respaldo: NEA HOY del 18/12/2026.",
+			"vueltaDocentes": "2027-02-15",
+			"actualizado": "2026-12-18",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
