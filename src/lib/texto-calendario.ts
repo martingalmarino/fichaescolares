@@ -15,6 +15,7 @@ export function ministerioDe(provincia: Provincia): string {
 	if (provincia.slug === 'misiones') return 'Consejo General de Educación (CGE)';
 	if (provincia.slug === 'salta') return 'Ministerio de Educación y Cultura de Salta';
 	if (provincia.slug === 'chaco') return 'Ministerio de Educación, Cultura, Ciencia y Tecnología del Chaco';
+	if (provincia.slug === 'formosa') return 'Ministerio de Cultura y Educación de Formosa';
 	return `Ministerio de Educación de ${nombreCalendario(provincia)}`;
 }
 
@@ -26,6 +27,7 @@ export function sujetoOrganismo(provincia: Provincia): string {
 	if (provincia.slug === 'misiones') return 'El Consejo General de Educación (CGE)';
 	if (provincia.slug === 'salta') return 'El Ministerio de Educación y Cultura de Salta';
 	if (provincia.slug === 'chaco') return 'El Ministerio de Educación, Cultura, Ciencia y Tecnología del Chaco';
+	if (provincia.slug === 'formosa') return 'El Ministerio de Cultura y Educación de Formosa';
 	if (provincia.slug === 'caba') return 'El Ministerio de Educación porteño';
 	if (provincia.slug === 'buenos-aires') return 'La Dirección General de Cultura y Educación (DGCyE)';
 	return `El Ministerio de Educación de ${nombreCalendario(provincia)}`;
@@ -37,6 +39,7 @@ export function organismoCorto(provincia: Provincia): string {
 	if (provincia.slug === 'entre-rios') return 'el Consejo General de Educación';
 	if (provincia.slug === 'misiones') return 'el Consejo General de Educación';
 	if (provincia.slug === 'salta') return 'el Ministerio de Educación y Cultura';
+	if (provincia.slug === 'formosa') return 'el Ministerio de Cultura y Educación';
 	if (provincia.slug === 'caba') return 'el Ministerio de Educación porteño';
 	if (provincia.slug === 'buenos-aires') return 'la DGCyE';
 	return 'el Ministerio de Educación';
@@ -152,7 +155,9 @@ export function tarjetasFechas(provincia: Provincia, jurisdiccion: Jurisdiccion)
 													: `Anunciado por el ${ministerioDe(provincia)}`
 					: provincia.slug === 'chaco' && jurisdiccion.estado === 'oficial'
 						? 'Primario. Inicial el 2/3, Secundario el 9/3 y Superior el 5/4'
-						: null,
+						: provincia.slug === 'formosa' && jurisdiccion.estado === 'oficial'
+							? 'Inicial, Primario y Secundario. Superior el 15/3'
+							: null,
 		},
 		{
 			etiqueta: 'Vacaciones de invierno',
@@ -165,9 +170,11 @@ export function tarjetasFechas(provincia: Provincia, jurisdiccion: Jurisdiccion)
 			detalle:
 				provincia.slug === 'misiones' && jurisdiccion.estado === 'oficial'
 					? 'Cierre administrativo'
-					: provincia.slug === 'chaco' && jurisdiccion.estado === 'oficial'
+					: 				provincia.slug === 'chaco' && jurisdiccion.estado === 'oficial'
 						? 'Período escolar hasta el 22/12'
-						: null,
+						: provincia.slug === 'formosa' && jurisdiccion.estado === 'oficial'
+							? 'Superior el 4/12'
+							: null,
 		},
 	];
 }
@@ -497,6 +504,10 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 		const secundario = jurisdiccion.inicioSecundario ? fechaSinAnio(jurisdiccion.inicioSecundario) : 'martes 9 de marzo';
 		return `¿Cuándo empiezan las clases en Chaco ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)} en Primario, según la Resolución N.º 6188-26. Inicial empieza el ${fechaSinAnio('2027-03-02')}, Secundario el ${secundario} y Superior el ${fechaSinAnio('2027-04-05')}. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}.`;
 	}
+	if (provincia.slug === 'formosa' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		const docentes = jurisdiccion.vueltaDocentes ? ` Los docentes se presentan el ${fechaSinAnio(jurisdiccion.vueltaDocentes)}.` : '';
+		return `¿Cuándo empiezan las clases en Formosa ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en Inicial, Primario y Secundario, según la Resolución N.º 3963/26. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}.${docentes} El Nivel Superior empieza el ${fechaSinAnio('2027-03-15')}.`;
+	}
 	if (jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
 		return `¿Cuándo empiezan las clases en ${anio} en ${lugar}? ${sujeto} fijó el inicio el ${fechaTarjeta(jurisdiccion.inicio)}. En esta página están las vacaciones de invierno y el fin de clases de ese calendario oficial. No se adelantan fechas de otra fuente.`;
 	}
@@ -524,6 +535,7 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'salta' && jurisdiccion.estado === 'oficial') return preguntasSalta(jurisdiccion, anio);
 	if (provincia.slug === 'rio-negro' && jurisdiccion.estado === 'oficial') return preguntasRioNegro(jurisdiccion, anio);
 	if (provincia.slug === 'chaco' && jurisdiccion.estado === 'oficial') return preguntasChaco(jurisdiccion, anio);
+	if (provincia.slug === 'formosa' && jurisdiccion.estado === 'oficial') return preguntasFormosa(jurisdiccion, anio);
 	return preguntasGenericas(provincia, jurisdiccion, anio);
 }
 
@@ -575,6 +587,16 @@ export function keywordsChaco(anio: number): string[] {
 		`inicio de clases ${anio} chaco`,
 		`vacaciones de invierno ${anio} chaco`,
 		'resolución 6188-26',
+	];
+}
+
+export function keywordsFormosa(anio: number): string[] {
+	return [
+		`cuando empiezan las clases en formosa ${anio}`,
+		`calendario escolar ${anio} formosa`,
+		`inicio de clases ${anio} formosa`,
+		`vacaciones de invierno ${anio} formosa`,
+		'resolución 3963/26',
 	];
 }
 
@@ -1078,6 +1100,38 @@ export function preguntasChaco(jurisdiccion: Jurisdiccion, anio: number): { q: s
 		{
 			q: `¿El calendario escolar ${anio} de Chaco ya es oficial?`,
 			a: `Sí. ${norma} La página está en el <a href="${fuente}" rel="noopener noreferrer">Centro de Documentación</a>. La provincia vecina está en el <a href="/calendario-escolar-${anio}/corrientes/">calendario escolar ${anio} de Corrientes</a>.`,
+		},
+	];
+}
+
+export function preguntasFormosa(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const norma = 'Lo fija la Resolución N.º 3963/26 del Ministerio de Cultura y Educación de Formosa, publicada el 17 de diciembre de 2026 en la cuenta oficial de Instagram.';
+	const fuente = jurisdiccion.fuente ?? 'https://www.instagram.com/p/DhEggi9m_IX/';
+	const docentes = fechaTarjeta(jurisdiccion.vueltaDocentes ?? '2027-02-15');
+	return [
+		{
+			q: `¿Cuándo empiezan las clases en Formosa ${anio}?`,
+			a: `En Formosa el ciclo lectivo ${anio} de Inicial, Primario y Secundario empieza el 2 de marzo, el receso de invierno es del 12 al 23 de julio y termina el 17 de diciembre, según la Resolución 3963/26. El inicio es el ${fechaTarjeta(jurisdiccion.inicio)}. El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en Formosa?`,
+			a: `Del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}, para todos los niveles. ${norma} Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en Formosa ${anio}?`,
+			a: `Inicial, Primario y Secundario terminan el ${fechaTarjeta(jurisdiccion.fin)}. El Nivel Superior termina el ${fechaTarjeta('2027-12-04')}. ${norma}`,
+		},
+		{
+			q: `¿Cuándo empieza el Nivel Superior en Formosa ${anio}?`,
+			a: `El Nivel Superior empieza el ${fechaTarjeta('2027-03-15')} y termina el ${fechaTarjeta('2027-12-04')}. Esas fechas no son las de Inicial, Primario y Secundario, que van del ${fechaTarjeta(jurisdiccion.inicio)} al ${fechaTarjeta(jurisdiccion.fin)}. ${norma}`,
+		},
+		{
+			q: `¿Cuándo vuelven los docentes en Formosa ${anio}?`,
+			a: `El ${docentes} se presentan autoridades, supervisores, directivos y docentes en las unidades educativas. Ese día también se exhiben las listas de puntaje ${anio}. La licencia anual ordinaria va del ${fechaTarjeta('2027-01-01')} al ${fechaTarjeta('2027-02-14')}. ${norma}`,
+		},
+		{
+			q: `¿El calendario escolar ${anio} de Formosa ya es oficial?`,
+			a: `Sí. ${norma} La publicación está en <a href="${fuente}" rel="noopener noreferrer">Instagram del Ministerio</a>. Como respaldo, NEA HOY lo publicó el 18 de diciembre de 2026. La página del Gobierno de Formosa todavía muestra el calendario 2026. La provincia vecina está en el <a href="/calendario-escolar-${anio}/chaco/">calendario escolar ${anio} de Chaco</a>.`,
 		},
 	];
 }
@@ -1758,6 +1812,9 @@ function respuestaInviernoProvincia(calendario: CalendarioEscolar, slug: string,
 		if (slug === 'chaco' && calendario.anio === 2027) {
 			return `Las vacaciones de invierno ${calendario.anio} en Chaco van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución N.º 6188-26 del Ministerio de Educación, Cultura, Ciencia y Tecnología.`;
 		}
+		if (slug === 'formosa' && calendario.anio === 2027) {
+			return `Las vacaciones de invierno ${calendario.anio} en Formosa van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, para todos los niveles, según la Resolución N.º 3963/26 del Ministerio de Cultura y Educación.`;
+		}
 		const segun = slug === 'caba' ? 'la Agenda Educativa' : organismoCorto(provincias.find((item) => item.slug === slug)!);
 		return `Las vacaciones de invierno ${calendario.anio} en ${etiqueta} van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según ${segun}.`;
 	}
@@ -1809,6 +1866,7 @@ export function preguntasVacacionesInvierno(calendario: CalendarioEscolar): { q:
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Salta?`, a: respuestaInviernoProvincia(calendario, 'salta', 'Salta') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Río Negro?`, a: respuestaInviernoProvincia(calendario, 'rio-negro', 'Río Negro') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Chaco?`, a: respuestaInviernoProvincia(calendario, 'chaco', 'Chaco') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Formosa?`, a: respuestaInviernoProvincia(calendario, 'formosa', 'Formosa') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Jujuy?`, a: respuestaInviernoProvincia(calendario, 'jujuy', 'Jujuy') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en La Pampa?`, a: respuestaInviernoProvincia(calendario, 'la-pampa', 'La Pampa') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en San Juan?`, a: respuestaInviernoProvincia(calendario, 'san-juan', 'San Juan') },
@@ -1874,6 +1932,9 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	}
 	if (provincia.slug === 'chaco' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Chaco son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según la Resolución N.º 6188-26 del Ministerio de Educación, Cultura, Ciencia y Tecnología.`;
+	}
+	if (provincia.slug === 'formosa' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Formosa son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, para todos los niveles, según la Resolución N.º 3963/26 del Ministerio de Cultura y Educación.`;
 	}
 	if (provincia.slug === 'jujuy' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Jujuy están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Lo anunció la ministra Daniela Teseira el 5 de diciembre de 2026 y todavía no hay resolución. Es la misma ventana que CABA, más tarde que el receso de la mayoría de las provincias.`;

@@ -23,6 +23,7 @@ import {
 	introProvincia,
 	keywordsCatamarca,
 	keywordsChaco,
+	keywordsFormosa,
 	keywordsChubut,
 	keywordsCordoba,
 	keywordsCorrientes,
@@ -84,6 +85,7 @@ const esMisionesOficial = provincia.slug === 'misiones' && jurisdiccion.estado =
 const esSaltaOficial = provincia.slug === 'salta' && jurisdiccion.estado === 'oficial';
 const esRioNegroOficial = provincia.slug === 'rio-negro' && jurisdiccion.estado === 'oficial';
 const esChacoOficial = provincia.slug === 'chaco' && jurisdiccion.estado === 'oficial';
+const esFormosaOficial = provincia.slug === 'formosa' && jurisdiccion.estado === 'oficial';
 const esTucumanAnuncio = provincia.slug === 'tucuman' && fechasAnunciadas(jurisdiccion);
 const esJujuyAnuncio = provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion);
 const esLaPampaAnuncio = provincia.slug === 'la-pampa' && fechasAnunciadas(jurisdiccion);
@@ -138,6 +140,8 @@ const keywords = esPba
 							? keywordsRioNegro(anio).join(', ')
 						: esChacoOficial
 							? keywordsChaco(anio).join(', ')
+						: esFormosaOficial
+							? keywordsFormosa(anio).join(', ')
 						: esTucumanAnuncio
 							? keywordsTucuman(anio).join(', ')
 							: esJujuyAnuncio
@@ -417,6 +421,25 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 			finDetalle:
 				'Fin del ciclo lectivo 2027 en Chaco, el viernes 17 de diciembre, en todos los niveles y modalidades, según la Resolución N.º 6188-26. El período escolar, de evaluación y cierre, termina el miércoles 22 de diciembre.',
 			validFrom: '2026-12-16',
+		}),
+	);
+} else if (esFormosaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	grafo.push(
+		...eventosCicloOficial({
+			url,
+			provincia: 'Formosa',
+			organizador: 'Ministerio de Cultura y Educación de Formosa',
+			organizadorUrl: 'https://www.instagram.com/p/DhEggi9m_IX/',
+			inicio: jurisdiccion.inicio,
+			inicioDetalle:
+				'Inicio oficial del ciclo lectivo 2027 en Formosa, el martes 2 de marzo, para Nivel Inicial, Primario y Secundario, según la Resolución N.º 3963/26 del Ministerio de Cultura y Educación. El Nivel Superior empieza el lunes 15 de marzo. El 15 de febrero se presentan autoridades, supervisores, directivos y docentes.',
+			recesoDesde: jurisdiccion.invierno.desde,
+			recesoHasta: jurisdiccion.invierno.hasta,
+			recesoDetalle: 'Receso de invierno 2027 en Formosa, del lunes 12 al viernes 23 de julio, para todos los niveles, según la Resolución N.º 3963/26.',
+			fin: jurisdiccion.fin,
+			finDetalle:
+				'Fin del ciclo lectivo 2027 en Formosa, el viernes 17 de diciembre, para Nivel Inicial, Primario y Secundario, según la Resolución N.º 3963/26. El Nivel Superior termina el sábado 4 de diciembre.',
+			validFrom: '2026-12-18',
 		}),
 	);
 } else if (esJujuyAnuncio && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
@@ -721,7 +744,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 						<>
 							<p class="no-print mt-4">
 								<a class="inline-flex min-h-11 items-center rounded-full bg-sol px-4 text-sm font-bold text-azul" href={jurisdiccion.fuente} rel="noopener noreferrer">
-									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'Portal del Gobierno, 2/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : esSanLuisOficial ? 'Decreto 16807-ME-2026' : esMisionesOficial ? 'Resolución CGE 8053/26' : esSaltaOficial ? 'Resolución 093/26' : esRioNegroOficial ? 'Resolución 6550/26' : esSantaFeOficial ? 'Gobierno de Santa Fe' : esChacoOficial ? 'Resolución 6188-26' : 'Calendario oficial'}
+									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'Portal del Gobierno, 2/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : esSanLuisOficial ? 'Decreto 16807-ME-2026' : esMisionesOficial ? 'Resolución CGE 8053/26' : esSaltaOficial ? 'Resolución 093/26' : esRioNegroOficial ? 'Resolución 6550/26' : esSantaFeOficial ? 'Gobierno de Santa Fe' : esChacoOficial ? 'Resolución 6188-26' : esFormosaOficial ? 'Resolución 3963/26' : 'Calendario oficial'}
 								</a>
 							</p>
 							{esCatamarcaOficial && (
@@ -804,6 +827,15 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 										PDF de la Resolución 6188-26
 									</a>
 									.
+								</p>
+							)}
+							{esFormosaOficial && (
+								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+									El Ministerio de Cultura y Educación de Formosa publicó el 17 de diciembre de 2026, en su cuenta oficial de Instagram, la Resolución N.º 3963/26. Inicial, Primario y Secundario van del 2 de marzo al 17 de diciembre. El Nivel Superior va del 15 de marzo al 4 de diciembre. El receso de invierno de todos los niveles es del 12 al 23 de julio. El 15 de febrero se presentan autoridades, supervisores, directivos y docentes, y se exhiben las listas de puntaje 2027. La licencia anual ordinaria va del 1 de enero al 14 de febrero. Como respaldo,{' '}
+									<a class="text-celeste underline" href="https://neahoy.com/2026/12/18/formosa-confirmo-el-calendario-escolar-2027-cuando-comienzan-las-clases-y-cuales-son-las-fechas-clave/" rel="noopener noreferrer">
+										NEA HOY
+									</a>{' '}
+									lo publicó el 18 de diciembre de 2026. La página del Gobierno de Formosa todavía muestra el calendario 2026.
 								</p>
 							)}
 							{esSanLuisOficial && (
@@ -1350,6 +1382,27 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 							<li>
 								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-chaco-con-departamentos/">
 									Mapa de Chaco
+								</a>
+							</li>
+						</>
+					)
+				}
+				{
+					esFormosaOficial && (
+						<>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+									vacaciones de invierno {anio}
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="/mapas/mapa-politico-de-formosa-con-departamentos/">
+									Mapa de Formosa
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="https://neahoy.com/2026/12/18/formosa-confirmo-el-calendario-escolar-2027-cuando-comienzan-las-clases-y-cuales-son-las-fechas-clave/" rel="noopener noreferrer">
+									NEA HOY
 								</a>
 							</li>
 						</>

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { calendarioDe } from '../data/calendario-escolar';
 import { provincias } from '../data/provincias';
 import { contarPalabras } from './meta';
-import { cuadroBuenosAires, fechaCorta, filasResumen, filasVacacionesInvierno, hitosMendoza, introBuenosAires, introCaba, introCalendarioNacional, introCordoba, introProvincia, introVacacionesInvierno, inviernoCaba, keywordsCatamarca, keywordsChaco, keywordsChubut, keywordsCordoba, keywordsCorrientes, keywordsEntreRios, keywordsMisiones, keywordsRioNegro, keywordsSalta, keywordsMendoza, keywordsProvincia, keywordsSanLuis, keywordsSantaCruz, keywordsJujuy, keywordsLaPampa, keywordsLaRioja, keywordsSanJuan, keywordsSantaFe, keywordsTucuman, preguntasBuenosAires, preguntasCaba, preguntasCordoba, preguntasNacional, preguntasProvincia, preguntasVacacionesInvierno, regionesEscolares, textoSeccionInvierno } from './texto-calendario';
+import { cuadroBuenosAires, fechaCorta, filasResumen, filasVacacionesInvierno, hitosMendoza, introBuenosAires, introCaba, introCalendarioNacional, introCordoba, introProvincia, introVacacionesInvierno, inviernoCaba, keywordsCatamarca, keywordsChaco, keywordsChubut, keywordsFormosa, keywordsCordoba, keywordsCorrientes, keywordsEntreRios, keywordsMisiones, keywordsRioNegro, keywordsSalta, keywordsMendoza, keywordsProvincia, keywordsSanLuis, keywordsSantaCruz, keywordsJujuy, keywordsLaPampa, keywordsLaRioja, keywordsSanJuan, keywordsSantaFe, keywordsTucuman, preguntasBuenosAires, preguntasCaba, preguntasCordoba, preguntasNacional, preguntasProvincia, preguntasVacacionesInvierno, regionesEscolares, textoSeccionInvierno } from './texto-calendario';
 
 describe('grilla del calendario', () => {
 	it('formatea la fecha corta de la tarjeta', () => {
@@ -18,17 +18,17 @@ describe('grilla del calendario', () => {
 		expect([...slugs].sort()).toEqual(provincias.map((provincia) => provincia.slug).sort());
 	});
 
-	it('responde el inicio 2027 con catorce calendarios oficiales y Jujuy, La Pampa, La Rioja, San Juan y Tucumán anunciadas', () => {
+	it('responde el inicio 2027 con quince calendarios oficiales y Jujuy, La Pampa, La Rioja, San Juan y Tucumán anunciadas', () => {
 		const calendario = calendarioDe(2027);
 		const intro = introCalendarioNacional(calendario);
 		const palabras = contarPalabras(intro);
 		expect(palabras).toBeGreaterThanOrEqual(40);
 		expect(palabras).toBeLessThanOrEqual(60);
 		expect(intro).toContain('lunes 22 de febrero de 2027');
-		expect(intro).toContain('lunes 1 de marzo de 2027');
+		expect(intro).toContain('martes 2 de marzo de 2027');
 		expect(intro).toContain('Jujuy, La Pampa, La Rioja, San Juan y Tucumán anunciaron fechas, sin resolución');
 		expect(intro).not.toContain('Santa Fe anunció');
-		expect(intro).toContain('5 jurisdicciones figuran como a confirmar, sin fechas estimadas');
+		expect(intro).toContain('4 jurisdicciones figuran como a confirmar, sin fechas estimadas');
 		expect(intro).not.toContain('San Luis y Santa Fe anunciaron');
 		expect(intro).not.toContain('solo CABA');
 
@@ -167,7 +167,14 @@ describe('grilla del calendario', () => {
 			invierno: '19 al 30 de julio',
 			fin: 'viernes 17 de diciembre de 2027',
 		});
-		const pendientes = filas.filter((fila) => !['caba', 'catamarca', 'chaco', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'la-pampa', 'la-rioja', 'san-juan', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'salta', 'rio-negro', 'tucuman'].includes(fila.provincia.slug));
+		const formosa = filas.find((fila) => fila.provincia.slug === 'formosa');
+		expect(formosa).toMatchObject({
+			estado: 'Oficial',
+			inicio: 'martes 2 de marzo de 2027',
+			invierno: '12 al 23 de julio',
+			fin: 'viernes 17 de diciembre de 2027',
+		});
+		const pendientes = filas.filter((fila) => !['caba', 'catamarca', 'chaco', 'cordoba', 'corrientes', 'entre-rios', 'formosa', 'jujuy', 'la-pampa', 'la-rioja', 'san-juan', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'salta', 'rio-negro', 'tucuman'].includes(fila.provincia.slug));
 		expect(pendientes.every((fila) => fila.estado === 'A confirmar')).toBe(true);
 		expect(pendientes.every((fila) => fila.inicio === 'A confirmar' && fila.invierno === 'A confirmar' && fila.fin === 'A confirmar')).toBe(true);
 		expect(filas.map((fila) => fila.href).sort()).toEqual(provincias.map((provincia) => `/calendario-escolar-2027/${provincia.slug}/`).sort());
@@ -180,7 +187,7 @@ describe('grilla del calendario', () => {
 			'¿Cuándo se publica el calendario oficial?',
 			'¿Qué provincias ya publicaron el calendario escolar 2027?',
 		]);
-		expect(preguntas[0]?.a).toContain('Ya hay inicio oficial en Catamarca, Chaco, Chubut, CABA, Córdoba, Corrientes, Entre Ríos, Mendoza, Misiones, Río Negro, Salta, San Luis, Santa Cruz y Santa Fe');
+		expect(preguntas[0]?.a).toContain('Ya hay inicio oficial en Catamarca, Chaco, Chubut, CABA, Córdoba, Corrientes, Entre Ríos, Formosa, Mendoza, Misiones, Río Negro, Salta, San Luis, Santa Cruz y Santa Fe');
 		expect(preguntas[0]?.a).not.toContain('Mendoza anunció');
 		expect(preguntas[0]?.a).not.toContain('Corrientes anunció');
 		expect(preguntas[0]?.a).not.toContain('San Luis anunció');
@@ -193,14 +200,14 @@ describe('grilla del calendario', () => {
 		expect(preguntas[0]?.a).not.toMatch(/inicio oficial en [^.] *Jujuy/);
 		expect(preguntas[1]?.a).not.toContain('En Mendoza el receso anunciado');
 		expect(preguntas[1]?.a).not.toContain('En San Luis el receso anunciado');
-		expect(preguntas[1]?.a).toContain('publicadas en Catamarca, Chaco, Chubut, CABA, Córdoba, Corrientes, Entre Ríos, Mendoza, Misiones, Río Negro, Salta, San Luis, Santa Cruz y Santa Fe');
+		expect(preguntas[1]?.a).toContain('publicadas en Catamarca, Chaco, Chubut, CABA, Córdoba, Corrientes, Entre Ríos, Formosa, Mendoza, Misiones, Río Negro, Salta, San Luis, Santa Cruz y Santa Fe');
 		expect(preguntas[1]?.a).not.toContain('En Santa Fe el receso está previsto');
 		expect(preguntas[1]?.a).toContain('En Jujuy el receso anunciado es del 19 al 30 de julio, sin resolución');
 		expect(preguntas[1]?.a).toContain('En La Pampa el receso anunciado es del 12 al 23 de julio, sin resolución');
 		expect(preguntas[1]?.a).toContain('En San Juan el receso anunciado es del 12 al 23 de julio, sin resolución');
 		expect(preguntas[1]?.a).toContain('En La Rioja el receso anunciado es del 12 al 23 de julio, sin resolución');
 		expect(preguntas.at(-1)?.a).toBe(
-			'Por ahora, Catamarca (clases del 1 de marzo al 17 de diciembre), Chaco (clases del 1 de marzo al 17 de diciembre), Chubut (clases del 22 de febrero al 17 de diciembre), la Ciudad de Buenos Aires (clases del 1 de marzo al 17 de diciembre), Córdoba (clases del 1 de marzo al 17 de diciembre), Corrientes (clases del 1 de marzo al 17 de diciembre), Entre Ríos (clases del 1 de marzo al 22 de diciembre), Mendoza (clases del 1 de marzo al 17 de diciembre), Misiones (clases del 1 de marzo al 16 de diciembre), Río Negro (clases del 1 de marzo al 15 de diciembre), Salta (clases del 1 de marzo al 17 de diciembre), San Luis (clases del 24 de febrero al 17 de diciembre), Santa Cruz (clases del 1 de marzo al 17 de diciembre) y Santa Fe (clases del 1 de marzo al 17 de diciembre). Jujuy, La Pampa, La Rioja, San Juan y Tucumán anunciaron fechas del ciclo y todavía no publicaron una resolución.',
+			'Por ahora, Catamarca (clases del 1 de marzo al 17 de diciembre), Chaco (clases del 1 de marzo al 17 de diciembre), Chubut (clases del 22 de febrero al 17 de diciembre), la Ciudad de Buenos Aires (clases del 1 de marzo al 17 de diciembre), Córdoba (clases del 1 de marzo al 17 de diciembre), Corrientes (clases del 1 de marzo al 17 de diciembre), Entre Ríos (clases del 1 de marzo al 22 de diciembre), Formosa (clases del 2 de marzo al 17 de diciembre), Mendoza (clases del 1 de marzo al 17 de diciembre), Misiones (clases del 1 de marzo al 16 de diciembre), Río Negro (clases del 1 de marzo al 15 de diciembre), Salta (clases del 1 de marzo al 17 de diciembre), San Luis (clases del 24 de febrero al 17 de diciembre), Santa Cruz (clases del 1 de marzo al 17 de diciembre) y Santa Fe (clases del 1 de marzo al 17 de diciembre). Jujuy, La Pampa, La Rioja, San Juan y Tucumán anunciaron fechas del ciclo y todavía no publicaron una resolución.',
 		);
 	});
 
@@ -285,7 +292,7 @@ describe('grilla del calendario', () => {
 	it('responde el inicio de cada provincia sin fechas que el organismo no publicó', () => {
 		const calendario = calendarioDe(2027);
 		for (const provincia of provincias) {
-			if (['caba', 'buenos-aires', 'catamarca', 'chaco', 'cordoba', 'corrientes', 'entre-rios', 'jujuy', 'la-pampa', 'la-rioja', 'san-juan', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'salta', 'rio-negro', 'tucuman'].includes(provincia.slug)) continue;
+			if (['caba', 'buenos-aires', 'catamarca', 'chaco', 'cordoba', 'corrientes', 'entre-rios', 'formosa', 'jujuy', 'la-pampa', 'la-rioja', 'san-juan', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'salta', 'rio-negro', 'tucuman'].includes(provincia.slug)) continue;
 			const jurisdiccion = calendario.jurisdicciones[provincia.slug]!;
 			const intro = introProvincia(provincia, jurisdiccion, 2027);
 			const palabras = contarPalabras(intro);
@@ -604,6 +611,54 @@ describe('grilla del calendario', () => {
 			'inicio de clases 2027 chaco',
 			'vacaciones de invierno 2027 chaco',
 			'resolución 6188-26',
+		]);
+	});
+
+	it('explica el calendario oficial 2027 de Formosa por la Resolución 3963/26', () => {
+		const formosa = provincias.find((provincia) => provincia.slug === 'formosa')!;
+		const jurisdiccion = calendarioDe(2027).jurisdicciones.formosa!;
+		const intro = introProvincia(formosa, jurisdiccion, 2027);
+		const palabras = contarPalabras(intro);
+		expect(palabras).toBeGreaterThanOrEqual(40);
+		expect(palabras).toBeLessThanOrEqual(60);
+		expect(intro).toContain('¿Cuándo empiezan las clases en Formosa 2027?');
+		expect(intro).toContain('martes 2 de marzo');
+		expect(intro).toContain('Inicial, Primario y Secundario');
+		expect(intro).toContain('12 al 23 de julio');
+		expect(intro).toContain('viernes 17 de diciembre');
+		expect(intro).toContain('Resolución N.º 3963/26');
+		expect(intro).toContain('lunes 15 de febrero');
+		expect(intro).toContain('lunes 15 de marzo');
+		expect(intro).not.toMatch(/todavía no publicó|no hay fecha de inicio/);
+		const preguntas = preguntasProvincia(formosa, jurisdiccion, 2027);
+		expect(preguntas[0]?.a).toContain('En Formosa el ciclo lectivo 2027 de Inicial, Primario y Secundario empieza el 2 de marzo, el receso de invierno es del 12 al 23 de julio y termina el 17 de diciembre, según la Resolución 3963/26');
+		expect(preguntas[0]?.a).toContain('martes 2 de marzo de 2027');
+		expect(preguntas[0]?.a).toContain('href="/calendario-escolar-2027/"');
+		expect(preguntas[1]?.a).toContain('lunes 12 de julio de 2027');
+		expect(preguntas[1]?.a).toContain('viernes 23 de julio de 2027');
+		expect(preguntas[1]?.a).toContain('3963/26');
+		expect(preguntas[1]?.a).toContain('href="/vacaciones-de-invierno-2027/"');
+		expect(preguntas[2]?.a).toContain('viernes 17 de diciembre de 2027');
+		expect(preguntas[2]?.a).toContain('sábado 4 de diciembre de 2027');
+		expect(preguntas[3]?.a).toContain('lunes 15 de marzo de 2027');
+		expect(preguntas[3]?.a).toContain('sábado 4 de diciembre de 2027');
+		expect(preguntas[4]?.a).toContain('lunes 15 de febrero de 2027');
+		expect(preguntas[4]?.a).toContain('listas de puntaje');
+		expect(preguntas[4]?.a).toContain('viernes 1 de enero de 2027');
+		expect(preguntas[4]?.a).toContain('domingo 14 de febrero de 2027');
+		expect(preguntas[5]?.a).toContain('Sí.');
+		expect(preguntas[5]?.a).toContain('instagram.com');
+		expect(preguntas[5]?.a).toContain('NEA HOY');
+		expect(preguntas[5]?.a).toContain('href="/calendario-escolar-2027/chaco/"');
+		expect(preguntas.some((item) => /todavía no (publicó|tiene fechas)|no hay fecha de inicio/i.test(item.a))).toBe(false);
+		expect(textoSeccionInvierno(formosa, jurisdiccion, 2027)).toContain('12 al 23 de julio');
+		expect(textoSeccionInvierno(formosa, jurisdiccion, 2027)).toContain('3963/26');
+		expect(keywordsFormosa(2027)).toEqual([
+			'cuando empiezan las clases en formosa 2027',
+			'calendario escolar 2027 formosa',
+			'inicio de clases 2027 formosa',
+			'vacaciones de invierno 2027 formosa',
+			'resolución 3963/26',
 		]);
 	});
 
@@ -1085,7 +1140,7 @@ describe('vacaciones de invierno 2027', () => {
 			receso: '12 al 23 de julio',
 			href: '/calendario-escolar-2027/cordoba/#invierno',
 		});
-		expect(filas.filter((fila) => fila.oficial)).toHaveLength(14);
+		expect(filas.filter((fila) => fila.oficial)).toHaveLength(15);
 		const laPampa = filas.find((fila) => fila.provincia.slug === 'la-pampa');
 		expect(laPampa).toMatchObject({
 			oficial: false,
@@ -1183,6 +1238,13 @@ describe('vacaciones de invierno 2027', () => {
 			receso: '19 al 30 de julio',
 			href: '/calendario-escolar-2027/chaco/#invierno',
 		});
+		const formosaInvierno = filas.find((fila) => fila.provincia.slug === 'formosa');
+		expect(formosaInvierno).toMatchObject({
+			oficial: true,
+			estado: 'Oficial',
+			receso: '12 al 23 de julio',
+			href: '/calendario-escolar-2027/formosa/#invierno',
+		});
 		expect(filas.filter((fila) => !fila.oficial && fila.estado !== 'Previsto').every((fila) => fila.receso === 'A confirmar' && fila.estado === 'A confirmar')).toBe(true);
 		const centro = regiones.find((region) => region.id === 'centro')!;
 		expect(centro.filas[0]?.provincia.slug).toBe('caba');
@@ -1210,6 +1272,7 @@ describe('vacaciones de invierno 2027', () => {
 		expect(intro).not.toMatch(/Río Negro tiene previsto/);
 		expect(intro).toContain('Santa Fe confirmó su receso del 12 al 23 de julio');
 		expect(intro).toContain('Chaco confirmó su receso del 19 al 30 de julio');
+		expect(intro).toContain('Formosa confirmó su receso del 12 al 23 de julio');
 		expect(intro).not.toMatch(/Santa Fe tiene previsto/);
 		expect(intro).not.toMatch(/San Luis tiene previsto/);
 		expect(intro).toContain('Jujuy tiene previsto el receso del 19 al 30 de julio');
@@ -1236,6 +1299,7 @@ describe('vacaciones de invierno 2027', () => {
 			'¿Cuándo son las vacaciones de invierno 2027 en Salta?',
 			'¿Cuándo son las vacaciones de invierno 2027 en Río Negro?',
 			'¿Cuándo son las vacaciones de invierno 2027 en Chaco?',
+			'¿Cuándo son las vacaciones de invierno 2027 en Formosa?',
 			'¿Cuándo son las vacaciones de invierno 2027 en Jujuy?',
 			'¿Cuándo son las vacaciones de invierno 2027 en La Pampa?',
 			'¿Cuándo son las vacaciones de invierno 2027 en San Juan?',
@@ -1287,6 +1351,9 @@ describe('vacaciones de invierno 2027', () => {
 		expect(preguntas.find((item) => item.q.includes('Chaco'))?.a).toContain('19 al 30 de julio');
 		expect(preguntas.find((item) => item.q.includes('Chaco'))?.a).toContain('6188-26');
 		expect(preguntas.find((item) => item.q.includes('Chaco'))?.a).not.toContain('todavía no está publicado');
+		expect(preguntas.find((item) => item.q.includes('Formosa'))?.a).toContain('12 al 23 de julio');
+		expect(preguntas.find((item) => item.q.includes('Formosa'))?.a).toContain('3963/26');
+		expect(preguntas.find((item) => item.q.includes('Formosa'))?.a).not.toContain('todavía no está publicado');
 		expect(preguntas.find((item) => item.q.includes('Jujuy'))?.a).toContain('previsto del 19 al 30 de julio');
 		expect(preguntas.find((item) => item.q.includes('Jujuy'))?.a).toContain('Teseira');
 		expect(preguntas.find((item) => item.q.includes('Jujuy'))?.a).toContain('todavía no hay resolución');
@@ -1319,5 +1386,6 @@ describe('vacaciones de invierno 2027', () => {
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Río Negro');
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Santa Fe');
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Chaco');
+		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Formosa');
 	});
 });
