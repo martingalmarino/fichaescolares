@@ -1,19 +1,19 @@
 {
 	"anio": 2027,
-	"actualizado": "2026-12-18",
+	"actualizado": "2026-12-19",
 	"cfeInvierno": null,
 	"jurisdicciones": {
 		"buenos-aires": {
-			"estado": "a-confirmar",
-			"inicio": null,
+			"estado": "oficial",
+			"inicio": "2027-03-01",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-19",
+				"hasta": "2027-07-30"
 			},
-			"fin": null,
-			"fuente": null,
-			"notas": null,
-			"actualizado": "2026-11-30",
+			"fin": "2027-12-21",
+			"fuente": "https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf",
+			"notas": "Fechas del anexo del CFE del 17/12/2026 (IF-2026-121053388-APN-SGCFE#MCH), que publica el calendario aprobado e informado por cada jurisdicción. Inicio 1/3/2027, receso de invierno del 19 al 30/7 y fin el 21/12/2027. abc.gob.ar todavía muestra el calendario 2026. El anexo no trae fecha de presentación de docentes.",
+			"actualizado": "2026-12-19",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -139,30 +139,30 @@
 			"sinClases": []
 		},
 		"jujuy": {
-			"estado": "a-confirmar",
+			"estado": "oficial",
 			"inicio": "2027-03-01",
 			"invierno": {
 				"desde": "2027-07-19",
 				"hasta": "2027-07-30"
 			},
 			"fin": "2027-12-17",
-			"fuente": "https://www.somosjujuy.com.ar/educacion/las-clases-jujuy-comenzaran-1-marzo-2027-n128221",
-			"notas": "La ministra de Educación Daniela Teseira anunció las fechas el 5/12/2026, a las 17:16, en una entrevista con Canal 7. Todavía no hay resolución: educacion.jujuy.gob.ar no publicó el calendario 2027 y el Boletín Oficial sigue con el ciclo 2026 (Resolución N.º 105-E/2026, período común 2026 y período especial 2026-2027). Período común: los docentes vuelven a las escuelas el 15/2; las clases empiezan el 1/3; el receso de invierno va del 19 al 30/7, la misma ventana que CABA; el ciclo lectivo termina el 17/12/2027. Período especial, según la misma entrevista: las clases comienzan el 24 de agosto, el receso va del 27 de diciembre al 7 de enero y el ciclo termina el 16 de junio. La nota no precisa el año de esas tres fechas y no forman parte de las fechas del período común. También lo publica https://www.elmonterizo.com/jujuy-ya-tiene-calendario-escolar-2027-el-dia-que-vuelven-los-docentes-y-cuando-arrancan-las-clases.",
-			"actualizado": "2026-12-05",
+			"fuente": "https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf",
+			"notas": "El anexo del CFE del 17/12/2026 (IF-2026-121053388-APN-SGCFE#MCH) confirma esas fechas: inicio 1/3, receso del 19 al 30/7 y fin el 17/12. La ministra de Educación Daniela Teseira anunció las fechas el 5/12/2026, a las 17:16, en una entrevista con Canal 7. educacion.jujuy.gob.ar no publicó el calendario 2027 y el Boletín Oficial sigue con el ciclo 2026 (Resolución N.º 105-E/2026, período común 2026 y período especial 2026-2027). Período común: los docentes vuelven a las escuelas el 15/2; las clases empiezan el 1/3; el receso de invierno va del 19 al 30/7, la misma ventana que CABA; el ciclo lectivo termina el 17/12/2027. Período especial, según la misma entrevista: las clases comienzan el 24 de agosto, el receso va del 27 de diciembre al 7 de enero y el ciclo termina el 16 de junio. La nota no precisa el año de esas tres fechas y no forman parte de las fechas del período común. Respaldo de prensa: https://www.somosjujuy.com.ar/educacion/las-clases-jujuy-comenzaran-1-marzo-2027-n128221 y https://www.elmonterizo.com/jujuy-ya-tiene-calendario-escolar-2027-el-dia-que-vuelven-los-docentes-y-cuando-arrancan-las-clases.",
+			"actualizado": "2026-12-19",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
 		"la-pampa": {
-			"estado": "a-confirmar",
+			"estado": "oficial",
 			"inicio": "2027-03-01",
 			"invierno": {
 				"desde": "2027-07-12",
 				"hasta": "2027-07-23"
 			},
 			"fin": "2027-12-23",
-			"fuente": "https://www.laarena.com.ar/la-pampa/educacion-anuncio-que-las-clases-comenzaran-el-1-de-marzo-202612912480",
-			"notas": "Fechas del comunicado oficial del Ministerio de Educación del 9/12/2026, difundido por la prensa. El documento completo del Calendario Escolar 2027 se publicará en los próximos días en educacion.lapampa.edu.ar y todavía no hay resolución. Inicio el 1/3 en todos los niveles; receso de invierno del 12 al 23/7, inclusive; fin el 23/12. Son 193 días de clase efectivos. Horas reloj: Inicial 598, Primario 788 y Secundario 984. Está encuadrado en la Res. CFE 529/26. Inicial y primario tienen 2 o 3 días de ambientación previos, que define cada escuela. La fecha de vuelta de los docentes no se informó. La subsecretaria de Educación Sandra Galvez confirmó el inicio y la ambientación en InfoPico Radio. Fuentes de respaldo: Diario Pampero (https://diariopampero.com/calendario-escolar-2027-fechas-clave-de-la-pampa/) e InfoPico (https://www.infopico.com/2026/12/09/clases-2027-en-la-pampa-el-ciclo-lectivo-arranca-el-lunes-1-de-marzo-en-todos-los-niveles/).",
-			"actualizado": "2026-12-09",
+			"fuente": "https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf",
+			"notas": "El anexo del CFE del 17/12/2026 (IF-2026-121053388-APN-SGCFE#MCH) confirma esas fechas: inicio 1/3, receso del 12 al 23/7 y fin el 23/12. Fechas del comunicado oficial del Ministerio de Educación del 9/12/2026, difundido por la prensa. El documento completo del Calendario Escolar 2027 se publicará en educacion.lapampa.edu.ar. Inicio el 1/3 en todos los niveles; receso de invierno del 12 al 23/7, inclusive; fin el 23/12. Son 193 días de clase efectivos. Horas reloj: Inicial 598, Primario 788 y Secundario 984. Está encuadrado en la Res. CFE 529/26. Inicial y primario tienen 2 o 3 días de ambientación previos, que define cada escuela. La fecha de vuelta de los docentes no se informó. La subsecretaria de Educación Sandra Galvez confirmó el inicio y la ambientación en InfoPico Radio. Respaldo de prensa: La Arena (https://www.laarena.com.ar/la-pampa/educacion-anuncio-que-las-clases-comenzaran-el-1-de-marzo-202612912480), Diario Pampero (https://diariopampero.com/calendario-escolar-2027-fechas-clave-de-la-pampa/) e InfoPico (https://www.infopico.com/2026/12/09/clases-2027-en-la-pampa-el-ciclo-lectivo-arranca-el-lunes-1-de-marzo-en-todos-los-niveles/).",
+			"actualizado": "2026-12-19",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -210,16 +210,16 @@
 			"sinClases": []
 		},
 		"neuquen": {
-			"estado": "a-confirmar",
-			"inicio": null,
+			"estado": "oficial",
+			"inicio": "2027-02-25",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-12",
+				"hasta": "2027-07-23"
 			},
-			"fin": null,
-			"fuente": null,
-			"notas": null,
-			"actualizado": "2026-11-30",
+			"fin": "2027-12-22",
+			"fuente": "https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf",
+			"notas": "Fechas del anexo del CFE del 17/12/2026 (IF-2026-121053388-APN-SGCFE#MCH), que publica el calendario aprobado e informado por cada jurisdicción. Inicio 25/2/2027, receso de invierno del 12 al 23/7 y fin el 22/12/2027. El sitio de Neuquén todavía muestra el calendario escolar 2026-2027 (Res. 1980/25). El anexo no trae fecha de presentación de docentes.",
+			"actualizado": "2026-12-19",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -252,17 +252,17 @@
 			"sinClases": []
 		},
 		"san-juan": {
-			"estado": "a-confirmar",
+			"estado": "oficial",
 			"inicio": "2027-03-01",
 			"invierno": {
 				"desde": "2027-07-12",
 				"hasta": "2027-07-23"
 			},
 			"fin": "2027-12-17",
-			"fuente": "https://codigodocente.com.ar/2026/12/10/calendario-escolar-2027-san-juan-inicio-clases-receso-invernal/",
-			"notas": "Fechas de la Resolución N.º 23745-ME-2026 del Ministerio de Educación de San Juan, fechada el 30/11/2026, difundida por Código Docente el 10/12/2026. Todavía no está publicada en educacion.sanjuan.gob.ar ni en el Boletín Oficial, por eso figura como anunciada. Los docentes se presentan el 16/2/2027. Inicio de clases: 1/3 en Inicial, Primaria y Especial; 3/3 en Secundaria (orientada, artística y técnica); 8/3 en Educación No Formal privada; Nivel Superior el 22/3 (2.º a 4.º año) y el 29/3 (1.º año). Receso invernal del 12 al 23/7, inclusive (art. 3). Fin del ciclo: 10/12 en Inicial y Educación Especial; 17/12 en Primaria, Secundaria y modalidades (art. 4). Coincide con el precalendario anunciado por la ministra Silvia Fuentes el 19/11/2026.",
+			"fuente": "https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf",
+			"notas": "El anexo del CFE del 17/12/2026 (IF-2026-121053388-APN-SGCFE#MCH) confirma esas fechas: inicio 1/3, receso del 12 al 23/7 y fin el 17/12. Fechas de la Resolución N.º 23745-ME-2026 del Ministerio de Educación de San Juan, fechada el 30/11/2026, difundida por Código Docente el 10/12/2026. Todavía no está publicada en educacion.sanjuan.gob.ar ni en el Boletín Oficial. Los docentes se presentan el 16/2/2027. Inicio de clases: 1/3 en Inicial, Primaria y Especial; 3/3 en Secundaria (orientada, artística y técnica); 8/3 en Educación No Formal privada; Nivel Superior el 22/3 (2.º a 4.º año) y el 29/3 (1.º año). Receso invernal del 12 al 23/7, inclusive (art. 3). Fin del ciclo: 10/12 en Inicial y Educación Especial; 17/12 en Primaria, Secundaria y modalidades (art. 4). Coincide con el precalendario anunciado por la ministra Silvia Fuentes el 19/11/2026. Respaldo de prensa: https://codigodocente.com.ar/2026/12/10/calendario-escolar-2027-san-juan-inicio-clases-receso-invernal/.",
 			"inicioSecundario": "2027-03-03",
-			"actualizado": "2026-12-10",
+			"actualizado": "2026-12-19",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
@@ -312,43 +312,43 @@
 		},
 		"santiago-del-estero": {
 			"estado": "a-confirmar",
-			"inicio": null,
+			"inicio": "2027-03-01",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-19",
+				"hasta": "2027-07-30"
 			},
 			"fin": null,
-			"fuente": null,
-			"notas": null,
-			"actualizado": "2026-11-30",
+			"fuente": "https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf",
+			"notas": "Fechas del anexo del CFE del 17/12/2026 (IF-2026-121053388-APN-SGCFE#MCH): inicio 1/3/2027 y receso de invierno del 19 al 30/7. En el anexo la finalización está impresa como «17/12/2007», igual que Santa Fe, cuyo fin oficial es 17/12/2027. El fin queda a confirmar hasta que haya una fuente que lo diga con el año 2027. El anexo no trae fecha de presentación de docentes.",
+			"actualizado": "2026-12-19",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
 		"tierra-del-fuego": {
-			"estado": "a-confirmar",
-			"inicio": null,
+			"estado": "oficial",
+			"inicio": "2027-02-24",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-12",
+				"hasta": "2027-07-30"
 			},
-			"fin": null,
-			"fuente": null,
-			"notas": null,
-			"actualizado": "2026-11-30",
+			"fin": "2027-12-23",
+			"fuente": "https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf",
+			"notas": "Fechas del anexo del CFE del 17/12/2026 (IF-2026-121053388-APN-SGCFE#MCH), que publica el calendario aprobado e informado por cada jurisdicción. Inicio 24/2/2027, receso de invierno del 12 al 30/7 (así figura en el anexo: del 12 al 30 de julio) y fin el 23/12/2027. Las normativas provinciales todavía llegan hasta el calendario 2026. El anexo no trae fecha de presentación de docentes.",
+			"actualizado": "2026-12-19",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},
 		"tucuman": {
-			"estado": "a-confirmar",
+			"estado": "oficial",
 			"inicio": "2027-03-01",
 			"invierno": {
-				"desde": null,
-				"hasta": null
+				"desde": "2027-07-12",
+				"hasta": "2027-07-23"
 			},
-			"fin": null,
-			"fuente": "https://lapapa.com.ar/nota/22568/montaldo-confirmo-el-calendario-2027-y-anticipo-mas-horas-de-clases-en-las-escuelas",
-			"notas": "La ministra de Educación Susana Montaldo anunció el 3/11/2026 que las clases de 2027 empiezan el 1 de marzo. No hay resolución del calendario 2027: en https://www.educaciontuc.gov.ar/a/calendario-escolar/ sigue publicado el calendario 2026 (Resolución 0030/5). La nota no fija el receso de invierno ni el fin del ciclo 2027. El 18 de diciembre es el cierre del ciclo lectivo 2026, no el fin de 2027. La ministra dijo que en 2026 se superan los 180 días y que aspiran a 190; esa cifra no es una fecha del calendario 2027. También adelantó que unas 300 escuelas podrían sumar una hora de clase. También lo publica https://infotucuman.com/montaldo-anticipo-que-pasara-con-las-horas-de-clase-en-las-escuelas-de-tucuman.",
-			"actualizado": "2026-12-05",
+			"fin": "2027-12-17",
+			"fuente": "https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf",
+			"notas": "La ministra de Educación Susana Montaldo anunció el 3/11/2026 que las clases de 2027 empiezan el 1 de marzo. El anexo del CFE del 17/12/2026 (IF-2026-121053388-APN-SGCFE#MCH) confirma el inicio y suma el receso del 12 al 23/7 y el fin el 17/12/2027. En https://www.educaciontuc.gov.ar/a/calendario-escolar/ sigue publicado el calendario 2026 (Resolución 0030/5). El 18 de diciembre es el cierre del ciclo lectivo 2026, no el fin de 2027. La ministra dijo que en 2026 se superan los 180 días y que aspiran a 190; esa cifra no es una fecha del calendario 2027. También adelantó que unas 300 escuelas podrían sumar una hora de clase. Respaldo de prensa: https://lapapa.com.ar/nota/22568/montaldo-confirmo-el-calendario-2027-y-anticipo-mas-horas-de-clases-en-las-escuelas y https://infotucuman.com/montaldo-anticipo-que-pasara-con-las-horas-de-clase-en-las-escuelas-de-tucuman.",
+			"actualizado": "2026-12-19",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		}

@@ -152,7 +152,9 @@ export function tarjetasFechas(provincia: Provincia, jurisdiccion: Jurisdiccion)
 												? 'Secundario el 3/3. Anunciado, prensa 10/12/2026'
 												: provincia.slug === 'la-rioja'
 													? 'Anunciado por la prensa el 15/12/2026'
-													: `Anunciado por el ${ministerioDe(provincia)}`
+													: provincia.slug === 'santiago-del-estero'
+														? 'Anexo CFE 17/12/2026'
+														: `Anunciado por el ${ministerioDe(provincia)}`
 					: provincia.slug === 'chaco' && jurisdiccion.estado === 'oficial'
 						? 'Primario. Inicial el 2/3, Secundario el 9/3 y Superior el 5/4'
 						: provincia.slug === 'formosa' && jurisdiccion.estado === 'oficial'
@@ -196,6 +198,9 @@ export function avisoAnuncio(provincia: Provincia, jurisdiccion: Jurisdiccion): 
 	}
 	if (provincia.slug === 'la-rioja' && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
 		return `La prensa difundió el 15 de diciembre de 2026 que en La Rioja las clases empiezan el ${fechaTarjeta(jurisdiccion.inicio)}, el receso de invierno va del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y terminan el ${fechaTarjeta(jurisdiccion.fin)}. El segundo cuatrimestre arranca el 26 de julio. No hay resolución del Ministerio de Educación de La Rioja. Estas fechas no son el calendario oficial.`;
+	}
+	if (provincia.slug === 'santiago-del-estero' && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && !jurisdiccion.fin) {
+		return `El anexo del CFE del 17 de diciembre de 2026 publica el inicio de clases de Santiago del Estero el ${fechaTarjeta(jurisdiccion.inicio)} y el receso de invierno del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. En el anexo la finalización está impresa como «17/12/2007», igual que Santa Fe, cuyo fin oficial es 17/12/2027. El fin queda a confirmar hasta que haya una fuente que lo diga con el año 2027.`;
 	}
 	if (provincia.slug === 'corrientes' && jurisdiccion.inicio && !jurisdiccion.invierno.desde && !jurisdiccion.fin) {
 		return `La ministra de Educación de Corrientes, CPN Ana Miño, confirmó el inicio de clases para el ${fechaTarjeta(jurisdiccion.inicio)}, en toda la provincia. No se anunciaron el receso de invierno ni el fin del ciclo, y todavía no hay resolución ni calendario oficial.`;
@@ -308,8 +313,8 @@ export function cuadroBuenosAires(jurisdiccion: Jurisdiccion) {
 
 /** Respuesta directa bajo el H1 de la Provincia de Buenos Aires. 40 a 60 palabras si la DGCyE no publicó. */
 export function introBuenosAires(jurisdiccion: Jurisdiccion, anio: number): string {
-	if (jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
-		return `¿Cuándo empiezan las clases en ${anio} en la Provincia de Buenos Aires? La DGCyE fijó el inicio el ${fechaTarjeta(jurisdiccion.inicio)}. El cuadro muestra las vacaciones de invierno y el fin de clases por nivel. La Ciudad de Buenos Aires publica otro calendario.`;
+	if (jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las clases ${anio} en la Provincia de Buenos Aires empiezan el ${fechaSinAnio(jurisdiccion.inicio)}, el receso de invierno va del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y terminan el ${fechaSinAnio(jurisdiccion.fin)}, según el anexo del CFE del 17 de diciembre de 2026. abc.gob.ar todavía muestra el calendario 2026.`;
 	}
 	return `¿Cuándo empiezan las clases en ${anio} en la Provincia de Buenos Aires? La Dirección General de Cultura y Educación (DGCyE) todavía no publicó el calendario oficial. No hay fecha de inicio, de vacaciones de invierno ni de fin de clases, tampoco por nivel. Esta página no adelanta fechas estimadas.`;
 }
@@ -317,17 +322,18 @@ export function introBuenosAires(jurisdiccion: Jurisdiccion, anio: number): stri
 export function preguntasBuenosAires(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
 	const oficial = jurisdiccion.estado === 'oficial';
 	const caba = `La Ciudad Autónoma de Buenos Aires tiene otro calendario: <a href="/calendario-escolar-${anio}/caba/">calendario escolar ${anio} de CABA</a>.`;
+	const fuenteCfe = jurisdiccion.fuente ?? 'https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf';
 	const inicio =
 		oficial && jurisdiccion.inicio
-			? `El ciclo lectivo ${anio} en la Provincia de Buenos Aires empieza el ${fechaTarjeta(jurisdiccion.inicio)}, según la DGCyE. ${caba}`
+			? `El ciclo lectivo ${anio} en la Provincia de Buenos Aires empieza el ${fechaTarjeta(jurisdiccion.inicio)}, según el anexo del CFE del 17 de diciembre de 2026. ${caba}`
 			: `La DGCyE todavía no publicó el inicio del ciclo lectivo ${anio} en la Provincia de Buenos Aires. No hay una fecha oficial ni una estimada. ${caba}`;
 	const invierno =
 		oficial && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta
-			? `Las vacaciones de invierno ${anio} en la Provincia de Buenos Aires van del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}, según la DGCyE.`
+			? `Las vacaciones de invierno ${anio} en la Provincia de Buenos Aires van del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}, según el anexo del CFE. La fuente es el <a href="${fuenteCfe}" rel="noopener noreferrer">PDF de la Resolución CFE N.º 529/26</a>.`
 			: `Las vacaciones de invierno ${anio} en la Provincia de Buenos Aires las fija la DGCyE. Todavía no hay fechas oficiales ni estimadas.`;
 	const fin =
 		oficial && jurisdiccion.fin
-			? `Las clases ${anio} en la Provincia de Buenos Aires terminan el ${fechaTarjeta(jurisdiccion.fin)}. La resolución cargada no distingue el fin de inicial, primaria y secundaria.`
+			? `Las clases ${anio} en la Provincia de Buenos Aires terminan el ${fechaTarjeta(jurisdiccion.fin)}, según el anexo del CFE. El anexo no distingue el fin de inicial, primaria y secundaria, y no trae fecha de presentación de docentes.`
 			: `La DGCyE todavía no publicó cuándo terminan las clases ${anio}, ni el fin por nivel (inicial, primaria y secundaria). En el cuadro figuran como a confirmar.`;
 	return [
 		{ q: `¿Cuándo empieza el ciclo lectivo ${anio} en PBA?`, a: inicio },
@@ -446,11 +452,21 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 		const fin = partesIso(jurisdiccion.fin);
 		return `¿Cuándo empiezan las clases en Mendoza ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, anunciado por la ${ministerioDe(provincia)}. El receso de invierno es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el ciclo lectivo termina el ${fechaDiaMes(fin.dia, fin.mes)}. Son 190 días de clase. La resolución no está en mendoza.edu.ar. Fuente: Los Andes y MDZ. Actualizado: 30/11/2026.`;
 	}
+	if (provincia.slug === 'jujuy' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las clases ${anio} en Jujuy empiezan el ${fechaSinAnio(jurisdiccion.inicio)}, el receso de invierno va del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y terminan el ${fechaSinAnio(jurisdiccion.fin)}, según el anexo del CFE del 17 de diciembre de 2026. Los docentes vuelven el 15 de febrero, según el anuncio previo de la ministra Daniela Teseira.`;
+	}
 	if (provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `¿Cuándo empiezan las clases en Jujuy ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, anunciado por la ministra Daniela Teseira el 5 de diciembre de 2026 en Canal 7. Los docentes vuelven el 15 de febrero. El receso previsto es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}. Todavía no hay resolución.`;
 	}
+	if (provincia.slug === 'la-pampa' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las clases ${anio} en La Pampa empiezan el ${fechaSinAnio(jurisdiccion.inicio)} en todos los niveles, el receso de invierno va del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y terminan el ${fechaSinAnio(jurisdiccion.fin)}, según el anexo del CFE del 17 de diciembre de 2026. El Ministerio lo había anunciado el 9 de diciembre de 2026.`;
+	}
 	if (provincia.slug === 'la-pampa' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `¿Cuándo empiezan las clases en La Pampa ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en todos los niveles, anunciado por el Ministerio de Educación el 9 de diciembre de 2026. El receso previsto es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}. El documento completo todavía no se publicó y no hay resolución.`;
+	}
+	if (provincia.slug === 'san-juan' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		const secundario = jurisdiccion.inicioSecundario ? fechaSinAnio(jurisdiccion.inicioSecundario) : 'miércoles 3 de marzo';
+		return `Las clases ${anio} en San Juan empiezan el ${fechaSinAnio(jurisdiccion.inicio)} en Inicial, Primaria y Especial; el secundario, el ${secundario}. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el fin, el ${fechaSinAnio(jurisdiccion.fin)}, según el anexo del CFE del 17 de diciembre de 2026.`;
 	}
 	if (provincia.slug === 'san-juan' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		const secundario = jurisdiccion.inicioSecundario ? fechaSinAnio(jurisdiccion.inicioSecundario) : 'miércoles 3 de marzo';
@@ -464,6 +480,9 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 	}
 	if (provincia.slug === 'corrientes' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio) {
 		return `¿Cuándo empiezan las clases en Corrientes ${anio}? El <time datetime="${jurisdiccion.inicio}">${fechaTarjeta(jurisdiccion.inicio)}</time>, en toda la provincia. Lo confirmó la ministra de Educación, CPN Ana Miño, el 1 de diciembre de 2026 en una entrevista con Cadena de Radios. No se anunciaron el receso de invierno, el fin del ciclo ni la vuelta de los docentes, y todavía no hay resolución ni calendario oficial.`;
+	}
+	if (provincia.slug === 'tucuman' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las clases ${anio} en Tucumán empiezan el ${fechaSinAnio(jurisdiccion.inicio)}, el receso de invierno va del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y terminan el ${fechaSinAnio(jurisdiccion.fin)}, según el anexo del CFE del 17 de diciembre de 2026. La ministra Susana Montaldo había anunciado el inicio el 3 de noviembre de 2026.`;
 	}
 	if (provincia.slug === 'tucuman' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && !jurisdiccion.fin) {
 		return `¿Cuándo empiezan las clases ${anio} en Tucumán? El ${fechaTarjeta(jurisdiccion.inicio)}, anunciado por la ministra Susana Montaldo el 3 de noviembre de 2026. El receso de invierno no se anunció. El fin del ciclo lectivo está a definir. El 18 de diciembre es el cierre de 2026, no el fin de 2027. Todavía no hay resolución.`;
@@ -508,6 +527,15 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 		const docentes = jurisdiccion.vueltaDocentes ? ` Los docentes se presentan el ${fechaSinAnio(jurisdiccion.vueltaDocentes)}.` : '';
 		return `¿Cuándo empiezan las clases en Formosa ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)}, en Inicial, Primario y Secundario, según la Resolución N.º 3963/26. El receso es del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y las clases terminan el ${fechaSinAnio(jurisdiccion.fin)}.${docentes} El Nivel Superior empieza el ${fechaSinAnio('2027-03-15')}.`;
 	}
+	if (provincia.slug === 'neuquen' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las clases ${anio} en Neuquén empiezan el ${fechaSinAnio(jurisdiccion.inicio)}, el receso de invierno va del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y terminan el ${fechaSinAnio(jurisdiccion.fin)}, según el anexo del CFE del 17 de diciembre de 2026. El sitio provincial todavía muestra el calendario 2026-2027.`;
+	}
+	if (provincia.slug === 'tierra-del-fuego' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las clases ${anio} en Tierra del Fuego empiezan el ${fechaSinAnio(jurisdiccion.inicio)}, el receso de invierno va del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y terminan el ${fechaSinAnio(jurisdiccion.fin)}, según el anexo del CFE del 17 de diciembre de 2026. El anexo marca el receso del 12 al 30 de julio.`;
+	}
+	if (provincia.slug === 'santiago-del-estero' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las clases ${anio} en Santiago del Estero empiezan el ${fechaSinAnio(jurisdiccion.inicio)} y el receso de invierno va del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el anexo del CFE del 17 de diciembre de 2026. El fin queda a confirmar: el anexo imprime «17/12/2007».`;
+	}
 	if (jurisdiccion.estado === 'oficial' && jurisdiccion.inicio) {
 		return `¿Cuándo empiezan las clases en ${anio} en ${lugar}? ${sujeto} fijó el inicio el ${fechaTarjeta(jurisdiccion.inicio)}. En esta página están las vacaciones de invierno y el fin de clases de ese calendario oficial. No se adelantan fechas de otra fuente.`;
 	}
@@ -523,10 +551,13 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'corrientes' && (jurisdiccion.estado === 'oficial' || fechasAnunciadas(jurisdiccion))) return preguntasCorrientes(jurisdiccion, anio);
 	if (provincia.slug === 'entre-rios' && jurisdiccion.estado === 'oficial') return preguntasEntreRios(jurisdiccion, anio);
 	if (provincia.slug === 'san-luis' && jurisdiccion.estado === 'oficial') return preguntasSanLuis(jurisdiccion, anio);
-	if (provincia.slug === 'tucuman' && fechasAnunciadas(jurisdiccion)) return preguntasTucuman(jurisdiccion, anio);
-	if (provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion)) return preguntasJujuy(jurisdiccion, anio);
-	if (provincia.slug === 'la-pampa' && fechasAnunciadas(jurisdiccion)) return preguntasLaPampa(jurisdiccion, anio);
-	if (provincia.slug === 'san-juan' && fechasAnunciadas(jurisdiccion)) return preguntasSanJuan(jurisdiccion, anio);
+	if (provincia.slug === 'tucuman' && (jurisdiccion.estado === 'oficial' || fechasAnunciadas(jurisdiccion))) return preguntasTucuman(jurisdiccion, anio);
+	if (provincia.slug === 'jujuy' && (jurisdiccion.estado === 'oficial' || fechasAnunciadas(jurisdiccion))) return preguntasJujuy(jurisdiccion, anio);
+	if (provincia.slug === 'la-pampa' && (jurisdiccion.estado === 'oficial' || fechasAnunciadas(jurisdiccion))) return preguntasLaPampa(jurisdiccion, anio);
+	if (provincia.slug === 'san-juan' && (jurisdiccion.estado === 'oficial' || fechasAnunciadas(jurisdiccion))) return preguntasSanJuan(jurisdiccion, anio);
+	if (provincia.slug === 'neuquen' && jurisdiccion.estado === 'oficial') return preguntasNeuquen(jurisdiccion, anio);
+	if (provincia.slug === 'tierra-del-fuego' && jurisdiccion.estado === 'oficial') return preguntasTierraDelFuego(jurisdiccion, anio);
+	if (provincia.slug === 'santiago-del-estero' && fechasAnunciadas(jurisdiccion)) return preguntasSantiagoDelEstero(jurisdiccion, anio);
 	if (provincia.slug === 'la-rioja' && fechasAnunciadas(jurisdiccion)) return preguntasLaRioja(jurisdiccion, anio);
 	if (provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial') return preguntasCatamarca(jurisdiccion, anio);
 	if (provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial') return preguntasChubut(jurisdiccion, anio);
@@ -638,6 +669,7 @@ export function keywordsSanJuan(anio: number): string[] {
 		`inicio de clases ${anio} san juan`,
 		`vacaciones de invierno ${anio} san juan`,
 		'resolución 23745-me-2026',
+		'anexo cfe 529/26',
 	];
 }
 
@@ -658,6 +690,7 @@ export function keywordsLaPampa(anio: number): string[] {
 		`inicio de clases ${anio} la pampa`,
 		`vacaciones de invierno ${anio} la pampa`,
 		`ciclo lectivo ${anio} la pampa`,
+		'anexo cfe 529/26',
 	];
 }
 
@@ -668,6 +701,7 @@ export function keywordsJujuy(anio: number): string[] {
 		`inicio de clases ${anio} jujuy`,
 		`vacaciones de invierno ${anio} jujuy`,
 		`ciclo lectivo ${anio} jujuy`,
+		'anexo cfe 529/26',
 	];
 }
 
@@ -678,6 +712,47 @@ export function keywordsTucuman(anio: number): string[] {
 		`cuando empiezan las clases ${anio} en tucuman`,
 		`calendario escolar ${anio} tucuman`,
 		`vacaciones de invierno ${anio} tucuman`,
+		'anexo cfe 529/26',
+	];
+}
+
+export function keywordsBuenosAires(anio: number): string[] {
+	return [
+		`inicio de clases ${anio} provincia de buenos aires`,
+		`ciclo lectivo ${anio} provincia de buenos aires`,
+		`calendario escolar ${anio} provincia de buenos aires`,
+		`vacaciones de invierno ${anio} buenos aires`,
+		'anexo cfe 529/26',
+	];
+}
+
+export function keywordsNeuquen(anio: number): string[] {
+	return [
+		`calendario escolar ${anio} neuquen`,
+		`inicio de clases ${anio} neuquen`,
+		`vacaciones de invierno ${anio} neuquen`,
+		`ciclo lectivo ${anio} neuquen`,
+		'anexo cfe 529/26',
+	];
+}
+
+export function keywordsTierraDelFuego(anio: number): string[] {
+	return [
+		`calendario escolar ${anio} tierra del fuego`,
+		`inicio de clases ${anio} tierra del fuego`,
+		`vacaciones de invierno ${anio} tierra del fuego`,
+		`ciclo lectivo ${anio} tierra del fuego`,
+		'anexo cfe 529/26',
+	];
+}
+
+export function keywordsSantiagoDelEstero(anio: number): string[] {
+	return [
+		`calendario escolar ${anio} santiago del estero`,
+		`inicio de clases ${anio} santiago del estero`,
+		`vacaciones de invierno ${anio} santiago del estero`,
+		`ciclo lectivo ${anio} santiago del estero`,
+		'anexo cfe 529/26',
 	];
 }
 
@@ -1280,6 +1355,7 @@ export function preguntasLaRioja(jurisdiccion: Jurisdiccion, anio: number): { q:
 }
 
 export function preguntasSanJuan(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	if (jurisdiccion.estado === 'oficial') return preguntasSanJuanOficial(jurisdiccion, anio);
 	const fuente = jurisdiccion.fuente ?? 'https://codigodocente.com.ar/2026/12/10/calendario-escolar-2027-san-juan-inicio-clases-receso-invernal/';
 	const secundario = fechaTarjeta(jurisdiccion.inicioSecundario ?? '2027-03-03');
 	return [
@@ -1319,6 +1395,7 @@ export function preguntasSanJuan(jurisdiccion: Jurisdiccion, anio: number): { q:
 }
 
 export function preguntasLaPampa(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	if (jurisdiccion.estado === 'oficial') return preguntasLaPampaOficial(jurisdiccion, anio);
 	const fuente = jurisdiccion.fuente ?? 'https://www.laarena.com.ar/la-pampa/educacion-anuncio-que-las-clases-comenzaran-el-1-de-marzo-202612912480';
 	const pampero = 'https://diariopampero.com/calendario-escolar-2027-fechas-clave-de-la-pampa/';
 	const infopico = 'https://www.infopico.com/2026/12/09/clases-2027-en-la-pampa-el-ciclo-lectivo-arranca-el-lunes-1-de-marzo-en-todos-los-niveles/';
@@ -1359,6 +1436,7 @@ export function preguntasLaPampa(jurisdiccion: Jurisdiccion, anio: number): { q:
 }
 
 export function preguntasJujuy(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	if (jurisdiccion.estado === 'oficial') return preguntasJujuyOficial(jurisdiccion, anio);
 	const fuente = jurisdiccion.fuente ?? 'https://www.somosjujuy.com.ar/educacion/las-clases-jujuy-comenzaran-1-marzo-2027-n128221';
 	const monterizo = 'https://www.elmonterizo.com/jujuy-ya-tiene-calendario-escolar-2027-el-dia-que-vuelven-los-docentes-y-cuando-arrancan-las-clases';
 	return [
@@ -1398,6 +1476,7 @@ export function preguntasJujuy(jurisdiccion: Jurisdiccion, anio: number): { q: s
 }
 
 export function preguntasTucuman(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	if (jurisdiccion.estado === 'oficial') return preguntasTucumanOficial(jurisdiccion, anio);
 	const fuente = jurisdiccion.fuente
 		? `El anuncio está en <a href="${jurisdiccion.fuente}" rel="noopener noreferrer">La Papa</a>. El calendario oficial lo publica el Ministerio de Educación de Tucumán y todavía no hay resolución del ciclo ${anio}.`
 		: 'El Ministerio de Educación de Tucumán publica el calendario oficial. Todavía no hay resolución.';
@@ -1454,6 +1533,131 @@ export function preguntasSantaFe(jurisdiccion: Jurisdiccion, anio: number): { q:
 			a: `Sí. El Gobierno de Santa Fe (Ministerio de Educación, ministro José Goity) lo anunció el 11 de diciembre de 2026, con 190 días de clase. No se publicó número de resolución. La nota está en <a href="${fuente}" rel="noopener noreferrer">santafe.gov.ar</a>. La provincia vecina está en el <a href="/calendario-escolar-${anio}/cordoba/">calendario escolar ${anio} de Córdoba</a>.`,
 		},
 	];
+}
+
+const FUENTE_CFE = 'https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf';
+const NORMA_CFE = 'Lo publica el anexo «CALENDARIO ESCOLAR AÑO 2027» de la Resolución CFE N.º 529/26, IF-2026-121053388-APN-SGCFE#MCH, firmado el 17 de diciembre de 2026 por José Manuel Thomas, secretario general del CFE.';
+
+function preguntasCfeOficial(
+	jurisdiccion: Jurisdiccion,
+	anio: number,
+	nombre: string,
+	vecina: { slug: string; nombre: string },
+	extraInicio = '',
+): { q: string; a: string }[] {
+	const fuente = jurisdiccion.fuente ?? FUENTE_CFE;
+	return [
+		{
+			q: `¿Cuándo empiezan las clases en ${nombre} ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.inicio)}.${extraInicio} ${NORMA_CFE} El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en ${nombre}?`,
+			a: `Del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}. ${NORMA_CFE} Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en ${nombre} ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.fin)}. ${NORMA_CFE}`,
+		},
+		{
+			q: `¿Cuándo vuelven los docentes en ${nombre} ${anio}?`,
+			a: `El anexo del CFE no trae fecha de presentación de docentes para ${nombre}.`,
+		},
+		{
+			q: `¿El calendario escolar ${anio} de ${nombre} ya es oficial?`,
+			a: `Sí. ${NORMA_CFE} El artículo 8 dispone que la Secretaría General publique el calendario escolar ${anio} aprobado e informado por cada jurisdicción. La fuente es el <a href="${fuente}" rel="noopener noreferrer">PDF de la Resolución CFE N.º 529/26</a>. La provincia vecina está en el <a href="/calendario-escolar-${anio}/${vecina.slug}/">calendario escolar ${anio} de ${vecina.nombre}</a>.`,
+		},
+	];
+}
+
+function preguntasJujuyOficial(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const preguntas = preguntasCfeOficial(jurisdiccion, anio, 'Jujuy', { slug: 'salta', nombre: 'Salta' });
+	preguntas[3] = {
+		q: `¿Cuándo vuelven los docentes en Jujuy en ${anio}?`,
+		a: `El ${fechaTarjeta('2027-02-15')} vuelven los docentes a las escuelas, según el anuncio de la ministra Daniela Teseira del 5 de diciembre de 2026. Esa fecha no es el inicio de clases. El anexo del CFE confirma el inicio, el receso y el fin, y no fecha la vuelta de los docentes. Respaldo: <a href="https://www.somosjujuy.com.ar/educacion/las-clases-jujuy-comenzaran-1-marzo-2027-n128221" rel="noopener noreferrer">Somos Jujuy</a>.`,
+	};
+	return preguntas;
+}
+
+function preguntasLaPampaOficial(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	return preguntasCfeOficial(jurisdiccion, anio, 'La Pampa', { slug: 'buenos-aires', nombre: 'Buenos Aires' }, ' En todos los niveles.');
+}
+
+function preguntasSanJuanOficial(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const secundario = fechaTarjeta(jurisdiccion.inicioSecundario ?? '2027-03-03');
+	const preguntas = preguntasCfeOficial(
+		jurisdiccion,
+		anio,
+		'San Juan',
+		{ slug: 'mendoza', nombre: 'Mendoza' },
+		` En Inicial, Primaria y Especial. En Secundaria el inicio es el ${secundario}.`,
+	);
+	preguntas[3] = {
+		q: `¿Cuándo vuelven los docentes en San Juan en ${anio}?`,
+		a: `El ${fechaTarjeta('2027-02-16')} se presentan los docentes, según la Resolución N.º 23745-ME-2026 difundida por Código Docente. Esa fecha no es el inicio de clases. El anexo del CFE confirma el inicio, el receso y el fin. Respaldo: <a href="https://codigodocente.com.ar/2026/12/10/calendario-escolar-2027-san-juan-inicio-clases-receso-invernal/" rel="noopener noreferrer">Código Docente</a>.`,
+	};
+	return preguntas;
+}
+
+function preguntasTucumanOficial(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	return preguntasCfeOficial(
+		jurisdiccion,
+		anio,
+		'Tucumán',
+		{ slug: 'santiago-del-estero', nombre: 'Santiago del Estero' },
+		' La ministra Susana Montaldo había anunciado ese inicio el 3 de noviembre de 2026.',
+	);
+}
+
+export function preguntasNeuquen(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	return preguntasCfeOficial(jurisdiccion, anio, 'Neuquén', { slug: 'rio-negro', nombre: 'Río Negro' });
+}
+
+export function preguntasTierraDelFuego(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	return preguntasCfeOficial(
+		jurisdiccion,
+		anio,
+		'Tierra del Fuego',
+		{ slug: 'santa-cruz', nombre: 'Santa Cruz' },
+		' El anexo marca el receso del 12 al 30 de julio.',
+	);
+}
+
+export function preguntasSantiagoDelEstero(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
+	const fuente = jurisdiccion.fuente ?? FUENTE_CFE;
+	return [
+		{
+			q: `¿Cuándo empiezan las clases en Santiago del Estero ${anio}?`,
+			a: `El ${fechaTarjeta(jurisdiccion.inicio)}, según el anexo del CFE del 17 de diciembre de 2026. El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo son las vacaciones de invierno ${anio} en Santiago del Estero?`,
+			a: `Están previstas del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}, según el anexo del CFE. Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+		},
+		{
+			q: `¿Cuándo terminan las clases en Santiago del Estero ${anio}?`,
+			a: 'El fin queda a confirmar. En el anexo la finalización está impresa como «17/12/2007», igual que Santa Fe, cuyo fin oficial es 17/12/2027. No se carga el fin hasta que haya una fuente que lo diga con el año 2027.',
+		},
+		{
+			q: `¿El calendario escolar ${anio} de Santiago del Estero ya es oficial?`,
+			a: `Todavía no: el inicio y el receso salen del anexo del CFE, y el fin queda a confirmar por el error de año. La fuente es el <a href="${fuente}" rel="noopener noreferrer">PDF de la Resolución CFE N.º 529/26</a>.`,
+		},
+	];
+}
+
+/** Bloque breve citable: fuente y fechas, para buscadores con IA. */
+export function bloqueCitableCalendario(provincia: Provincia, jurisdiccion: Jurisdiccion, anio: number): string | null {
+	const nombre = nombreCalendario(provincia);
+	const fuente = jurisdiccion.fuente;
+	if (!fuente || fuente !== 'https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf' || !jurisdiccion.inicio) return null;
+	if (jurisdiccion.estado === 'oficial' && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Calendario escolar ${anio} de ${nombre}: inicio el ${fechaTarjeta(jurisdiccion.inicio)}, vacaciones de invierno del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)} y fin el ${fechaTarjeta(jurisdiccion.fin)}. Fuente: anexo del CFE del 17 de diciembre de 2026, Resolución CFE N.º 529/26 (${fuente}).`;
+	}
+	if (jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		const fin = jurisdiccion.fin ? `fin el ${fechaTarjeta(jurisdiccion.fin)}` : 'fin a confirmar';
+		return `Calendario escolar ${anio} de ${nombre}: inicio el ${fechaTarjeta(jurisdiccion.inicio)}, vacaciones de invierno del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)} y ${fin}. Fuente: anexo del CFE del 17 de diciembre de 2026, Resolución CFE N.º 529/26 (${fuente}).`;
+	}
+	return null;
 }
 
 function preguntasGenericas(provincia: Provincia, jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
@@ -1517,7 +1721,11 @@ function clausulaAnuncio(calendario: CalendarioEscolar, anunciadas: Provincia[],
 
 function cierrePendientes(calendario: CalendarioEscolar, anunciadas: Provincia[], oficiales: Provincia[], pendientes: number): string {
 	const aviso = clausulaAnuncio(calendario, anunciadas, oficiales);
-	if (aviso) return `${aviso} ${pendientes} jurisdicciones figuran como a confirmar, sin fechas estimadas. Elegí tu provincia para ver el detalle.`;
+	if (aviso) {
+		if (pendientes === 0) return `${aviso} Elegí tu provincia para ver el detalle.`;
+		return `${aviso} ${pendientes} jurisdicciones figuran como a confirmar, sin fechas estimadas. Elegí tu provincia para ver el detalle.`;
+	}
+	if (pendientes === 0) return 'Elegí tu provincia para ver el detalle.';
 	return `${pendientes} jurisdicciones todavía no publicaron el calendario y figuran como a confirmar, sin fechas estimadas. Elegí tu provincia para ver el detalle.`;
 }
 
@@ -1763,17 +1971,29 @@ function respuestaInviernoProvincia(calendario: CalendarioEscolar, slug: string,
 	if (jurisdiccion && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta) {
 		return `El receso de invierno ${calendario.anio} en ${etiqueta} está previsto desde el ${fechaTarjeta(jurisdiccion.invierno.desde)}. No se anunció la fecha de fin y todavía no hay resolución.`;
 	}
+	if (slug === 'jujuy' && jurisdiccion && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${calendario.anio} en Jujuy van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el anexo del CFE del 17 de diciembre de 2026. Es la misma ventana que CABA.`;
+	}
 	if (slug === 'jujuy' && jurisdiccion && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `El receso de invierno ${calendario.anio} en Jujuy está previsto del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Lo anunció la ministra Daniela Teseira el 5 de diciembre de 2026, en Canal 7, y todavía no hay resolución. Es la misma ventana que CABA.`;
 	}
+	if (slug === 'la-pampa' && jurisdiccion && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${calendario.anio} en La Pampa van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive, según el anexo del CFE del 17 de diciembre de 2026.`;
+	}
 	if (slug === 'la-pampa' && jurisdiccion && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `El receso de invierno ${calendario.anio} en La Pampa está previsto del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo anunció el Ministerio de Educación el 9 de diciembre de 2026 y todavía no hay resolución ni el documento completo del calendario.`;
+	}
+	if (slug === 'san-juan' && jurisdiccion && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${calendario.anio} en San Juan van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive, según el anexo del CFE del 17 de diciembre de 2026.`;
 	}
 	if (slug === 'san-juan' && jurisdiccion && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `El receso de invierno ${calendario.anio} en San Juan está previsto del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo difundió Código Docente el 10 de diciembre de 2026, citando la Resolución N.º 23745-ME-2026, y el Ministerio todavía no la publicó.`;
 	}
 	if (slug === 'la-rioja' && jurisdiccion && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `El receso de invierno ${calendario.anio} en La Rioja está previsto del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo difundió la prensa el 15 de diciembre de 2026 y el Ministerio de Educación todavía no publicó una resolución. El segundo cuatrimestre arranca el 26 de julio.`;
+	}
+	if (slug === 'santiago-del-estero' && jurisdiccion && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `El receso de invierno ${calendario.anio} en Santiago del Estero está previsto del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el anexo del CFE del 17 de diciembre de 2026. El fin del ciclo queda a confirmar.`;
 	}
 	if (inviernoConfirmado(jurisdiccion) && jurisdiccion) {
 		if (slug === 'cordoba' && calendario.anio === 2027) {
@@ -1814,6 +2034,10 @@ function respuestaInviernoProvincia(calendario: CalendarioEscolar, slug: string,
 		}
 		if (slug === 'formosa' && calendario.anio === 2027) {
 			return `Las vacaciones de invierno ${calendario.anio} en Formosa van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, para todos los niveles, según la Resolución N.º 3963/26 del Ministerio de Cultura y Educación.`;
+		}
+		if (['buenos-aires', 'neuquen', 'tierra-del-fuego', 'tucuman'].includes(slug) && calendario.anio === 2027) {
+			const etiquetaCfe = slug === 'buenos-aires' ? 'la Provincia de Buenos Aires' : slug === 'tierra-del-fuego' ? 'Tierra del Fuego' : slug === 'neuquen' ? 'Neuquén' : 'Tucumán';
+			return `Las vacaciones de invierno ${calendario.anio} en ${etiquetaCfe} van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el anexo del CFE del 17 de diciembre de 2026.`;
 		}
 		const segun = slug === 'caba' ? 'la Agenda Educativa' : organismoCorto(provincias.find((item) => item.slug === slug)!);
 		return `Las vacaciones de invierno ${calendario.anio} en ${etiqueta} van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según ${segun}.`;
@@ -1871,6 +2095,10 @@ export function preguntasVacacionesInvierno(calendario: CalendarioEscolar): { q:
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en La Pampa?`, a: respuestaInviernoProvincia(calendario, 'la-pampa', 'La Pampa') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en San Juan?`, a: respuestaInviernoProvincia(calendario, 'san-juan', 'San Juan') },
 		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en La Rioja?`, a: respuestaInviernoProvincia(calendario, 'la-rioja', 'La Rioja') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Tucumán?`, a: respuestaInviernoProvincia(calendario, 'tucuman', 'Tucumán') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Neuquén?`, a: respuestaInviernoProvincia(calendario, 'neuquen', 'Neuquén') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Tierra del Fuego?`, a: respuestaInviernoProvincia(calendario, 'tierra-del-fuego', 'Tierra del Fuego') },
+		{ q: `¿Cuándo son las vacaciones de invierno ${anio} en Santiago del Estero?`, a: respuestaInviernoProvincia(calendario, 'santiago-del-estero', 'Santiago del Estero') },
 		{
 			q: '¿Cuánto duran las vacaciones de invierno?',
 			a: 'Suelen durar dos semanas. Cada ministerio provincial fija las fechas exactas del receso; esta página no estima turnos ni adelanta fechas.',
@@ -1936,17 +2164,41 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	if (provincia.slug === 'formosa' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Formosa son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, para todos los niveles, según la Resolución N.º 3963/26 del Ministerio de Cultura y Educación.`;
 	}
+	if (provincia.slug === 'buenos-aires' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en la Provincia de Buenos Aires son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el anexo del CFE del 17 de diciembre de 2026.`;
+	}
+	if (provincia.slug === 'neuquen' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Neuquén son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el anexo del CFE del 17 de diciembre de 2026.`;
+	}
+	if (provincia.slug === 'tierra-del-fuego' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Tierra del Fuego son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el anexo del CFE del 17 de diciembre de 2026. El anexo marca el receso del 12 al 30 de julio.`;
+	}
+	if (provincia.slug === 'santiago-del-estero' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Santiago del Estero están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el anexo del CFE del 17 de diciembre de 2026. El fin del ciclo queda a confirmar.`;
+	}
+	if (provincia.slug === 'jujuy' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Jujuy son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el anexo del CFE del 17 de diciembre de 2026. Es la misma ventana que CABA.`;
+	}
 	if (provincia.slug === 'jujuy' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Jujuy están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}. Lo anunció la ministra Daniela Teseira el 5 de diciembre de 2026 y todavía no hay resolución. Es la misma ventana que CABA, más tarde que el receso de la mayoría de las provincias.`;
 	}
+	if (provincia.slug === 'la-pampa' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en La Pampa son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive, según el anexo del CFE del 17 de diciembre de 2026.`;
+	}
 	if (provincia.slug === 'la-pampa' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en La Pampa están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo anunció el Ministerio de Educación el 9 de diciembre de 2026 y todavía no hay resolución. El documento completo del calendario se publicará en educacion.lapampa.edu.ar.`;
+	}
+	if (provincia.slug === 'san-juan' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en San Juan son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive, según el anexo del CFE del 17 de diciembre de 2026.`;
 	}
 	if (provincia.slug === 'san-juan' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en San Juan están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo difundió Código Docente el 10 de diciembre de 2026, citando la Resolución N.º 23745-ME-2026, y el Ministerio todavía no la publicó.`;
 	}
 	if (provincia.slug === 'la-rioja' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en La Rioja están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo difundió la prensa el 15 de diciembre de 2026 y el Ministerio de Educación todavía no publicó una resolución. El segundo cuatrimestre arranca el 26 de julio.`;
+	}
+	if (provincia.slug === 'tucuman' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en Tucumán son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, según el anexo del CFE del 17 de diciembre de 2026.`;
 	}
 	if (provincia.slug === 'tucuman' && jurisdiccion.estado !== 'oficial' && !jurisdiccion.invierno.desde && !jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en Tucumán todavía no tienen fecha. La ministra Susana Montaldo anunció el inicio de clases y no informó el receso. Esta página no muestra un receso estimado.`;
