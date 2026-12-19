@@ -13,6 +13,7 @@ import {
 	actualizadoVisible,
 	avisoAnuncio,
 	fechaActualizado,
+	bloqueCitableCalendario,
 	cuadroBuenosAires,
 	fechasAnunciadas,
 	fechaTarjeta,
@@ -21,6 +22,7 @@ import {
 	introCordoba,
 	hitosMendoza,
 	introProvincia,
+	keywordsBuenosAires,
 	keywordsCatamarca,
 	keywordsChaco,
 	keywordsFormosa,
@@ -32,7 +34,10 @@ import {
 	keywordsJujuy,
 	keywordsLaPampa,
 	keywordsLaRioja,
+	keywordsNeuquen,
 	keywordsSanJuan,
+	keywordsSantiagoDelEstero,
+	keywordsTierraDelFuego,
 	keywordsMisiones,
 	keywordsRioNegro,
 	keywordsSalta,
@@ -87,10 +92,20 @@ const esRioNegroOficial = provincia.slug === 'rio-negro' && jurisdiccion.estado 
 const esChacoOficial = provincia.slug === 'chaco' && jurisdiccion.estado === 'oficial';
 const esFormosaOficial = provincia.slug === 'formosa' && jurisdiccion.estado === 'oficial';
 const esTucumanAnuncio = provincia.slug === 'tucuman' && fechasAnunciadas(jurisdiccion);
+const esTucumanOficial = provincia.slug === 'tucuman' && jurisdiccion.estado === 'oficial';
 const esJujuyAnuncio = provincia.slug === 'jujuy' && fechasAnunciadas(jurisdiccion);
+const esJujuyOficial = provincia.slug === 'jujuy' && jurisdiccion.estado === 'oficial';
 const esLaPampaAnuncio = provincia.slug === 'la-pampa' && fechasAnunciadas(jurisdiccion);
+const esLaPampaOficial = provincia.slug === 'la-pampa' && jurisdiccion.estado === 'oficial';
 const esLaRiojaAnuncio = provincia.slug === 'la-rioja' && fechasAnunciadas(jurisdiccion);
 const esSanJuanAnuncio = provincia.slug === 'san-juan' && fechasAnunciadas(jurisdiccion);
+const esSanJuanOficial = provincia.slug === 'san-juan' && jurisdiccion.estado === 'oficial';
+const esBuenosAiresOficial = provincia.slug === 'buenos-aires' && jurisdiccion.estado === 'oficial';
+const esNeuquenOficial = provincia.slug === 'neuquen' && jurisdiccion.estado === 'oficial';
+const esTierraDelFuegoOficial = provincia.slug === 'tierra-del-fuego' && jurisdiccion.estado === 'oficial';
+const esSantiagoAnuncio = provincia.slug === 'santiago-del-estero' && fechasAnunciadas(jurisdiccion);
+const esCfeOficial = esBuenosAiresOficial || esNeuquenOficial || esTierraDelFuegoOficial || esTucumanOficial || esJujuyOficial || esLaPampaOficial || esSanJuanOficial;
+const bloqueCitable = esCfeOficial || esSantiagoAnuncio ? bloqueCitableCalendario(provincia, jurisdiccion, anio) : null;
 const esMendoza = provincia.slug === 'mendoza' && Boolean(jurisdiccion.inicio);
 const esMendozaOficial = esMendoza && jurisdiccion.estado === 'oficial';
 const esCatamarcaOficial = provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial';
@@ -98,7 +113,9 @@ const esChubutOficial = provincia.slug === 'chubut' && jurisdiccion.estado === '
 const esSantaCruzOficial = provincia.slug === 'santa-cruz' && jurisdiccion.estado === 'oficial';
 const preguntas = preguntasProvincia(provincia, jurisdiccion, anio);
 const cuadro = esPba ? cuadroBuenosAires(jurisdiccion) : [];
-const keywords = esPba
+const keywords = esBuenosAiresOficial
+	? keywordsBuenosAires(anio).join(', ')
+	: esPba
 	? [
 			'inicio de clases 2027 provincia de buenos aires',
 			'ciclo lectivo 2027 provincia de buenos aires',
@@ -142,17 +159,23 @@ const keywords = esPba
 							? keywordsChaco(anio).join(', ')
 						: esFormosaOficial
 							? keywordsFormosa(anio).join(', ')
-						: esTucumanAnuncio
+						: esTucumanAnuncio || esTucumanOficial
 							? keywordsTucuman(anio).join(', ')
-							: esJujuyAnuncio
+							: esJujuyAnuncio || esJujuyOficial
 								? keywordsJujuy(anio).join(', ')
-								: esLaPampaAnuncio
+								: esLaPampaAnuncio || esLaPampaOficial
 									? keywordsLaPampa(anio).join(', ')
 									: esLaRiojaAnuncio
 										? keywordsLaRioja(anio).join(', ')
-										: esSanJuanAnuncio
+										: esSanJuanAnuncio || esSanJuanOficial
 											? keywordsSanJuan(anio).join(', ')
-											: keywordsProvincia(provincia, anio).join(', ');
+											: esNeuquenOficial
+												? keywordsNeuquen(anio).join(', ')
+												: esTierraDelFuegoOficial
+													? keywordsTierraDelFuego(anio).join(', ')
+													: esSantiagoAnuncio
+														? keywordsSantiagoDelEstero(anio).join(', ')
+														: keywordsProvincia(provincia, anio).join(', ');
 const sitio = Astro.site ?? new URL('https://www.aulita.com.ar');
 const url = new URL(meta.ruta, sitio).href;
 const indice = new URL(`/calendario-escolar-${anio}/`, sitio).href;
@@ -442,6 +465,52 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 			validFrom: '2026-12-18',
 		}),
 	);
+} else if (esCfeOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	grafo.push(
+		...eventosCicloOficial({
+			url,
+			provincia: nombre,
+			organizador: 'Consejo Federal de Educación',
+			organizadorUrl: 'https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf',
+			inicio: jurisdiccion.inicio,
+			inicioDetalle: `Inicio oficial del ciclo lectivo ${anio} en ${nombre}, el ${fechaTarjeta(jurisdiccion.inicio)}, según el anexo «CALENDARIO ESCOLAR AÑO 2027» de la Resolución CFE N.º 529/26, IF-2026-121053388-APN-SGCFE#MCH, firmado el 17 de diciembre de 2026.`,
+			recesoDesde: jurisdiccion.invierno.desde,
+			recesoHasta: jurisdiccion.invierno.hasta,
+			recesoDetalle: `Receso de invierno ${anio} en ${nombre}, del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}, según el anexo del CFE del 17 de diciembre de 2026.`,
+			fin: jurisdiccion.fin,
+			finDetalle: `Fin de clases del ciclo lectivo ${anio} en ${nombre}, el ${fechaTarjeta(jurisdiccion.fin)}, según el anexo del CFE del 17 de diciembre de 2026.`,
+			validFrom: '2026-12-17',
+		}),
+	);
+} else if (esSantiagoAnuncio && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+	grafo.push(
+		{
+			'@type': 'Event',
+			name: `Inicio de clases ${anio} en Santiago del Estero`,
+			startDate: jurisdiccion.inicio,
+			endDate: jurisdiccion.inicio,
+			eventStatus: 'https://schema.org/EventScheduled',
+			eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+			location: { '@type': 'AdministrativeArea', name: provincia.nombre },
+			description:
+				'El anexo del CFE del 17 de diciembre de 2026 publica el inicio de clases 2027 en Santiago del Estero el lunes 1 de marzo. El fin queda a confirmar: el anexo imprime 17/12/2007.',
+			url,
+			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
+		},
+		{
+			'@type': 'Event',
+			name: `Receso de invierno ${anio} en Santiago del Estero`,
+			startDate: jurisdiccion.invierno.desde,
+			endDate: jurisdiccion.invierno.hasta,
+			eventStatus: 'https://schema.org/EventScheduled',
+			eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+			location: { '@type': 'AdministrativeArea', name: provincia.nombre },
+			description:
+				'Receso de invierno 2027 en Santiago del Estero, previsto del 19 al 30 de julio según el anexo del CFE del 17 de diciembre de 2026. El fin del ciclo queda a confirmar.',
+			url,
+			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
+		},
+	);
 } else if (esJujuyAnuncio && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
 	grafo.push(
 		{
@@ -677,7 +746,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 								jurisdiccion.fuente && (
 									<p class="mt-2">
 											<a class="font-bold underline" href={jurisdiccion.fuente} rel="noopener noreferrer">
-											{esLaPampaAnuncio ? 'La Arena' : esLaRiojaAnuncio ? 'Nueva Rioja' : esSanJuanAnuncio ? 'Código Docente' : esJujuyAnuncio ? 'Somos Jujuy' : esCorrientesAnuncio ? 'Cadena de Radios' : esTucumanAnuncio ? 'La Papa' : 'Fuente del anuncio'}
+											{esLaPampaAnuncio ? 'La Arena' : esLaRiojaAnuncio ? 'Nueva Rioja' : esSanJuanAnuncio ? 'Código Docente' : esJujuyAnuncio ? 'Somos Jujuy' : esCorrientesAnuncio ? 'Cadena de Radios' : esTucumanAnuncio ? 'La Papa' : esSantiagoAnuncio ? 'PDF de la Resolución CFE N.º 529/26' : 'Fuente del anuncio'}
 										</a>
 										{esLaPampaAnuncio && (
 											<>
@@ -744,7 +813,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 						<>
 							<p class="no-print mt-4">
 								<a class="inline-flex min-h-11 items-center rounded-full bg-sol px-4 text-sm font-bold text-azul" href={jurisdiccion.fuente} rel="noopener noreferrer">
-									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'Portal del Gobierno, 2/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : esSanLuisOficial ? 'Decreto 16807-ME-2026' : esMisionesOficial ? 'Resolución CGE 8053/26' : esSaltaOficial ? 'Resolución 093/26' : esRioNegroOficial ? 'Resolución 6550/26' : esSantaFeOficial ? 'Gobierno de Santa Fe' : esChacoOficial ? 'Resolución 6188-26' : esFormosaOficial ? 'Resolución 3963/26' : 'Calendario oficial'}
+									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'Portal del Gobierno, 2/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : esSanLuisOficial ? 'Decreto 16807-ME-2026' : esMisionesOficial ? 'Resolución CGE 8053/26' : esSaltaOficial ? 'Resolución 093/26' : esRioNegroOficial ? 'Resolución 6550/26' : esSantaFeOficial ? 'Gobierno de Santa Fe' : esChacoOficial ? 'Resolución 6188-26' : esFormosaOficial ? 'Resolución 3963/26' : esCfeOficial ? 'Anexo CFE 529/26' : 'Calendario oficial'}
 								</a>
 							</p>
 							{esCatamarcaOficial && (
@@ -827,6 +896,11 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 										PDF de la Resolución 6188-26
 									</a>
 									.
+								</p>
+							)}
+							{esCfeOficial && (
+								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+									El anexo «CALENDARIO ESCOLAR AÑO 2027», IF-2026-121053388-APN-SGCFE#MCH, lo firmó el 17 de diciembre de 2026 José Manuel Thomas, secretario general del CFE. El artículo 8 de la Resolución CFE N.º 529/26 dispone que la Secretaría General publique el calendario escolar 2027 aprobado e informado por cada jurisdicción.
 								</p>
 							)}
 							{esFormosaOficial && (
@@ -929,6 +1003,11 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 				)
 			}
 			{
+				bloqueCitable && (
+					<p class="no-print mt-4 max-w-3xl text-sm leading-relaxed text-texto">{bloqueCitable}</p>
+				)
+			}
+			{
 				esPba && (
 					<section class="no-print mt-8" aria-labelledby="cuadro-pba">
 						<h2 id="cuadro-pba" class="text-2xl font-bold tracking-tight text-azul">
@@ -938,7 +1017,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 							<table class="w-full min-w-[36rem] text-left text-sm">
 								<caption class="border-b border-borde px-3 py-3 text-left text-sm leading-relaxed text-muted">
 									{jurisdiccion.estado === 'oficial'
-										? 'La DGCyE publicó una fecha para la provincia. El archivo no trae un corte distinto por nivel, así que inicial, primaria y secundaria muestran la misma fecha oficial.'
+										? 'El anexo del CFE del 17 de diciembre de 2026 publica una fecha para la provincia. El archivo no trae un corte distinto por nivel, así que inicial, primaria y secundaria muestran la misma fecha oficial.'
 										: 'A confirmar en inicial, primaria y secundaria. La DGCyE todavía no publicó la resolución y esta tabla no trae fechas estimadas.'}
 								</caption>
 								<thead class="bg-celeste-50 text-azul">
@@ -987,6 +1066,14 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 						<p class="mt-3 text-base leading-relaxed text-texto">
 							La ventana anunciada coincide con la de{' '}
 							<a class="text-celeste underline" href={`/calendario-escolar-${anio}/caba/`}>CABA</a>, del 19 al 30 de julio. En Jujuy todavía no es oficial.
+						</p>
+					)
+				}
+				{
+					esJujuyOficial && (
+						<p class="mt-3 text-base leading-relaxed text-texto">
+							La ventana coincide con la de{' '}
+							<a class="text-celeste underline" href={`/calendario-escolar-${anio}/caba/`}>CABA</a>, del 19 al 30 de julio.
 						</p>
 					)
 				}
@@ -1139,6 +1226,22 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 							<li>
 								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="https://lavozdecuyo.com/nota/2026/12/03/poggi-firmo-el-decreto-del-calendario-educativo-2027-y-las-clases-arrancaran-el-24-de-febrero" rel="noopener noreferrer">
 									La Voz de Cuyo
+								</a>
+							</li>
+						</>
+					)
+				}
+				{
+					(esCfeOficial || esSantiagoAnuncio) && (
+						<>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
+									vacaciones de invierno {anio}
+								</a>
+							</li>
+							<li>
+								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href="https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf" rel="noopener noreferrer">
+									PDF de la Resolución CFE N.º 529/26
 								</a>
 							</li>
 						</>

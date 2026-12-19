@@ -120,19 +120,19 @@ describe('títulos y descripciones', () => {
 		expect(metaCalendarioEscolar(2027).title).toBe('Calendario escolar 2027 Argentina: inicio de clases');
 		expect(metaCalendarioEscolar(2027).title.length).toBeLessThanOrEqual(60);
 		expect(metaCalendarioEscolar(2027).description).toBe(
-			'¿Cuándo empiezan las clases en 2027? Oficial en 15 de 24 provincias, incluida Formosa. CABA, Córdoba, Mendoza, Salta, San Luis y Santa Cruz también.',
+			'Calendario escolar 2027: oficial en 22 de 24 jurisdicciones, anexo CFE. Buenos Aires, Neuquén, Tucumán, Jujuy, La Pampa y San Juan ya son oficiales.',
 		);
 		expect(metaCalendarioEscolar(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaCalendarioEscolar(2027).description.length).toBeLessThanOrEqual(155);
 		expect(metaVacacionesInvierno(2027).title).toBe('Vacaciones de invierno 2027: fechas por provincia en Argentina');
 		expect(metaVacacionesInvierno(2027).description).toBe(
-			'¿Cuándo son las vacaciones de invierno 2027? CABA y Chaco, 19 al 30 de julio; San Luis y once provincias, 12 al 23; Mendoza, 5 al 16. Quince ya confirmaron.',
+			'Vacaciones de invierno 2027: CABA, Buenos Aires, Chaco y Jujuy, 19 al 30 de julio; Tierra del Fuego, 12 al 30; Mendoza, 5 al 16. Veintidós ya confirmaron.',
 		);
 		expect(metaVacacionesInvierno(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaVacacionesInvierno(2027).description.length).toBeLessThanOrEqual(MAX_DESCRIPCION);
 		const calendario = calendarioDe(2027);
 		const esperado = new Map<string, string>([
-			['buenos-aires', 'Calendario Escolar 2027 Buenos Aires: inicio de clases'],
+			['buenos-aires', 'Calendario Escolar 2027 Buenos Aires: clases desde el 1/3'],
 			['caba', 'Calendario Escolar 2027 CABA: clases desde el 1/3'],
 			['catamarca', 'Calendario Escolar 2027 Catamarca: clases desde el 1/3'],
 			['chaco', 'Calendario Escolar 2027 Chaco: clases desde el 1/3'],
@@ -146,15 +146,15 @@ describe('títulos y descripciones', () => {
 			['la-rioja', 'Calendario Escolar 2027 La Rioja: clases desde el 2/3'],
 			['mendoza', 'Calendario Escolar 2027 Mendoza: clases desde el 1/3'],
 			['misiones', 'Calendario Escolar 2027 Misiones: clases desde el 1/3'],
-			['neuquen', 'Calendario Escolar 2027 Neuquén: inicio de clases'],
+			['neuquen', 'Calendario Escolar 2027 Neuquén: clases desde el 25/2'],
 			['rio-negro', 'Calendario Escolar 2027 Río Negro: clases desde el 1/3'],
 			['salta', 'Calendario Escolar 2027 Salta: clases desde el 1/3'],
 			['san-juan', 'Calendario Escolar 2027 San Juan: clases desde el 1/3'],
 			['san-luis', 'Calendario Escolar 2027 San Luis: clases desde el 24/2'],
 			['santa-cruz', 'Calendario Escolar 2027 Santa Cruz: clases desde el 1/3'],
 			['santa-fe', 'Calendario Escolar 2027 Santa Fe: clases desde el 1/3'],
-			['santiago-del-estero', 'Calendario Escolar 2027 Santiago del Estero'],
-			['tierra-del-fuego', 'Calendario Escolar 2027 Tierra del Fuego: inicio de clases'],
+			['santiago-del-estero', 'Calendario Escolar 2027 Santiago del Estero: clases desde el 1/3'],
+			['tierra-del-fuego', 'Calendario Escolar 2027 Tierra del Fuego: clases desde el 24/2'],
 			['tucuman', 'Calendario Escolar 2027 Tucumán: clases desde el 1/3'],
 		]);
 		for (const provincia of provincias) {
@@ -163,10 +163,11 @@ describe('títulos y descripciones', () => {
 			expect(meta.title, meta.title).not.toContain('¿Cuándo empiezan');
 			if (!meta.tituloLibre) expect(meta.title.length, meta.title).toBeLessThanOrEqual(60);
 			if (provincia.slug === 'buenos-aires') {
-				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Calendario escolar 2027 de la Provincia de Buenos Aires: inicio de clases y ciclo lectivo');
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Calendario Escolar 2027 Buenos Aires: clases desde el 1/3');
 				expect(meta.description).toBe(
-					'Ciclo lectivo 2027 en la Provincia de Buenos Aires: cuándo empiezan las clases, vacaciones de invierno, feriados y fin de clases. Calendario para imprimir.',
+					'Oficial, anexo CFE 17/12/2026: en Buenos Aires las clases empiezan el 1 de marzo, el invierno va del 19 al 30 de julio y terminan el 21 de diciembre.',
 				);
+				expect(meta.description).not.toMatch(/a definir|\?/i);
 			} else if (provincia.slug === 'caba') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Agenda Educativa 2027 de CABA: inicio de clases el 1 de marzo');
 				expect(meta.description).toBe(
@@ -246,27 +247,23 @@ describe('títulos y descripciones', () => {
 				expect(meta.description).toContain('15 de diciembre');
 				expect(meta.description).toContain('16 de febrero');
 			} else if (provincia.slug === 'jujuy') {
-				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Jujuy 2027? El 1 de marzo');
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Calendario Escolar 2027 Jujuy: clases desde el 1/3');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
 				expect(meta.description).toBe(
-					'¿Cuándo empiezan las clases 2027 en Jujuy? Anunciado por Teseira el 5/12: inicio el 1 de marzo, receso del 19 al 30 de julio y fin el 17 de diciembre.',
+					'Oficial, anexo CFE 17/12/2026: en Jujuy las clases empiezan el 1 de marzo, el invierno va del 19 al 30 de julio y terminan el 17 de diciembre.',
 				);
-				expect(meta.description).toContain('Anunciado');
-				expect(meta.description).toContain('5/12');
+				expect(meta.description).toContain('Oficial');
 				expect(meta.description).toContain('17 de diciembre');
-				expect(meta.description).not.toMatch(/oficial/i);
+				expect(meta.description).not.toMatch(/a definir|\?/i);
 			} else if (provincia.slug === 'la-pampa') {
-				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en La Pampa 2027? El 1 de marzo');
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Calendario Escolar 2027 La Pampa: clases desde el 1/3');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
 				expect(meta.description).toBe(
-					'¿Cuándo empiezan las clases 2027 en La Pampa? Anunciado por el Ministerio 9/12/2026: clases del 1/3 al 23/12, invierno 12 al 23/7. Falta la resolución.',
+					'Oficial, anexo CFE 17/12/2026: en La Pampa las clases empiezan el 1 de marzo, el invierno va del 12 al 23 de julio y terminan el 23 de diciembre.',
 				);
-				expect(meta.description).toContain('Anunciado');
-				expect(meta.description).toContain('9/12/2026');
-				expect(meta.description).toContain('1/3');
-				expect(meta.description).toContain('23/12');
-				expect(meta.description).toContain('12 al 23/7');
-				expect(meta.description).not.toMatch(/oficial/i);
+				expect(meta.description).toContain('Oficial');
+				expect(meta.description).toContain('23 de diciembre');
+				expect(meta.description).not.toMatch(/a definir|\?/i);
 			} else if (provincia.slug === 'la-rioja') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Calendario escolar 2027 de La Rioja: inicio anunciado el 2 de marzo');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
@@ -283,28 +280,46 @@ describe('títulos y descripciones', () => {
 				expect(meta.description).toContain('publicación oficial');
 				expect(meta.description).not.toMatch(/no hay fecha/i);
 			} else if (provincia.slug === 'san-juan') {
-				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en San Juan 2027? El 1 de marzo');
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Calendario Escolar 2027 San Juan: clases desde el 1/3');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
 				expect(meta.description).toBe(
-					'¿Cuándo empiezan las clases 2027 en San Juan? Anunciado, Res. 23745-ME-2026 (prensa 10/12): inicio 1/3 (secundario 3/3), invierno 12 al 23/7 y fin 17/12.',
+					'Oficial, anexo CFE 17/12/2026: San Juan empieza el 1/3 (secundario el 3/3), invierno del 12 al 23 de julio y fin el 17 de diciembre. Ya es oficial.',
 				);
-				expect(meta.description).toContain('Anunciado');
-				expect(meta.description).toContain('23745-ME-2026');
-				expect(meta.description).toContain('10/12');
-				expect(meta.description).toContain('1/3');
-				expect(meta.description).toContain('secundario 3/3');
-				expect(meta.description).toContain('12 al 23/7');
-				expect(meta.description).toContain('17/12');
-				expect(meta.description).not.toMatch(/oficial/i);
+				expect(meta.description).toContain('Oficial');
+				expect(meta.description).toContain('secundario el 3/3');
+				expect(meta.description).not.toMatch(/a definir|\?/i);
 			} else if (provincia.slug === 'tucuman') {
-				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Ciclo lectivo 2027 en Tucumán: inicio de clases el 1 de marzo');
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Calendario Escolar 2027 Tucumán: clases desde el 1/3');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
 				expect(meta.description).toBe(
-					'¿Cuándo empiezan las clases 2027 en Tucumán? Anunciado por Montaldo el 3/11/2026: inicio el 1 de marzo. Receso de invierno y fin del ciclo, a definir.',
+					'Oficial, anexo CFE 17/12/2026: en Tucumán las clases empiezan el 1 de marzo, el invierno va del 12 al 23 de julio y terminan el 17 de diciembre.',
 				);
-				expect(meta.description).toContain('3/11/2026');
-				expect(meta.description).toContain('a definir');
-				expect(meta.description).not.toMatch(/17 de diciembre/);
+				expect(meta.description).toContain('Oficial');
+				expect(meta.description).toContain('17 de diciembre');
+				expect(meta.description).not.toMatch(/a definir|\?/i);
+			} else if (provincia.slug === 'neuquen') {
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Calendario Escolar 2027 Neuquén: clases desde el 25/2');
+				expect(meta.description).toBe(
+					'Oficial, anexo CFE 17/12/2026: en Neuquén las clases empiezan el 25 de febrero, el invierno va del 12 al 23 de julio y terminan el 22 de diciembre.',
+				);
+				expect(meta.description).not.toMatch(/a definir|\?/i);
+			} else if (provincia.slug === 'tierra-del-fuego') {
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Calendario Escolar 2027 Tierra del Fuego: clases desde el 24/2');
+				expect(meta.tituloLibre).toBe(true);
+				expect(meta.description).toBe(
+					'Oficial, anexo CFE 17/12/2026: Tierra del Fuego empieza el 24 de febrero, invierno del 12 al 30 de julio y fin el 23 de diciembre. Ya es oficial.',
+				);
+				expect(meta.description).toContain('12 al 30 de julio');
+				expect(meta.description).not.toMatch(/a definir|\?/i);
+			} else if (provincia.slug === 'santiago-del-estero') {
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Calendario Escolar 2027 Santiago del Estero: clases desde el 1/3');
+				expect(meta.tituloLibre).toBe(true);
+				expect(meta.description).toBe(
+					'Anexo CFE 17/12/2026: Santiago del Estero empieza el 1 de marzo, invierno del 19 al 30 de julio. El fin queda a confirmar: el anexo imprime 17/12/2007.',
+				);
+				expect(meta.description).toContain('17/12/2007');
+				expect(meta.description).toContain('a confirmar');
+				expect(meta.description).not.toMatch(/\?/i);
 			} else if (provincia.slug === 'mendoza') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('¿Cuándo empiezan las clases en Mendoza 2027? El 1 de marzo');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
@@ -375,7 +390,7 @@ describe('títulos y descripciones', () => {
 		expect(metaCalendarioProvincia(provincias.find((provincia) => provincia.slug === 'caba')!, calendario.jurisdicciones.caba!, 2027).title).toBe(
 			'Calendario Escolar 2027 CABA: clases desde el 1/3',
 		);
-		expect(metaCalendarioProvincia(provincias.find((provincia) => provincia.slug === 'santiago-del-estero')!, calendario.jurisdicciones['santiago-del-estero']!, 2027).title.length).toBeLessThanOrEqual(60);
+		expect(metaCalendarioProvincia(provincias.find((provincia) => provincia.slug === 'santiago-del-estero')!, calendario.jurisdicciones['santiago-del-estero']!, 2027).tituloLibre).toBe(true);
 		expect(metaCalendarioProvincia(provincias.find((provincia) => provincia.slug === 'buenos-aires')!, calendario.jurisdicciones['buenos-aires']!, 2027).title.length).toBeLessThanOrEqual(60);
 	});
 

@@ -3,9 +3,9 @@ import { provincias } from './provincias';
 import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-escolar';
 
 describe('calendario escolar', () => {
-	it('carga 2027 con quince calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
+	it('carga 2027 con veintidós calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
-		expect(calendarioVigente.actualizado).toBe('2026-12-18');
+		expect(calendarioVigente.actualizado).toBe('2026-12-19');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
 		expect(Object.keys(calendarioVigente.jurisdicciones)).toHaveLength(24);
 		expect(calendarioVigente.jurisdicciones.caba).toMatchObject({
@@ -173,25 +173,28 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones['san-luis']?.notas).toContain('no son el inicio del período común');
 		expect(calendarioVigente.jurisdicciones['san-luis']?.inicioSecundario).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones.tucuman).toMatchObject({
-			estado: 'a-confirmar',
+			estado: 'oficial',
 			inicio: '2027-03-01',
-			invierno: { desde: null, hasta: null },
-			fin: null,
-			fuente: 'https://lapapa.com.ar/nota/22568/montaldo-confirmo-el-calendario-2027-y-anticipo-mas-horas-de-clases-en-las-escuelas',
-			actualizado: '2026-12-05',
+			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
+			fin: '2027-12-17',
+			fuente: 'https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf',
+			actualizado: '2026-12-19',
 		});
 		expect(calendarioVigente.jurisdicciones.tucuman?.notas).toContain('Montaldo');
 		expect(calendarioVigente.jurisdicciones.tucuman?.notas).toContain('3/11/2026');
+		expect(calendarioVigente.jurisdicciones.tucuman?.notas).toContain('17/12/2026');
+		expect(calendarioVigente.jurisdicciones.tucuman?.notas).toContain('12 al 23/7');
+		expect(calendarioVigente.jurisdicciones.tucuman?.notas).toContain('17/12/2027');
 		expect(calendarioVigente.jurisdicciones.tucuman?.notas).toContain('18 de diciembre');
 		expect(calendarioVigente.jurisdicciones.tucuman?.notas).toContain('no el fin de 2027');
 		expect(calendarioVigente.jurisdicciones.tucuman?.vueltaDocentes).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones.jujuy).toMatchObject({
-			estado: 'a-confirmar',
+			estado: 'oficial',
 			inicio: '2027-03-01',
 			invierno: { desde: '2027-07-19', hasta: '2027-07-30' },
 			fin: '2027-12-17',
-			fuente: 'https://www.somosjujuy.com.ar/educacion/las-clases-jujuy-comenzaran-1-marzo-2027-n128221',
-			actualizado: '2026-12-05',
+			fuente: 'https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf',
+			actualizado: '2026-12-19',
 		});
 		expect(calendarioVigente.jurisdicciones.jujuy?.notas).toContain('Teseira');
 		expect(calendarioVigente.jurisdicciones.jujuy?.notas).toContain('5/12/2026');
@@ -200,16 +203,18 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones.jujuy?.notas).toContain('24 de agosto');
 		expect(calendarioVigente.jurisdicciones.jujuy?.notas).toContain('16 de junio');
 		expect(calendarioVigente.jurisdicciones.jujuy?.notas).toContain('elmonterizo.com');
+		expect(calendarioVigente.jurisdicciones.jujuy?.notas).toContain('somosjujuy.com.ar');
 		expect(calendarioVigente.jurisdicciones.jujuy?.notas).toContain('no precisa el año');
+		expect(calendarioVigente.jurisdicciones.jujuy?.notas).toContain('17/12/2026');
 		expect(calendarioVigente.jurisdicciones.jujuy?.vueltaDocentes).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones.jujuy?.inicioSecundario).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones['la-pampa']).toMatchObject({
-			estado: 'a-confirmar',
+			estado: 'oficial',
 			inicio: '2027-03-01',
 			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
 			fin: '2027-12-23',
-			fuente: 'https://www.laarena.com.ar/la-pampa/educacion-anuncio-que-las-clases-comenzaran-el-1-de-marzo-202612912480',
-			actualizado: '2026-12-09',
+			fuente: 'https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf',
+			actualizado: '2026-12-19',
 			feriadosProvinciales: [],
 			sinClases: [],
 		});
@@ -225,16 +230,18 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('vuelta de los docentes no se informó');
 		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('diariopampero.com');
 		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('infopico.com');
+		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('laarena.com.ar');
+		expect(calendarioVigente.jurisdicciones['la-pampa']?.notas).toContain('17/12/2026');
 		expect(calendarioVigente.jurisdicciones['la-pampa']?.vueltaDocentes).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones['la-pampa']?.inicioSecundario).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones['san-juan']).toMatchObject({
-			estado: 'a-confirmar',
+			estado: 'oficial',
 			inicio: '2027-03-01',
 			inicioSecundario: '2027-03-03',
 			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
 			fin: '2027-12-17',
-			fuente: 'https://codigodocente.com.ar/2026/12/10/calendario-escolar-2027-san-juan-inicio-clases-receso-invernal/',
-			actualizado: '2026-12-10',
+			fuente: 'https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf',
+			actualizado: '2026-12-19',
 			feriadosProvinciales: [],
 			sinClases: [],
 		});
@@ -248,7 +255,48 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones['san-juan']?.notas).toContain('29/3');
 		expect(calendarioVigente.jurisdicciones['san-juan']?.notas).toContain('10/12');
 		expect(calendarioVigente.jurisdicciones['san-juan']?.notas).toContain('Silvia Fuentes');
+		expect(calendarioVigente.jurisdicciones['san-juan']?.notas).toContain('codigodocente.com.ar');
+		expect(calendarioVigente.jurisdicciones['san-juan']?.notas).toContain('17/12/2026');
 		expect(calendarioVigente.jurisdicciones['san-juan']?.vueltaDocentes).toBeUndefined();
+		expect(calendarioVigente.jurisdicciones['buenos-aires']).toMatchObject({
+			estado: 'oficial',
+			inicio: '2027-03-01',
+			invierno: { desde: '2027-07-19', hasta: '2027-07-30' },
+			fin: '2027-12-21',
+			fuente: 'https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf',
+			actualizado: '2026-12-19',
+		});
+		expect(calendarioVigente.jurisdicciones['buenos-aires']?.notas).toContain('IF-2026-121053388-APN-SGCFE#MCH');
+		expect(calendarioVigente.jurisdicciones['buenos-aires']?.notas).toContain('abc.gob.ar');
+		expect(calendarioVigente.jurisdicciones['buenos-aires']?.notas).toContain('no trae fecha de presentación de docentes');
+		expect(calendarioVigente.jurisdicciones.neuquen).toMatchObject({
+			estado: 'oficial',
+			inicio: '2027-02-25',
+			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
+			fin: '2027-12-22',
+			fuente: 'https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf',
+			actualizado: '2026-12-19',
+		});
+		expect(calendarioVigente.jurisdicciones.neuquen?.notas).toContain('1980/25');
+		expect(calendarioVigente.jurisdicciones['tierra-del-fuego']).toMatchObject({
+			estado: 'oficial',
+			inicio: '2027-02-24',
+			invierno: { desde: '2027-07-12', hasta: '2027-07-30' },
+			fin: '2027-12-23',
+			fuente: 'https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf',
+			actualizado: '2026-12-19',
+		});
+		expect(calendarioVigente.jurisdicciones['tierra-del-fuego']?.notas).toContain('12 al 30 de julio');
+		expect(calendarioVigente.jurisdicciones['santiago-del-estero']).toMatchObject({
+			estado: 'a-confirmar',
+			inicio: '2027-03-01',
+			invierno: { desde: '2027-07-19', hasta: '2027-07-30' },
+			fin: null,
+			fuente: 'https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf',
+			actualizado: '2026-12-19',
+		});
+		expect(calendarioVigente.jurisdicciones['santiago-del-estero']?.notas).toContain('17/12/2007');
+		expect(calendarioVigente.jurisdicciones['santiago-del-estero']?.notas).toContain('a confirmar');
 		expect(calendarioVigente.jurisdicciones.misiones).toMatchObject({
 			estado: 'oficial',
 			inicio: '2027-03-01',
@@ -389,10 +437,12 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones.formosa?.notas).toContain('1/1 al 14/2/2027');
 		expect(calendarioVigente.jurisdicciones.formosa?.notas).toContain('NEA HOY');
 		expect(calendarioVigente.jurisdicciones.formosa?.inicioSecundario).toBeUndefined();
-		expect(provincias.filter((provincia) => calendarioVigente.jurisdicciones[provincia.slug]?.estado === 'oficial')).toHaveLength(15);
+		expect(provincias.filter((provincia) => calendarioVigente.jurisdicciones[provincia.slug]?.estado === 'oficial')).toHaveLength(22);
+		expect(calendarioVigente.jurisdicciones.misiones?.fin).toBe('2027-12-16');
+		expect(calendarioVigente.jurisdicciones['santa-fe']?.fin).toBe('2027-12-17');
 		for (const provincia of provincias) {
 			expect(vecinasDe(provincia.slug).length).toBeGreaterThan(0);
-			if (['caba', 'catamarca', 'chaco', 'cordoba', 'corrientes', 'entre-rios', 'formosa', 'jujuy', 'la-pampa', 'la-rioja', 'san-juan', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'salta', 'rio-negro', 'tucuman'].includes(provincia.slug)) continue;
+			if (['buenos-aires', 'caba', 'catamarca', 'chaco', 'cordoba', 'corrientes', 'entre-rios', 'formosa', 'jujuy', 'la-pampa', 'la-rioja', 'neuquen', 'san-juan', 'santa-fe', 'mendoza', 'misiones', 'chubut', 'santa-cruz', 'san-luis', 'salta', 'rio-negro', 'santiago-del-estero', 'tierra-del-fuego', 'tucuman'].includes(provincia.slug)) continue;
 			const jurisdiccion = calendarioVigente.jurisdicciones[provincia.slug];
 			expect(jurisdiccion?.estado, provincia.slug).toBe('a-confirmar');
 			expect(jurisdiccion?.inicio).toBeNull();
