@@ -14,6 +14,7 @@ import {
 	avisoAnuncio,
 	fechaActualizado,
 	bloqueCitableCalendario,
+	bloqueCitableLaRioja,
 	cuadroBuenosAires,
 	fechasAnunciadas,
 	fechaTarjeta,
@@ -98,6 +99,7 @@ const esJujuyOficial = provincia.slug === 'jujuy' && jurisdiccion.estado === 'of
 const esLaPampaAnuncio = provincia.slug === 'la-pampa' && fechasAnunciadas(jurisdiccion);
 const esLaPampaOficial = provincia.slug === 'la-pampa' && jurisdiccion.estado === 'oficial';
 const esLaRiojaAnuncio = provincia.slug === 'la-rioja' && fechasAnunciadas(jurisdiccion);
+const esLaRiojaOficial = provincia.slug === 'la-rioja' && jurisdiccion.estado === 'oficial';
 const esSanJuanAnuncio = provincia.slug === 'san-juan' && fechasAnunciadas(jurisdiccion);
 const esSanJuanOficial = provincia.slug === 'san-juan' && jurisdiccion.estado === 'oficial';
 const esBuenosAiresOficial = provincia.slug === 'buenos-aires' && jurisdiccion.estado === 'oficial';
@@ -105,7 +107,7 @@ const esNeuquenOficial = provincia.slug === 'neuquen' && jurisdiccion.estado ===
 const esTierraDelFuegoOficial = provincia.slug === 'tierra-del-fuego' && jurisdiccion.estado === 'oficial';
 const esSantiagoAnuncio = provincia.slug === 'santiago-del-estero' && fechasAnunciadas(jurisdiccion);
 const esCfeOficial = esBuenosAiresOficial || esNeuquenOficial || esTierraDelFuegoOficial || esTucumanOficial || esJujuyOficial || esLaPampaOficial || esSanJuanOficial;
-const bloqueCitable = esCfeOficial || esSantiagoAnuncio ? bloqueCitableCalendario(provincia, jurisdiccion, anio) : null;
+const bloqueCitable = esCfeOficial || esSantiagoAnuncio ? bloqueCitableCalendario(provincia, jurisdiccion, anio) : esLaRiojaOficial ? bloqueCitableLaRioja(jurisdiccion, anio) : null;
 const esMendoza = provincia.slug === 'mendoza' && Boolean(jurisdiccion.inicio);
 const esMendozaOficial = esMendoza && jurisdiccion.estado === 'oficial';
 const esCatamarcaOficial = provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial';
@@ -165,7 +167,7 @@ const keywords = esBuenosAiresOficial
 								? keywordsJujuy(anio).join(', ')
 								: esLaPampaAnuncio || esLaPampaOficial
 									? keywordsLaPampa(anio).join(', ')
-									: esLaRiojaAnuncio
+									: esLaRiojaAnuncio || esLaRiojaOficial
 										? keywordsLaRioja(anio).join(', ')
 										: esSanJuanAnuncio || esSanJuanOficial
 											? keywordsSanJuan(anio).join(', ')
@@ -637,6 +639,26 @@ if (esMendozaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && ju
 			organizer: { '@id': 'https://www.aulita.com.ar/#organization' },
 		},
 	);
+} else if (esLaRiojaOficial && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
+	grafo.push(
+		...eventosCicloOficial({
+			url,
+			provincia: 'La Rioja',
+			organizador: 'Ministerio de Educación de La Rioja',
+			organizadorUrl: 'https://agencianoticiaslarioja.com.ar/el-ciclo-lectivo-2027-comenzara-en-la-rioja-el-2-de-marzo/',
+			inicio: jurisdiccion.inicio,
+			inicioDetalle:
+				'Inicio oficial del ciclo lectivo 2027 en La Rioja, el martes 2 de marzo, para Inicial, Primario, Secundario y modalidades especiales, según la Resolución Ministerial Nº 2942. El Nivel Superior empieza el lunes 15 de marzo. El 15 de febrero se presentan los docentes.',
+			recesoDesde: jurisdiccion.invierno.desde,
+			recesoHasta: jurisdiccion.invierno.hasta,
+			recesoDetalle:
+				'Receso de invierno 2027 en La Rioja, del lunes 12 al viernes 23 de julio, según la Resolución Ministerial Nº 2942. El segundo cuatrimestre va del 26 de julio al 26 de noviembre.',
+			fin: jurisdiccion.fin,
+			finDetalle:
+				'Fin del período escolar 2027 en La Rioja, el viernes 3 de diciembre, según la Resolución Ministerial Nº 2942. El período institucional cierra el viernes 17 de diciembre.',
+			validFrom: '2026-12-21',
+		}),
+	);
 } else if (esLaRiojaAnuncio && jurisdiccion.inicio && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta && jurisdiccion.fin) {
 	grafo.push(
 		{
@@ -813,7 +835,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 						<>
 							<p class="no-print mt-4">
 								<a class="inline-flex min-h-11 items-center rounded-full bg-sol px-4 text-sm font-bold text-azul" href={jurisdiccion.fuente} rel="noopener noreferrer">
-									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'Portal del Gobierno, 2/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : esSanLuisOficial ? 'Decreto 16807-ME-2026' : esMisionesOficial ? 'Resolución CGE 8053/26' : esSaltaOficial ? 'Resolución 093/26' : esRioNegroOficial ? 'Resolución 6550/26' : esSantaFeOficial ? 'Gobierno de Santa Fe' : esChacoOficial ? 'Resolución 6188-26' : esFormosaOficial ? 'Resolución 3963/26' : esCfeOficial ? 'Anexo CFE 529/26' : 'Calendario oficial'}
+									{esMendozaOficial ? 'Resolución 7715-DGE' : esCatamarcaOficial ? 'Portal del Gobierno, 2/12/2026' : esChubutOficial ? 'Resolución ME 755/26' : esSantaCruzOficial ? 'Acuerdo CPE 262/26' : esEntreRiosOficial ? 'Resolución CGE 2242' : esCorrientesOficial ? 'Resolución 4379/26' : esSanLuisOficial ? 'Decreto 16807-ME-2026' : esMisionesOficial ? 'Resolución CGE 8053/26' : esSaltaOficial ? 'Resolución 093/26' : esRioNegroOficial ? 'Resolución 6550/26' : esSantaFeOficial ? 'Gobierno de Santa Fe' : esChacoOficial ? 'Resolución 6188-26' : esFormosaOficial ? 'Resolución 3963/26' : esLaRiojaOficial ? 'Resolución Ministerial Nº 2942' : esCfeOficial ? 'Anexo CFE 529/26' : 'Calendario oficial'}
 								</a>
 							</p>
 							{esCatamarcaOficial && (
@@ -910,6 +932,15 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 										NEA HOY
 									</a>{' '}
 									lo publicó el 18 de diciembre de 2026. La página del Gobierno de Formosa todavía muestra el calendario 2026.
+								</p>
+							)}
+							{esLaRiojaOficial && (
+								<p class="no-print mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+									La Agencia de Noticias del Gobierno de La Rioja publicó el 21 de diciembre de 2026 que el Ministerio de Educación oficializó el calendario mediante la Resolución Ministerial Nº 2942. Inicial, Primario, Secundario y modalidades especiales empiezan el martes 2 de marzo y el período escolar termina el viernes 3 de diciembre. El Nivel Superior empieza el lunes 15 de marzo. El receso de invierno va del 12 al 23 de julio y el segundo cuatrimestre, del 26 de julio al 26 de noviembre. El período institucional va del 1 de febrero al 17 de diciembre. El 1 de febrero se presentan equipos técnicos y supervisores, el 10 de febrero los directivos y el 15 de febrero los docentes. Como respaldo,{' '}
+									<a class="text-celeste underline" href="https://nuevarioja.com.ar/sociedad/las-clases-comenzaran-el-2-de-marzo-en-la-provincia.htm" rel="noopener noreferrer">
+										Nueva Rioja
+									</a>{' '}
+									había difundido el 15 de diciembre de 2026 las mismas fechas de inicio, invierno y fin.
 								</p>
 							)}
 							{esSanLuisOficial && (
@@ -1264,7 +1295,7 @@ const tarjetas = tarjetasFechas(provincia, jurisdiccion);
 					)
 				}
 				{
-					esLaRiojaAnuncio && (
+					(esLaRiojaAnuncio || esLaRiojaOficial) && (
 						<>
 							<li>
 								<a class="inline-flex min-h-11 items-center rounded-control border border-borde bg-white px-3 text-celeste hover:border-celeste" href={`/vacaciones-de-invierno-${anio}/`}>
