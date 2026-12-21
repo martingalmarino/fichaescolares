@@ -18,7 +18,7 @@ describe('grilla del calendario', () => {
 		expect([...slugs].sort()).toEqual(provincias.map((provincia) => provincia.slug).sort());
 	});
 
-	it('responde el inicio 2027 con veintidós calendarios oficiales y La Rioja y Santiago del Estero anunciadas', () => {
+	it('responde el inicio 2027 con veintitrés calendarios oficiales y Santiago del Estero anunciada', () => {
 		const calendario = calendarioDe(2027);
 		const intro = introCalendarioNacional(calendario);
 		const palabras = contarPalabras(intro);
@@ -26,7 +26,8 @@ describe('grilla del calendario', () => {
 		expect(palabras).toBeLessThanOrEqual(60);
 		expect(intro).toContain('lunes 22 de febrero de 2027');
 		expect(intro).toContain('martes 2 de marzo de 2027');
-		expect(intro).toContain('La Rioja y Santiago del Estero anunciaron fechas, sin resolución');
+		expect(intro).toContain('Santiago del Estero anunció fechas, sin resolución');
+		expect(intro).not.toContain('La Rioja');
 		expect(intro).not.toContain('Santa Fe anunció');
 		expect(intro).not.toContain('Jujuy, La Pampa');
 		expect(intro).not.toContain('jurisdicciones figuran como a confirmar');
@@ -128,7 +129,7 @@ describe('grilla del calendario', () => {
 		});
 		const laRioja = filas.find((fila) => fila.provincia.slug === 'la-rioja');
 		expect(laRioja).toMatchObject({
-			estado: 'Anunciado',
+			estado: 'Oficial',
 			inicio: 'martes 2 de marzo de 2027',
 			invierno: '12 al 23 de julio',
 			fin: 'viernes 3 de diciembre de 2027',
@@ -224,17 +225,25 @@ describe('grilla del calendario', () => {
 		expect(preguntas[0]?.a).not.toContain('Mendoza anunció');
 		expect(preguntas[0]?.a).not.toContain('Tucumán anunció');
 		expect(preguntas[0]?.a).not.toContain('Jujuy anunció');
-		expect(preguntas[0]?.a).toContain('La Rioja anunció el inicio el martes 2 de marzo de 2027, sin resolución');
+		expect(preguntas[0]?.a).toContain('La Rioja');
+		expect(preguntas[0]?.a).not.toContain('La Rioja anunció');
 		expect(preguntas[0]?.a).toContain('Santiago del Estero anunció el inicio el lunes 1 de marzo de 2027, sin resolución');
+		expect(preguntas[0]?.a).not.toContain('El resto de las jurisdicciones sigue a confirmar');
+		expect(preguntas[1]?.a).not.toContain('En el resto de las provincias siguen a confirmar');
+		expect(preguntas[3]?.a).toContain('Santiago del Estero anunció fechas y todavía no publicó una resolución');
+		expect(preguntas[3]?.a).not.toContain('El resto sigue a confirmar');
 		expect(preguntas[1]?.a).not.toContain('En Mendoza el receso anunciado');
 		expect(preguntas[1]?.a).toContain('Buenos Aires');
-		expect(preguntas[1]?.a).toContain('En La Rioja el receso anunciado es del 12 al 23 de julio, sin resolución');
+		expect(preguntas[1]?.a).toContain('La Rioja');
+		expect(preguntas[1]?.a).not.toContain('En La Rioja el receso anunciado');
 		expect(preguntas[1]?.a).toContain('En Santiago del Estero el receso anunciado es del 19 al 30 de julio, sin resolución');
 		expect(preguntas[1]?.a).not.toContain('En Jujuy el receso anunciado');
 		expect(preguntas.at(-1)?.a).toContain('Buenos Aires (clases del 1 de marzo al 21 de diciembre)');
 		expect(preguntas.at(-1)?.a).toContain('Neuquén (clases del 25 de febrero al 22 de diciembre)');
 		expect(preguntas.at(-1)?.a).toContain('Tierra del Fuego (clases del 24 de febrero al 23 de diciembre)');
-		expect(preguntas.at(-1)?.a).toContain('La Rioja y Santiago del Estero anunciaron fechas del ciclo y todavía no publicaron una resolución.');
+		expect(preguntas.at(-1)?.a).toContain('La Rioja (clases del 2 de marzo al 3 de diciembre)');
+		expect(preguntas.at(-1)?.a).toContain('Santiago del Estero anunció fechas del ciclo y todavía no publicó una resolución.');
+		expect(preguntas.at(-1)?.a).not.toContain('La Rioja y Santiago del Estero');
 	});
 
 	it('responde el inicio 2027 de Buenos Aires con las fechas oficiales del anexo CFE', () => {
@@ -828,52 +837,53 @@ describe('grilla del calendario', () => {
 		expect(jurisdiccion.inicioSecundario).toBe('2027-03-03');
 	});
 
-	it('explica el anuncio del calendario 2027 de La Rioja, difundido por la prensa y sin resolución', () => {
+	it('explica el calendario oficial 2027 de La Rioja según la Resolución Ministerial Nº 2942', () => {
 		const laRioja = provincias.find((provincia) => provincia.slug === 'la-rioja')!;
 		const jurisdiccion = calendarioDe(2027).jurisdicciones['la-rioja']!;
 		const intro = introProvincia(laRioja, jurisdiccion, 2027);
-		const palabras = contarPalabras(intro);
-		expect(palabras).toBeGreaterThanOrEqual(40);
-		expect(palabras).toBeLessThanOrEqual(60);
-		expect(intro).toContain('¿Cuándo empiezan las clases en La Rioja 2027?');
-		expect(intro).toContain('martes 2 de marzo de 2027');
-		expect(intro).toContain('15 de diciembre de 2026');
+		expect(intro).toContain('martes 2 de marzo');
+		expect(intro).toContain('Resolución Ministerial Nº 2942');
 		expect(intro).toContain('12 al 23 de julio');
 		expect(intro).toContain('viernes 3 de diciembre');
-		expect(intro).toContain('Pendiente de confirmación oficial');
+		expect(intro).toContain('15 de marzo');
+		expect(intro).not.toContain('Pendiente de confirmación oficial');
 		expect(intro).not.toContain('todavía no publicó el calendario');
 		expect(intro).not.toMatch(/no hay fecha de inicio/i);
 		const preguntas = preguntasProvincia(laRioja, jurisdiccion, 2027);
 		expect(preguntas[0]?.q).toBe('¿Cuándo empiezan las clases en La Rioja 2027?');
 		expect(preguntas[0]?.a).toContain('martes 2 de marzo de 2027');
 		expect(preguntas[0]?.a).toContain('href="/calendario-escolar-2027/"');
-		expect(preguntas[0]?.a).toContain('no es la fecha oficial');
+		expect(preguntas[0]?.a).toContain('Resolución Ministerial Nº 2942');
+		expect(preguntas[0]?.a).toContain('lunes 15 de marzo de 2027');
 		expect(preguntas[1]?.a).toContain('lunes 12 de julio de 2027');
 		expect(preguntas[1]?.a).toContain('viernes 23 de julio de 2027');
 		expect(preguntas[1]?.a).toContain('lunes 26 de julio de 2027');
 		expect(preguntas[1]?.a).toContain('href="/vacaciones-de-invierno-2027/"');
 		expect(preguntas[2]?.a).toContain('viernes 3 de diciembre de 2027');
+		expect(preguntas[2]?.a).toContain('viernes 17 de diciembre de 2027');
 		expect(preguntas[3]?.a).toContain('lunes 1 de febrero de 2027');
 		expect(preguntas[3]?.a).toContain('miércoles 10 de febrero de 2027');
 		expect(preguntas[3]?.a).toContain('lunes 15 de febrero de 2027');
 		expect(preguntas[3]?.a).toContain('no son el inicio de clases');
 		expect(preguntas[4]?.a).toContain('viernes 2 de julio de 2027');
 		expect(preguntas[4]?.a).toContain('viernes 26 de noviembre de 2027');
-		expect(preguntas[4]?.a).toContain('martes 21 de diciembre de 2027');
-		expect(preguntas[4]?.a).toContain('14 al 17 de diciembre');
-		expect(preguntas[5]?.a).toContain('No.');
-		expect(preguntas[5]?.a).toContain('anunciado y a confirmar');
+		expect(preguntas[4]?.a).toContain('viernes 17 de diciembre de 2027');
+		expect(preguntas[4]?.a).not.toContain('21 de diciembre');
+		expect(preguntas[5]?.a).toContain('Sí.');
+		expect(preguntas[5]?.a).toContain('Resolución Ministerial Nº 2942');
+		expect(preguntas.at(-1)?.a).toContain('agencianoticiaslarioja.com.ar');
 		expect(preguntas.at(-1)?.a).toContain('nuevarioja.com.ar');
-		expect(preguntas.at(-1)?.a).toContain('riojavirtual.com.ar');
-		expect(preguntas.at(-1)?.a).toContain('3 de marzo');
+		expect(preguntas.at(-1)?.a).toContain('2942');
 		expect(textoSeccionInvierno(laRioja, jurisdiccion, 2027)).toContain('12 al 23 de julio');
-		expect(textoSeccionInvierno(laRioja, jurisdiccion, 2027)).toContain('15 de diciembre de 2026');
-		expect(textoSeccionInvierno(laRioja, jurisdiccion, 2027)).toContain('todavía no publicó una resolución');
+		expect(textoSeccionInvierno(laRioja, jurisdiccion, 2027)).toContain('Resolución Ministerial Nº 2942');
+		expect(textoSeccionInvierno(laRioja, jurisdiccion, 2027)).not.toContain('todavía no publicó una resolución');
 		expect(keywordsLaRioja(2027)).toContain('inicio de clases 2027 la rioja');
 		expect(keywordsLaRioja(2027)).toContain('calendario escolar 2027 la rioja');
+		expect(keywordsLaRioja(2027)).toContain('resolución ministerial 2942');
 		expect(jurisdiccion.vueltaDocentes).toBeUndefined();
 		expect(preguntas.map((item) => item.a).join(' ')).not.toMatch(/no hay fecha de inicio|no hay fecha de invierno|no hay fecha de fin/i);
 		expect(preguntas.map((item) => item.a).join(' ')).not.toContain('todavía no publicó el calendario');
+		expect(preguntas.map((item) => item.a).join(' ')).not.toMatch(/anunciado y a confirmar/i);
 	});
 
 	it('explica el calendario oficial 2027 de Tucumán según el anexo CFE', () => {
@@ -1131,7 +1141,7 @@ describe('vacaciones de invierno 2027', () => {
 			receso: '12 al 23 de julio',
 			href: '/calendario-escolar-2027/cordoba/#invierno',
 		});
-		expect(filas.filter((fila) => fila.oficial)).toHaveLength(22);
+		expect(filas.filter((fila) => fila.oficial)).toHaveLength(23);
 		const laPampa = filas.find((fila) => fila.provincia.slug === 'la-pampa');
 		expect(laPampa).toMatchObject({
 			oficial: true,
@@ -1148,8 +1158,8 @@ describe('vacaciones de invierno 2027', () => {
 		});
 		const laRioja = filas.find((fila) => fila.provincia.slug === 'la-rioja');
 		expect(laRioja).toMatchObject({
-			oficial: false,
-			estado: 'Previsto',
+			oficial: true,
+			estado: 'Oficial',
 			receso: '12 al 23 de julio',
 			href: '/calendario-escolar-2027/la-rioja/#invierno',
 		});
@@ -1289,10 +1299,12 @@ describe('vacaciones de invierno 2027', () => {
 		expect(intro).toContain('San Juan confirmó su receso del 12 al 23 de julio');
 		expect(intro).toContain('Buenos Aires confirmó su receso del 19 al 30 de julio');
 		expect(intro).toContain('Tierra del Fuego confirmó su receso del 12 al 30 de julio');
-		expect(intro).toContain('La Rioja tiene previsto el receso del 12 al 23 de julio');
+		expect(intro).toContain('La Rioja confirmó su receso del 12 al 23 de julio');
 		expect(intro).toContain('Santiago del Estero tiene previsto el receso del 19 al 30 de julio');
-		expect(intro).not.toMatch(/La Rioja confirmó/);
+		expect(intro).not.toMatch(/La Rioja tiene previsto/);
 		expect(intro).not.toMatch(/Santiago del Estero confirmó/);
+		expect(intro).not.toContain('0 jurisdicciones');
+		expect(intro).not.toContain('todavía no publicaron el calendario');
 		const preguntas = preguntasVacacionesInvierno(calendario);
 		expect(preguntas.map((item) => item.q)).toEqual([
 			'¿Cuándo son las vacaciones de invierno 2027?',
@@ -1382,11 +1394,13 @@ describe('vacaciones de invierno 2027', () => {
 		expect(preguntas.find((item) => item.q.includes('Buenos Aires'))?.a).toContain('19 al 30 de julio');
 		expect(preguntas.find((item) => item.q.includes('Tierra del Fuego'))?.a).toContain('12 al 30 de julio');
 		expect(preguntas.find((item) => item.q.includes('Santiago del Estero'))?.a).toContain('previsto del 19 al 30 de julio');
-		expect(preguntas.find((item) => item.q.includes('La Rioja'))?.a).toContain('previsto del 12 al 23 de julio');
-		expect(preguntas.find((item) => item.q.includes('La Rioja'))?.a).toContain('15 de diciembre de 2026');
-		expect(preguntas.find((item) => item.q.includes('La Rioja'))?.a).toContain('todavía no publicó una resolución');
+		expect(preguntas.find((item) => item.q.includes('La Rioja'))?.a).toContain('12 al 23 de julio');
+		expect(preguntas.find((item) => item.q.includes('La Rioja'))?.a).toContain('Resolución Ministerial Nº 2942');
 		expect(preguntas.find((item) => item.q.includes('La Rioja'))?.a).toContain('26 de julio');
-		expect(preguntas.find((item) => item.q.includes('La Rioja'))?.a).not.toMatch(/oficial del 12/);
+		expect(preguntas.find((item) => item.q.includes('La Rioja'))?.a).not.toContain('previsto');
+		expect(preguntas.find((item) => item.q.includes('La Rioja'))?.a).not.toContain('todavía no publicó una resolución');
+		expect(preguntas[0]?.a).toContain('Santiago del Estero tiene previsto el receso del 19 al 30 de julio');
+		expect(preguntas[0]?.a).not.toContain('En el resto de las provincias el receso sigue a confirmar');
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Catamarca');
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('CABA');
 		expect(preguntas.find((item) => item.q.includes('confirmaron'))?.a).toContain('Chubut');

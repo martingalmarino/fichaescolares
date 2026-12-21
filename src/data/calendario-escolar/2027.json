@@ -1,6 +1,6 @@
 {
 	"anio": 2027,
-	"actualizado": "2026-12-19",
+	"actualizado": "2026-12-21",
 	"cfeInvierno": null,
 	"jurisdicciones": {
 		"buenos-aires": {
@@ -167,16 +167,16 @@
 			"sinClases": []
 		},
 		"la-rioja": {
-			"estado": "a-confirmar",
+			"estado": "oficial",
 			"inicio": "2027-03-02",
 			"invierno": {
 				"desde": "2027-07-12",
 				"hasta": "2027-07-23"
 			},
 			"fin": "2027-12-03",
-			"fuente": "https://nuevarioja.com.ar/sociedad/las-clases-comenzaran-el-2-de-marzo-en-la-provincia.htm",
-			"notas": "Fechas difundidas por la prensa el 15/12/2026. No hay resolución publicada por el Ministerio de Educación de La Rioja, por eso figura como anunciada y a confirmar. Inicio de clases el martes 2/3/2027. Receso invernal del 12 al 23/7; el segundo cuatrimestre arranca el 26/7. Fin de clases el viernes 3/12/2027. Ciclo institucional del 1/2 al 21/12; actos de cierre del 14 al 17/12. Primer cuatrimestre del 2/3 al 2/7; segundo cuatrimestre del 26/7 al 26/11. Presentaciones de febrero: equipos técnicos y supervisores el 1/2, directivos el 10/2 y docentes el 15/2. Fortalecimiento de trayectorias previo del 22 al 26/2. Intensificación de la enseñanza del 2 al 31/3. Evaluación del 29/11 al 3/12. Fortalecimiento de cierre del 6 al 13/12. Jornadas institucionales: 16 al 19/2, 5 al 9/4, 7/7 y 20/12. También lo publica Rioja Virtual (https://riojavirtual.com.ar/en-2027-las-clases-en-la-rioja-inician-el-dia-3-de-marzo/): la URL dice «3 de marzo», pero el título y el texto dicen 2 de marzo.",
-			"actualizado": "2026-12-16",
+			"fuente": "https://agencianoticiaslarioja.com.ar/el-ciclo-lectivo-2027-comenzara-en-la-rioja-el-2-de-marzo/",
+			"notas": "Fuente oficial: la Agencia de Noticias del Gobierno de La Rioja publicó el 21/12/2026 que el Ministerio de Educación oficializó el calendario mediante la Resolución Ministerial Nº 2942. Inicio de clases el martes 2/3/2027 para Inicial, Primario, Secundario y modalidades especiales. Nivel Superior: lunes 15/3/2027. Receso invernal del 12 al 23/7; el segundo cuatrimestre va del 26/7 al 26/11. Fin del período escolar el viernes 3/12/2027. Período institucional del 1/2 al 17/12. Presentaciones de febrero: equipos técnicos y supervisores el 1/2, directivos el 10/2 y docentes el 15/2. Fortalecimiento de trayectorias del 22 al 26/2. Respaldo de prensa de Nueva Rioja (15/12/2026): primer cuatrimestre del 2/3 al 2/7; intensificación de la enseñanza del 2 al 31/3; evaluación del 29/11 al 3/12; fortalecimiento de cierre del 6 al 13/12; jornadas institucionales del 16 al 19/2, del 5 al 9/4 y el 7/7; actos de cierre del 14 al 17/12. Esa prensa había fechado el ciclo institucional hasta el 21/12; vale el 17/12 de la fuente oficial.",
+			"actualizado": "2026-12-21",
 			"feriadosProvinciales": [],
 			"sinClases": []
 		},

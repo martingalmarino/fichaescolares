@@ -3,9 +3,9 @@ import { provincias } from './provincias';
 import { calendarioVigente, erroresCalendario, vecinasDe } from './calendario-escolar';
 
 describe('calendario escolar', () => {
-	it('carga 2027 con veintidós calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
+	it('carga 2027 con veintitrés calendarios oficiales y el resto a confirmar, sin fechas inventadas', () => {
 		expect(calendarioVigente.anio).toBe(2027);
-		expect(calendarioVigente.actualizado).toBe('2026-12-19');
+		expect(calendarioVigente.actualizado).toBe('2026-12-21');
 		expect(calendarioVigente.cfeInvierno).toBeNull();
 		expect(Object.keys(calendarioVigente.jurisdicciones)).toHaveLength(24);
 		expect(calendarioVigente.jurisdicciones.caba).toMatchObject({
@@ -360,22 +360,23 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones['rio-negro']?.vueltaDocentes).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones['rio-negro']?.inicioSecundario).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones['la-rioja']).toMatchObject({
-			estado: 'a-confirmar',
+			estado: 'oficial',
 			inicio: '2027-03-02',
 			invierno: { desde: '2027-07-12', hasta: '2027-07-23' },
 			fin: '2027-12-03',
-			fuente: 'https://nuevarioja.com.ar/sociedad/las-clases-comenzaran-el-2-de-marzo-en-la-provincia.htm',
-			actualizado: '2026-12-16',
+			fuente: 'https://agencianoticiaslarioja.com.ar/el-ciclo-lectivo-2027-comenzara-en-la-rioja-el-2-de-marzo/',
+			actualizado: '2026-12-21',
 			feriadosProvinciales: [],
 			sinClases: [],
 		});
-		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('15/12/2026');
-		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('No hay resolución');
-		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('Ministerio de Educación de La Rioja');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('21/12/2026');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('Resolución Ministerial Nº 2942');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('Agencia de Noticias del Gobierno de La Rioja');
 		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('2/3/2027');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('15/3/2027');
 		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('12 al 23/7');
 		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('3/12/2027');
-		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('1/2 al 21/12');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('1/2 al 17/12');
 		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('14 al 17/12');
 		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('2/3 al 2/7');
 		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('26/7 al 26/11');
@@ -387,8 +388,10 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('29/11 al 3/12');
 		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('6 al 13/12');
 		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('16 al 19/2');
-		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('riojavirtual.com.ar');
-		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('3 de marzo');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('Nueva Rioja');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).toContain('15/12/2026');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).not.toContain('anunciada y a confirmar');
+		expect(calendarioVigente.jurisdicciones['la-rioja']?.notas).not.toContain('1/2 al 21/12');
 		expect(calendarioVigente.jurisdicciones['la-rioja']?.vueltaDocentes).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones['la-rioja']?.inicioSecundario).toBeUndefined();
 		expect(calendarioVigente.jurisdicciones.chaco).toMatchObject({
@@ -437,7 +440,8 @@ describe('calendario escolar', () => {
 		expect(calendarioVigente.jurisdicciones.formosa?.notas).toContain('1/1 al 14/2/2027');
 		expect(calendarioVigente.jurisdicciones.formosa?.notas).toContain('NEA HOY');
 		expect(calendarioVigente.jurisdicciones.formosa?.inicioSecundario).toBeUndefined();
-		expect(provincias.filter((provincia) => calendarioVigente.jurisdicciones[provincia.slug]?.estado === 'oficial')).toHaveLength(22);
+		expect(provincias.filter((provincia) => calendarioVigente.jurisdicciones[provincia.slug]?.estado === 'oficial')).toHaveLength(23);
+		expect(calendarioVigente.jurisdicciones['santiago-del-estero']?.estado).toBe('a-confirmar');
 		expect(calendarioVigente.jurisdicciones.misiones?.fin).toBe('2027-12-16');
 		expect(calendarioVigente.jurisdicciones['santa-fe']?.fin).toBe('2027-12-17');
 		for (const provincia of provincias) {

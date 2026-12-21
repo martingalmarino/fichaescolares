@@ -120,13 +120,13 @@ describe('títulos y descripciones', () => {
 		expect(metaCalendarioEscolar(2027).title).toBe('Calendario escolar 2027 Argentina: inicio de clases');
 		expect(metaCalendarioEscolar(2027).title.length).toBeLessThanOrEqual(60);
 		expect(metaCalendarioEscolar(2027).description).toBe(
-			'Calendario escolar 2027: oficial en 22 de 24 jurisdicciones, anexo CFE. Buenos Aires, Neuquén, Tucumán, Jujuy, La Pampa y San Juan ya son oficiales.',
+			'Calendario escolar 2027: oficial en 23 de 24 jurisdicciones, incluida La Rioja (Res. 2942). Santiago del Estero sigue a confirmar el fin del ciclo.',
 		);
 		expect(metaCalendarioEscolar(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaCalendarioEscolar(2027).description.length).toBeLessThanOrEqual(155);
 		expect(metaVacacionesInvierno(2027).title).toBe('Vacaciones de invierno 2027: fechas por provincia en Argentina');
 		expect(metaVacacionesInvierno(2027).description).toBe(
-			'Vacaciones de invierno 2027: CABA, Buenos Aires, Chaco y Jujuy, 19 al 30 de julio; Tierra del Fuego, 12 al 30; Mendoza, 5 al 16. Veintidós ya confirmaron.',
+			'Vacaciones de invierno 2027: CABA, Buenos Aires, Chaco y Jujuy, 19 al 30 de julio; Tierra del Fuego, 12 al 30; Mendoza, 5 al 16. Veintitrés ya confirmaron.',
 		);
 		expect(metaVacacionesInvierno(2027).description.length).toBeGreaterThanOrEqual(140);
 		expect(metaVacacionesInvierno(2027).description.length).toBeLessThanOrEqual(MAX_DESCRIPCION);
@@ -265,20 +265,19 @@ describe('títulos y descripciones', () => {
 				expect(meta.description).toContain('23 de diciembre');
 				expect(meta.description).not.toMatch(/a definir|\?/i);
 			} else if (provincia.slug === 'la-rioja') {
-				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Calendario escolar 2027 de La Rioja: inicio anunciado el 2 de marzo');
+				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Calendario Escolar 2027 La Rioja: clases desde el 2/3');
 				expect(meta.title.length).toBeLessThanOrEqual(60);
 				expect(meta.title.startsWith('Calendario Escolar 2027 La Rioja')).toBe(true);
 				expect(meta.title).not.toContain('¿');
 				expect(meta.description).toBe(
-					'Prensa del 15/12/2026, a confirmar hasta la publicación oficial: en La Rioja, inicio el 2 de marzo, invierno del 12 al 23 de julio y fin el 3 de diciembre.',
+					'Oficial, Res. Ministerial Nº 2942: en La Rioja las clases empiezan el 2 de marzo, el invierno va del 12 al 23 de julio y terminan el 3 de diciembre.',
 				);
-				expect(meta.description).toContain('15/12/2026');
-				expect(meta.description).toContain('a confirmar');
+				expect(meta.description).toContain('Oficial');
+				expect(meta.description).toContain('2942');
 				expect(meta.description).toContain('2 de marzo');
 				expect(meta.description).toContain('12 al 23 de julio');
 				expect(meta.description).toContain('3 de diciembre');
-				expect(meta.description).toContain('publicación oficial');
-				expect(meta.description).not.toMatch(/no hay fecha/i);
+				expect(meta.description).not.toMatch(/a confirmar|anunciado|no hay fecha/i);
 			} else if (provincia.slug === 'san-juan') {
 				expect(h1CalendarioProvincia(provincia, 2027)).toBe('Calendario Escolar 2027 San Juan: clases desde el 1/3');
 				expect(meta.title.length).toBeLessThanOrEqual(60);

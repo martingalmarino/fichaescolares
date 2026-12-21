@@ -159,7 +159,9 @@ export function tarjetasFechas(provincia: Provincia, jurisdiccion: Jurisdiccion)
 						? 'Primario. Inicial el 2/3, Secundario el 9/3 y Superior el 5/4'
 						: provincia.slug === 'formosa' && jurisdiccion.estado === 'oficial'
 							? 'Inicial, Primario y Secundario. Superior el 15/3'
-							: null,
+							: provincia.slug === 'la-rioja' && jurisdiccion.estado === 'oficial'
+								? 'Inicial, Primario, Secundario y modalidades. Superior el 15/3'
+								: null,
 		},
 		{
 			etiqueta: 'Vacaciones de invierno',
@@ -240,6 +242,13 @@ export const regionesEscolares = [
 
 export function fraseProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion, anio: number): string {
 	const lugar = lugarCalendario(provincia);
+	if (provincia.slug === 'la-rioja' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		const inicio = partesIso(jurisdiccion.inicio);
+		const fin = partesIso(jurisdiccion.fin);
+		const desde = partesIso(jurisdiccion.invierno.desde);
+		const hasta = partesIso(jurisdiccion.invierno.hasta);
+		return `En La Rioja las clases ${anio} empiezan el <time datetime="${jurisdiccion.inicio}">${fechaCompleta(inicio.anio, inicio.mes, inicio.dia)}</time> y terminan el <time datetime="${jurisdiccion.fin}">${fechaCompleta(fin.anio, fin.mes, fin.dia)}</time>. Las vacaciones de invierno son del <time datetime="${jurisdiccion.invierno.desde}">${fechaCompleta(desde.anio, desde.mes, desde.dia)}</time> al <time datetime="${jurisdiccion.invierno.hasta}">${fechaCompleta(hasta.anio, hasta.mes, hasta.dia)}</time>, según la Resolución Ministerial Nº 2942.`;
+	}
 	if (provincia.slug === 'la-rioja' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		const inicio = partesIso(jurisdiccion.inicio);
 		const fin = partesIso(jurisdiccion.fin);
@@ -472,6 +481,9 @@ export function introProvincia(provincia: Provincia, jurisdiccion: Jurisdiccion,
 		const secundario = jurisdiccion.inicioSecundario ? fechaSinAnio(jurisdiccion.inicioSecundario) : 'miércoles 3 de marzo';
 		return `¿Cuándo empiezan las clases en San Juan ${anio}? El ${fechaSinAnio(jurisdiccion.inicio)} en Inicial, Primaria y Especial; el secundario, el ${secundario}. Código Docente difundió el 10 de diciembre de 2026 la Res. 23745-ME-2026. Receso del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y fin el ${fechaSinAnio(jurisdiccion.fin)}. Figura como anunciada: el Ministerio todavía no la publicó.`;
 	}
+	if (provincia.slug === 'la-rioja' && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las clases ${anio} en La Rioja empiezan el ${fechaSinAnio(jurisdiccion.inicio)}, en Inicial, Primario, Secundario y modalidades especiales, según la Resolución Ministerial Nº 2942. El receso de invierno va del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el período escolar termina el ${fechaSinAnio(jurisdiccion.fin)}. El Nivel Superior empieza el ${fechaSinAnio('2027-03-15')}.`;
+	}
 	if (provincia.slug === 'la-rioja' && fechasAnunciadas(jurisdiccion) && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `¿Cuándo empiezan las clases en La Rioja ${anio}? El inicio anunciado es el ${fechaTarjeta(jurisdiccion.inicio)}, difundido por la prensa el 15 de diciembre de 2026. El invierno va del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)} y el fin es el ${fechaSinAnio(jurisdiccion.fin)}. Pendiente de confirmación oficial.`;
 	}
@@ -558,7 +570,7 @@ export function preguntasProvincia(provincia: Provincia, jurisdiccion: Jurisdicc
 	if (provincia.slug === 'neuquen' && jurisdiccion.estado === 'oficial') return preguntasNeuquen(jurisdiccion, anio);
 	if (provincia.slug === 'tierra-del-fuego' && jurisdiccion.estado === 'oficial') return preguntasTierraDelFuego(jurisdiccion, anio);
 	if (provincia.slug === 'santiago-del-estero' && fechasAnunciadas(jurisdiccion)) return preguntasSantiagoDelEstero(jurisdiccion, anio);
-	if (provincia.slug === 'la-rioja' && fechasAnunciadas(jurisdiccion)) return preguntasLaRioja(jurisdiccion, anio);
+	if (provincia.slug === 'la-rioja' && (jurisdiccion.estado === 'oficial' || fechasAnunciadas(jurisdiccion))) return preguntasLaRioja(jurisdiccion, anio);
 	if (provincia.slug === 'catamarca' && jurisdiccion.estado === 'oficial') return preguntasCatamarca(jurisdiccion, anio);
 	if (provincia.slug === 'chubut' && jurisdiccion.estado === 'oficial') return preguntasChubut(jurisdiccion, anio);
 	if (provincia.slug === 'santa-cruz' && jurisdiccion.estado === 'oficial') return preguntasSantaCruz(jurisdiccion, anio);
@@ -680,6 +692,7 @@ export function keywordsLaRioja(anio: number): string[] {
 		`inicio de clases ${anio} la rioja`,
 		`vacaciones de invierno ${anio} la rioja`,
 		`ciclo lectivo ${anio} la rioja`,
+		'resolución ministerial 2942',
 	];
 }
 
@@ -1316,7 +1329,44 @@ export function preguntasSanLuis(jurisdiccion: Jurisdiccion, anio: number): { q:
 }
 
 export function preguntasLaRioja(jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
-	const fuente = jurisdiccion.fuente ?? 'https://nuevarioja.com.ar/sociedad/las-clases-comenzaran-el-2-de-marzo-en-la-provincia.htm';
+	const fuente = jurisdiccion.fuente ?? 'https://agencianoticiaslarioja.com.ar/el-ciclo-lectivo-2027-comenzara-en-la-rioja-el-2-de-marzo/';
+	const nuevaRioja = 'https://nuevarioja.com.ar/sociedad/las-clases-comenzaran-el-2-de-marzo-en-la-provincia.htm';
+	if (jurisdiccion.estado === 'oficial') {
+		return [
+			{
+				q: `¿Cuándo empiezan las clases en La Rioja ${anio}?`,
+				a: `El ${fechaTarjeta(jurisdiccion.inicio)}, en Inicial, Primario, Secundario y modalidades especiales, según la Resolución Ministerial Nº 2942. El Nivel Superior empieza el ${fechaTarjeta('2027-03-15')}. El calendario de todo el país está en el <a href="/calendario-escolar-${anio}/">calendario escolar ${anio}</a>.`,
+			},
+			{
+				q: `¿Cuándo son las vacaciones de invierno ${anio} en La Rioja?`,
+				a: `Del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)}, inclusive, según la Resolución Ministerial Nº 2942. El segundo cuatrimestre va del ${fechaTarjeta('2027-07-26')} al ${fechaTarjeta('2027-11-26')}. Las fechas de las demás provincias están en <a href="/vacaciones-de-invierno-${anio}/">vacaciones de invierno ${anio}</a>.`,
+			},
+			{
+				q: `¿Cuándo terminan las clases en La Rioja ${anio}?`,
+				a: `El período escolar termina el ${fechaTarjeta(jurisdiccion.fin)}, según la Resolución Ministerial Nº 2942. El período institucional cierra el ${fechaTarjeta('2027-12-17')}. Como respaldo de prensa, Nueva Rioja del 15 de diciembre de 2026 ubicó la evaluación del ${fechaTarjeta('2027-11-29')} al ${fechaTarjeta(jurisdiccion.fin)} y el fortalecimiento de cierre del ${fechaTarjeta('2027-12-06')} al ${fechaTarjeta('2027-12-13')}.`,
+			},
+			{
+				q: `¿Cuándo se presentan docentes y directivos en La Rioja en ${anio}?`,
+				a: `El ${fechaTarjeta('2027-02-01')} se presentan equipos técnicos y supervisores; el ${fechaTarjeta('2027-02-10')}, los directivos; el ${fechaTarjeta('2027-02-15')}, los docentes. Esas fechas no son el inicio de clases. El fortalecimiento de trayectorias va del 22 al 26 de febrero, según la Resolución Ministerial Nº 2942.`,
+			},
+			{
+				q: `¿Cuáles son los cuatrimestres del calendario ${anio} de La Rioja?`,
+				a: `El segundo cuatrimestre va del ${fechaTarjeta('2027-07-26')} al ${fechaTarjeta('2027-11-26')}, según la Resolución Ministerial Nº 2942. El período institucional va del ${fechaTarjeta('2027-02-01')} al ${fechaTarjeta('2027-12-17')}. Como respaldo de prensa, Nueva Rioja del 15 de diciembre de 2026 ubicó el primer cuatrimestre del ${fechaTarjeta(jurisdiccion.inicio)} al ${fechaTarjeta('2027-07-02')}, la intensificación del 2 al 31 de marzo y las jornadas institucionales del 16 al 19 de febrero, del 5 al 9 de abril y el 7 de julio.`,
+			},
+			{
+				q: `¿El calendario escolar ${anio} de La Rioja ya es oficial?`,
+				a: `Sí. El Ministerio de Educación lo oficializó mediante la Resolución Ministerial Nº 2942. La Agencia de Noticias del Gobierno de La Rioja lo publicó el 21 de diciembre de 2026.`,
+			},
+			{
+				q: `¿Qué feriados nacionales hay en ${anio}?`,
+				a: `${listaFeriados(anio)}. Los fija la <a href="${LEY_FERIADOS}" rel="noopener noreferrer">Ley 27.399</a>. ${notaPuentes(anio) ?? ''}`,
+			},
+			{
+				q: `¿Dónde se publicó el calendario escolar ${anio} de La Rioja?`,
+				a: `La fuente oficial es la <a href="${fuente}" rel="noopener noreferrer">Agencia de Noticias del Gobierno de La Rioja</a>, del 21 de diciembre de 2026, que cita la Resolución Ministerial Nº 2942. Como respaldo, <a href="${nuevaRioja}" rel="noopener noreferrer">Nueva Rioja</a> había difundido las mismas fechas de inicio, invierno y fin el 15 de diciembre de 2026.`,
+			},
+		];
+	}
 	const riojaVirtual = 'https://riojavirtual.com.ar/en-2027-las-clases-en-la-rioja-inician-el-dia-3-de-marzo/';
 	return [
 		{
@@ -1349,7 +1399,7 @@ export function preguntasLaRioja(jurisdiccion: Jurisdiccion, anio: number): { q:
 		},
 		{
 			q: `¿Dónde se publicó el anuncio del calendario escolar ${anio} de La Rioja?`,
-			a: `La nota está en <a href="${fuente}" rel="noopener noreferrer">Nueva Rioja</a>, del 15 de diciembre de 2026. También lo publica <a href="${riojaVirtual}" rel="noopener noreferrer">Rioja Virtual</a>. La URL de Rioja Virtual dice «3 de marzo», pero el título y el texto dicen 2 de marzo. No hay una fuente del Ministerio.`,
+			a: `La nota está en <a href="${nuevaRioja}" rel="noopener noreferrer">Nueva Rioja</a>, del 15 de diciembre de 2026. También lo publica <a href="${riojaVirtual}" rel="noopener noreferrer">Rioja Virtual</a>. La URL de Rioja Virtual dice «3 de marzo», pero el título y el texto dicen 2 de marzo. No hay una fuente del Ministerio.`,
 		},
 	];
 }
@@ -1660,6 +1710,11 @@ export function bloqueCitableCalendario(provincia: Provincia, jurisdiccion: Juri
 	return null;
 }
 
+export function bloqueCitableLaRioja(jurisdiccion: Jurisdiccion, anio: number): string | null {
+	if (jurisdiccion.estado !== 'oficial' || !jurisdiccion.inicio || !jurisdiccion.fin || !jurisdiccion.invierno.desde || !jurisdiccion.invierno.hasta || !jurisdiccion.fuente) return null;
+	return `Calendario escolar ${anio} de La Rioja: inicio el ${fechaTarjeta(jurisdiccion.inicio)}, vacaciones de invierno del ${fechaTarjeta(jurisdiccion.invierno.desde)} al ${fechaTarjeta(jurisdiccion.invierno.hasta)} y fin el ${fechaTarjeta(jurisdiccion.fin)}. Fuente: Resolución Ministerial Nº 2942, publicada por la Agencia de Noticias del Gobierno de La Rioja el 21 de diciembre de 2026 (${jurisdiccion.fuente}).`;
+}
+
 function preguntasGenericas(provincia: Provincia, jurisdiccion: Jurisdiccion, anio: number): { q: string; a: string }[] {
 	const lugar = lugarCalendario(provincia);
 	const nombre = nombreCalendario(provincia);
@@ -1815,26 +1870,34 @@ export function preguntasNacional(calendario: CalendarioEscolar): { q: string; a
 		})
 		.filter(Boolean)
 		.join('. ');
+	const pendientes = provincias.length - oficiales.length - anunciadas.length;
+	const cierreSinFecha = pendientes === 0 ? '' : ' El resto de las jurisdicciones sigue a confirmar, sin fechas estimadas.';
 	const inicio =
 		oficiales.length === 0
 			? fraseInicioAnunciado
-				? `${fraseInicioAnunciado}. El resto de las jurisdicciones sigue a confirmar, sin fechas estimadas.`
+				? `${fraseInicioAnunciado}.${cierreSinFecha}`
 				: `Ninguna provincia ni la Ciudad de Buenos Aires publicó todavía el inicio del ciclo lectivo ${anio}. No hay una fecha única ni fechas estimadas en esta página.`
-			: `Ya hay inicio oficial en ${nombres}.${fraseInicioAnunciado ? ` ${fraseInicioAnunciado}.` : ''} El resto de las jurisdicciones sigue a confirmar, sin fechas estimadas.`;
+			: `Ya hay inicio oficial en ${nombres}.${fraseInicioAnunciado ? ` ${fraseInicioAnunciado}.` : ''}${cierreSinFecha}`;
+	const cierreInvierno = pendientes === 0 ? '' : ' En el resto de las provincias siguen a confirmar.';
 	const invierno =
 		oficiales.length === 0
 			? frasePrevisto
-				? `${frasePrevisto}. En el resto de las provincias el receso sigue a confirmar.`
+				? `${frasePrevisto}.${pendientes === 0 ? '' : ' En el resto de las provincias el receso sigue a confirmar.'}`
 				: `Las vacaciones de invierno ${anio} las define cada jurisdicción. Todavía no hay fechas oficiales cargadas.`
-			: `Las vacaciones de invierno ${anio} ya están publicadas en ${nombres}.${frasePrevisto ? ` ${frasePrevisto}.` : ''} En el resto de las provincias siguen a confirmar.`;
+			: `Las vacaciones de invierno ${anio} ya están publicadas en ${nombres}.${frasePrevisto ? ` ${frasePrevisto}.` : ''}${cierreInvierno}`;
 	const dias =
 		oficiales.length === provincias.length
 			? 'El Consejo Federal de Educación suele pautar 190 días de clase. La cantidad exacta la define cada ministerio provincial en su resolución.'
 			: `El Consejo Federal de Educación suele pautar 190 días de clase, pero el número de ${anio} lo fija cada provincia al publicar su calendario. Todavía no está cargado para todas las jurisdicciones.`;
+	const nombresAnunciadas = enumerar(anunciadas.map((provincia) => nombreCalendario(provincia)));
 	const publicacion =
 		oficiales.length === 0
 			? `Cada ministerio de educación lo publica por su cuenta, en general entre noviembre y febrero. El calendario oficial ${anio} todavía no está publicado.`
-			: `Cada ministerio lo publica por su cuenta, en general entre noviembre y febrero. Ya hay calendario oficial en ${nombres}. El resto sigue a confirmar.`;
+			: pendientes === 0
+				? anunciadas.length === 0
+					? `Cada ministerio lo publica por su cuenta, en general entre noviembre y febrero. Ya hay calendario oficial en ${nombres}.`
+					: `Cada ministerio lo publica por su cuenta, en general entre noviembre y febrero. Ya hay calendario oficial en ${nombres}. ${nombresAnunciadas} ${anunciadas.length === 1 ? 'anunció fechas y todavía no publicó una resolución' : 'anunciaron fechas y todavía no publicaron una resolución'}.`
+				: `Cada ministerio lo publica por su cuenta, en general entre noviembre y febrero. Ya hay calendario oficial en ${nombres}. El resto sigue a confirmar.`;
 	const publicadas = oficiales.filter((provincia) => {
 		const item = calendario.jurisdicciones[provincia.slug];
 		return Boolean(item?.inicio && item.fin);
@@ -1960,10 +2023,14 @@ export function introVacacionesInvierno(calendario: CalendarioEscolar): string {
 	if (pendientes === 0 && !extra) {
 		return `${base} Ya hay fechas oficiales en las 24 jurisdicciones.`;
 	}
+	const cierrePendientesInvierno =
+		pendientes === 0
+			? ''
+			: ` ${pendientes} ${pendientes === 1 ? 'jurisdicción todavía no publicó' : 'jurisdicciones todavía no publicaron'} el calendario ${anio}.`;
 	if (oficiales.length === 1) {
-		return `${base} Por ahora ${confirmadas}.${previsto} ${pendientes} jurisdicciones todavía no publicaron el calendario ${anio}.`;
+		return `${base} Por ahora ${confirmadas}.${previsto}${cierrePendientesInvierno}`;
 	}
-	return `${base} Por ahora ${confirmadas}.${previsto} ${pendientes} jurisdicciones todavía no publicaron el calendario ${anio}.`;
+	return `${base} Por ahora ${confirmadas}.${previsto}${cierrePendientesInvierno}`;
 }
 
 function respuestaInviernoProvincia(calendario: CalendarioEscolar, slug: string, etiqueta: string): string {
@@ -1988,6 +2055,9 @@ function respuestaInviernoProvincia(calendario: CalendarioEscolar, slug: string,
 	}
 	if (slug === 'san-juan' && jurisdiccion && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `El receso de invierno ${calendario.anio} en San Juan está previsto del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo difundió Código Docente el 10 de diciembre de 2026, citando la Resolución N.º 23745-ME-2026, y el Ministerio todavía no la publicó.`;
+	}
+	if (slug === 'la-rioja' && jurisdiccion && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${calendario.anio} en La Rioja van del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive, según la Resolución Ministerial Nº 2942. El segundo cuatrimestre va del 26 de julio al 26 de noviembre.`;
 	}
 	if (slug === 'la-rioja' && jurisdiccion && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `El receso de invierno ${calendario.anio} en La Rioja está previsto del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo difundió la prensa el 15 de diciembre de 2026 y el Ministerio de Educación todavía no publicó una resolución. El segundo cuatrimestre arranca el 26 de julio.`;
@@ -2060,11 +2130,20 @@ export function preguntasVacacionesInvierno(calendario: CalendarioEscolar): { q:
 			return `${nombreCalendario(provincia)} tiene previsto el receso desde el ${fechaTarjeta(item.invierno.desde)}`;
 		})
 		.join('. ');
-	const resto = fraseAnuncio ? `${fraseAnuncio}. En el resto de las provincias el receso sigue a confirmar.` : 'En el resto de las provincias el receso sigue a confirmar.';
+	const pendientesInvierno = provincias.length - oficiales.length - anunciados.length;
+	const resto = fraseAnuncio
+		? pendientesInvierno === 0
+			? `${fraseAnuncio}.`
+			: `${fraseAnuncio}. En el resto de las provincias el receso sigue a confirmar.`
+		: pendientesInvierno === 0
+			? 'Las 24 jurisdicciones ya tienen fecha de receso.'
+			: 'En el resto de las provincias el receso sigue a confirmar.';
 	const cuando =
 		oficiales.length === 0
 			? fraseAnuncio
-				? `${fraseAnuncio}. En el resto de las provincias el receso sigue a confirmar.`
+				? pendientesInvierno === 0
+					? `${fraseAnuncio}.`
+					: `${fraseAnuncio}. En el resto de las provincias el receso sigue a confirmar.`
 				: `Las vacaciones de invierno ${anio} las define cada jurisdicción. Todavía no hay fechas oficiales cargadas.`
 			: oficiales.length === 1
 				? `Por ahora solo ${nombres[0]} confirmó el receso: del ${rangoTarjeta(calendario.jurisdicciones[oficiales[0]!.slug]!.invierno.desde, calendario.jurisdicciones[oficiales[0]!.slug]!.invierno.hasta)}. ${resto}`
@@ -2193,6 +2272,9 @@ export function textoSeccionInvierno(provincia: Provincia, jurisdiccion: Jurisdi
 	}
 	if (provincia.slug === 'san-juan' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en San Juan están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo difundió Código Docente el 10 de diciembre de 2026, citando la Resolución N.º 23745-ME-2026, y el Ministerio todavía no la publicó.`;
+	}
+	if (provincia.slug === 'la-rioja' && jurisdiccion.estado === 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return `Las vacaciones de invierno ${anio} en La Rioja son del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive, según la Resolución Ministerial Nº 2942. El segundo cuatrimestre va del 26 de julio al 26 de noviembre.`;
 	}
 	if (provincia.slug === 'la-rioja' && jurisdiccion.estado !== 'oficial' && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
 		return `Las vacaciones de invierno ${anio} en La Rioja están previstas del ${rangoTarjeta(jurisdiccion.invierno.desde, jurisdiccion.invierno.hasta)}, inclusive. Lo difundió la prensa el 15 de diciembre de 2026 y el Ministerio de Educación todavía no publicó una resolución. El segundo cuatrimestre arranca el 26 de julio.`;

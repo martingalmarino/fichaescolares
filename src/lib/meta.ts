@@ -575,8 +575,9 @@ export function h1CalendarioProvincia(provincia: Provincia, anio: number, jurisd
 		if (inicio && estado === 'oficial') return 'Calendario Escolar 2027 San Juan: clases desde el 1/3';
 		if (inicio) return '¿Cuándo empiezan las clases en San Juan 2027? El 1 de marzo';
 	}
-	if (provincia.slug === 'la-rioja' && anio === 2027 && estado !== 'oficial') {
+	if (provincia.slug === 'la-rioja' && anio === 2027) {
 		const inicio = jurisdiccion && 'inicio' in jurisdiccion ? jurisdiccion.inicio : calendarios.find((item) => item.anio === anio)?.jurisdicciones['la-rioja']?.inicio;
+		if (inicio && estado === 'oficial') return 'Calendario Escolar 2027 La Rioja: clases desde el 2/3';
 		if (inicio) return 'Calendario escolar 2027 de La Rioja: inicio anunciado el 2 de marzo';
 	}
 	if (provincia.slug === 'tucuman' && anio === 2027) {
@@ -637,8 +638,11 @@ export function metaCalendarioEscolar(anio: number): MetaPagina {
 	const jujuyOficial = calendario?.jurisdicciones.jujuy?.estado === 'oficial';
 	const laPampaOficial = calendario?.jurisdicciones['la-pampa']?.estado === 'oficial';
 	const sanJuanOficial = calendario?.jurisdicciones['san-juan']?.estado === 'oficial';
+	const laRiojaOficial = calendario?.jurisdicciones['la-rioja']?.estado === 'oficial';
 	const description =
-		anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial && entreRiosOficial && corrientesOficial && sanLuisOficial && misionesOficial && saltaOficial && rioNegroOficial && santaFeOficial && chacoOficial && formosaOficial && buenosAiresOficial && neuquenOficial && tierraDelFuegoOficial && tucumanOficial && jujuyOficial && laPampaOficial && sanJuanOficial
+		anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial && entreRiosOficial && corrientesOficial && sanLuisOficial && misionesOficial && saltaOficial && rioNegroOficial && santaFeOficial && chacoOficial && formosaOficial && buenosAiresOficial && neuquenOficial && tierraDelFuegoOficial && tucumanOficial && jujuyOficial && laPampaOficial && sanJuanOficial && laRiojaOficial
+			? 'Calendario escolar 2027: oficial en 23 de 24 jurisdicciones, incluida La Rioja (Res. 2942). Santiago del Estero sigue a confirmar el fin del ciclo.'
+			: anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial && entreRiosOficial && corrientesOficial && sanLuisOficial && misionesOficial && saltaOficial && rioNegroOficial && santaFeOficial && chacoOficial && formosaOficial && buenosAiresOficial && neuquenOficial && tierraDelFuegoOficial && tucumanOficial && jujuyOficial && laPampaOficial && sanJuanOficial
 			? 'Calendario escolar 2027: oficial en 22 de 24 jurisdicciones, anexo CFE. Buenos Aires, Neuquén, Tucumán, Jujuy, La Pampa y San Juan ya son oficiales.'
 			: anio === 2027 && cabaOficial && cordobaOficial && mendozaOficial && catamarcaOficial && chubutOficial && santaCruzOficial && entreRiosOficial && corrientesOficial && sanLuisOficial && misionesOficial && saltaOficial && rioNegroOficial && santaFeOficial && chacoOficial && formosaOficial
 			? '¿Cuándo empiezan las clases en 2027? Oficial en 15 de 24 provincias, incluida Formosa. CABA, Córdoba, Mendoza, Salta, San Luis y Santa Cruz también.'
@@ -715,6 +719,7 @@ export function metaVacacionesInvierno(anio: number): MetaPagina {
 	const jujuyInvierno = calendario?.jurisdicciones.jujuy;
 	const laPampaInvierno = calendario?.jurisdicciones['la-pampa'];
 	const sanJuanInvierno = calendario?.jurisdicciones['san-juan'];
+	const laRiojaInvierno = calendario?.jurisdicciones['la-rioja'];
 	const recesoBuenosAires = buenosAiresInvierno?.estado === 'oficial' ? recesoJulio(buenosAiresInvierno.invierno.desde, buenosAiresInvierno.invierno.hasta) : null;
 	const recesoNeuquen = neuquenInvierno?.estado === 'oficial' ? recesoJulio(neuquenInvierno.invierno.desde, neuquenInvierno.invierno.hasta) : null;
 	const recesoTierraDelFuego = tierraDelFuegoInvierno?.estado === 'oficial' ? recesoJulio(tierraDelFuegoInvierno.invierno.desde, tierraDelFuegoInvierno.invierno.hasta) : null;
@@ -722,6 +727,7 @@ export function metaVacacionesInvierno(anio: number): MetaPagina {
 	const recesoJujuy = jujuyInvierno?.estado === 'oficial' ? recesoJulio(jujuyInvierno.invierno.desde, jujuyInvierno.invierno.hasta) : null;
 	const recesoLaPampa = laPampaInvierno?.estado === 'oficial' ? recesoJulio(laPampaInvierno.invierno.desde, laPampaInvierno.invierno.hasta) : null;
 	const recesoSanJuan = sanJuanInvierno?.estado === 'oficial' ? recesoJulio(sanJuanInvierno.invierno.desde, sanJuanInvierno.invierno.hasta) : null;
+	const recesoLaRioja = laRiojaInvierno?.estado === 'oficial' ? recesoJulio(laRiojaInvierno.invierno.desde, laRiojaInvierno.invierno.hasta) : null;
 	const mismoRecesoCentro =
 		recesoCatamarca === recesoCordoba && recesoChubut === recesoCordoba && recesoSantaCruz === recesoCordoba && recesoEntreRios === recesoCordoba && recesoCorrientes === recesoCordoba;
 	if (
@@ -747,9 +753,10 @@ export function metaVacacionesInvierno(anio: number): MetaPagina {
 		recesoTucuman === recesoCordoba &&
 		recesoLaPampa === recesoCordoba &&
 		recesoSanJuan === recesoCordoba &&
+		recesoLaRioja === recesoCordoba &&
 		recesoTierraDelFuego
 	) {
-		description = `Vacaciones de invierno ${anio}: CABA, Buenos Aires, Chaco y Jujuy, ${recesoCaba}; Tierra del Fuego, ${recesoTierraDelFuego.replace(' de julio', '')}; Mendoza, ${recesoMendoza.replace(' de julio', '')}. Veintidós ya confirmaron.`;
+		description = `Vacaciones de invierno ${anio}: CABA, Buenos Aires, Chaco y Jujuy, ${recesoCaba}; Tierra del Fuego, ${recesoTierraDelFuego.replace(' de julio', '')}; Mendoza, ${recesoMendoza.replace(' de julio', '')}. Veintitrés ya confirmaron.`;
 	} else if (
 		recesoCaba &&
 		recesoChaco === recesoCaba &&
@@ -1057,6 +1064,14 @@ function detalleMetaCalendarioProvincia(provincia: Provincia, jurisdiccion: Juri
 			title: '¿Cuándo empiezan las clases en San Juan 2027? 1 de marzo',
 			description:
 				'¿Cuándo empiezan las clases 2027 en San Juan? Anunciado, Res. 23745-ME-2026 (prensa 10/12): inicio 1/3 (secundario 3/3), invierno 12 al 23/7 y fin 17/12.',
+		};
+	}
+	if (provincia.slug === 'la-rioja' && anio === 2027 && jurisdiccion.estado === 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
+		return {
+			ruta: `/calendario-escolar-${anio}/${provincia.slug}/`,
+			title: 'Calendario Escolar 2027 La Rioja: clases desde el 2/3',
+			description:
+				'Oficial, Res. Ministerial Nº 2942: en La Rioja las clases empiezan el 2 de marzo, el invierno va del 12 al 23 de julio y terminan el 3 de diciembre.',
 		};
 	}
 	if (provincia.slug === 'la-rioja' && anio === 2027 && jurisdiccion.estado !== 'oficial' && jurisdiccion.inicio && jurisdiccion.fin && jurisdiccion.invierno.desde && jurisdiccion.invierno.hasta) {
