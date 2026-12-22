@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { inicioClases } from '../data/inicio-clases';
+const titulo='Vuelta a clases 2027';
+const ruta='/vuelta-a-clases-2027/';
+---
+<BaseLayout title="Vuelta a clases 2027 | Carátulas y horarios en PDF gratis | Aulita"
+ description="Descargá carátulas por materia, horarios semanales y una lista para preparar la mochila. Nueve hojas A4 gratis para el inicio de clases en Argentina."
+ jsonLd={{'@context':'https://schema.org','@type':'ItemList',name:titulo,itemListElement:inicioClases.map((r,i)=>({'@type':'ListItem',position:i+1,name:r.nombre,url:new URL('/imprimibles/2027/'+r.id+'.pdf',Astro.site ?? Astro.url).href}))}}>
+ <article class="coleccion">
+  <Breadcrumbs items={[{label:'Inicio',href:'/'},{label:titulo}]} />
+  <h1>{titulo}</h1>
+  <p class="intro-kit">Prepará la carpeta, organizá la semana y revisá la mochila. Elegí qué imprimir entre nueve hojas A4 gratuitas.</p>
+  <nav aria-label="Imprimibles de la colección">{inicioClases.map(r=><a href={'#'+r.id}>{r.nombre}</a>)}</nav>
+  {inicioClases.map((r,i)=>{
+    const pdf='/imprimibles/2027/'+r.id+'.pdf';
+    return <section id={r.id}>
+     <a class="foto" style={{backgroundColor:r.fondo}} href={pdf} aria-label={'Abrir PDF de '+r.nombre}>
+      <img src={'/imprimibles/2027/'+r.id+'.webp'} alt={'Primera hoja de '+r.nombre} width={i===1?842:596} height={i===1?596:842} loading={i?'lazy':'eager'}/>
+     </a>
+     <div>
+      <small>PDF · A4 {i===1?'horizontal':'vertical'} · {r.paginas} {r.paginas===1?'hoja':'hojas'}</small>
+      <h2 class="text-2xl">{r.nombre}</h2>
+      <p>{r.texto}</p>
+      <div class="acciones">
+       <a class="bajar" href={pdf} download aria-label={'Descargar PDF de '+r.nombre}>Descargar PDF ↓</a>
+       <a href={pdf} aria-label={'Ver '+r.nombre+' en PDF'}>Ver PDF</a>
+      </div>
+      <p class="tip">{r.consejo}</p>
+     </div>
+    </section>
+  })}
+  <aside><h2 class="text-2xl">Para completar la mochila</h2>
+   <p>Personalizá las <a href="/etiquetas-escolares/">etiquetas para útiles</a> y consultá el <a href="/calendario-escolar-2027/">calendario de tu provincia</a>. Si preparás el inicio del curso, también podés armar tu <a href="/planificador-docente-2027/">planificador docente</a>.</p>
+  </aside>
+ </article>
+</BaseLayout>
+<style>
+ .coleccion{max-width:68rem;margin:auto;padding:2rem 1rem;color:#172e40}
+ p{line-height:1.65;margin-top:.85rem;max-width:65ch}
+ .intro-kit{font-size:1.1rem}
+ nav,.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin:1.2rem 0}
+ a{color:#204fc5;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+ nav a,.acciones a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1rem}
+ nav a{border-radius:2rem;border:1px solid #bdc8cb;text-decoration:none}
+ nav a:hover,nav a:focus-visible{background:#fff}
+ section{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(1.5rem,5vw,5rem);padding:2rem 0;border-top:1px solid #dbded9;align-items:center;scroll-margin-top:1rem}
+ .foto{display:grid;place-items:center;height:22rem;border-radius:18px;padding:1.3rem;overflow:hidden}
+ img{max-height:19rem;max-width:100%;width:auto;height:auto;box-shadow:0 5px 14px #172e4028;transform:rotate(-3deg)}
+ small{font-weight:700;letter-spacing:.07em;text-transform:uppercase;display:block;margin-bottom:.6rem;font-size:.75rem}
+ .bajar{background:#204fc5;color:white;border-radius:10px;text-decoration:none}
+ .bajar:hover{background:#163784}
+ .tip{font-size:.93rem;border-left:3px solid #ffbe37;padding-left:1rem;color:#405369}
+ aside{background:#e7f6f0;border-radius:16px;padding:1.5rem}
+ @media(max-width:680px){section{grid-template-columns:minmax(0,1fr);gap:1.2rem}.foto{height:16rem}img{max-height:13rem}nav{gap:.4rem}nav a,.acciones a{font-size:.875rem;padding:.5rem .7rem}}
+</style>
