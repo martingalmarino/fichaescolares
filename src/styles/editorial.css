@@ -1,0 +1,122 @@
+/* La hoja y los estilos de impresión se mantienen independientes. */
+@media screen {
+ body[data-tema] {
+  --papel:#fffdf6; --tinta:#172e40; --lapicera:#204fc5; --linea:#dbded9;
+  --editorial: Georgia, 'Times New Roman', serif;
+  --acento:#ccdafa; --suave:#edf2ff;
+  background:var(--papel);
+ }
+ body[data-tema="docentes"] { --acento:#bce6d7; --suave:#e7f6f0 }
+ body[data-tema="lengua"] { --acento:#f8c8b7; --suave:#fff0e9 }
+ body[data-tema="actividades"] { --acento:#ffdd93; --suave:#fff3d8 }
+ body[data-tema="geografia"] { --acento:#bce3ed; --suave:#e8f6fa }
+ html {scroll-padding-top:5.25rem}
+ body #generadores {scroll-margin-top:1rem}
+ .salto-aulita {position:fixed;z-index:90;top:-10rem;left:1rem;background:white;padding:1rem}
+ .salto-aulita:focus {top:1rem}
+ body :is(a,button,summary,select,input,textarea):focus-visible {outline:3px solid var(--lapicera);outline-offset:3px}
+ .cabecera {background:var(--papel);border-color:var(--linea);color:var(--tinta)}
+ .cabecera nav :is(a,summary) {font-weight:600;color:var(--tinta);border-radius:10px;padding-inline:.72rem}
+ .cabecera summary::after {content:'';width:7px;height:7px;margin:-3px 0 0 9px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+ .cabecera details[open] summary::after {transform:rotate(225deg);margin-top:4px}
+ .cabecera details>div {border-radius:14px;box-shadow:0 10px 26px #172e401a}
+ .cabecera .bg-sol,.pie-aulita [data-footer-franja] {background:#ffce68}
+ .cabecera nav :is(a:hover,summary:hover,a[aria-current],details[open]>summary) {background:var(--suave);color:var(--lapicera)}
+ #menu-movil {max-height:calc(100dvh - 5rem);overflow:auto;overscroll-behavior:contain;padding-bottom:1.25rem}
+ .cabecera [data-menu-boton] {background:var(--suave);color:var(--tinta);border-radius:12px}
+ .pie-aulita {background:var(--tinta);margin-top:2rem}
+ .pie-aulita h2 {color:#ffdd93;letter-spacing:.11em}
+ .pie-aulita a:focus-visible {outline-color:white}
+ .pie-aulita [data-footer-franja] a:focus-visible {outline-color:var(--tinta)}
+ .pie-aulita [data-footer-franja] p {justify-content:space-between}
+ .pie-cierre {max-width:70rem;margin:auto;border-top:1px solid #ffffff36;padding:1.25rem 1rem;display:flex;justify-content:space-between;gap:1rem;font-size:.875rem;font-weight:600}
+ .pie-cierre a:hover {text-decoration:underline}
+
+ /* Títulos, migas y lectura */
+ main nav[aria-label="Miga de pan"] {font-size:.83rem;color:#4b5b70;margin-bottom:1.35rem}
+ main nav[aria-label="Miga de pan"] a, main .text-celeste:not(.a4 *) {color:var(--lapicera)}
+ main nav[aria-label="Miga de pan"] a:hover {text-decoration:underline}
+ body:not([data-seccion="inicio"]) main h1:not(.a4 *, .preview-frame *, .print-solo *) {
+  color:var(--tinta);font:700 clamp(2.1rem,4vw,3.65rem)/1.06 var(--editorial);
+  letter-spacing:-.044em;text-wrap:balance;overflow-wrap:anywhere;max-width:34ch;
+ }
+ body:not([data-seccion="inicio"]) main h1:not(.a4 *, .preview-frame *, .print-solo *)::before {
+  content:"";display:block;width:4.25rem;height:.45rem;border-radius:8px;background:var(--acento);margin-bottom:.9rem;
+ }
+ main h1+p.text-muted {color:#455569;line-height:1.7;font-size:clamp(1rem,1.4vw,1.125rem)}
+ main :is(h2.text-2xl,h2.text-xl,h2.text-3xl,.mas-aulita h2):not(.a4 *, .preview-frame *, .panel *, .print-solo *) {
+  color:var(--tinta);font:700 clamp(1.65rem,2.65vw,2.2rem)/1.13 var(--editorial);letter-spacing:-.035em;
+ }
+ main :is(section,div).no-print.max-w-3xl {line-height:1.75}
+ main details[data-q] {background:white;border-color:var(--linea)}
+ main details[data-q][open] summary {background:var(--suave)}
+ main details[data-q][open] p {padding-top:.85rem;color:#405369}
+ main details[data-q] summary:hover {color:var(--lapicera)}
+
+ /* Colecciones */
+ :is([data-seccion="mapas"],[data-seccion="laminas"]) main form.grid {
+  padding:1.1rem;background:var(--suave);border-radius:16px;border:1px solid var(--acento)
+ }
+ main :is(form.grid,.panel) :is(select,textarea,input:not([type=checkbox],[type=radio],[type=color],[type=range],[type=file])) {
+  background-color:white;border-color:#bbc7d2;border-radius:9px;min-height:44px;max-width:100%;color:var(--tinta)
+ }
+ main :is(ul.grid,div.grid) a.rounded-card:not(.a4 *) {
+  border-radius:16px;border-color:var(--linea);box-shadow:0 3px 0 #172e400d;color:var(--tinta)
+ }
+ main :is(ul.grid,div.grid) a.rounded-card:hover {border-color:var(--lapicera);box-shadow:0 4px 0 #204fc51a}
+ main ul.grid li:nth-child(4n+1) {--fondo-ficha:#ffebbc}
+ main ul.grid li:nth-child(4n+2) {--fondo-ficha:#d6f0e6}
+ main ul.grid li:nth-child(4n+3) {--fondo-ficha:#ffe1d5}
+ main ul.grid li:nth-child(4n) {--fondo-ficha:#e0e9ff}
+ main ul.grid a.rounded-card>img.object-contain {background:var(--fondo-ficha);padding:.8rem;border-radius:10px}
+ main ul.grid a.rounded-card>span.bg-celeste-50 {background:var(--fondo-ficha)}
+ main ul.grid a.rounded-card>:is(h2,span.mt-3.font-semibold) {font:700 1.35rem/1.16 var(--editorial);letter-spacing:-.025em}
+ main nav[aria-label="Meses"] a,main .grilla-chip {border-radius:99px;font-weight:600}
+ main nav[aria-label="Meses"] a:hover,main .grilla-chip[aria-pressed="true"] {background:var(--tinta);color:white}
+ main .grilla-barra {background:var(--suave);border-radius:16px;padding:1rem}
+ main .grilla-barra .grilla-cta {background:var(--lapicera);color:white;border-radius:10px}
+ [data-seccion="efemerides"] main section.scroll-mt-6 {background:white;padding:1.25rem;border-radius:14px;border:1px solid var(--linea);border-top:6px solid var(--acento);min-width:0}
+ [data-seccion="efemerides"] main section.scroll-mt-6 li a:hover {color:var(--lapicera)}
+
+ /* Editores. No se cambia el tamaño de .a4 ni su contenedor de escala. */
+ main aside.panel {background:white;border:1px solid var(--linea);border-top:6px solid var(--acento);border-radius:16px;box-shadow:0 4px 0 #172e400b;min-width:0}
+ main aside.panel>button:first-child {font:700 1.35rem/1.2 var(--editorial);min-height:44px}
+ main .panel label {color:var(--tinta)}
+ main .panel :is(input[type="checkbox"],input[type="radio"],input[type="range"]) {accent-color:var(--lapicera)}
+ main .panel button.bg-celeste,main .panel button[aria-pressed=true].text-white {background:var(--lapicera);color:white}
+ main .rounded-card.bg-celeste-50:has(.preview-frame) {
+  border-radius:16px;background:radial-gradient(#bfd0d8 .8px,transparent 1px) center/14px 14px,#e9eff3;
+  box-shadow:inset 0 0 0 1px #d6dfe7
+ }
+ main .preview-frame>.a4 {box-shadow:0 4px 14px #172e401c}
+ main .barra-fija {border-color:var(--linea);box-shadow:0 -4px 18px #172e400d}
+ main :is(.no-print,.panel) button.rounded-control {border-radius:10px}
+ main :is(.no-print,.panel) button.bg-sol {background:var(--lapicera);color:white}
+ main :is(.no-print,.panel) button.bg-sol:hover {background:#153889}
+ @media(min-width:1280px) {
+  main aside.panel:has(>button[aria-expanded]:first-child)::before {
+   content:'Opciones';display:block;font:700 1.45rem/1.15 var(--editorial);color:var(--tinta);
+   padding-bottom:.8rem;border-bottom:1px solid var(--linea);margin-bottom:1rem
+  }
+ }
+ .mas-aulita {max-width:72rem;margin:2.5rem auto 0;padding:0 1rem 1rem}
+ .mas-aulita>div {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--linea);padding-top:1.5rem}
+ .mas-aulita>div a {font-size:.9rem;font-weight:600;color:var(--lapicera);text-decoration:underline;text-underline-offset:4px}
+ .mas-aulita ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.25rem}
+ .mas-aulita li a {display:flex;align-items:center;gap:.8rem;height:100%;background:white;padding:1rem;border:1px solid var(--linea);border-radius:14px;font-weight:600;color:var(--tinta)}
+ .mas-aulita li a:hover {border-color:var(--lapicera);color:var(--lapicera)}
+ .mas-aulita li a>span:first-child {flex-shrink:0;background:var(--suave)}
+ .mas-aulita li a>span:last-child {margin-left:auto}
+ @media(max-width:760px) {
+  .mas-aulita ul {grid-template-columns:1fr;gap:.65rem}
+  .mas-aulita li a {padding:.75rem}
+  main :is(form.grid,.panel) :is(select,input,textarea) {font-size:1rem}
+  .pie-aulita a {overflow-wrap:anywhere}
+  main .grilla-barra {padding:.7rem}
+  .pie-aulita [data-footer-franja] p {gap:0}
+ }
+ @media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  .portada .muestra .papel {transition:none}
+ }
+}

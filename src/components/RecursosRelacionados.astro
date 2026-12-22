@@ -1,0 +1,36 @@
+---
+import ToolIcon from './ToolIcon.astro';
+const opciones = {
+ mapas:['mapas','Mapas escolares','mapas'],
+ provincia:['provincias','Fichas por provincia','provincia'],
+ tarjetas:['tarjetas-educativas','Tarjetas educativas','tarjetas'],
+ letras:['sopa-de-letras','Sopa de letras','sopa'],
+ caligrafia:['caligrafia','Caligrafía','caligrafia'],
+ proceres:['crucigrama-proceres','Crucigrama de próceres','crucigrama'],
+ agenda:['agenda-docente-2027','Agenda docente','agenda'],
+ plan:['planificador-docente-2027','Planificador docente','planificador'],
+ registro:['registro-de-asistencia','Registro de asistencia','asistencia'],
+ anual:['planificacion-anual','Planificación anual','planificacion'],
+ dibujo:['laminas','Láminas para colorear','laminas'],
+ etiquetas:['etiquetas-escolares','Etiquetas escolares','etiquetas'],
+ cuentas:['tablas-y-operaciones','Tablas y operaciones','tablas'],
+} as const;
+const grupos = {
+ geografia:['mapas','provincia','tarjetas','dibujo'],
+ docentes:['plan','registro','agenda','anual'],
+ lengua:['letras','caligrafia','tarjetas','proceres'],
+ actividades:['dibujo','letras','etiquetas','tarjetas'],
+ general:['cuentas','tarjetas','mapas','caligrafia'],
+} as const;
+interface Props { tema:keyof typeof grupos; seccion:string }
+const {tema,seccion}=Astro.props;
+const relacionados=grupos[tema].map(key=>opciones[key]).filter(([ruta])=>ruta!==seccion).slice(0,3);
+---
+<nav class="mas-aulita no-print" aria-label="Recursos relacionados">
+ <div><h2>Más para el aula</h2><a href="/#generadores">Ver todos →</a></div>
+ <ul>
+  {relacionados.map(([ruta,nombre,icono])=>(
+   <li><a href={`/${ruta}/`}><ToolIcon name={icono}/>{nombre}<span aria-hidden="true">→</span></a></li>
+  ))}
+ </ul>
+</nav>

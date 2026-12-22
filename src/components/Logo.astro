@@ -6,6 +6,15 @@ interface Props {
 const { clara = false } = Astro.props;
 ---
 
-<span class:list={['border-b-2 border-sol pb-0.5 text-[1.75rem] font-bold leading-none tracking-tight', clara ? 'text-white' : 'text-celeste']}>
-	Aulita
+<span class:list={['aulita-logo',{clara}]}>
+ <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+  <circle cx="20" cy="20" r="19" fill="#ffbe37"/>
+  <g transform="rotate(-12 20 20)" fill="none" stroke="#172e40" stroke-width="2.8" stroke-linecap="round">
+   <path d="M14 14v3m12-3v3M12 23q8 10 16 0"/>
+  </g>
+ </svg>Aulita
 </span>
+<style>
+ .aulita-logo{display:inline-flex;align-items:center;gap:9px;font:700 2.25rem/1 Georgia,serif;letter-spacing:-.055em;color:#204fc5}
+ .clara{color:white}
+</style>

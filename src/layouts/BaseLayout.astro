@@ -6,6 +6,8 @@ import '@fontsource/inter/latin-700.css';
 import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 import inter700 from '@fontsource/inter/files/inter-latin-700-normal.woff2?url';
 import '../styles/global.css';
+import '../styles/editorial.css';
+import RecursosRelacionados from '../components/RecursosRelacionados.astro';
 import '../styles/print.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -53,6 +55,11 @@ const sitioLd = {
 		},
 	],
 };
+const seccion = Astro.url.pathname.split('/')[1] || 'inicio';
+const tema = /^(mapas|provincias)/.test(seccion) ? 'geografia'
+ : /^(agenda|planifica|registro|calendario|vacaciones|como-se-califica)/.test(seccion) ? 'docentes'
+ : /^(caligrafia|crucigrama|sopa|tarjetas)/.test(seccion) ? 'lengua'
+ : /^(efemerides|laminas|etiquetas)/.test(seccion) ? 'actividades' : 'general';
 ---
 
 <!doctype html>
@@ -119,13 +126,15 @@ const sitioLd = {
 			);
 		</script>
 	</head>
-	<body class="min-h-screen bg-bg font-sans text-texto antialiased">
+	<body id="inicio-aulita" data-tema={tema} data-seccion={seccion} class="min-h-screen bg-bg font-sans text-texto antialiased">
 		<!-- Google Tag Manager (noscript) -->
 		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TL387NWZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 		<!-- End Google Tag Manager (noscript) -->
+		<a class="salto-aulita no-print" href="#contenido-aulita">Saltar al contenido</a>
 		<Header />
-		<main>
+		<main id="contenido-aulita" tabindex="-1">
 			<slot />
+			{seccion !== "inicio" && <RecursosRelacionados tema={tema} seccion={seccion} />}
 		</main>
 		<Footer />
 		<Consentimiento client:load gaId={gaId} />
