@@ -101,7 +101,7 @@ const tema = /^(mapas|provincias)/.test(seccion) ? 'geografia'
 		<title>{title}</title>
 		<slot name="head" />
 		{
-			adsense && (
+			adsense && !Astro.url.pathname.startsWith('/noticias/') && (
 				<script
 					is:inline
 					async
