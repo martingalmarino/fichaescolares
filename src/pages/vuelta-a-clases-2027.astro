@@ -24,7 +24,9 @@ const ruta='/vuelta-a-clases-2027/';
       <h2 class="text-2xl">{r.nombre}</h2>
       <p>{r.texto}</p>
       <div class="acciones">
-       <a class="bajar" href={pdf} download aria-label={'Descargar PDF de '+r.nombre}>Descargar PDF ↓</a>
+       {r.id==='caratulas' && <a class="bajar" href="/caratulas-escolares/">Personalizar carátula</a>}
+       {r.id==='horarios' && <a class="bajar" href="/horario-semanal/">Editar horario</a>}
+       <a class:list={{bajar:r.id==="mochila"}} href={pdf} download aria-label={'Descargar PDF de '+r.nombre}>{r.id==="mochila"?"Descargar PDF ↓":"PDF para completar a mano ↓"}</a>
        <a href={pdf} aria-label={'Ver '+r.nombre+' en PDF'}>Ver PDF</a>
       </div>
       <p class="tip">{r.consejo}</p>

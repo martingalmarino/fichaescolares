@@ -206,11 +206,11 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
   <button type="button" class="reiniciar" hidden>Limpiar búsqueda y filtros</button>
   <div class="catalogo" id="catalogo">
    {inicioClases.map(r=>(
-    <a class="recurso" href={'/vuelta-a-clases-2027/#'+r.id} data-grupo="Organización" data-claves={'vuelta a clases 2027 pdf imprimir '+r.claves}>
+    <a class="recurso" href={r.id==='horarios'?'/horario-semanal/':r.id==='caratulas'?'/caratulas-escolares/':'/vuelta-a-clases-2027/#mochila'} data-grupo="Organización" data-claves={'vuelta a clases 2027 pdf imprimir '+r.claves+(r.id==='mochila'?'':' editable personalizar personalizado')}>
      <div class="muestra" aria-hidden="true" style={{backgroundColor:r.fondo}}>
       <img class="mini-kit" width={r.id==='horarios'?842:596} height={r.id==='horarios'?596:842} src={'/imprimibles/2027/'+r.id+'.webp'} loading="lazy" alt="" />
      </div>
-     <small>Organización</small><h3>{r.nombre}</h3><p>{r.texto}</p>
+     <small>Organización</small><h3>{r.nombre}</h3><p>{r.id==='horarios'?'Completá las materias por día y descargá tu semana en A4.':r.id==='caratulas'?'Personalizá la materia, el color y los datos de tu carpeta.':r.texto}</p>
     </a>
    ))}
    {recursos.map(({nombre,texto,icon,href,ficha})=>(

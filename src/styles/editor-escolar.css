@@ -1,0 +1,32 @@
+@media screen {
+ .escolar{display:grid;gap:1.5rem;grid-template-columns:20rem minmax(0,1fr);align-items:start;margin-block:2rem}
+ .escolar .config{background:white;border:1px solid #d2d9df;border-top:6px solid #bce6d7;border-radius:16px;padding:1.2rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+ .escolar .config h2{font:700 1.6rem Georgia,serif;letter-spacing:-.04em}
+ .escolar :is(label,legend){font-weight:600;font-size:.9rem;min-width:0}
+ .escolar :is(input,select){display:block;width:100%;min-width:0;font-size:16px;background:white;font-weight:400;margin-top:.35rem;border:1px solid #abbccc;border-radius:9px;padding:.55rem;min-height:44px}
+ .escolar .doble{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:.55rem}
+ .escolar button{cursor:pointer;font-size:.9rem;font-weight:600;min-height:44px;color:#172e40}
+ .escolar .tonos{display:flex;gap:.6rem;margin-top:.65rem}
+ .escolar .tonos button{width:44px;border-radius:50%}
+ .escolar .tonos [aria-pressed=true]{outline:2px solid #172e40;outline-offset:2px}
+ .escolar .tonos button:focus-visible{outline:3px solid #204fc5;outline-offset:4px}
+ .escolar .borrar{color:#204fc5;text-decoration:underline}
+ .escolar .acciones-hoja{display:flex;justify-content:center;gap:.65rem;flex-wrap:wrap;margin-bottom:1rem}
+ .escolar .acciones-hoja button{padding:.5rem .9rem;background:white;border:1px solid #bbc7d2;border-radius:10px}
+ .escolar .acciones-hoja button:last-child{background:#204fc5;color:white;border-color:#204fc5}
+ .escolar .fondo-hoja{background:radial-gradient(#bfd0d8 .9px,transparent 1px) center/14px 14px,#e9eff3;padding:clamp(.65rem,2vw,1.6rem);border-radius:16px}
+ .escolar canvas{display:block;width:100%;height:auto;margin:auto;box-shadow:0 3px 12px #172e4020;background:white}
+ .escolar.vertical canvas{max-width:27rem}
+ .escolar.horizontal .resultado{position:sticky;top:6rem}
+ @media(max-width:900px){.escolar{grid-template-columns:minmax(0,1fr)}.escolar.horizontal .resultado{position:static}}
+}
+@page caratula2027 {size:A4 portrait;margin:0}
+@page horario2027 {size:A4 landscape;margin:0}
+@media print{
+ body:has(.escolar) {min-height:0!important}
+ .escolar.vertical {page:caratula2027}
+ .escolar.horizontal {page:horario2027}
+ .escolar canvas{display:block;width:100%;height:auto;max-height:99.8vh;object-fit:contain}
+ .escolar.horizontal canvas{width:296.7mm;height:209.8mm}
+ .escolar.vertical canvas{width:209.8mm;height:296.7mm}
+}
