@@ -26,7 +26,7 @@ function attrsExternos(externo?: boolean) {
 }
 ---
 
-<footer class="bg-azul text-[#edf3f8]">
+<footer class="pie-aulita bg-azul text-[#edf3f8]">
 	{
 		!inicio && primera && (
 			<div class="bg-sol text-azul" data-footer-franja data-lista={JSON.stringify(proximasFooter)}>
@@ -42,7 +42,7 @@ function attrsExternos(externo?: boolean) {
 	<div class="mx-auto max-w-6xl px-4 py-10">
 		<div class="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]">
 			<div class="col-span-2 md:col-span-3 lg:col-span-1">
-				<Logo clara />
+				<a href="/" aria-label="Aulita, inicio"><Logo clara /></a>
 				<p class="mt-4 max-w-xs text-sm leading-relaxed text-[#edf3f8]">
 					Fichas, mapas y efemérides escolares argentinas, gratis y listas para imprimir en A4. Para docentes y familias.
 				</p>
@@ -102,6 +102,10 @@ function attrsExternos(externo?: boolean) {
 		</div>
 		<p class="mt-4 text-sm">Desarrollado por <a class="underline underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="mailto:m.galmarino@gmail.com">Martín Galmarino 🤖</a></p>
 	</div>
+ <div class="pie-cierre">
+  <a href="/#generadores">Explorar recursos</a>
+  <a href="#inicio-aulita">Volver arriba ↑</a>
+ </div>
 </footer>
 
 <script>

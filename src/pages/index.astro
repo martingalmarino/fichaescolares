@@ -1,5 +1,4 @@
 ---
-import HeroEscritorio from '../components/HeroEscritorio.astro';
 import ToolIcon from '../components/ToolIcon.astro';
 import { calendarioVigente } from '../data/calendario-escolar';
 import { efemerides } from '../data/efemerides';
@@ -130,6 +129,26 @@ const preguntas: { q: string; a: string; abierta?: boolean; html?: string; qHtml
 ];
 
 const checks = ['Formato A4', 'Con hoja de soluciones', 'Contenido argentino'];
+const grupos = {
+ etiquetas: ['Organización','útiles rótulos nombres stickers', 'Mis etiquetas','✿   Emilia Díaz|★   Tomás Luna|✿   Sofía Paz','#ffdd93'],
+ planificador: ['Docentes','organizador mensual', 'Mi semana','Lunes|Martes|Miércoles','#bce6d7'],
+ caligrafia: ['Lengua','escritura letras trazos','Caligrafía','Aa   Aa   Aa|Mi escuela|El lápiz','#f8c8b7'],
+ tablas: ['Matemática','sumas restas multiplicación división multiplicar','Operaciones','12 + 5 = ___|18 − 6 = ___|4 × 3 = ___','#ccdafa'],
+ asistencia: ['Docentes','presentismo lista','Asistencia','Nombre    L  M  M  J  V|1. ______   □  □  □  □  □|2. ______   □  □  □  □  □','#c4e6ed'],
+ mapas: ['Geografía','continentes mundo','Mapas del IGN','Argentina|América|Planisferio','#f7d4b4'],
+ sopa: ['Lengua','juego palabras','Sopa de letras','P A T R I A L|S O L M E S A|R A Y O B C D','#dcd5f7'],
+ laminas: ['Actividades','pintar dibujo','Para colorear','☆   ♡   ☼|○   △   □','#ffdd93'],
+ agenda: ['Docentes','organización','Agenda','Hoy|Recordatorios|Cumpleaños','#bce6d7'],
+ tarjetas: ['Actividades','lectoescritura','Abecedario','A   B   C|D   E   F|G   H   I','#f8c8b7'],
+ provincia: ['Geografía','argentina provincias','Mi provincia','Nombre|Capital|Ubicación','#ccdafa'],
+ crucigrama: ['Lengua','historia palabras','Próceres','1. San Martín|2. Belgrano|3. Sarmiento','#c4e6ed'],
+ planificacion: ['Docentes','organización','Plan anual','Primer trimestre|Segundo trimestre|Tercer trimestre','#dcd5f7'],
+};
+const orden = Object.keys(grupos);
+const recursos = generadores.map(g=>({...g, ficha:grupos[g.icon]}))
+ .sort((a,b)=>orden.indexOf(a.icon)-orden.indexOf(b.icon));
+const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
+
 ---
 
 <BaseLayout
@@ -145,134 +164,56 @@ const checks = ['Formato A4', 'Con hoja de soluciones', 'Contenido argentino'];
 		})),
 	}}
 >
-	<section class="bg-celeste-50">
-		<div
-			class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:py-16"
-		>
-			<div>
-				<h1
-					class="mt-4 max-w-xl text-4xl font-bold leading-[1.15] tracking-tight text-azul sm:text-5xl"
-				>
-					Material escolar argentino para imprimir, listo en un minuto
-				</h1>
-				<p class="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-					Fichas, mapas del IGN, láminas y etiquetas con nombre para el aula y la casa. El <a class="underline" href="/calendario-escolar-2027/">calendario escolar 2027 de Argentina</a> tiene una página por provincia, y el <a class="underline" href="/planificador-docente-2027/">planificador docente</a> trae tus feriados y días hábiles ya contados. Gratis y en A4.
-				</p>
-				<div class="mt-6 flex flex-wrap items-center gap-3">
-					<a
-						href="/sopa-de-letras/"
-						class="inline-flex items-center rounded-control bg-sol px-4 py-2.5 text-sm font-semibold text-azul shadow-sm transition hover:brightness-95"
-					>
-						Crear una ficha
-					</a>
-					<a
-						href="/efemerides/"
-						class="inline-flex items-center rounded-control border border-borde bg-white px-4 py-2.5 text-sm font-semibold text-texto shadow-sm transition hover:border-celeste-100"
-					>
-						Ver calendario escolar
-					</a>
-				</div>
-				<ul class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted">
-					{
-						checks.map((item) => (
-							<li class="inline-flex items-center gap-1.5">
-								<svg
-									xmlns="http://www.w3.org/2000/svg"
-									viewBox="0 0 16 16"
-									class="size-3.5 text-celeste"
-									aria-hidden="true"
-								>
-									<path
-										d="M3 8.2 6.2 11.5 13 4.5"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="1.8"
-										stroke-linecap="round"
-										stroke-linejoin="round"
-									/>
-								</svg>
-								{item}
-							</li>
-						))
-					}
-				</ul>
-			</div>
-
-			<div class="mx-auto w-full lg:justify-self-end">
-				<HeroEscritorio />
-			</div>
-		</div>
-	</section>
-
-	<section class="border-b border-borde bg-white">
-		<div class="mx-auto max-w-6xl px-4 py-6">
-			<a
-				href="/mapas/"
-				class="flex flex-col gap-4 rounded-card border border-celeste bg-celeste-50 p-5 shadow-card transition hover:border-azul sm:flex-row sm:items-center sm:justify-between"
-			>
-				<div class="flex items-start gap-4">
-					<ToolIcon name="mapas" />
-					<div>
-						<h2 class="text-xl font-bold tracking-tight text-azul">Mapas escolares para imprimir</h2>
-						<p class="mt-1 max-w-xl text-sm leading-relaxed text-muted">
-							Mapas oficiales del Instituto Geográfico Nacional: Argentina, las 24 provincias, América y el mundo. Políticos, físicos, mudos y satelitales, listos para imprimir en A4.
-						</p>
-					</div>
-				</div>
-				<span class="inline-flex shrink-0 items-center justify-center rounded-control bg-sol px-4 py-2.5 text-sm font-semibold text-azul">Ver mapas</span>
-			</a>
-		</div>
-	</section>
-
-	<section class="border-b border-borde bg-white">
-		<div class="mx-auto max-w-6xl px-4 py-6">
-			<a
-				href={`/calendario-escolar-${calendarioVigente.anio}/`}
-				class="flex flex-col gap-4 rounded-card border border-borde bg-white p-5 shadow-card transition hover:border-celeste sm:flex-row sm:items-center sm:justify-between"
-			>
-				<div>
-					<h2 class="text-xl font-bold tracking-tight text-azul">Calendario escolar {calendarioVigente.anio} por provincia</h2>
-					<p class="mt-1 max-w-xl text-sm leading-relaxed text-muted">
-						Inicio de clases, vacaciones de invierno y fin del ciclo de las 24 jurisdicciones. Las fechas se cargan cuando cada ministerio las publica.
-					</p>
-				</div>
-				<span class="inline-flex shrink-0 items-center justify-center rounded-control bg-sol px-4 py-2.5 text-sm font-semibold text-azul">Ver calendario {calendarioVigente.anio}</span>
-			</a>
-		</div>
-	</section>
-
-	<section id="efemerides" class="scroll-mt-6">
-		<div class="mx-auto max-w-6xl px-4 py-6">
-			<h2 class="text-2xl font-bold tracking-tight text-azul">Próximas efemérides</h2>
-			<p class="mt-2 text-muted">Elegí una fecha y generá fichas con su vocabulario.</p>
-			<ProximasEfemerides client:load iniciales={proximas} todas={efemerides} cantidad={4} />
-		</div>
-	</section>
-
-	<section id="generadores" class="scroll-mt-6">
-		<div class="mx-auto max-w-6xl px-4 py-8">
-			<h2 class="text-2xl font-bold tracking-tight text-azul">Generadores</h2>
-			<p class="mt-2 text-muted">Todos imprimen en A4 y se pueden guardar como PDF.</p>
-			<ul class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-				{
-					generadores.map((herramienta) => (
-						<li>
-							<a
-								href={herramienta.href}
-								class="block h-full rounded-card border border-borde bg-white p-5 shadow-card transition hover:border-celeste"
-							>
-								<ToolIcon name={herramienta.icon} />
-								<h3 class="mt-4 text-base font-semibold text-azul">{herramienta.nombre}</h3>
-								<p class="mt-1 text-sm leading-relaxed text-muted">{herramienta.texto}</p>
-							</a>
-						</li>
-					))
-				}
-			</ul>
-		</div>
-	</section>
-
-	<section class="mx-auto max-w-6xl px-4 py-10" aria-labelledby="faq-titulo">
+	<div class="portada">
+ <section class="intro">
+  <div>
+   <small>Argentina · Gratis · Formato A4</small>
+   <h1>Material escolar<br/><em>listo para imprimir.</em></h1>
+   <form role="search" action="#generadores" hidden>
+    <input type="search" aria-label="Buscar recursos" placeholder="Buscá etiquetas, sumas, mapas…" />
+    <button>Buscar</button>
+   </form>
+   <div class="atajos">Para empezar
+    <a href="/etiquetas-escolares/">Etiquetas</a>
+    <a href="/registro-de-asistencia/">Asistencia</a>
+    <a href="/mapas/">Mapas</a>
+   </div>
+  </div>
+  <div class="mesa" aria-hidden="true">
+    <div class="papel cuentas"><b>Sumas</b><span>12 + 5 = ___</span><span>18 + 6 = ___</span><span>22 + 4 = ___</span><span>31 + 7 = ___</span></div>
+    <div class="papel nombres"><b>Mis etiquetas</b><span>✿ Emilia Díaz</span><span>★ Tomás Luna</span><span>✿ Sofía Paz</span><span>★ Juan López</span></div>
+    <i class="cinta"></i><i class="lapiz"></i>
+  </div>
+ </section>
+ <section id="generadores">
+  <div class="fila"><h2>Recursos para el aula</h2><a href={`/calendario-escolar-${calendarioVigente.anio}/`}>Calendario escolar {calendarioVigente.anio} →</a></div>
+  <div class="filtros" hidden>{filtros.map((f,i)=><button aria-pressed={i===0}>{f}</button>)}</div>
+  <p role="status" class="estado"></p>
+  <div class="catalogo">
+   {recursos.map(({nombre,texto,icon,href,ficha})=>(
+    <a class="recurso" href={href} data-grupo={ficha[0]} data-claves={ficha[1]}>
+     <div class="muestra" aria-hidden="true" style={{backgroundColor:ficha[4]}}>
+      <div class:list={['papel',icon, { nombres:icon==='etiquetas' }]}>
+       <b>{ficha[2]}</b>
+       {ficha[3].split('|').map(linea=><span>{linea}</span>)}
+      </div>
+      <div class="marca"><ToolIcon name={icon} /></div>
+     </div>
+     <small>{ficha[0]}</small><h3>{nombre}</h3><p>{texto}</p>
+    </a>
+   ))}
+  </div>
+ </section>
+ <section class="anio">
+  <div><small>Organización docente</small><h2>Tu año escolar en {calendarioVigente.anio}</h2><p>Consultá las fechas de tu provincia y armá tu planificación.</p></div>
+  <div><a href={`/calendario-escolar-${calendarioVigente.anio}/`}>Ver calendario escolar →</a><a href="/planificador-docente-2027/">Crear mi planificador →</a></div>
+ </section>
+ <section>
+  <div class="fila"><h2>Próximas efemérides</h2><a href="/efemerides/">Ver todas →</a></div>
+  <ProximasEfemerides client:load iniciales={proximas} todas={efemerides} cantidad={4} />
+ </section>
+</div>
+<section class="mx-auto max-w-6xl px-4 py-10" aria-labelledby="faq-titulo">
 		<h2 id="faq-titulo" class="text-2xl font-bold tracking-tight text-azul">Preguntas frecuentes</h2>
 		<p class="mt-2 text-muted">Lo que más nos consultan docentes y familias.</p>
 		<div class="mt-6 overflow-hidden rounded-card border border-borde bg-white">
@@ -299,3 +240,101 @@ const checks = ['Formato A4', 'Con hoja de soluciones', 'Contenido argentino'];
 		</div>
 	</section>
 </BaseLayout>
+
+<script>
+ const root = document.querySelector('.portada')!;
+ const form = root.querySelector('form')!;
+ const input = form.querySelector('input')!;
+ const filters = root.querySelector<HTMLElement>('.filtros')!;
+ const buttons = filters.querySelectorAll('button');
+ const results = root.querySelector<HTMLElement>('#generadores')!;
+ const status = root.querySelector('.estado')!;
+ const normalize = (v:string)=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const cards = Array.from(root.querySelectorAll<HTMLElement>('.recurso'), el=>({
+   el, text: normalize([el.innerText,el.dataset.claves,el.dataset.grupo].join(' '))
+ }));
+ let group = 'Todos';
+ function update(){
+   const words = normalize(input.value.trim()).split(/\s+/);
+   let count = 0;
+   cards.forEach(({el,text})=>{
+     el.hidden = (group!=='Todos' && el.dataset.grupo!==group) || !words.every(w=>text.includes(w));
+     if(!el.hidden) count++;
+   });
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===group)));
+   status.textContent = !count ? 'Sin resultados. Probá otra palabra o elegí Todos.' :
+    input.value ? count + (count===1?' resultado para ':' resultados para ') + '“'+input.value+'”' : '';
+ }
+ form.hidden = filters.hidden = false;
+ buttons.forEach(btn=>btn.addEventListener('click',()=>{
+   group=btn.textContent || 'Todos';
+   if(group==='Todos') input.value='';
+   update();
+ }));
+ input.addEventListener('input',()=>{group='Todos';update()});
+ form.addEventListener('submit',e=>{
+   e.preventDefault(); update(); results.scrollIntoView();
+   filters.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus({preventScroll:true});
+ });
+</script>
+<style>
+ :global(body:has(.portada)){background:#fffdf6}
+ .portada{--ink:#172e40;--blue:#204fc5;color:var(--ink);max-width:72rem;margin:auto;padding:0 1rem}
+ .portada [hidden]{display:none!important}
+ .intro,.fila,.anio,.atajos,.filtros,form{display:flex;align-items:center;gap:1rem}
+ .intro,.fila,.anio{justify-content:space-between}
+ .intro{padding:3rem 0}
+ small{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+ h1,h2,h3,.papel b{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.045em;font-weight:bold;line-height:1.06}
+ h1{font-size:clamp(2.3rem,5.4vw,4.35rem);margin:1rem 0 1.8rem}
+ em,.fila a,.atajos a{color:var(--blue);font-style:normal}
+ form{background:white;border:2px solid;border-radius:14px;box-shadow:0 4px var(--ink);padding:6px;gap:4px}
+ input{min-width:0;flex:1;padding:10px}
+ button{cursor:pointer;font-weight:600;font-size:.9rem}
+ form button{background:var(--blue);color:white;border-radius:8px;padding:13px 22px}
+ .atajos{margin-top:1.4rem;font-size:.85rem;flex-wrap:wrap;gap:.75rem}
+ .atajos a,.fila a,.anio a{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+ .mesa,.muestra{display:grid;place-items:center;position:relative}
+ .mesa{width:44%;height:360px;background:radial-gradient(#bdcadb 1px,transparent 1.3px) center/15px 15px}
+ .papel{position:absolute;background:white;border:1px solid #bdc5ce;width:13em;height:18.4em;padding:1em;box-shadow:0 6px 12px #23364c20;transform:rotate(6deg);text-align:center}
+ .papel b{font-size:1.32em;display:block;padding:.4em 0;border-top:1px solid;margin-bottom:.25em}
+ .papel span{display:block;padding:.5em 0;border-bottom:1px dashed #9ea9bc;font-weight:600}
+ .nombres span{border:none;border-radius:7px;background:#ffe6ad;margin:.5em 0}
+ .nombres span:nth-child(odd){background:#bee5dc}
+ .mesa .nombres{transform:translateX(15%) rotate(8deg)}
+ .cuentas{transform:translateX(-33%) rotate(-13deg);background:#f3f8ff}
+ .cinta{position:absolute;top:4%;background:#ffbb32ce;width:112px;height:34px;transform:rotate(-8deg)}
+ .lapiz{position:absolute;bottom:16%;right:3%;width:46%;height:18px;background:linear-gradient(#f9b42d 38%,#ffda60 38% 75%,#eb9126 75%);transform:rotate(-34deg);border-right:22px solid #fc8366;box-shadow:0 4px 6px #3332}
+ .lapiz:before{content:"";position:absolute;left:-32px;border-right:32px solid #d7aa77;border-block:9px solid transparent}
+ #generadores{scroll-margin-top:6rem;border-top:1px solid #d8d8ca;padding-top:2rem}
+ h2{font-size:clamp(2rem,3vw,2.7rem)}
+ .fila,.filtros{flex-wrap:wrap;margin-bottom:1.4rem}
+ .filtros{gap:.5rem}
+ .filtros button{border:1px solid #bac3c6;border-radius:40px;padding:.65rem 1rem}
+ .filtros button:hover{border-color:var(--blue)}
+ [aria-pressed=true]{background:var(--ink);color:white}
+ .estado:not(:empty){margin-bottom:1rem;overflow-wrap:anywhere}
+ .catalogo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 1.25rem}
+ .muestra{aspect-ratio:1.45;overflow:hidden;border-radius:14px;margin-bottom:12px;container-type:inline-size}
+ .muestra .papel{top:14%;font-size:5.2cqw;transform:rotate(-6deg);transition:top .2s}
+ .recurso:nth-child(even) .papel{transform:rotate(6deg)}
+ .recurso:hover .papel{top:7%}
+ .recurso:hover h3{color:var(--blue);text-decoration:underline}
+ .marca{position:absolute;bottom:8%;right:6%;background:white;border-radius:50%;padding:3cqw;color:var(--blue);box-shadow:0 3px 9px #172e401a}
+ .marca :global(svg){width:12cqw;height:12cqw}
+ .caligrafia span{font:italic 1.25em Georgia}
+ h3{font-size:1.45rem;margin:.3rem 0 .55rem}
+ .recurso p{font-size:.88rem;line-height:1.55;color:#465669}
+ .anio{background:#1d3557;color:white;border-radius:18px;padding:2.4rem;margin:3rem 0}
+ .anio h2{margin:.6rem 0}
+ .anio a{display:block;color:#ffde90;padding:.5rem 0}
+ @media(max-width:940px){.catalogo{grid-template-columns:repeat(3,minmax(0,1fr))}.mesa{font-size:13px;height:295px}.intro{padding:2rem 0}}
+ @media(max-width:740px){
+ .intro{display:block}.mesa{display:none}.anio{display:block;padding:1.4rem}.anio div+div{margin-top:1rem}
+ .catalogo{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem .85rem}
+ .filtros button{font-size:.8rem;padding:.6rem .75rem}
+ h1{font-size:clamp(1.95rem,9.5vw,3.5rem)}h3{font-size:1.22rem;overflow-wrap:anywhere}
+ .atajos{font-size:.78rem;gap:.55rem}.fila{gap:.6rem}.fila a{font-size:.9rem}
+ .recurso p{font-size:.8rem}.recurso small{font-size:.6rem}form button{padding:12px}
+ }
+</style>

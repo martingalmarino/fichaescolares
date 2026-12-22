@@ -2,7 +2,13 @@
 import { calendarioVigente } from '../data/calendario-escolar';
 import Logo from './Logo.astro';
 
-const antes = [{ label: 'Generadores', href: '/#generadores' }];
+const antes = [{ label: 'Recursos', href: '/#generadores', destacado:false }];
+const docentes = [
+ { label:'Planificador docente', href:'/planificador-docente-2027/' },
+ { label:'Agenda docente', href:'/agenda-docente-2027/' },
+ { label:'Planificación anual', href:'/planificacion-anual/' },
+ { label:'Registro de asistencia', href:'/registro-de-asistencia/' },
+];
 const despues = [
 	{ label: 'Efemérides', href: '/efemerides/', destacado: false },
 	{ label: `Calendario ${calendarioVigente.anio}`, href: `/calendario-escolar-${calendarioVigente.anio}/`, destacado: true },
@@ -15,10 +21,12 @@ const imprimibles = [
 	{ label: 'Provincias', href: '/provincias/' },
 	{ label: 'Etiquetas escolares', href: '/etiquetas-escolares/' },
 ];
-const movil = [...antes, ...imprimibles, ...despues];
+const menus = [{titulo:'Imprimibles', links:imprimibles},{titulo:'Para docentes', links:docentes}];
+const movil = [...antes, ...despues, ...imprimibles.map(l=>({...l,destacado:false})), ...docentes.map(l=>({...l,destacado:false}))];
+const activo = (href:string)=>Astro.url.pathname === href ? 'page' : undefined;
 ---
 
-<header class="sticky top-0 z-40 border-b border-borde bg-white">
+<header class="cabecera sticky top-0 z-40 border-b border-borde bg-white">
 	<div class="mx-auto max-w-6xl px-4">
 		<div class="flex items-center justify-between gap-3 py-3 lg:py-4">
 			<a href="/" class="inline-flex items-center">
@@ -44,29 +52,29 @@ const movil = [...antes, ...imprimibles, ...despues];
 			<nav class="hidden items-center gap-x-1 text-sm lg:flex" aria-label="Principal">
 				{
 					antes.map((link) => (
-						<a href={link.href} class="inline-flex min-h-11 items-center rounded-md px-2 text-muted transition-colors hover:text-azul">
+						<a href={link.href} aria-current={activo(link.href)} class="inline-flex min-h-11 items-center rounded-md px-2 text-muted transition-colors hover:text-azul">
 							{link.label}
 						</a>
 					))
 				}
-				<details class="relative">
+				{menus.map(menu=>(<details name="menu-aulita" class="relative">
 					<summary class="inline-flex min-h-11 cursor-pointer items-center rounded-md px-2 text-muted transition-colors hover:text-azul">
-						Imprimibles
+						{menu.titulo}
 					</summary>
 					<div class="absolute left-0 top-full z-20 min-w-56 rounded-card border border-borde bg-white p-2 shadow-card">
 						{
-							imprimibles.map((link) => (
-								<a class="flex min-h-11 items-center rounded-md px-3 text-sm text-azul hover:bg-celeste-50" href={link.href}>
+							menu.links.map((link) => (
+								<a class="flex min-h-11 items-center rounded-md px-3 text-sm text-azul hover:bg-celeste-50" href={link.href} aria-current={activo(link.href)}>
 									{link.label}
 								</a>
 							))
 						}
 					</div>
-				</details>
+				</details>))}
 				{
 					despues.map((link) => (
 						<a
-							href={link.href}
+							href={link.href} aria-current={activo(link.href)}
 							class:list={[
 								'inline-flex min-h-11 items-center rounded-md px-2 transition-colors',
 								link.destacado ? 'bg-sol font-semibold text-azul hover:brightness-95' : 'text-muted hover:text-azul',
@@ -89,7 +97,7 @@ const movil = [...antes, ...imprimibles, ...despues];
 									'flex min-h-11 items-center rounded-md px-2 text-base',
 									link.destacado ? 'bg-sol font-semibold text-azul' : 'text-azul hover:bg-celeste-50',
 								]}
-								href={link.href}
+								href={link.href} aria-current={activo(link.href)}
 							>
 								{link.label}
 							</a>
@@ -102,6 +110,17 @@ const movil = [...antes, ...imprimibles, ...despues];
 </header>
 
 <script>
+ for (const menu of document.querySelectorAll<HTMLDetailsElement>('.cabecera details')) {
+  document.addEventListener('click', e=>{
+   if(e.target instanceof Node && !menu.contains(e.target)) menu.open=false;
+  });
+  menu.addEventListener('keydown',e=>{
+   if(e.key==='Escape'){menu.open=false;menu.querySelector('summary')?.focus()}
+  });
+  menu.addEventListener('focusout',e=>{
+   if(e.relatedTarget instanceof Node && !menu.contains(e.relatedTarget)) menu.open=false;
+  });
+ }
 	const boton = document.querySelector('[data-menu-boton]');
 	const panel = document.querySelector('[data-menu-panel]');
 	if (boton instanceof HTMLButtonElement && panel instanceof HTMLElement) {
@@ -127,7 +146,7 @@ const movil = [...antes, ...imprimibles, ...despues];
 		});
 
 		document.addEventListener('keydown', (event) => {
-			if (event.key === 'Escape') pintar(false);
+			if (event.key === 'Escape' && boton.getAttribute('aria-expanded')==='true') { pintar(false); boton.focus(); }
 		});
 
 		for (const link of panel.querySelectorAll('a')) {
