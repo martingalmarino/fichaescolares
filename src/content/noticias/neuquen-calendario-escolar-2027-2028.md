@@ -26,6 +26,13 @@ fuentes:
     url: https://diarioneuquino.com.ar/neuquen-confirmo-el-calendario-escolar-2027-cuando-empiezan-las-clases-y-seran-las-vacaciones-de-invierno/
     documento_pagina: "«Neuquén confirmó el calendario escolar 2027: cuándo empiezan las clases y serán las vacaciones de invierno», 22/12/2026"
     fecha_consulta: "2026-12-22"
+imagen:
+  src: 16x9.webp
+  alt: "Integrantes del Consejo Provincial de Educación de Neuquén reunidos alrededor de una mesa con documentos"
+  pie: "Reunión del Consejo Provincial de Educación de Neuquén, que aprobó el Calendario Escolar Situado 2027-2028."
+  credito: "Foto: Gobierno de la Provincia del Neuquén"
+  licencia: "Uso con cita de fuente oficial"
+  origen: "https://www.neuqueninforma.gob.ar/noticias/2026/12/22/269404-el-consejo-provincial-de-educacion-aprobo-el-calendario-escolar-situado-2027-2028"
 seo_titulo: "Calendario escolar 2027 en Neuquén: inicio de clases y receso"
 seo_descripcion: "Neuquén aprobó su calendario escolar 2027-2028: Inicial y Primaria arrancan el 25 de febrero, Secundaria el 1.º de marzo y el receso de invierno es del 12 al 23 de julio."
 borrador: false
