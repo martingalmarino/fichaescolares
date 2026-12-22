@@ -194,6 +194,11 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
   <span>Carátulas, horarios y lista para la mochila</span>
   <b>Ver los PDF →</b>
  </a>
+ <aside class="recientes" aria-label="Recursos abiertos en esta pestaña" hidden>
+  <strong>Vistos en esta pestaña</strong>
+  <div></div>
+  <button type="button">Borrar recientes</button>
+ </aside>
  <section id="generadores">
   <div class="fila"><h2>Recursos para el aula</h2><a href={`/calendario-escolar-${calendarioVigente.anio}/`}>Calendario escolar {calendarioVigente.anio} →</a></div>
   <div class="filtros" role="group" aria-label="Filtrar por categoría" hidden>{filtros.map((f,i)=><button aria-pressed={i===0}>{f}</button>)}</div>
@@ -272,6 +277,41 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
  const cards = Array.from(root.querySelectorAll<HTMLElement>('.recurso'), el=>({
    el, text: normalize([el.querySelector('h3')?.textContent,el.querySelector('p')?.textContent,el.dataset.claves,el.dataset.grupo].join(' '))
  }));
+ // Solo rutas del catálogo, nunca campos de formularios ni parámetros personales.
+ const recent = root.querySelector<HTMLElement>('.recientes')!;
+ const recentList = recent.querySelector('div')!;
+ const key = 'aulita.catalogo.sesion';
+ const byPath = new Map(cards.map(({el})=>[el.getAttribute('href')!, el] as const));
+ function readRecent():string[]{
+   try {
+     const data:unknown = JSON.parse(sessionStorage.getItem(key) || '[]');
+     return Array.isArray(data) ? data.filter(path=>typeof path==='string' && byPath.has(path)).slice(0,3) : [];
+   } catch {return []}
+ }
+ function showRecent(){
+   const paths=readRecent();
+   recent.hidden=paths.length===0;
+   recentList.replaceChildren();
+   for(const path of paths){
+     const link=document.createElement('a');
+     link.href=path;
+     link.textContent=byPath.get(path)!.querySelector('h3')!.textContent;
+     recentList.append(link);
+   }
+ }
+ root.addEventListener('click',event=>{
+   if(!(event.target instanceof Element))return;
+   const path=event.target.closest('a')?.getAttribute('href');
+   if(!path || !byPath.has(path))return;
+   try {sessionStorage.setItem(key,JSON.stringify([path,...readRecent().filter(v=>v!==path)].slice(0,3)))} catch {}
+ });
+ recent.querySelector('button')!.addEventListener('click',()=>{
+   try {sessionStorage.removeItem(key)} catch {}
+   showRecent();
+   buttons[0].focus();
+ });
+ window.addEventListener('pageshow',showRecent);
+ showRecent();
  let group = 'Todos';
  function update(){
    const words = normalize(input.value.trim()).split(/\s+/).filter(w=>!['de','del','la','las','el','los','para','y','en'].includes(w));
@@ -313,6 +353,11 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
  .intro,.fila,.anio,.atajos,.filtros,form{display:flex;align-items:center;gap:1rem}
  .intro,.fila,.anio{justify-content:space-between}
  .intro{padding:3rem 0}
+ .recientes,.recientes div{display:flex;gap:.5rem 1rem;align-items:center;flex-wrap:wrap}
+ .recientes{padding-bottom:1.5rem;font-size:.92rem}
+ .recientes button{font-size:.85rem;text-decoration:underline}
+ .recientes :global(a),.recientes button{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);text-underline-offset:4px}
+ .recientes :global(a){text-decoration:underline;overflow-wrap:anywhere}
  .temporada{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1.4rem;padding:1.3rem 1.5rem;background:#ffdf98;margin-bottom:2rem;border-radius:16px}
  .temporada strong{font:700 1.65rem/1.1 Georgia,serif;letter-spacing:-.04em}
  .temporada b{margin-left:auto;text-decoration:underline;text-underline-offset:4px;font-size:.95rem}

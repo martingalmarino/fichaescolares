@@ -179,3 +179,12 @@
  .lectura-docente,.guia-rapida,.guia-rapida li {min-width:0;overflow-wrap:anywhere}
  .pie-aulita .grid>div {min-width:0}
 }
+
+@media screen {
+ .aviso-consentimiento a.text-celeste {color:var(--lapicera)}
+ main .text-muted:not(.a4 *) {color:#516073}
+ main .anio a:focus-visible {outline-color:white}
+ .salto-aulita:focus-visible {outline-offset:1px}
+ main details summary:focus-visible {outline-offset:-3px}
+ main :is(a,button,input,select,textarea,summary) {scroll-margin-bottom:calc(1rem + var(--fp-barra,0px) + var(--fp-aviso,0px))}
+}
