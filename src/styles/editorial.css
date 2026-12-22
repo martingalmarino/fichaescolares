@@ -120,3 +120,15 @@
   .portada .muestra .papel {transition:none}
  }
 }
+
+/* El panel lateral abarca dos filas. Solo la segunda absorbe su altura extra. */
+@media screen and (min-width: 80rem) {
+  main .grid:has(> .vista-plan) {
+    grid-template-rows: max-content 1fr;
+    row-gap: 1rem;
+  }
+
+  main .grid:has(> .vista-plan) .plan-contents > .no-print:not(.barra-fija) {
+    margin-bottom: 0;
+  }
+}
