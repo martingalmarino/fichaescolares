@@ -10,6 +10,7 @@ import { metaEstaticas } from '../lib/meta';
 import { etiquetasJsonLd } from '../lib/seo';
 
 const meta = metaEstaticas.asistencia;
+const temas = ["Cómo se marcan los días","Qué significan P, A, T y J","Dónde se guardan los nombres y cómo borrarlos"];
 const migas = [
 	{ name: 'Inicio', url: '/' },
 	{ name: 'Generadores', url: '/#generadores' },
@@ -44,26 +45,34 @@ const migas = [
 
 		<div class="mt-6">
 			<AvisoProvisorio />
-			<div class="grid items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)]">
+			<div class="editor-docente grid items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)]">
 				<AsistenciaGenerator client:idle search={Astro.url.search} />
 				<div id="vista-hojas" class="vista-plan min-w-0 rounded-card bg-celeste-50 p-3 sm:p-5 xl:col-start-2 xl:row-start-2">
 					<VistaAsistencia search={Astro.url.search} />
 				</div>
+				<section class="guia-rapida no-print">
+					<h2>Cómo preparar el registro</h2>
+					<ol>
+						<li>Elegí provincia, nivel y mes. También podés preparar el año completo de una vez.</li>
+						<li>Pegá un nombre por línea. Si la lista supera las filas disponibles, el mes continúa en otra hoja.</li>
+						<li>Revisá la orientación A4 apaisada. Para guardar una copia, elegí «Guardar como PDF» en el cuadro de impresión.</li>
+					</ol>
+				</section>
 			</div>
 		</div>
 
-		<section class="no-print mx-auto mt-12 max-w-3xl text-base leading-relaxed text-texto">
-			<p class="mt-4" set:html={parrafosAsistencia[0]} />
-			<h2 class="mt-8 text-2xl font-bold tracking-tight text-azul">Cómo se marcan los días</h2>
-			<p class="mt-4" set:html={parrafosAsistencia[1]} />
-			<h2 class="mt-8 text-2xl font-bold tracking-tight text-azul">Referencias y privacidad</h2>
-			{
-				parrafosAsistencia.slice(2).map((parrafo) => (
-					<p class="mt-4" set:html={parrafo} />
-				))
-			}
-		</section>
-		<div class="no-print mx-auto max-w-3xl">
+		<div class="lectura-docente no-print">
+			<section>
+				<h2 class="text-2xl">Guía de uso</h2>
+				<div class="temas-docentes">
+					{temas.map((tema, i) => (
+						<details>
+							<summary>{tema}</summary>
+							<p set:html={parrafosAsistencia[i + 1]} />
+						</details>
+					))}
+				</div>
+			</section>
 			<Preguntas preguntas={preguntasAsistencia} />
 		</div>
 	</article>

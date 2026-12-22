@@ -121,14 +121,38 @@
  }
 }
 
-/* El panel lateral abarca dos filas. Solo la segunda absorbe su altura extra. */
+/* La guía absorbe la altura sobrante del panel sin separar la vista de los botones. */
 @media screen and (min-width: 80rem) {
   main .grid:has(> .vista-plan) {
-    grid-template-rows: max-content 1fr;
+    grid-template-rows: max-content max-content 1fr;
     row-gap: 1rem;
   }
 
+  main .editor-docente .plan-contents > aside.panel { grid-row: 1 / 4; }
+  .editor-docente > .guia-rapida { grid-area: 3 / 2; }
   main .grid:has(> .vista-plan) .plan-contents > .no-print:not(.barra-fija) {
     margin-bottom: 0;
   }
+}
+
+@media screen {
+ .guia-rapida {padding:clamp(1rem,2vw,1.6rem);background:var(--suave);border-radius:16px;color:var(--tinta)}
+ .guia-rapida h2 {font:700 1.55rem/1.15 var(--editorial);letter-spacing:-.03em}
+ .guia-rapida ol {list-style:none;counter-reset:paso;margin-top:1rem;display:grid;gap:.9rem}
+ .guia-rapida li {counter-increment:paso;display:grid;grid-template-columns:2rem 1fr;gap:.7rem;font-size:.94rem;line-height:1.6}
+ .guia-rapida li::before {content:counter(paso);background:var(--tinta);color:white;text-align:center;border-radius:50%;height:2rem;font:600 .9rem/2rem Inter,sans-serif}
+ .lectura-docente {border-top:1px solid var(--linea);margin-top:2.5rem;padding-top:2rem;display:grid;gap:2rem}
+ .lectura-docente>section {margin:0;min-width:0}
+ .temas-docentes {margin-top:1.5rem;border:1px solid var(--linea);border-radius:14px;overflow:hidden;background:white}
+ .temas-docentes details+details {border-top:1px solid var(--linea)}
+ .temas-docentes summary {display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;padding:1rem;color:var(--tinta);font-weight:600}
+ .temas-docentes summary::after {content:'+';font-size:1.25rem;line-height:1}
+ .temas-docentes details[open] summary::after {content:'−'}
+ .temas-docentes details[open] summary,.temas-docentes summary:hover {background:var(--suave)}
+ .lectura-docente summary:focus-visible {outline-offset:-3px}
+ .temas-docentes p {padding:1rem;line-height:1.7;color:#405369}
+ .temas-docentes a {text-decoration:underline;color:var(--lapicera)}
+}
+@media screen and (min-width: 56rem) {
+ .lectura-docente {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:3rem}
 }
