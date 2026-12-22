@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { diagnosticos } from '../data/inicio-clases';
+const ruta='/imprimibles/2027/';
+const ciclos=[
+ {id:1,nombre:'Primer ciclo',orientacion:'Si el grupo está empezando a leer, leé las consignas en voz alta y permití señalar, dibujar o responder oralmente. Anotá cuándo hizo falta ayuda.'},
+ {id:2,nombre:'Segundo ciclo',orientacion:'Proponé una primera lectura individual. Después pedí que expliquen qué pista usaron en el relato o cómo comprobaron un resultado.'}
+];
+const titulo='Actividades de diagnóstico para primaria';
+---
+<BaseLayout title="Diagnóstico de Lengua y Matemática para primaria | Aulita"
+ description="Fichas de diagnóstico inicial para primer y segundo ciclo de primaria. Imprimí las actividades de Lengua y Matemática y descargá las respuestas por separado."
+ jsonLd={{'@context':'https://schema.org','@type':'ItemList',name:titulo,itemListElement:diagnosticos.map((r,i)=>({'@type':'ListItem',position:i+1,name:r.nombre,url:new URL(ruta+r.id+'.pdf',Astro.site??Astro.url).href}))}}>
+ <article class="diagnostico">
+  <Breadcrumbs items={[{label:'Inicio',href:'/'},{label:'Vuelta a clases',href:'/vuelta-a-clases-2027/'},{label:'Diagnóstico'}]}/>
+  <h1>{titulo}</h1>
+  <p class="intro">Elegí una ficha de Lengua o Matemática para conocer el punto de partida de tu grupo. Cada una tiene cuatro consignas en una hoja A4. Las respuestas se descargan aparte.</p>
+  <nav aria-label="Elegir ciclo">{ciclos.map(c=><a href={'#ciclo-'+c.id}>{c.nombre} ↓</a>)}</nav>
+  {ciclos.map(c=>(
+   <section id={'ciclo-'+c.id}>
+    <h2 class="text-2xl">{c.nombre}</h2>
+    <p>{c.orientacion}</p>
+    <div class="fichas">
+     {diagnosticos.filter(f=>f.ciclo===c.id).map(f=>(
+      <article id={f.id}>
+       <a href={ruta+f.id+'.pdf'} class="papel" aria-label={'Ver ficha de '+f.nombre}>
+        <img src={ruta+f.id+'.webp'} alt={'Vista de '+f.titulo} width="596" height="842" loading={c.id===1?'eager':'lazy'}/>
+       </a>
+       <div>
+        <small>{f.area}</small>
+        <h3>{f.titulo}</h3><p>{f.texto}</p>
+        <a class="descarga" download href={ruta+f.id+'.pdf'} aria-label={'Descargar ficha de '+f.nombre}>Descargar ficha ↓</a>
+       </div>
+      </article>
+     ))}
+    </div>
+    <aside>
+     <div><strong>Guía docente · {c.nombre}</strong><p>Respuestas de las dos áreas y criterios para registrar los avances.</p></div>
+     <a href={ruta+'docente-'+c.id+'.pdf'} download aria-label={'Descargar guía docente de '+c.nombre}>Descargar guía ↓</a>
+    </aside>
+   </section>
+  ))}
+  <section>
+   <h2 class="text-2xl">Cómo usar las respuestas</h2>
+   <p>Distinguí qué resolvió cada estudiante por su cuenta, qué pudo hacer con ayuda y qué falta observar. Si el resultado es correcto, preguntá cómo llegó a él. Si hay dudas, retomá el contenido con otra actividad antes de sacar conclusiones.</p>
+   <p>Estas fichas son orientativas. Elegí las consignas según lo trabajado por el grupo y registrá tus próximos pasos en el <a href="/planificador-docente-2027/">planificador docente</a>.</p>
+  </section>
+ </article>
+</BaseLayout>
+<style>
+ .diagnostico{max-width:72rem;margin:auto;padding:2rem 1rem;color:#172e40}
+ p{max-width:72ch;line-height:1.6;margin-top:.65rem}
+ .intro{font-size:1.1rem}
+ nav,.fichas,aside{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.25rem}
+ a{color:#204fc5;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+ nav a,.descarga,aside a{display:inline-flex;align-items:center;min-height:44px;padding:.55rem .85rem;border-radius:10px;justify-content:center}
+ nav a{border:1px solid #bcc8d1;text-decoration:none}
+ section{margin-top:2rem;padding-top:1.75rem;border-top:1px solid #d8ddd9;scroll-margin-top:1rem}
+ .fichas article{flex:1 1 27rem;display:grid;grid-template-columns:36% minmax(0,1fr);background:white;border-radius:16px;border:1px solid #d8ddd9;scroll-margin-top:1rem}
+ .papel{display:grid;place-items:center;padding:1rem;background:#f9d8c9;border-radius:15px 0 0 15px}
+ article:nth-child(2)>.papel{background:#cddafa}
+ img{width:96%;height:auto;box-shadow:0 3px 8px #172e4033;transform:rotate(-4deg)}
+ .fichas article>div{padding:1.2rem}
+ small{font-size:.75rem;text-transform:uppercase;font-weight:bold;letter-spacing:.1em}
+ h3{font:700 1.55rem/1.1 Georgia,serif;letter-spacing:-.03em;margin-top:.4rem}
+ .fichas p,aside p{font-size:.93rem}
+ .descarga{background:#204fc5;color:white;margin-top:1rem;text-decoration:none;font-size:.9rem}
+ .descarga:hover{background:#163687}
+ aside{background:#e0f4ed;padding:1.25rem;border-radius:14px;justify-content:space-between;align-items:center}
+ aside p{margin-top:.2rem}
+ @media(max-width:520px){.fichas article{grid-template-columns:1fr}.papel{border-radius:15px 15px 0 0}img{width:8.5rem}nav{gap:.5rem}nav a{padding:.5rem;font-size:.85rem}}
+</style>

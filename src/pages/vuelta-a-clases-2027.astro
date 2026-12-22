@@ -6,13 +6,13 @@ const titulo='Vuelta a clases 2027';
 const ruta='/vuelta-a-clases-2027/';
 ---
 <BaseLayout title="Vuelta a clases 2027 | Carátulas y horarios en PDF gratis | Aulita"
- description="Descargá carátulas por materia, horarios semanales y una lista para preparar la mochila. Nueve hojas A4 gratis para el inicio de clases en Argentina."
+ description="Descargá carátulas por materia, horarios semanales y una lista para preparar la mochila. Once hojas A4 gratis para el inicio de clases en Argentina."
  jsonLd={{'@context':'https://schema.org','@type':'ItemList',name:titulo,itemListElement:inicioClases.map((r,i)=>({'@type':'ListItem',position:i+1,name:r.nombre,url:new URL('/imprimibles/2027/'+r.id+'.pdf',Astro.site ?? Astro.url).href}))}}>
  <article class="coleccion">
   <Breadcrumbs items={[{label:'Inicio',href:'/'},{label:titulo}]} />
   <h1>{titulo}</h1>
-  <p class="intro-kit">Prepará la carpeta, organizá la semana y revisá la mochila. Elegí qué imprimir entre nueve hojas A4 gratuitas.</p>
-  <nav aria-label="Imprimibles de la colección">{inicioClases.map(r=><a href={'#'+r.id}>{r.nombre}</a>)}</nav>
+  <p class="intro-kit">Prepará la carpeta, organizá la semana y revisá la mochila. Elegí qué imprimir entre once hojas A4 gratuitas.</p>
+  <nav aria-label="Imprimibles de la colección">{inicioClases.map(r=><a href={'#'+r.id}>{r.nombre}</a>)}<a href="/diagnostico-primaria/">Diagnóstico</a></nav>
   {inicioClases.map((r,i)=>{
     const pdf='/imprimibles/2027/'+r.id+'.pdf';
     return <section id={r.id}>
@@ -26,13 +26,18 @@ const ruta='/vuelta-a-clases-2027/';
       <div class="acciones">
        {r.id==='caratulas' && <a class="bajar" href="/caratulas-escolares/">Personalizar carátula</a>}
        {r.id==='horarios' && <a class="bajar" href="/horario-semanal/">Editar horario</a>}
-       <a class:list={{bajar:r.id==="mochila"}} href={pdf} download aria-label={'Descargar PDF de '+r.nombre}>{r.id==="mochila"?"Descargar PDF ↓":"PDF para completar a mano ↓"}</a>
+       <a class:list={{bajar:i>=2}} href={pdf} download aria-label={'Descargar PDF de '+r.nombre}>{i>=2?"Descargar PDF ↓":"PDF para completar a mano ↓"}</a>
        <a href={pdf} aria-label={'Ver '+r.nombre+' en PDF'}>Ver PDF</a>
       </div>
       <p class="tip">{r.consejo}</p>
      </div>
     </section>
   })}
+  <aside class="mb-6">
+   <h2 class="text-2xl">Para conocer al grupo</h2>
+   <p>Cuatro fichas de Lengua y Matemática para primer y segundo ciclo. Las guías con respuestas se descargan por separado.</p>
+   <a class="bajar inline-flex min-h-11 items-center rounded-lg px-4 mt-4" href="/diagnostico-primaria/">Ver actividades de diagnóstico →</a>
+  </aside>
   <aside><h2 class="text-2xl">Para completar la mochila</h2>
    <p>Personalizá las <a href="/etiquetas-escolares/">etiquetas para útiles</a> y consultá el <a href="/calendario-escolar-2027/">calendario de tu provincia</a>. Si preparás el inicio del curso, también podés armar tu <a href="/planificador-docente-2027/">planificador docente</a>.</p>
   </aside>
