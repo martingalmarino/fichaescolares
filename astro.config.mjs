@@ -2,10 +2,12 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { unified } from '@astrojs/markdown-remark';
 import preact from '@astrojs/preact';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
+import rehypeEnlacesNoticias from './src/lib/rehype-enlaces-noticias.mjs';
 
 const raiz = dirname(fileURLToPath(import.meta.url));
 
@@ -81,6 +83,11 @@ export default defineConfig({
 			},
 		}),
 	],
+	markdown: {
+		processor: unified({
+			rehypePlugins: [rehypeEnlacesNoticias],
+		}),
+	},
 	redirects: {
 		'/laminas-para-colorear/': {
 			status: 301,
