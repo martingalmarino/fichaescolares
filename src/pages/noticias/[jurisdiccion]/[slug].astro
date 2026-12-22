@@ -1,0 +1,141 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { notaVisibleEnDesarrollo, todasLasNoticias } from '../../../lib/noticias-carga';
+import {
+	AUTOR_REDACCION,
+	RUTA_REDACCION,
+	descripcionSeo,
+	enlacesRelacionados,
+	fechaDia,
+	fechaVisible,
+	imagenOg,
+	jsonLdNota,
+	rutaNota,
+	slugJurisdiccion,
+	srcImagen,
+	tituloSeo,
+	urlAbsoluta,
+	variantesImagen,
+} from '../../../lib/noticias';
+
+export async function getStaticPaths() {
+	const notas = await todasLasNoticias();
+	const vistas = new Set<string>();
+	return notas.filter(notaVisibleEnDesarrollo).map((nota) => {
+		const jurisdiccion = slugJurisdiccion(nota.data.jurisdiccion);
+		const clave = `${jurisdiccion}/${nota.data.slug}`;
+		if (vistas.has(clave)) throw new Error(`Hay dos notas con la misma URL ${clave}`);
+		vistas.add(clave);
+		return {
+			params: { jurisdiccion, slug: nota.data.slug },
+			props: { nota },
+		};
+	});
+}
+
+const { nota } = Astro.props;
+const { Content } = await render(nota);
+const datos = nota.data;
+const img = srcImagen(datos);
+const relacionados = enlacesRelacionados(datos);
+const publicadas = Boolean(datos.publicado) && datos.borrador !== true;
+const imagenesLd = variantesImagen(datos.slug)
+	.filter((variante) => existsSync(join(process.cwd(), 'public', variante.src)))
+	.map((variante) => urlAbsoluta(variante.src));
+if (img && imagenesLd.length === 0) imagenesLd.push(urlAbsoluta(img.startsWith('http') ? img : img));
+---
+<BaseLayout
+	title={tituloSeo(datos)}
+	description={descripcionSeo(datos)}
+	image={imagenOg(datos)}
+	ogType="article"
+	robots="max-image-preview:large"
+	noindex={!publicadas}
+	jsonLd={publicadas ? jsonLdNota(datos, imagenesLd) : undefined}
+>
+	<article>
+		<a class="volver" href="/noticias/">← Noticias docentes</a>
+		<strong class="volanta">{datos.categoria} · {datos.jurisdiccion}</strong>
+		<h1>{datos.titulo}</h1>
+		<p class="bajada">{datos.bajada}</p>
+		<small>
+			<a href={RUTA_REDACCION}>{datos.autor || AUTOR_REDACCION}</a>
+			{datos.publicado && <> · Publicado el <time datetime={datos.publicado}>{fechaVisible(datos.publicado)}</time></>}
+			{datos.actualizado && <> · Actualizado el <time datetime={datos.actualizado}>{fechaVisible(datos.actualizado)}</time></>}
+		</small>
+		<p class="hecho">Hecho: {fechaDia(datos.fecha_hecho)} · {datos.estado_del_hecho}</p>
+		{img && datos.imagen && (
+			<figure>
+				<img src={img} alt={datos.imagen.alt} width="1600" height="900" />
+				<figcaption>{datos.imagen.pie} · {datos.imagen.credito}</figcaption>
+			</figure>
+		)}
+		<div class="cuerpo">
+			<Content />
+		</div>
+		{datos.correcciones && datos.correcciones.length > 0 && (
+			<section class="bloque">
+				<h2>Correcciones</h2>
+				<ul>
+					{datos.correcciones.map((item) => (
+						<li>
+							<time datetime={item.fecha}>{fechaDia(item.fecha)}</time>
+							: antes «{item.dato_previo}»; ahora «{item.dato_correcto}».
+							{' '}<a href={item.documento} rel="noopener noreferrer">Documento</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		)}
+		<section class="bloque">
+			<h2>Fuentes</h2>
+			<ul>
+				{datos.fuentes.map((fuente) => (
+					<li>
+						<a href={fuente.url} rel="noopener noreferrer">{fuente.organismo}</a>
+						{' · '}{fuente.documento_pagina}
+						{' · '}consultado el {fechaDia(fuente.fecha_consulta)}
+					</li>
+				))}
+			</ul>
+		</section>
+		<nav class="bloque" aria-label="Recursos de Aulita">
+			<h2>En Aulita</h2>
+			<ul>
+				{relacionados.map((enlace) => (
+					<li><a href={enlace.href}>{enlace.label}</a></li>
+				))}
+			</ul>
+		</nav>
+		<a href="/noticias/">Ver otras notas →</a>
+	</article>
+</BaseLayout>
+<style>
+	article{margin:auto;max-width:800px;padding:32px 18px 60px;color:#172e40}
+	h1{font:700 clamp(2rem,5vw,3.5rem)/1.08 Georgia;letter-spacing:-.04em;margin:10px 0}
+	h2{font:700 1.35rem/1.2 Georgia;margin:0 0 10px}
+	a,strong{font-weight:700;color:#204fc5}
+	.volver,.volanta{display:block}
+	.volver{margin-bottom:14px}
+	.volanta{margin-top:4px}
+	p,.bajada{font:1.3rem/1.55 Georgia;margin:18px 0}
+	small,.hecho{display:block;color:#526572;font:normal .95rem/1.45 system-ui;margin-top:8px}
+	small a{font-weight:700}
+	figure{margin:24px 0}
+	img{width:100%;aspect-ratio:1.65;object-fit:cover;border-radius:6px}
+	figcaption{font-size:.84rem;margin-top:6px}
+	.cuerpo :global(p),.cuerpo :global(li){font:1.3rem/1.55 Georgia}
+	.cuerpo :global(p){margin:18px 0}
+	.cuerpo :global(ul),.cuerpo :global(ol){margin:18px 0;padding-left:1.3rem}
+	.cuerpo :global(a){font-weight:700;color:#204fc5}
+	.cuerpo :global(table){width:100%;border-collapse:collapse;margin:18px 0;font:1rem/1.45 system-ui}
+	.cuerpo :global(th),.cuerpo :global(td){border:1px solid #d6d9d6;padding:8px 10px;text-align:left}
+	.cuerpo :global(h2),.cuerpo :global(h3){font:700 1.45rem/1.2 Georgia;margin:28px 0 10px}
+	.bloque{margin:28px 0;padding-top:8px}
+	.bloque ul{margin:0;padding-left:1.2rem}
+	.bloque li{margin:8px 0;font:1rem/1.5 system-ui}
+	.bloque a{font-weight:700}
+</style>

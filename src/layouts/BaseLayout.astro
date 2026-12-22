@@ -20,9 +20,12 @@ interface Props {
 	image?: string;
 	jsonLd?: unknown;
 	noindex?: boolean;
+	ogType?: 'website' | 'article';
+	robots?: string;
 }
 
-const { title, description, keywords, image = '/og/home.svg', jsonLd, noindex = false } = Astro.props;
+const { title, description, keywords, image = '/og/home.svg', jsonLd, noindex = false, ogType = 'website', robots } = Astro.props;
+const robotsContent = [noindex ? 'noindex' : '', robots].filter(Boolean).join(', ');
 const sitio = Astro.site ?? new URL(Astro.url.origin);
 const canonical = new URL(Astro.url.pathname, sitio).href;
 const imagen = new URL(image, sitio).href;
@@ -81,10 +84,10 @@ const tema = /^(mapas|provincias)/.test(seccion) ? 'geografia'
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		{keywords && <meta name="keywords" content={keywords} />}
-		{noindex && <meta name="robots" content="noindex" />}
+		{robotsContent && <meta name="robots" content={robotsContent} />}
 		<meta name="google-site-verification" content="FgKMay3SX1jirsCErPropAS-F33MoPLQKFuyOJizKcY" />
 		<link rel="canonical" href={canonical} />
-		<meta property="og:type" content="website" />
+		<meta property="og:type" content={ogType} />
 		<meta property="og:locale" content="es_AR" />
 		<meta property="og:site_name" content="Aulita" />
 		<meta property="og:title" content={title} />

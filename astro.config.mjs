@@ -1,5 +1,5 @@
 // @ts-check
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import preact from '@astrojs/preact';
@@ -23,6 +23,43 @@ for (const archivo of readdirSync(carpeta).filter((nombre) => nombre.endsWith('.
 	}
 }
 
+/** @param {string} nombre */
+function slugJurisdiccion(nombre) {
+	return nombre
+		.normalize('NFD')
+		.replace(/\p{M}/gu, '')
+		.toLowerCase()
+		.replaceAll(' ', '-');
+}
+
+/** @param {string} texto @param {string} campo */
+function campoFrontmatter(texto, campo) {
+	const bloque = texto.match(/^---\n([\s\S]*?)\n---/);
+	if (!bloque) return '';
+	const linea = bloque[1].match(new RegExp(`^${campo}:\\s*(.*)$`, 'm'));
+	return linea ? linea[1].trim().replace(/^["']|["']$/g, '') : '';
+}
+
+const notasPublicadas = [];
+const carpetaNoticias = join(raiz, 'src/content/noticias');
+if (existsSync(carpetaNoticias)) {
+	for (const archivo of readdirSync(carpetaNoticias).filter((nombre) => nombre.endsWith('.md') && nombre !== 'README.md')) {
+		const texto = readFileSync(join(carpetaNoticias, archivo), 'utf8');
+		const publicado = campoFrontmatter(texto, 'publicado');
+		const borrador = campoFrontmatter(texto, 'borrador') === 'true';
+		const slug = campoFrontmatter(texto, 'slug');
+		const jurisdiccion = campoFrontmatter(texto, 'jurisdiccion');
+		if (!borrador && publicado && slug && jurisdiccion) {
+			const actualizado = campoFrontmatter(texto, 'actualizado') || publicado;
+			notasPublicadas.push({
+				url: `https://www.aulita.com.ar/noticias/${slugJurisdiccion(jurisdiccion)}/${slug}/`,
+				lastmod: actualizado,
+			});
+		}
+	}
+}
+for (const nota of notasPublicadas) lastmodCalendario.set(nota.url, nota.lastmod);
+
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://www.aulita.com.ar',
@@ -31,10 +68,15 @@ export default defineConfig({
 	integrations: [
 		preact(),
 		sitemap({
-            filter: url => !new URL(url).pathname.startsWith('/noticias/'),
+			filter(url) {
+				const path = new URL(url).pathname;
+				if (path === '/noticias/rss.xml' || path === '/noticias/rss.xml/' || path === '/news-sitemap.xml' || path === '/news-sitemap.xml/') return false;
+				if (path === '/noticias/' && notasPublicadas.length === 0) return false;
+				return true;
+			},
 			serialize(item) {
 				const lastmod = lastmodCalendario.get(item.url);
-				if (lastmod) item.lastmod = new Date(`${lastmod}T12:00:00.000Z`);
+				if (lastmod) item.lastmod = new Date(lastmod.includes('T') ? lastmod : `${lastmod}T12:00:00.000Z`);
 				return item;
 			},
 		}),
