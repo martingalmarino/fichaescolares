@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { ejemplos } from '../../../data/noticias';
+export function getStaticPaths(){return ejemplos.map(n=>({params:{slug:n.slug},props:{n}}))}
+const {n}=Astro.props;
+---
+<BaseLayout title={'Ejemplo ficticio · '+n.titulo+' | Aulita'} description="Simulación de nota. No corresponde a un hecho verificado." noindex>
+ <article data-nosnippet>
+ <a href="/noticias/">← Noticias docentes</a>
+ <p class="aviso">Ejemplo ficticio · No es información oficial ni una noticia real.</p>
+ <strong>{n.tema} · {n.zona}</strong>
+ <h1>{n.titulo}</h1>
+ <p>{n.bajada}</p>
+ <small>Redacción Aulita · Edición de muestra · {n.hora} h</small>
+ <figure><img src={n.img} alt="" width="627" height="627"/><figcaption>Imagen ilustrativa generada con IA</figcaption></figure>
+ {n.texto.map(p=><p>{p}</p>)}
+ <a href="/noticias/">Ver otras notas de muestra →</a>
+ </article>
+</BaseLayout>
+<style>
+ article{margin:auto;max-width:800px;padding:32px 18px 60px;color:#172e40}h1{font:700 clamp(2rem,5vw,3.5rem)/1.08 Georgia;letter-spacing:-.04em;margin:10px 0}
+ a,strong{font-weight:700;color:#204fc5}p{font:1.3rem/1.55 Georgia;margin:18px 0}.aviso{font:600 1rem/1.4 system-ui;background:#ffebbd;padding:12px}
+ figure{margin:24px 0}img{width:100%;aspect-ratio:1.65;object-fit:cover;border-radius:6px}figcaption{font-size:.84rem;margin-top:6px}
+</style>

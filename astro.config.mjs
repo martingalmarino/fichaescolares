@@ -31,6 +31,7 @@ export default defineConfig({
 	integrations: [
 		preact(),
 		sitemap({
+            filter: url => !new URL(url).pathname.startsWith('/noticias/'),
 			serialize(item) {
 				const lastmod = lastmodCalendario.get(item.url);
 				if (lastmod) item.lastmod = new Date(`${lastmod}T12:00:00.000Z`);

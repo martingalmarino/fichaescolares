@@ -1,4 +1,5 @@
 ---
+import Noticias from '../components/Noticias.astro';
 import { grados } from '../data/grados';
 import { inicioClases, diagnosticos } from '../data/inicio-clases';
 import ToolIcon from '../components/ToolIcon.astro';
@@ -243,7 +244,9 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
     </a>
    ))}
   </div>
+  <button hidden class="ampliar" type="button" aria-expanded="false" aria-controls="catalogo">Ver más ↓</button>
  </section>
+ <Noticias compacta />
  <section class="anio">
   <div><small>Organización docente</small><h2>Tu año escolar en {calendarioVigente.anio}</h2><p>Consultá las fechas de tu provincia y armá tu planificación.</p></div>
   <div><a href={`/calendario-escolar-${calendarioVigente.anio}/`}>Ver calendario escolar →</a><a href="/planificador-docente-2027/">Crear mi planificador →</a></div>
@@ -329,13 +332,26 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
  });
  window.addEventListener('pageshow',showRecent);
  showRecent();
+ const more=root.querySelector<HTMLButtonElement>('.ampliar')!;
+ let expanded=false;
+ more.addEventListener('click',()=>{
+   expanded=!expanded;
+   update();
+   if(expanded) cards[8]?.el.focus({preventScroll:true});
+   else {buttons[0].focus({preventScroll:true});results.scrollIntoView()}
+ });
  let group = 'Todos';
  function update(){
    const words = normalize(input.value.trim()).replace(/\b([1-6])[º°ª]/g,'$1 ').trim().split(/\s+/).filter(w=>!['de','del','la','las','el','los','para','y','en'].includes(w));
+   const plain=group==='Todos' && !input.value.trim();
+   if(!plain) expanded=false;
+   more.hidden=!plain || cards.length<=8;
+   more.setAttribute('aria-expanded',String(expanded));
+   more.textContent=expanded?'Ver menos ↑':'Ver más ↓';
    let count = 0;
    cards.forEach(({el,text})=>{
      el.hidden = (group!=='Todos' && el.dataset.grupo!==group) || !words.every(w=>text.includes(w));
-     if(!el.hidden) count++;
+     if(!el.hidden && ++count>8 && plain && !expanded) el.hidden=true;
    });
    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===group)));
    const query=input.value.trim();
@@ -412,6 +428,8 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
  [aria-pressed=true]{background:var(--ink);color:white}
  .reiniciar{display:block;min-height:44px;color:var(--blue);text-decoration:underline;text-underline-offset:3px;margin:-.65rem 0 .9rem}
  .estado:not(:empty){margin-bottom:1rem;overflow-wrap:anywhere}
+ .ampliar{display:block;margin:26px auto 0;border:1px solid #204fc5;color:#204fc5;font-weight:650;padding:10px 34px;border-radius:10px;cursor:pointer}
+ .ampliar:hover{background:#204fc5;color:white}
  .catalogo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 1.25rem}
  .muestra{aspect-ratio:1.45;overflow:hidden;border-radius:14px;margin-bottom:12px;container-type:inline-size}
  .muestra .papel{top:14%;font-size:5.2cqw;transform:rotate(-6deg);transition:top .2s}
