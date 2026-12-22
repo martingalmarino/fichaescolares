@@ -1,4 +1,5 @@
 ---
+import { inicioClases } from '../data/inicio-clases';
 import ToolIcon from '../components/ToolIcon.astro';
 import { calendarioVigente } from '../data/calendario-escolar';
 import { efemerides } from '../data/efemerides';
@@ -170,7 +171,10 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
    <small>Argentina · Gratis · Formato A4</small>
    <h1>Material escolar<br/><em>listo para imprimir.</em></h1>
    <form role="search" action="#generadores" hidden>
-    <input type="search" aria-label="Buscar recursos" placeholder="Buscar recursos…" enterkeyhint="search" maxlength="100" aria-controls="catalogo" />
+    <input type="search" list="sugerencias-aulita" aria-label="Buscar recursos" placeholder="Buscar recursos…" enterkeyhint="search" maxlength="100" aria-controls="catalogo" />
+    <datalist id="sugerencias-aulita">
+     {[...inicioClases,...recursos].map(r=><option value={r.nombre} />)}
+    </datalist>
     <button>Buscar</button>
    </form>
    <div class="atajos">Para empezar
@@ -185,12 +189,25 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
     <i class="cinta"></i><i class="lapiz"></i>
   </div>
  </section>
+ <a class="temporada" href="/vuelta-a-clases-2027/">
+  <strong>Vuelta a clases 2027</strong>
+  <span>Carátulas, horarios y lista para la mochila</span>
+  <b>Ver los PDF →</b>
+ </a>
  <section id="generadores">
   <div class="fila"><h2>Recursos para el aula</h2><a href={`/calendario-escolar-${calendarioVigente.anio}/`}>Calendario escolar {calendarioVigente.anio} →</a></div>
   <div class="filtros" role="group" aria-label="Filtrar por categoría" hidden>{filtros.map((f,i)=><button aria-pressed={i===0}>{f}</button>)}</div>
   <p role="status" class="estado"></p>
   <button type="button" class="reiniciar" hidden>Limpiar búsqueda y filtros</button>
   <div class="catalogo" id="catalogo">
+   {inicioClases.map(r=>(
+    <a class="recurso" href={'/vuelta-a-clases-2027/#'+r.id} data-grupo="Organización" data-claves={'vuelta a clases 2027 pdf imprimir '+r.claves}>
+     <div class="muestra" aria-hidden="true" style={{backgroundColor:r.fondo}}>
+      <img class="mini-kit" width={r.id==='horarios'?842:596} height={r.id==='horarios'?596:842} src={'/imprimibles/2027/'+r.id+'.webp'} loading="lazy" alt="" />
+     </div>
+     <small>Organización</small><h3>{r.nombre}</h3><p>{r.texto}</p>
+    </a>
+   ))}
    {recursos.map(({nombre,texto,icon,href,ficha})=>(
     <a class="recurso" href={href} data-grupo={ficha[0]} data-claves={ficha[1]}>
      <div class="muestra" aria-hidden="true" style={{backgroundColor:ficha[4]}}>
@@ -257,7 +274,7 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
  }));
  let group = 'Todos';
  function update(){
-   const words = normalize(input.value.trim()).split(/\s+/);
+   const words = normalize(input.value.trim()).split(/\s+/).filter(w=>!['de','del','la','las','el','los','para','y','en'].includes(w));
    let count = 0;
    cards.forEach(({el,text})=>{
      el.hidden = (group!=='Todos' && el.dataset.grupo!==group) || !words.every(w=>text.includes(w));
@@ -296,6 +313,12 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
  .intro,.fila,.anio,.atajos,.filtros,form{display:flex;align-items:center;gap:1rem}
  .intro,.fila,.anio{justify-content:space-between}
  .intro{padding:3rem 0}
+ .temporada{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1.4rem;padding:1.3rem 1.5rem;background:#ffdf98;margin-bottom:2rem;border-radius:16px}
+ .temporada strong{font:700 1.65rem/1.1 Georgia,serif;letter-spacing:-.04em}
+ .temporada b{margin-left:auto;text-decoration:underline;text-underline-offset:4px;font-size:.95rem}
+ .temporada:hover b{color:#173792}
+ .mini-kit{position:absolute;max-width:84%;max-height:85%;transform:rotate(-5deg);box-shadow:0 3px 8px #172e4029}
+ @media(max-width:740px){.temporada{padding:1rem;margin-bottom:1rem;display:grid;gap:.5rem}.temporada b{margin:0}}
  small{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
  h1,h2,h3,.papel b{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.045em;font-weight:bold;line-height:1.06}
  h1{font-size:clamp(2.3rem,5.4vw,4.35rem);margin:1rem 0 1.8rem}
