@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import sitio from '../../data/sitio.json';
+---
+<BaseLayout
+	title="Redacción Aulita | Aulita"
+	description="Quién publica las noticias docentes de Aulita, cómo se eligen las fuentes, cómo se corrigen los errores y cómo se separa la publicidad."
+>
+	<article>
+		<a class="volver" href="/noticias/">← Noticias docentes</a>
+		<h1>Redacción Aulita</h1>
+		<p>
+			Las notas de <a href="/noticias/">Noticias</a> las firma la Redacción Aulita. El sitio Aulita publica material escolar para docentes y familias. Esta página describe solo el trabajo de esas notas.
+		</p>
+		<h2>Responsable</h2>
+		<p>
+			En el pie del sitio figura el desarrollo a cargo de Martín Galmarino. No hay en el repositorio otro nombre de responsable editorial.
+		</p>
+		<h2>Contacto</h2>
+		{
+			sitio.email ? (
+				<p>
+					Para avisar un error o enviar un documento, escribinos a <a href={`mailto:${sitio.email}`}>{sitio.email}</a> o usá la página de <a href="/contacto/">Contacto</a>.
+				</p>
+			) : (
+				<p>
+					El canal publicado es la página de <a href="/contacto/">Contacto</a>. El correo del sitio todavía no está cargado en los datos. No hay otra casilla oculta para la redacción.
+				</p>
+			)
+		}
+		<h2>Política de fuentes</h2>
+		<p>
+			Cada nota cita al menos una fuente. Priorizamos organismos públicos, boletines, resoluciones y comunicados. Un medio periodístico puede orientar, pero el dato se contrasta con el documento o la página del organismo cuando existe. Si la fuente no precisa un monto, una fecha o un alcance, la nota no lo completa.
+		</p>
+		<p>
+			La fecha del hecho y el estado (anunciado, en curso, confirmado o cerrado) salen de esa fuente. La fecha de consulta queda en la nota.
+		</p>
+		<h2>Política de correcciones</h2>
+		<p>
+			Si un dato publicado es incorrecto, se corrige en la misma URL. El bloque de correcciones indica la fecha, el dato previo, el dato correcto y el documento que lo respalda. Un cambio de redacción que no altera un hecho no se presenta como corrección.
+		</p>
+		<h2>Publicidad</h2>
+		<p>
+			Las notas no se escriben a pedido de un anunciante. En las páginas de noticias no se carga el script de publicidad del resto del sitio. Un enlace de afiliado, si aparece en otra sección, no cambia el texto de una nota ni su selección de fuentes.
+		</p>
+	</article>
+</BaseLayout>
+<style>
+	article{margin:auto;max-width:800px;padding:32px 18px 60px;color:#172e40}
+	h1{font:700 clamp(2rem,5vw,3.5rem)/1.08 Georgia;letter-spacing:-.04em;margin:10px 0}
+	h2{font:700 1.35rem/1.2 Georgia;margin:28px 0 10px}
+	a{font-weight:700;color:#204fc5}
+	.volver{display:inline-block;margin-bottom:10px}
+	p{font:1.3rem/1.55 Georgia;margin:18px 0}
+</style>

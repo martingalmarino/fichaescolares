@@ -17,3 +17,4 @@ User-agent: CCBot
 Allow: /
 
 Sitemap: https://www.aulita.com.ar/sitemap-index.xml
+Sitemap: https://www.aulita.com.ar/news-sitemap.xml
