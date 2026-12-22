@@ -170,7 +170,7 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
    <small>Argentina · Gratis · Formato A4</small>
    <h1>Material escolar<br/><em>listo para imprimir.</em></h1>
    <form role="search" action="#generadores" hidden>
-    <input type="search" aria-label="Buscar recursos" placeholder="Buscá etiquetas, sumas, mapas…" />
+    <input type="search" aria-label="Buscar recursos" placeholder="Buscar recursos…" enterkeyhint="search" maxlength="100" aria-controls="catalogo" />
     <button>Buscar</button>
    </form>
    <div class="atajos">Para empezar
@@ -187,9 +187,10 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
  </section>
  <section id="generadores">
   <div class="fila"><h2>Recursos para el aula</h2><a href={`/calendario-escolar-${calendarioVigente.anio}/`}>Calendario escolar {calendarioVigente.anio} →</a></div>
-  <div class="filtros" hidden>{filtros.map((f,i)=><button aria-pressed={i===0}>{f}</button>)}</div>
+  <div class="filtros" role="group" aria-label="Filtrar por categoría" hidden>{filtros.map((f,i)=><button aria-pressed={i===0}>{f}</button>)}</div>
   <p role="status" class="estado"></p>
-  <div class="catalogo">
+  <button type="button" class="reiniciar" hidden>Limpiar búsqueda y filtros</button>
+  <div class="catalogo" id="catalogo">
    {recursos.map(({nombre,texto,icon,href,ficha})=>(
     <a class="recurso" href={href} data-grupo={ficha[0]} data-claves={ficha[1]}>
      <div class="muestra" aria-hidden="true" style={{backgroundColor:ficha[4]}}>
@@ -249,9 +250,10 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
  const buttons = filters.querySelectorAll('button');
  const results = root.querySelector<HTMLElement>('#generadores')!;
  const status = root.querySelector('.estado')!;
+ const reset = root.querySelector<HTMLButtonElement>('.reiniciar')!;
  const normalize = (v:string)=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  const cards = Array.from(root.querySelectorAll<HTMLElement>('.recurso'), el=>({
-   el, text: normalize([el.innerText,el.dataset.claves,el.dataset.grupo].join(' '))
+   el, text: normalize([el.querySelector('h3')?.textContent,el.querySelector('p')?.textContent,el.dataset.claves,el.dataset.grupo].join(' '))
  }));
  let group = 'Todos';
  function update(){
@@ -262,10 +264,20 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
      if(!el.hidden) count++;
    });
    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===group)));
-   status.textContent = !count ? 'Sin resultados. Probá otra palabra o elegí Todos.' :
-    input.value ? count + (count===1?' resultado para ':' resultados para ') + '“'+input.value+'”' : '';
+   const query=input.value.trim();
+   reset.hidden = !query && group==='Todos';
+   const label = query ? ' para “'+query+'”' : '';
+   status.textContent = !count ? 'Sin resultados'+label+'. Probá otra palabra o quitá los filtros.' :
+    reset.hidden ? '' : count + (count===1?' resultado':' resultados') + label;
  }
  form.hidden = filters.hidden = false;
+ reset.addEventListener('click',()=>{
+   group='Todos'; input.value=''; update();
+   buttons[0].focus({preventScroll:true});
+   results.scrollIntoView();
+ });
+ window.addEventListener('pageshow',update);
+ update();
  buttons.forEach(btn=>btn.addEventListener('click',()=>{
    group=btn.textContent || 'Todos';
    if(group==='Todos') input.value='';
@@ -313,6 +325,7 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
  .filtros button{border:1px solid #bac3c6;border-radius:40px;padding:.65rem 1rem}
  .filtros button:hover{border-color:var(--blue)}
  [aria-pressed=true]{background:var(--ink);color:white}
+ .reiniciar{display:block;min-height:44px;color:var(--blue);text-decoration:underline;text-underline-offset:3px;margin:-.65rem 0 .9rem}
  .estado:not(:empty){margin-bottom:1rem;overflow-wrap:anywhere}
  .catalogo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 1.25rem}
  .muestra{aspect-ratio:1.45;overflow:hidden;border-radius:14px;margin-bottom:12px;container-type:inline-size}
@@ -332,9 +345,28 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
  @media(max-width:740px){
  .intro{display:block}.mesa{display:none}.anio{display:block;padding:1.4rem}.anio div+div{margin-top:1rem}
  .catalogo{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem .85rem}
- .filtros button{font-size:.8rem;padding:.6rem .75rem}
+ .filtros button{font-size:.85rem;min-height:44px;padding:.45rem .75rem}
+ .intro>div:first-child,form,.recurso{min-width:0}
+ form input{font-size:16px;padding:8px}
+ .atajos a,.fila a{display:inline-flex;min-height:44px;align-items:center}
+ .atajos{margin-top:.85rem}
+ .intro{padding:1.5rem 0 1rem}
+ .fila,.filtros{margin-bottom:.85rem}
+ #generadores{padding-top:1.2rem}
+ .marca :global(.size-10){width:1.55rem;height:1.55rem}
+ .recurso small{letter-spacing:.07em}
  h1{font-size:clamp(1.95rem,9.5vw,3.5rem)}h3{font-size:1.22rem;overflow-wrap:anywhere}
  .atajos{font-size:.78rem;gap:.55rem}.fila{gap:.6rem}.fila a{font-size:.9rem}
  .recurso p{font-size:.8rem}.recurso small{font-size:.6rem}form button{padding:12px}
+ }
+ @media(max-width:374px){
+ .catalogo{grid-template-columns:minmax(0,1fr);gap:1rem}
+ .recurso{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.2rem .85rem;align-items:start;border-bottom:1px solid #dbded9;padding-bottom:1rem}
+ .muestra{grid-column:1;grid-row:1/4;aspect-ratio:3/4;margin:0}
+ .muestra .papel{font-size:6.4cqw}
+ .marca{display:none}
+ .recurso h3{margin:.1rem 0;line-height:1.12}
+ .atajos{font-size:0;gap:0;justify-content:space-between}
+ .atajos a{font-size:.85rem}
  }
 </style>

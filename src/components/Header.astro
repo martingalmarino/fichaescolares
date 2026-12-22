@@ -22,7 +22,7 @@ const imprimibles = [
 	{ label: 'Etiquetas escolares', href: '/etiquetas-escolares/' },
 ];
 const menus = [{titulo:'Imprimibles', links:imprimibles},{titulo:'Para docentes', links:docentes}];
-const movil = [...antes, ...despues, ...imprimibles.map(l=>({...l,destacado:false})), ...docentes.map(l=>({...l,destacado:false}))];
+const movil = [...antes, ...despues];
 const activo = (href:string)=>Astro.url.pathname === href ? 'page' : undefined;
 ---
 
@@ -104,13 +104,25 @@ const activo = (href:string)=>Astro.url.pathname === href ? 'page' : undefined;
 						</li>
 					))
 				}
+				{menus.map(menu => (
+					<li>
+						<details name="seccion-movil">
+							<summary class="flex min-h-11 items-center justify-between cursor-pointer">{menu.titulo}</summary>
+							<ul>
+								{menu.links.map(link => (
+									<li><a class="flex min-h-11 items-center" href={link.href} aria-current={activo(link.href)}>{link.label}</a></li>
+								))}
+							</ul>
+						</details>
+					</li>
+				))}
 			</ul>
 		</nav>
 	</div>
 </header>
 
 <script>
- for (const menu of document.querySelectorAll<HTMLDetailsElement>('.cabecera details')) {
+ for (const menu of document.querySelectorAll<HTMLDetailsElement>('.cabecera nav:not(#menu-movil) details')) {
   document.addEventListener('click', e=>{
    if(e.target instanceof Node && !menu.contains(e.target)) menu.open=false;
   });
@@ -129,11 +141,17 @@ const activo = (href:string)=>Astro.url.pathname === href ? 'page' : undefined;
 
 		const pintar = (abierto: boolean) => {
 			panel.classList.toggle('hidden', !abierto);
+			if (!abierto) panel.querySelectorAll('details').forEach(d=>d.open=false);
+			else panel.scrollTop=0;
 			boton.setAttribute('aria-expanded', String(abierto));
 			abrirIcono?.classList.toggle('hidden', abierto);
 			cerrarIcono?.classList.toggle('hidden', !abierto);
 		};
 
+		window.matchMedia('(min-width: 64rem)').addEventListener('change',()=>pintar(false));
+		panel.addEventListener('focusout',event=>{
+			if(event.relatedTarget instanceof Node && !panel.contains(event.relatedTarget) && event.relatedTarget!==boton) pintar(false);
+		});
 		boton.addEventListener('click', () => {
 			pintar(boton.getAttribute('aria-expanded') !== 'true');
 		});
@@ -151,7 +169,7 @@ const activo = (href:string)=>Astro.url.pathname === href ? 'page' : undefined;
 
 		for (const link of panel.querySelectorAll('a')) {
 			link.addEventListener('click', () => {
-				window.setTimeout(() => pintar(false), 0);
+				pintar(false);
 			});
 		}
 	}
