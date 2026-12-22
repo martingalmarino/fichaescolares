@@ -1,5 +1,5 @@
 ---
-import { inicioClases } from '../data/inicio-clases';
+import { inicioClases, diagnosticos } from '../data/inicio-clases';
 import ToolIcon from '../components/ToolIcon.astro';
 import { calendarioVigente } from '../data/calendario-escolar';
 import { efemerides } from '../data/efemerides';
@@ -173,7 +173,7 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
    <form role="search" action="#generadores" hidden>
     <input type="search" list="sugerencias-aulita" aria-label="Buscar recursos" placeholder="Buscar recursos…" enterkeyhint="search" maxlength="100" aria-controls="catalogo" />
     <datalist id="sugerencias-aulita">
-     {[...inicioClases,...recursos].map(r=><option value={r.nombre} />)}
+     {[...inicioClases,...diagnosticos,...recursos].map(r=><option value={r.nombre} />)}
     </datalist>
     <button>Buscar</button>
    </form>
@@ -191,7 +191,7 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
  </section>
  <a class="temporada" href="/vuelta-a-clases-2027/">
   <strong>Vuelta a clases 2027</strong>
-  <span>Carátulas, horarios y lista para la mochila</span>
+  <span>Carátulas, horarios, identificadores y diagnóstico</span>
   <b>Ver los PDF →</b>
  </a>
  <aside class="recientes" aria-label="Recursos abiertos en esta pestaña" hidden>
@@ -206,11 +206,19 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
   <button type="button" class="reiniciar" hidden>Limpiar búsqueda y filtros</button>
   <div class="catalogo" id="catalogo">
    {inicioClases.map(r=>(
-    <a class="recurso" href={r.id==='horarios'?'/horario-semanal/':r.id==='caratulas'?'/caratulas-escolares/':'/vuelta-a-clases-2027/#mochila'} data-grupo="Organización" data-claves={'vuelta a clases 2027 pdf imprimir '+r.claves+(r.id==='mochila'?'':' editable personalizar personalizado')}>
+    <a class="recurso" href={r.id==='horarios'?'/horario-semanal/':r.id==='caratulas'?'/caratulas-escolares/':'/vuelta-a-clases-2027/#'+r.id} data-grupo="Organización" data-claves={'vuelta a clases 2027 pdf imprimir '+r.claves+(['caratulas','horarios'].includes(r.id)?' editable personalizar personalizado':'')}>
      <div class="muestra" aria-hidden="true" style={{backgroundColor:r.fondo}}>
       <img class="mini-kit" width={r.id==='horarios'?842:596} height={r.id==='horarios'?596:842} src={'/imprimibles/2027/'+r.id+'.webp'} loading="lazy" alt="" />
      </div>
      <small>Organización</small><h3>{r.nombre}</h3><p>{r.id==='horarios'?'Completá las materias por día y descargá tu semana en A4.':r.id==='caratulas'?'Personalizá la materia, el color y los datos de tu carpeta.':r.texto}</p>
+    </a>
+   ))}
+   {diagnosticos.map(r=>(
+    <a class="recurso" href={'/diagnostico-primaria/#'+r.id} data-grupo={r.area} data-claves={'diagnostico diagnóstico inicial evaluacion diagnostica primaria grado ciclo docente respuestas vuelta a clases pdf '+r.claves}>
+     <div class="muestra" aria-hidden="true" style={{backgroundColor:r.area==='Lengua'?'#f9d8c9':'#cddafa'}}>
+      <img class="mini-kit" width="596" height="842" src={'/imprimibles/2027/'+r.id+'.webp'} loading="lazy" alt="" />
+     </div>
+     <small>Diagnóstico</small><h3>{r.nombre}</h3><p>{r.titulo}. {r.texto}</p>
     </a>
    ))}
    {recursos.map(({nombre,texto,icon,href,ficha})=>(
