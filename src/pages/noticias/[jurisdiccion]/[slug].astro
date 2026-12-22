@@ -95,7 +95,7 @@ if (img && imagenesLd.length === 0) imagenesLd.push(urlAbsoluta(img.startsWith('
 			<ul>
 				{datos.fuentes.map((fuente) => (
 					<li>
-						<a href={fuente.url} rel="noopener noreferrer">{fuente.organismo}</a>
+						<a href={fuente.url} target="_blank" rel="nofollow noopener noreferrer">{fuente.organismo}</a>
 						{' · '}{fuente.documento_pagina}
 						{' · '}consultado el {fechaDia(fuente.fecha_consulta)}
 					</li>
