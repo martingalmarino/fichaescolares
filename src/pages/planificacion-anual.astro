@@ -16,6 +16,7 @@ import { metaEstaticas } from '../lib/meta';
 import { etiquetasJsonLd } from '../lib/seo';
 
 const meta = metaEstaticas.planificacion;
+const temas = ["Cómo repartir el año","Un ejemplo para primer grado","Días de clase y distribución de la grilla","Orientación de la hoja y recursos relacionados"];
 const migas = [
 	{ name: 'Inicio', url: '/' },
 	{ name: 'Generadores', url: '/#generadores' },
@@ -51,26 +52,34 @@ const migas = [
 
 		<div class="mt-6">
 			<AvisoProvisorio />
-			<div class="grid items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)]">
+			<div class="editor-docente grid items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)]">
 				<PlanificacionGenerator client:idle search={Astro.url.search} />
 				<div id="vista-hojas" class="vista-plan min-w-0 rounded-card bg-celeste-50 p-3 sm:p-5 xl:col-start-2 xl:row-start-2">
 					<VistaPlanificacion search={Astro.url.search} />
 				</div>
+				<section class="guia-rapida no-print">
+					<h2>Cómo organizar el año por áreas</h2>
+					<ol>
+						<li>Elegí tu provincia y grado. Completá los datos de la escuela y del docente para el encabezado.</li>
+						<li>Elegí trimestres o cuatrimestres y las áreas que vas a trabajar. Cada fila representa un área.</li>
+						<li>Usá cada casillero para anotar contenidos, propósitos, actividades y evaluación. Reservá el espacio inferior para proyectos y actos.</li>
+					</ol>
+				</section>
 			</div>
 		</div>
 
-		<section class="no-print mx-auto mt-12 max-w-3xl text-base leading-relaxed text-texto">
-			<p class="mt-4" set:html={parrafosPlanificacion[0]} />
-			<h2 class="mt-8 text-2xl font-bold tracking-tight text-azul">Cómo repartir el año</h2>
-			<p class="mt-4" set:html={parrafosPlanificacion[1]} />
-			<h2 class="mt-8 text-2xl font-bold tracking-tight text-azul">Un ejemplo para primer grado</h2>
-			{
-				parrafosPlanificacion.slice(2).map((parrafo) => (
-					<p class="mt-4" set:html={parrafo} />
-				))
-			}
-		</section>
-		<div class="no-print mx-auto max-w-3xl">
+		<div class="lectura-docente no-print">
+			<section>
+				<h2 class="text-2xl">Guía de uso</h2>
+				<div class="temas-docentes">
+					{temas.map((tema, i) => (
+						<details>
+							<summary>{tema}</summary>
+							<p set:html={parrafosPlanificacion[i + 1]} />
+						</details>
+					))}
+				</div>
+			</section>
 			<Preguntas preguntas={preguntasPlanificacion} />
 		</div>
 	</article>

@@ -16,6 +16,7 @@ import { metaEstaticas } from '../lib/meta';
 import { etiquetasJsonLd } from '../lib/seo';
 
 const meta = metaEstaticas.planificador;
+const temas = ["Cómo se calculan los días hábiles","Qué significa una fecha provisoria","Cómo completar los datos y la lista de alumnos","Cómo organizar los períodos y las semanas","Calendario, efemérides y recursos relacionados"];
 const migas = [
 	{ name: 'Inicio', url: '/' },
 	{ name: 'Generadores', url: '/#generadores' },
@@ -51,24 +52,34 @@ const migas = [
 
 		<div class="mt-6">
 			<AvisoProvisorio />
-			<div class="grid items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)]">
+			<div class="editor-docente grid items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)]">
 				<PlanificadorGenerator client:idle search={Astro.url.search} />
 				<div id="vista-hojas" class="vista-plan min-w-0 rounded-card bg-celeste-50 p-3 sm:p-5 xl:col-start-2 xl:row-start-2">
 					<VistaPlanificador search={Astro.url.search} />
 				</div>
+				<section class="guia-rapida no-print">
+					<h2>Cómo preparar tu primera semana</h2>
+					<ol>
+						<li>Elegí provincia, nivel, grado o sala y turno. Revisá las fechas de tu provincia.</li>
+						<li>Para empezar, marcá la portada, los meses y la planificación anual. Podés sumar asistencia y cumpleaños después.</li>
+						<li>Para imprimir solo el primer mes, elegí sus páginas en el cuadro de impresión. Para guardar el archivo, seleccioná «Guardar como PDF».</li>
+					</ol>
+				</section>
 			</div>
 		</div>
 
-		<section class="no-print mx-auto mt-12 max-w-3xl text-base leading-relaxed text-texto">
-			<p class="mt-4" set:html={parrafosPlanificador[0]} />
-			<h2 class="mt-8 text-2xl font-bold tracking-tight text-azul">Cómo se calculan los días hábiles</h2>
-			{
-				parrafosPlanificador.slice(1).map((parrafo) => (
-					<p class="mt-4" set:html={parrafo} />
-				))
-			}
-		</section>
-		<div class="no-print mx-auto max-w-3xl">
+		<div class="lectura-docente no-print">
+			<section>
+				<h2 class="text-2xl">Guía de uso</h2>
+				<div class="temas-docentes">
+					{temas.map((tema, i) => (
+						<details>
+							<summary>{tema}</summary>
+							<p set:html={parrafosPlanificador[i + 1]} />
+						</details>
+					))}
+				</div>
+			</section>
 			<Preguntas preguntas={preguntasPlanificador} />
 		</div>
 	</article>
