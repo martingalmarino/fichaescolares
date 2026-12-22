@@ -1,4 +1,5 @@
 ---
+import { grados } from '../data/grados';
 import { inicioClases, diagnosticos } from '../data/inicio-clases';
 import ToolIcon from '../components/ToolIcon.astro';
 import { calendarioVigente } from '../data/calendario-escolar';
@@ -148,7 +149,7 @@ const grupos = {
 const orden = Object.keys(grupos);
 const recursos = generadores.map(g=>({...g, ficha:grupos[g.icon]}))
  .sort((a,b)=>orden.indexOf(a.icon)-orden.indexOf(b.icon));
-const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
+const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
 
 ---
 
@@ -173,7 +174,7 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
    <form role="search" action="#generadores" hidden>
     <input type="search" list="sugerencias-aulita" aria-label="Buscar recursos" placeholder="Buscar recursos…" enterkeyhint="search" maxlength="100" aria-controls="catalogo" />
     <datalist id="sugerencias-aulita">
-     {[...inicioClases,...diagnosticos,...recursos].map(r=><option value={r.nombre} />)}
+     {[...inicioClases,...diagnosticos,...grados,...recursos].map(r=><option value={r.nombre} />)}
     </datalist>
     <button>Buscar</button>
    </form>
@@ -219,6 +220,14 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
       <img class="mini-kit" width="596" height="842" src={'/imprimibles/2027/'+r.id+'.webp'} loading="lazy" alt="" />
      </div>
      <small>Diagnóstico</small><h3>{r.nombre}</h3><p>{r.titulo}. {r.texto}</p>
+    </a>
+   ))}
+   {grados.map(g=>(
+    <a class="recurso" href={'/primaria/'+g.slug+'/'} data-grupo="Primaria" data-claves={'primaria lengua matemática actividades fichas docente respuestas pdf imprimir '+g.claves+' '+g.lengua+' '+g.mat}>
+     <div class="muestra" aria-hidden="true" style={{backgroundColor:g.n<=3?'#bee7da':'#cddafa'}}>
+      <img class="mini-kit" width="596" height="842" src={'/imprimibles/2027/grado-'+g.n+'-lengua.webp'} loading="lazy" alt="" />
+     </div>
+     <small>Primaria</small><h3>{g.nombre}</h3><p>{g.objL} {g.objM}</p>
     </a>
    ))}
    {recursos.map(({nombre,texto,icon,href,ficha})=>(
@@ -322,7 +331,7 @@ const filtros = ['Todos', ...new Set(recursos.map(r=>r.ficha[0]))];
  showRecent();
  let group = 'Todos';
  function update(){
-   const words = normalize(input.value.trim()).split(/\s+/).filter(w=>!['de','del','la','las','el','los','para','y','en'].includes(w));
+   const words = normalize(input.value.trim()).replace(/\b([1-6])[º°ª]/g,'$1 ').trim().split(/\s+/).filter(w=>!['de','del','la','las','el','los','para','y','en'].includes(w));
    let count = 0;
    cards.forEach(({el,text})=>{
      el.hidden = (group!=='Todos' && el.dataset.grupo!==group) || !words.every(w=>text.includes(w));

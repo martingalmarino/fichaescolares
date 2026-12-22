@@ -1,0 +1,21 @@
+.prim{max-width:1160px;margin:auto;padding:24px clamp(16px,3vw,36px) 48px;color:#182e3d}
+.prim h1{font-size:clamp(2rem,4vw,3.4rem);line-height:1.08;margin:24px 0 14px;text-wrap:balance}
+.prim h2{font-size:1.5rem;line-height:1.2;margin:6px 0 12px}
+.prim p{max-width:68ch;line-height:1.55}
+.prim>a,.prim-guide a{color:#214ebf;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.prim nav[aria-label="Cambiar de grado"]{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.prim nav[aria-label="Cambiar de grado"] a,.prim-btn{display:inline-flex;align-items:center;padding:10px 14px;min-height:44px;border:1px solid #ccd7df;border-radius:12px;font-weight:600;text-decoration:none}
+.prim nav[aria-label="Cambiar de grado"] a[aria-current],.prim a.prim-btn{background:#214ebf;color:white;border-color:#214ebf}
+.prim a.prim-btn{margin-top:16px;font-size:.94rem}
+.prim-list,.prim-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:24px 0}
+.prim-pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.prim-list a,.prim-pair section{background:white;border:1px solid #dee4e3;border-top:6px solid #bde8d9;border-radius:16px;padding:20px;color:inherit;text-decoration:none}
+.prim-list a:nth-child(n+4),.prim-pair section+section{border-top-color:#c5d6ff}
+.prim-list a:hover,.prim a.prim-btn:hover,.prim nav a:hover{outline:2px solid #214ebf;outline-offset:2px}
+.prim-pair section,.prim-guide{display:flex;align-items:center;gap:20px}
+.prim-preview{flex:0 0 35%;background:#eef3f7;padding:10px;border-radius:10px}
+.prim-preview img{width:100%;height:auto;box-shadow:0 2px 6px #182e3d20}
+.prim-guide{background:#e3f5ef;border-radius:16px;padding:22px;margin-bottom:24px;justify-content:space-between}
+.prim-guide a{max-width:24ch}
+@media(max-width:760px){.prim-guide{display:block}.prim-guide a{display:inline-block;max-width:none;margin-top:14px}}
+@media(max-width:510px){.prim-pair section{flex-direction:column;align-items:stretch}.prim-preview{flex:auto}.prim-preview img{width:144px;margin:auto}.prim a.prim-btn{width:100%;justify-content:center}}

@@ -16,7 +16,7 @@ const titulo='Actividades de diagnóstico para primaria';
   <Breadcrumbs items={[{label:'Inicio',href:'/'},{label:'Vuelta a clases',href:'/vuelta-a-clases-2027/'},{label:'Diagnóstico'}]}/>
   <h1>{titulo}</h1>
   <p class="intro">Elegí una ficha de Lengua o Matemática para conocer el punto de partida de tu grupo. Cada una tiene cuatro consignas en una hoja A4. Las respuestas se descargan aparte.</p>
-  <nav aria-label="Elegir ciclo">{ciclos.map(c=><a href={'#ciclo-'+c.id}>{c.nombre} ↓</a>)}</nav>
+  <nav aria-label="Elegir ciclo">{ciclos.map(c=><a href={'#ciclo-'+c.id}>{c.nombre} ↓</a>)}<a href="/primaria/">Ver actividades por grado →</a></nav>
   {ciclos.map(c=>(
    <section id={'ciclo-'+c.id}>
     <h2 class="text-2xl">{c.nombre}</h2>
