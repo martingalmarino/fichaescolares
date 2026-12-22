@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { grados } from '../../data/grados';
+import '../../styles/primaria.css';
+export function getStaticPaths(){
+ return grados.map(g=>({params:{grado:g.slug},props:{g}}));
+}
+const {g}=Astro.props;
+const grado=g.nombre.toLowerCase();
+const ruta='/imprimibles/2027/grado-'+g.n+'-';
+const fichas=[{area:'Lengua',id:'lengua',titulo:g.lengua,obj:g.objL},{area:'Matemática',id:'matematica',titulo:g.mat,obj:g.objM}];
+---
+<BaseLayout title={'Actividades de '+grado+' para imprimir | Lengua y Matemática | Aulita'} description={'Fichas para '+grado+' con respuestas. Lengua · '+g.objL+' Matemática · '+g.objM}
+ jsonLd={{'@context':'https://schema.org','@graph':fichas.map(f=>({'@type':'LearningResource',name:f.titulo,description:f.obj,educationalLevel:g.nombre,about:f.area,inLanguage:'es-AR',isAccessibleForFree:true,url:new URL(ruta+f.id+'.pdf',Astro.site??Astro.url).href}))}}>
+ <article class="prim">
+  <Breadcrumbs items={[{label:'Inicio',href:'/'},{label:'Primaria',href:'/primaria/'},{label:g.nombre}]}/>
+  <h1>Actividades de {grado} para imprimir</h1>
+  <nav aria-label="Cambiar de grado">{grados.map(x=><a href={'/primaria/'+x.slug+'/'} aria-current={x.n===g.n?'page':undefined}>{x.n}.º grado</a>)}</nav>
+  <div class="prim-pair">{fichas.map(f=><section>
+   <a class="prim-preview" href={ruta+f.id+'.pdf'} aria-label={'Abrir ficha de '+f.area}><img width="596" height="842" src={ruta+f.id+'.webp'} alt="" /></a>
+   <div><strong>{f.area} · A4</strong><h2>{f.titulo}</h2><p>{f.obj}</p>
+    <a class="prim-btn" href={ruta+f.id+'.pdf'} download>Descargar {f.area} (PDF)</a>
+   </div>
+  </section>)}</div>
+  <section class="prim-guide"><div><h2>Cómo trabajar las dos fichas</h2><p>{g.propuesta}</p></div>
+   <a href={ruta+'docente.pdf'} download>Descargar guía con respuestas (PDF)</a>
+  </section>
+  <a href={'/diagnostico-primaria/#ciclo-'+(g.n<=3?1:2)}>Ver diagnóstico de {g.n<=3?'primer':'segundo'} ciclo →</a>
+ </article>
+</BaseLayout>

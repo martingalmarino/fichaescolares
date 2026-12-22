@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { grados } from '../../data/grados';
+import '../../styles/primaria.css';
+const titulo='Actividades de primaria por grado';
+---
+<BaseLayout title="Actividades de primaria por grado para imprimir | Aulita" description="Elegí de primero a sexto grado y descargá fichas A4 de Lengua y Matemática. Cada grado incluye una guía docente con respuestas y propuestas para el aula."
+ jsonLd={{'@context':'https://schema.org','@type':'ItemList',name:titulo,itemListElement:grados.map(g=>({'@type':'ListItem',position:g.n,name:g.nombre,url:new URL('/primaria/'+g.slug+'/',Astro.site??Astro.url).href}))}}>
+ <article class="prim">
+  <Breadcrumbs items={[{label:'Inicio',href:'/'},{label:'Primaria'}]}/>
+  <h1>{titulo}</h1>
+  <p>Elegí el grado para ver las dos fichas A4 y la guía docente. Podés trabajar cada materia por separado o conectar las dos a partir de un mismo tema.</p>
+  <div class="prim-list">{grados.map(g=><a href={'/primaria/'+g.slug+'/'}>
+   <h2>{g.nombre} →</h2>
+   <p><strong>Lengua</strong> · {g.lengua}</p><p><strong>Matemática</strong> · {g.mat}</p>
+  </a>)}</div>
+  <a href="/diagnostico-primaria/">Ver actividades de diagnóstico por ciclo →</a>
+ </article>
+</BaseLayout>
