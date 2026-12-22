@@ -1,5 +1,5 @@
 ---
-titulo: "Neuquén aprobó el calendario escolar 2027-2028: Inicial y Primaria empiezan el 25 de febrero"
+titulo: "El Consejo Provincial de Educación de Neuquén aprobó por unanimidad el calendario situado 2027-2028"
 bajada: "El Consejo Provincial de Educación aprobó por unanimidad el Calendario Escolar Situado. Secundaria arranca el 1.º de marzo y el receso de invierno va del 12 al 23 de julio de 2027."
 slug: neuquen-calendario-escolar-2027-2028
 categoria: Calendario
@@ -15,6 +15,7 @@ etiquetas:
   - receso de invierno
 autor: Redacción Aulita
 publicado: "2026-12-22T19:58:13-03:00"
+actualizado: "2026-12-22T20:09:34-03:00"
 fecha_hecho: "2026-12-21"
 estado_del_hecho: Confirmado
 fuentes:
@@ -33,12 +34,12 @@ imagen:
   credito: "Foto: Gobierno de la Provincia del Neuquén"
   licencia: "Uso con cita de fuente oficial"
   origen: "https://www.neuqueninforma.gob.ar/noticias/2026/12/22/269404-el-consejo-provincial-de-educacion-aprobo-el-calendario-escolar-situado-2027-2028"
-seo_titulo: "Calendario escolar 2027 en Neuquén: inicio de clases y receso"
-seo_descripcion: "Neuquén aprobó su calendario escolar 2027-2028: Inicial y Primaria arrancan el 25 de febrero, Secundaria el 1.º de marzo y el receso de invierno es del 12 al 23 de julio."
+seo_titulo: "Neuquén: el Consejo de Educación aprobó el calendario situado 2027-28"
+seo_descripcion: "El CPE aprobó el 21/12 por unanimidad el Calendario Escolar Situado 2027-2028: jornadas institucionales, períodos septiembre-mayo y cierre de Secundaria el 26/11."
 borrador: false
 ---
 
-El Consejo Provincial de Educación (CPE) de Neuquén aprobó el lunes 21 de diciembre de 2026, por unanimidad, el **Calendario Escolar Situado 2027-2028**. Lo informó el Gobierno provincial el martes 22. La norma rige para todos los establecimientos públicos y de gestión privada de los niveles Inicial, Primario, Secundario y Superior.
+El Consejo Provincial de Educación (CPE) de Neuquén aprobó el lunes 21 de diciembre de 2026, por unanimidad, el **Calendario Escolar Situado 2027-2028**. Lo informó el Gobierno provincial el martes 22. La norma rige para todos los establecimientos públicos y de gestión privada de los niveles Inicial, Primario, Secundario y Superior. Las fechas completas por nivel están en el [calendario escolar 2027 de Neuquén](/calendario-escolar-2027/neuquen/).
 
 En Inicial y Primaria, el período marzo-diciembre, que concentra la mayor matrícula, tendrá clases desde el **jueves 25 de febrero hasta el miércoles 22 de diciembre de 2027**. Secundaria empieza el **lunes 1.º de marzo** y termina el viernes 26 de noviembre. El receso de invierno será del **lunes 12 al viernes 23 de julio de 2027**.
 
@@ -74,4 +75,4 @@ En Inicial y Primaria con período febrero-diciembre, la jornada del 3 de febrer
 
 La comunicación oficial no informa la fecha de presentación de los docentes antes del inicio de clases ni el número de la resolución. Cuando se publique el texto completo de la norma, actualizaremos esta nota si agrega datos.
 
-Para comparar con otras jurisdicciones, consultá el [calendario escolar 2027](/calendario-escolar-2027/) y las [vacaciones de invierno 2027](/vacaciones-de-invierno-2027/).
+Para ver todas las fechas del año en Neuquén, consultá el [calendario escolar 2027 de Neuquén](/calendario-escolar-2027/neuquen/). Para comparar con otras provincias, están el [calendario escolar 2027 nacional](/calendario-escolar-2027/) y las [vacaciones de invierno 2027](/vacaciones-de-invierno-2027/).
