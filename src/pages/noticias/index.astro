@@ -2,16 +2,17 @@
 import Noticias from '../../components/Noticias.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { notasPublicadas } from '../../lib/noticias-carga';
-import { jsonLdPortada } from '../../lib/noticias';
+import { jsonLdPortada, notasEnPaginaPortada, tituloPortadaNoticias } from '../../lib/noticias';
 
 const notas = await notasPublicadas();
 const vacia = notas.length === 0;
+const enPagina = notasEnPaginaPortada(notas, 1);
 ---
 <BaseLayout
-	title="Noticias docentes de Argentina | Aulita"
+	title={tituloPortadaNoticias(1)}
 	description="Notas de la Redacción Aulita sobre paritarias, calendario escolar, concursos, anuncios y formación docente, con fecha y fuentes de cada hecho."
 	noindex={vacia}
-	jsonLd={jsonLdPortada(notas)}
+	jsonLd={jsonLdPortada(enPagina, 1)}
 >
 	<Noticias />
 </BaseLayout>

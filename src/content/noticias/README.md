@@ -119,6 +119,8 @@ La discusión se concentra en qué parte de la suba se incorpora al básico.
 
 Mientras `borrador` sea `true`, o si falta `publicado`, la nota no entra a `/noticias/`, al sitemap, al news sitemap ni al RSS.
 
+La portada `/noticias/` muestra la nota más reciente como apertura, dos notas secundarias con foto, una grilla de tarjetas y un lateral de última hora con las 8 más nuevas. Las notas siguientes quedan en `/noticias/pagina/2/` y páginas sucesivas.
+
 ## Cómo previsualizar
 
 1. Dejá `borrador: true` o no pongas `publicado`.

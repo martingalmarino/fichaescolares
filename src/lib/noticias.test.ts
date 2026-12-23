@@ -4,11 +4,18 @@ import {
 	enlacesRelacionados,
 	estaPublicada,
 	jsonLdNota,
+	jsonLdPortada,
 	newsSitemapXml,
+	notasEnPaginaPortada,
 	ordenarPorPublicacion,
+	recortePortada,
 	rutaNota,
+	rutaPortadaNoticias,
 	slugJurisdiccion,
+	srcImagenVariante,
+	tituloPortadaNoticias,
 	tituloSeo,
+	totalPaginasPortada,
 } from './noticias';
 
 const base = {
@@ -110,5 +117,73 @@ describe('publicación de noticias', () => {
 		expect((article.author as { url: string }).url).toBe('https://www.aulita.com.ar/noticias/redaccion/');
 		expect((article.publisher as { name: string }).name).toBe('Aulita');
 		expect(graph[1]!['@type']).toBe('BreadcrumbList');
+	});
+});
+
+describe('portada de noticias', () => {
+	const nota = (slug: string, publicado: string, extra: Record<string, unknown> = {}) => ({
+		data: { ...base, slug, publicado, titulo: slug, ...extra },
+	});
+
+	it('arma recortes 16x9 y 4x3 desde la imagen de la nota', () => {
+		expect(srcImagenVariante({ slug: 'paritaria-docente-cordoba', imagen: { src: '16x9.webp', alt: '', pie: '', credito: '', licencia: '', origen: '' } }, '4x3')).toBe(
+			'/noticias/paritaria-docente-cordoba/4x3.webp',
+		);
+		expect(srcImagenVariante({ slug: 'paritaria-docente-cordoba', imagen: { src: '/noticias/paritaria-docente-cordoba/16x9.webp', alt: '', pie: '', credito: '', licencia: '', origen: '' } }, '16x9')).toBe(
+			'/noticias/paritaria-docente-cordoba/16x9.webp',
+		);
+	});
+
+	it('deja la nota más reciente como apertura y pagina el resto de a 12', () => {
+		const notas = Array.from({ length: 23 }, (_, i) =>
+			nota(`n${i + 1}`, `2026-12-${String(23 - Math.floor(i / 2)).padStart(2, '0')}T${String(12 - (i % 2)).padStart(2, '0')}:00:00-03:00`),
+		);
+		expect(totalPaginasPortada(23)).toBe(2);
+		expect(rutaPortadaNoticias(1)).toBe('/noticias/');
+		expect(rutaPortadaNoticias(2)).toBe('/noticias/pagina/2/');
+		expect(tituloPortadaNoticias(1)).toBe('Noticias docentes de Argentina | Aulita');
+		expect(tituloPortadaNoticias(2)).toBe('Noticias docentes de Argentina — página 2 | Aulita');
+
+		const pagina1 = recortePortada(notas, 1);
+		expect(pagina1.destacadas).toHaveLength(3);
+		expect(pagina1.tarjetas).toHaveLength(12);
+		expect(pagina1.ultimaHora).toHaveLength(8);
+		expect(pagina1.siguiente).toBe('/noticias/pagina/2/');
+		expect(pagina1.destacadas[0]?.data.slug).toBe(ordenarPorPublicacion(notas)[0]?.data.slug);
+		expect(new Set([...pagina1.destacadas, ...pagina1.tarjetas].map((item) => item.data.slug)).size).toBe(15);
+
+		const pagina2 = recortePortada(notas, 2);
+		expect(pagina2.destacadas).toHaveLength(0);
+		expect(pagina2.tarjetas).toHaveLength(8);
+		expect(pagina2.anterior).toBe('/noticias/');
+		expect(pagina2.siguiente).toBeUndefined();
+		const slugsPagina1 = new Set(notasEnPaginaPortada(notas, 1).map((item) => item.data.slug));
+		for (const item of pagina2.tarjetas) expect(slugsPagina1.has(item.data.slug)).toBe(false);
+	});
+
+	it('respeta una nota destacada si el dato existe', () => {
+		const notas = [
+			nota('reciente', '2026-12-23T12:00:00-03:00'),
+			nota('elegida', '2026-12-22T12:00:00-03:00', { destacada: true }),
+			nota('vieja', '2026-12-21T12:00:00-03:00'),
+		];
+		expect(recortePortada(notas, 1).destacadas.map((item) => item.data.slug)).toEqual(['elegida', 'reciente', 'vieja']);
+		expect(recortePortada(notas, 1).ultimaHora.map((item) => item.data.slug)).toEqual(['reciente', 'elegida', 'vieja']);
+	});
+
+	it('arma CollectionPage e ItemList con la URL y las notas de cada página', () => {
+		const notas = [nota('uno', '2026-12-23T12:00:00-03:00'), nota('dos', '2026-12-22T12:00:00-03:00')];
+		const portada = jsonLdPortada(notas, 1);
+		const pagina2 = jsonLdPortada(notas.slice(1), 2);
+		const grafo = portada['@graph'] as Record<string, unknown>[];
+		const grafo2 = pagina2['@graph'] as Record<string, unknown>[];
+		expect(grafo[0]).toMatchObject({ '@type': 'CollectionPage', name: 'Noticias docentes de Argentina', url: 'https://www.aulita.com.ar/noticias/' });
+		expect(grafo[1]).toMatchObject({ '@type': 'ItemList', numberOfItems: 2 });
+		expect(grafo2[0]).toMatchObject({
+			'@type': 'CollectionPage',
+			name: 'Noticias docentes de Argentina — página 2',
+			url: 'https://www.aulita.com.ar/noticias/pagina/2/',
+		});
+		expect(grafo2[1]).toMatchObject({ '@type': 'ItemList', numberOfItems: 1 });
 	});
 });
