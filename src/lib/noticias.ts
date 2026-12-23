@@ -207,6 +207,91 @@ export function srcImagen(datos: Pick<DatosNoticia, 'slug' | 'imagen'>): string 
 	return `/noticias/${datos.slug}/${src.replace(/^\.\//, '')}`;
 }
 
+export function srcImagenVariante(
+	datos: Pick<DatosNoticia, 'slug' | 'imagen'>,
+	variante: '16x9' | '4x3' | '1x1',
+): string | undefined {
+	const actual = srcImagen(datos);
+	if (!actual) return undefined;
+	if (/(?:^|\/)(?:16x9|4x3|1x1)\.webp(?:$|\?)/.test(actual)) {
+		return actual.replace(/(?:16x9|4x3|1x1)\.webp/, `${variante}.webp`);
+	}
+	return actual;
+}
+
+export const NOTAS_DESTACADAS_PORTADA = 3;
+export const TARJETAS_POR_PAGINA = 12;
+export const NOTAS_ULTIMA_HORA = 8;
+
+export function ordenarPortada<T extends { data: Pick<DatosNoticia, 'publicado'> & { destacada?: boolean } }>(notas: T[]): T[] {
+	const ordenadas = ordenarPorPublicacion(notas);
+	const indice = ordenadas.findIndex((nota) => nota.data.destacada === true);
+	if (indice <= 0) return ordenadas;
+	const destacada = ordenadas[indice]!;
+	return [destacada, ...ordenadas.filter((_, i) => i !== indice)];
+}
+
+export function rutaPortadaNoticias(pagina = 1): string {
+	return pagina <= 1 ? RUTA_PORTADA : `/noticias/pagina/${pagina}/`;
+}
+
+export function tituloPortadaNoticias(pagina = 1): string {
+	return pagina <= 1
+		? 'Noticias docentes de Argentina | Aulita'
+		: `Noticias docentes de Argentina — página ${pagina} | Aulita`;
+}
+
+export function totalPaginasPortada(totalNotas: number): number {
+	const cupoPrimera = NOTAS_DESTACADAS_PORTADA + TARJETAS_POR_PAGINA;
+	if (totalNotas <= cupoPrimera) return 1;
+	return 1 + Math.ceil((totalNotas - cupoPrimera) / TARJETAS_POR_PAGINA);
+}
+
+export interface RecortePortada<T> {
+	destacadas: T[];
+	tarjetas: T[];
+	ultimaHora: T[];
+	pagina: number;
+	totalPaginas: number;
+	anterior?: string;
+	siguiente?: string;
+}
+
+export function recortePortada<T extends { data: Pick<DatosNoticia, 'publicado'> }>(
+	notas: T[],
+	pagina = 1,
+): RecortePortada<T> {
+	const ordenadas = ordenarPortada(notas);
+	const totalPaginas = totalPaginasPortada(ordenadas.length);
+	const paginaSegura = Math.min(Math.max(1, pagina), Math.max(1, totalPaginas));
+	const ultimaHora = ordenarPorPublicacion(notas).slice(0, NOTAS_ULTIMA_HORA);
+	if (paginaSegura <= 1) {
+		return {
+			destacadas: ordenadas.slice(0, NOTAS_DESTACADAS_PORTADA),
+			tarjetas: ordenadas.slice(NOTAS_DESTACADAS_PORTADA, NOTAS_DESTACADAS_PORTADA + TARJETAS_POR_PAGINA),
+			ultimaHora,
+			pagina: 1,
+			totalPaginas,
+			siguiente: totalPaginas > 1 ? rutaPortadaNoticias(2) : undefined,
+		};
+	}
+	const inicio = NOTAS_DESTACADAS_PORTADA + TARJETAS_POR_PAGINA + (paginaSegura - 2) * TARJETAS_POR_PAGINA;
+	return {
+		destacadas: [],
+		tarjetas: ordenadas.slice(inicio, inicio + TARJETAS_POR_PAGINA),
+		ultimaHora,
+		pagina: paginaSegura,
+		totalPaginas,
+		anterior: rutaPortadaNoticias(paginaSegura - 1),
+		siguiente: paginaSegura < totalPaginas ? rutaPortadaNoticias(paginaSegura + 1) : undefined,
+	};
+}
+
+export function notasEnPaginaPortada<T extends { data: Pick<DatosNoticia, 'publicado'> }>(notas: T[], pagina = 1): T[] {
+	const recorte = recortePortada(notas, pagina);
+	return [...recorte.destacadas, ...recorte.tarjetas];
+}
+
 export function carpetaImagenes(slug: string): string {
 	return `/noticias/${slug}`;
 }
@@ -360,21 +445,23 @@ export function jsonLdNota(datos: DatosNoticia, imagenes: string[]): Record<stri
 	};
 }
 
-export function jsonLdPortada(notas: { data: DatosNoticia }[]): Record<string, unknown> {
+export function jsonLdPortada(notas: { data: DatosNoticia }[], pagina = 1): Record<string, unknown> {
+	const url = urlAbsoluta(rutaPortadaNoticias(pagina));
+	const nombre = pagina <= 1 ? 'Noticias docentes de Argentina' : `Noticias docentes de Argentina — página ${pagina}`;
 	return {
 		'@context': 'https://schema.org',
 		'@graph': [
 			{
 				'@type': 'CollectionPage',
-				name: 'Noticias docentes de Argentina',
-				url: `${SITIO}/noticias/`,
+				name: nombre,
+				url,
 				inLanguage: 'es-AR',
 				isPartOf: { '@id': `${SITIO}/#website` },
 				publisher: { '@id': `${SITIO}/#organization` },
 			},
 			{
 				'@type': 'ItemList',
-				name: 'Noticias docentes de Argentina',
+				name: nombre,
 				numberOfItems: notas.length,
 				itemListElement: notas.map((nota, indice) => ({
 					'@type': 'ListItem',
