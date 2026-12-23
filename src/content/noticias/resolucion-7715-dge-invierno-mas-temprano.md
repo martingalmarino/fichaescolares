@@ -34,11 +34,11 @@ fuentes:
     fecha_consulta: "2026-12-23"
 imagen:
   src: 16x9.webp
-  alt: "Frente de una escuela de estilo clásico con columnas en la entrada y árboles en la vereda"
-  pie: "Foto de archivo de la Escuela N.º 19 «Gral. José de San Martín», en La Plata (Buenos Aires). No corresponde a una escuela de Mendoza."
-  credito: "Mikelzubi / Wikimedia Commons"
+  alt: "Casa de Gobierno de Mendoza vista desde la fuente de agua de la plaza, con el edificio al fondo"
+  pie: "Foto de archivo de la Casa de Gobierno de la provincia de Mendoza, en la ciudad de Mendoza. No corresponde al hecho informado."
+  credito: "Foto: Vsottano / Wikimedia Commons"
   licencia: "CC BY-SA 3.0"
-  origen: "https://commons.wikimedia.org/wiki/File:Escuela_N.%C2%BA_19_%22Gral._Jos%C3%A9_de_San_Mart%C3%ADn%22_(La_Plata_2).JPG"
+  origen: "https://commons.wikimedia.org/wiki/File:Casa_de_Gobierno_de_Mendoza_01.JPG"
 seo_titulo: "Mendoza: la Res. 7715-DGE fija el invierno más temprano del país"
 seo_descripcion: "La Resolución 7715-DGE fija para Mendoza el receso de invierno más temprano del país, del 5 al 16 de julio, y las fechas institucionales de febrero."
 borrador: false

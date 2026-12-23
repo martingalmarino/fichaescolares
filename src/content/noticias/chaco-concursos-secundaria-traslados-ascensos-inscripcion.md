@@ -23,11 +23,11 @@ fuentes:
     fecha_consulta: "2026-12-23"
 imagen:
   src: 16x9.webp
-  alt: "Fachada de un edificio escolar de tres plantas con puertas verdes"
-  pie: "Foto de archivo de un edificio escolar argentino. No corresponde a una escuela del Chaco alcanzada por las convocatorias."
-  credito: "Roberto Fiadone / Wikimedia Commons"
-  licencia: "CC BY-SA 4.0"
-  origen: "https://commons.wikimedia.org/wiki/File:Escuela_16_Eustaquio_C%C3%A1rdenas,_Salta_1226.jpg"
+  alt: "Edificio de la Casa de Gobierno del Chaco visto desde la Plaza 25 de Mayo de Resistencia, entre palmeras"
+  pie: "Foto de archivo de la Casa de Gobierno de la provincia del Chaco, en Resistencia, vista desde la Plaza 25 de Mayo. No corresponde al hecho informado."
+  credito: "Foto: Fernando Pascullo / Wikimedia Commons"
+  licencia: "Dominio público"
+  origen: "https://commons.wikimedia.org/wiki/File:Casadegobiernodelchaco.jpg"
 seo_titulo: "Chaco: concursos de Secundaria, inscripción hasta el 28 de diciembre"
 seo_descripcion: "Docentes de Secundaria del Chaco pueden inscribirse hasta el 28/12/2026 a los concursos de traslados y reincorporaciones y a los ascensos N° 20, 21 y 22."
 borrador: false

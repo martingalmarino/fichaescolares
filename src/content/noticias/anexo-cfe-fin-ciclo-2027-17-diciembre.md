@@ -27,11 +27,11 @@ fuentes:
     fecha_consulta: "2026-12-23"
 imagen:
   src: 16x9.webp
-  alt: "Edificio escolar de varios pisos con fachada clara y ventanas alineadas, visto desde la calle"
-  pie: "Foto de archivo de la Escuela Normal Superior N.º 3 «Bernardino Rivadavia». No corresponde a una escuela de Tucumán."
-  credito: "Gobonobo / Wikimedia Commons"
+  alt: "Fachada de la Casa de Gobierno de Tucumán, con sus cúpulas oscuras, la bandera argentina y autos estacionados al frente"
+  pie: "Foto de archivo de la Casa de Gobierno de Tucumán, en San Miguel de Tucumán. No corresponde al hecho informado."
+  credito: "Foto: Marcelo Ois Lagarde / Wikimedia Commons"
   licencia: "CC BY-SA 3.0"
-  origen: "https://commons.wikimedia.org/wiki/File:Escuela_Normal_Superior_No_3,_%22Bernardino_Rivadavia%22.jpg"
+  origen: "https://commons.wikimedia.org/wiki/File:Casa_de_Gobierno_de_San_Miguel_de_Tucum%C3%A1n_01.JPG"
 seo_titulo: "Tucumán: el anexo del CFE fija el fin del ciclo 2027 el 17/12"
 seo_descripcion: "El anexo del CFE fija el fin del ciclo 2027 en Tucumán el 17 de diciembre: el 18/12 corresponde al cierre de 2026. Comparación con el resto del NOA."
 borrador: false

@@ -24,11 +24,11 @@ fuentes:
     fecha_consulta: "2026-12-23"
 imagen:
   src: 16x9.webp
-  alt: "Edificio de una escuela técnica de dos plantas con fachada clara y ventanas alineadas"
-  pie: "Foto de archivo de la Escuela de Educación Secundaria Técnica N.º 8, en Avellaneda (Buenos Aires). No corresponde a una escuela de Corrientes."
-  credito: "Roberto Fiadone / Wikimedia Commons"
-  licencia: "CC BY 4.0"
-  origen: "https://commons.wikimedia.org/wiki/File:Escuela_de_Educaci%C3%B3n_Secundaria_T%C3%A9cnica_EEST_N%C2%BA8_Ing._y_Dr._%C3%81ngel_Gallardo.jpg"
+  alt: "Fachada de la Escuela Normal de Profesores José Manuel Estrada, con una torre ochavada sobre la entrada"
+  pie: "Foto de archivo de la Escuela Normal «José Manuel Estrada», en la ciudad de Corrientes. No corresponde al hecho informado."
+  credito: "Foto: Marcecoro / Wikimedia Commons"
+  licencia: "CC BY-SA 3.0"
+  origen: "https://commons.wikimedia.org/wiki/File:Escuela_Normal_Jos%C3%A9_Manuel_Estrada.JPG"
 seo_titulo: "Corrientes: la RM 4379/26 fija la vuelta docente el 12/2"
 seo_descripcion: "La RM 4379/26 ordena febrero en Corrientes: conducción, administrativos y preceptores el 10/2 y docentes el 12/2, con la primera jornada institucional."
 borrador: false

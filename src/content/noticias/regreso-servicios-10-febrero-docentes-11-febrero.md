@@ -24,11 +24,11 @@ fuentes:
     fecha_consulta: "2026-12-23"
 imagen:
   src: 16x9.webp
-  alt: "Edificio escolar de dos plantas con fachada clara y rejas en el frente"
-  pie: "Foto de archivo de la Escuela de Educación Media N.º 1 «Doctor Silvio Dessy», en Florencio Varela (Buenos Aires). No corresponde a una escuela de Catamarca."
-  credito: "Gelpgim22 (Sergio Panei Pitrau) / Wikimedia Commons"
-  licencia: "CC BY-SA 4.0"
-  origen: "https://commons.wikimedia.org/wiki/File:Escuela_de_Educaci%C3%B3n_Media_N%C2%B01,_Doctor_Silvio_Dessy.jpg"
+  alt: "Fachada blanca de dos plantas de la Casa de Gobierno de Catamarca, con banderas y un reloj sobre la terraza"
+  pie: "Foto de archivo de la Casa de Gobierno de Catamarca, en San Fernando del Valle de Catamarca. No corresponde al hecho informado."
+  credito: "Foto: Dieter Jungblut / Wikimedia Commons"
+  licencia: "Dominio público"
+  origen: "https://commons.wikimedia.org/wiki/File:Casa_de_Gobierno_(S.F._del_Valle_de_Catamarca)_02.jpg"
 seo_titulo: "Catamarca: regreso de servicios el 10/2 y de docentes el 11/2"
 seo_descripcion: "La Agenda Educativa 2027 de Catamarca fija el regreso de servicios generales el 10/2 y de directivos, docentes y auxiliares el 11/2, con jornada el 12/2."
 borrador: false

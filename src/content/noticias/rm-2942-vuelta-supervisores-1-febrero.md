@@ -28,11 +28,11 @@ fuentes:
     fecha_consulta: "2026-12-23"
 imagen:
   src: 16x9.webp
-  alt: "Pequeña escuela rural de paredes blancas en un paisaje de montañas áridas"
-  pie: "Foto de archivo de una escuela rural en la Quebrada de Humahuaca (Jujuy). No corresponde a una escuela de La Rioja."
-  credito: "Cacedi1 / Wikimedia Commons"
-  licencia: "CC BY-SA 4.0"
-  origen: "https://commons.wikimedia.org/wiki/File:Escuela_Rural_Jujuy.jpg"
+  alt: "Casa de Gobierno de La Rioja, edificio de dos plantas con la entrada central y palmeras al frente"
+  pie: "Foto de archivo de la Casa de Gobierno de la provincia de La Rioja, en la ciudad de La Rioja. No corresponde al hecho informado."
+  credito: "Foto: Federico Gomez Aghetta / Wikimedia Commons"
+  licencia: "Dominio público"
+  origen: "https://commons.wikimedia.org/wiki/File:Casa_de_Gobierno_de_La_Rioja.JPG"
 seo_titulo: "La Rioja: la RM 2942 fija la vuelta de supervisores el 1/2"
 seo_descripcion: "La RM 2942 ordena febrero en La Rioja: supervisores el 1/2, directivos el 10/2 y docentes el 15/2, con fortalecimiento de trayectorias del 22 al 26/2."
 borrador: false

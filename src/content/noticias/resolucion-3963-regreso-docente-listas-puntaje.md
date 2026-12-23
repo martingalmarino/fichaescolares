@@ -24,11 +24,11 @@ fuentes:
     fecha_consulta: "2026-12-23"
 imagen:
   src: 16x9.webp
-  alt: "Edificio escolar de una planta pintado de blanco, con ventanas con postigos verdes y árboles al frente"
-  pie: "Foto de archivo de la Escuela Alberdi. No corresponde a una escuela de Formosa."
-  credito: "Carloszelayeta / Wikimedia Commons"
+  alt: "Frente de la E.P.E.S. N.º 51 «José G. Artigas», con el nombre en la franja superior y una escalinata de acceso"
+  pie: "Foto de archivo de la E.P.E.S. N.º 51 «José Gervasio Artigas», en la ciudad de Formosa. No corresponde al hecho informado."
+  credito: "Foto: Iro Bosero / Wikimedia Commons"
   licencia: "CC BY-SA 4.0"
-  origen: "https://commons.wikimedia.org/wiki/File:Escuela_Alberdi.jpg"
+  origen: "https://commons.wikimedia.org/wiki/File:E.P.E.S._N%C2%B051_%22Jos%C3%A9_Gervasio_Artigas%22.jpg"
 seo_titulo: "Formosa: regreso docente el 15/2 con listas de puntaje 2027"
 seo_descripcion: "La Resolución 3963/26 fija en Formosa la presentación de autoridades y docentes el 15/2, el mismo día en que se exhiben las listas de puntaje 2027."
 borrador: false

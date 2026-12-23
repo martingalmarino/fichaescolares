@@ -23,11 +23,11 @@ fuentes:
     fecha_consulta: "2026-12-23"
 imagen:
   src: 16x9.webp
-  alt: "Frente de una escuela con rejas y portón de entrada sobre una calle"
-  pie: "Foto de archivo de la Escuela Primaria N.º 23 DE 8, en CABA. No corresponde a una escuela de Santa Cruz."
-  credito: "Mdocente / Wikimedia Commons"
-  licencia: "CC BY-SA 4.0"
-  origen: "https://commons.wikimedia.org/wiki/File:Frente_Escuela_Primaria_N%C2%BA23_DE_8,_CABA,_Argentina.jpg"
+  alt: "Frente del edificio del Consejo Provincial de Educación de Santa Cruz, con el cartel «Santa Cruz, Gobierno de la provincia – Consejo Provincial de Educación»"
+  pie: "Foto de archivo de la sede del Consejo Provincial de Educación de Santa Cruz. No corresponde al hecho informado."
+  credito: "Foto: Gobierno de la Provincia de Santa Cruz"
+  licencia: "Uso con cita de fuente oficial"
+  origen: "https://noticias.santacruz.gob.ar/organismos/educacion/el-consejo-provincial-de-educacion-anuncio-el-calendario-escolar-2027"
 seo_titulo: "Santa Cruz: el Acuerdo CPE 262/26 y el período de El Chaltén"
 seo_descripcion: "El Acuerdo CPE 262/26 da a El Chaltén un período especial desde el 3 de febrero, con receso del 1.º al 30 de julio. Docentes y conducción vuelven el 10/2."
 borrador: false

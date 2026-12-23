@@ -29,11 +29,11 @@ fuentes:
     fecha_consulta: "2026-12-23"
 imagen:
   src: 16x9.webp
-  alt: "Edificio escolar de una planta con frente claro y ventanas con rejas, rodeado de árboles"
-  pie: "Foto de archivo del Colegio Nacional Amadeo Bonpland, en Oberá (Misiones). No corresponde a una escuela de San Luis."
-  credito: "Leandro Kibisz / Wikimedia Commons"
-  licencia: "CC BY-SA 3.0"
-  origen: "https://commons.wikimedia.org/wiki/File:Misiones_-_Ober%C3%A1_-_Colegio_Nacional_Amadeo_Bonpland_03.JPG"
+  alt: "Fachada de la Escuela Normal de San Luis, con columnas, arcos y el nombre «Escuela Normal de San Luis» en el frente"
+  pie: "Foto de archivo de la Escuela Normal de San Luis (Escuela Normal de Niñas Paula Domínguez de Bazán), en la ciudad de San Luis. No corresponde al hecho informado."
+  credito: "Foto: Miguel / Wikimedia Commons"
+  licencia: "CC BY-SA 2.0"
+  origen: "https://commons.wikimedia.org/wiki/File:Escuela_Nacional_de_San_Luis_(19404163548).jpg"
 seo_titulo: "San Luis: el Decreto 16807/2026 fija la vuelta docente el 17/2"
 seo_descripcion: "El Decreto 16807/2026 fija en San Luis la vuelta de docentes y administrativos el 17/2 y deja el 9 de julio fuera del receso. Comparación con febrero."
 borrador: false
