@@ -94,6 +94,16 @@
 		padding: 0;
 	}
 
+	/* El margen de @page ya reserva el borde imprimible de estas hojas. */
+	.preview-frame > .a4.hoja-apaisada,
+	.preview-frame > .a4:has(svg[aria-label="Crucigrama"]) {
+		padding: 0;
+	}
+
+	svg[aria-label="Crucigrama"] {
+		max-height: 160mm;
+	}
+
 	.solutions {
 		break-before: page;
 	}
