@@ -9,9 +9,9 @@ export function getStaticPaths(){
 const {g}=Astro.props;
 const grado=g.nombre.toLowerCase();
 const ruta='/imprimibles/2027/grado-'+g.n+'-';
-const fichas=[{area:'Lengua',id:'lengua',titulo:g.lengua,obj:g.objL},{area:'Matemática',id:'matematica',titulo:g.mat,obj:g.objM}];
+const fichas=[{area:'Lengua',id:'lengua',titulo:g.lengua,obj:g.objL},{area:'Matemática',id:'matematica',titulo:g.mat,obj:g.objM},...g.ciencias];
 ---
-<BaseLayout title={'Actividades de '+grado+' para imprimir | Lengua y Matemática | Aulita'} description={'Fichas para '+grado+' con respuestas. Lengua · '+g.objL+' Matemática · '+g.objM}
+<BaseLayout title={'Actividades de '+grado+' para imprimir | Lengua, Matemática y Ciencias | Aulita'} description={'Fichas para '+grado+' con respuestas de Lengua, Matemática, Ciencias Naturales y Ciencias Sociales.'}
  jsonLd={{'@context':'https://schema.org','@graph':fichas.map(f=>({'@type':'LearningResource',name:f.titulo,description:f.obj,educationalLevel:g.nombre,about:f.area,inLanguage:'es-AR',isAccessibleForFree:true,url:new URL(ruta+f.id+'.pdf',Astro.site??Astro.url).href}))}}>
  <article class="prim">
   <Breadcrumbs items={[{label:'Inicio',href:'/'},{label:'Primaria',href:'/primaria/'},{label:g.nombre}]}/>
@@ -23,9 +23,10 @@ const fichas=[{area:'Lengua',id:'lengua',titulo:g.lengua,obj:g.objL},{area:'Mate
     <a class="prim-btn" href={ruta+f.id+'.pdf'} download>Descargar {f.area} (PDF)</a>
    </div>
   </section>)}</div>
-  <section class="prim-guide"><div><h2>Cómo trabajar las dos fichas</h2><p>{g.propuesta}</p></div>
+  <section class="prim-guide"><div><h2>Lengua y Matemática</h2><p>{g.propuesta}</p></div>
    <a href={ruta+'docente.pdf'} download>Descargar guía con respuestas (PDF)</a>
   </section>
+  <section class="prim-guide"><h2>Ciencias Naturales y Sociales</h2><a href={ruta+'ciencias.pdf'} download>Descargar respuestas de Ciencias (PDF)</a></section>
   <a href={'/diagnostico-primaria/#ciclo-'+(g.n<=3?1:2)}>Ver diagnóstico de {g.n<=3?'primer':'segundo'} ciclo →</a>
  </article>
 </BaseLayout>
