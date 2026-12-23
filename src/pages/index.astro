@@ -224,11 +224,11 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
     </a>
    ))}
    {grados.map(g=>(
-    <a class="recurso" href={'/primaria/'+g.slug+'/'} data-grupo="Primaria" data-claves={'primaria lengua matemática actividades fichas docente respuestas pdf imprimir '+g.claves+' '+g.lengua+' '+g.mat}>
+    <a class="recurso" href={'/primaria/'+g.slug+'/'} data-grupo="Primaria" data-claves={'primaria lengua matemática actividades fichas docente respuestas pdf imprimir '+g.claves+' '+g.lengua+' '+g.mat+' '+g.ciencias.map(f=>f.area+' '+f.titulo+' '+f.obj).join(' ')}>
      <div class="muestra" aria-hidden="true" style={{backgroundColor:g.n<=3?'#bee7da':'#cddafa'}}>
       <img class="mini-kit" width="596" height="842" src={'/imprimibles/2027/grado-'+g.n+'-lengua.webp'} loading="lazy" alt="" />
      </div>
-     <small>Primaria</small><h3>{g.nombre}</h3><p>{g.objL} {g.objM}</p>
+     <small>Primaria</small><h3>{g.nombre}</h3><p>Lengua, Matemática, Ciencias Naturales y Sociales.</p>
     </a>
    ))}
    {recursos.map(({nombre,texto,icon,href,ficha})=>(
