@@ -1,0 +1,65 @@
+---
+import { partirFuentes, textoFuentesRestantes } from '../lib/fuentes-colapsables.mjs';
+import { fechaDia, type FuenteNoticia } from '../lib/noticias';
+
+interface Props {
+	fuentes: FuenteNoticia[];
+}
+
+const { fuentes } = Astro.props;
+const { visibles, restantes } = partirFuentes(fuentes);
+---
+<section class="bloque fuentes">
+	<h2>Fuentes</h2>
+	<ul>
+		{visibles.map((fuente) => (
+			<li>
+				<a href={fuente.url} target="_blank" rel="nofollow noopener noreferrer">{fuente.organismo}</a>
+				{' · '}{fuente.documento_pagina}
+				{' · '}consultado el {fechaDia(fuente.fecha_consulta)}
+			</li>
+		))}
+	</ul>
+	{restantes.length > 0 && (
+		<details class="fuentes-restantes">
+			<summary>
+				<svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true">
+					<path d="M6 3.5 11 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+				</svg>
+				{textoFuentesRestantes(restantes.length)}
+			</summary>
+			<ul>
+				{restantes.map((fuente) => (
+					<li>
+						<a href={fuente.url} target="_blank" rel="nofollow noopener noreferrer">{fuente.organismo}</a>
+						{' · '}{fuente.documento_pagina}
+						{' · '}consultado el {fechaDia(fuente.fecha_consulta)}
+					</li>
+				))}
+			</ul>
+		</details>
+	)}
+</section>
+<style>
+	.bloque{margin:28px 0;padding-top:8px}
+	h2{font:700 1.35rem/1.2 Georgia;margin:0 0 10px}
+	ul{margin:0;padding-left:1.2rem}
+	li{margin:8px 0;font:1rem/1.5 system-ui}
+	a{font-weight:700;color:#204fc5}
+	.fuentes-restantes{margin-top:4px}
+	.fuentes-restantes summary{
+		display:inline-flex;
+		align-items:center;
+		gap:.4rem;
+		margin:6px 0 8px;
+		cursor:pointer;
+		color:#204fc5;
+		font:700 1rem/1.5 system-ui;
+		list-style:none;
+	}
+	.fuentes-restantes summary::-webkit-details-marker{display:none}
+	.fuentes-restantes summary::marker{content:''}
+	.fuentes-restantes summary:focus-visible{outline:2px solid #204fc5;outline-offset:3px;border-radius:2px}
+	.chevron{width:.75rem;height:.75rem;flex:none;transition:transform .15s ease}
+	.fuentes-restantes[open] .chevron{transform:rotate(90deg)}
+</style>

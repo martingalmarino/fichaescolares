@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import FuentesNota from '../../../components/FuentesNota.astro';
 import { notaVisibleEnDesarrollo, todasLasNoticias } from '../../../lib/noticias-carga';
 import {
 	AUTOR_REDACCION,
@@ -90,18 +91,7 @@ if (img && imagenesLd.length === 0) imagenesLd.push(urlAbsoluta(img.startsWith('
 				</ul>
 			</section>
 		)}
-		<section class="bloque">
-			<h2>Fuentes</h2>
-			<ul>
-				{datos.fuentes.map((fuente) => (
-					<li>
-						<a href={fuente.url} target="_blank" rel="nofollow noopener noreferrer">{fuente.organismo}</a>
-						{' · '}{fuente.documento_pagina}
-						{' · '}consultado el {fechaDia(fuente.fecha_consulta)}
-					</li>
-				))}
-			</ul>
-		</section>
+		<FuentesNota fuentes={datos.fuentes} />
 		<nav class="bloque" aria-label="Recursos de Aulita">
 			<h2>En Aulita</h2>
 			<ul>
@@ -134,6 +124,15 @@ if (img && imagenesLd.length === 0) imagenesLd.push(urlAbsoluta(img.startsWith('
 	.cuerpo :global(table){width:100%;border-collapse:collapse;margin:18px 0;font:1rem/1.45 system-ui}
 	.cuerpo :global(th),.cuerpo :global(td){border:1px solid #d6d9d6;padding:8px 10px;text-align:left}
 	.cuerpo :global(h2),.cuerpo :global(h3){font:700 1.45rem/1.2 Georgia;margin:28px 0 10px}
+	.cuerpo :global(details.fuentes-restantes){margin:4px 0 0}
+	.cuerpo :global(details.fuentes-restantes summary){display:inline-flex;align-items:center;gap:.4rem;margin:6px 0 8px;cursor:pointer;color:#204fc5;font:700 1rem/1.5 system-ui;list-style:none}
+	.cuerpo :global(details.fuentes-restantes summary::-webkit-details-marker){display:none}
+	.cuerpo :global(details.fuentes-restantes summary::marker){content:''}
+	.cuerpo :global(details.fuentes-restantes summary::before){content:'';width:.45rem;height:.45rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s ease}
+	.cuerpo :global(details.fuentes-restantes[open] summary::before){transform:rotate(45deg)}
+	.cuerpo :global(details.fuentes-restantes summary:focus-visible){outline:2px solid #204fc5;outline-offset:3px;border-radius:2px}
+	.cuerpo :global(details.fuentes-restantes ul){margin:0;padding-left:1.2rem}
+	.cuerpo :global(details.fuentes-restantes li){font:1rem/1.5 system-ui}
 	.bloque{margin:28px 0;padding-top:8px}
 	.bloque ul{margin:0;padding-left:1.2rem}
 	.bloque li{margin:8px 0;font:1rem/1.5 system-ui}

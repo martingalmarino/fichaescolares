@@ -59,6 +59,7 @@ Campos obligatorios: `titulo`, `bajada`, `slug`, `categoria`, `jurisdiccion`, `n
 - `estado_del_hecho`: `Anunciado`, `En curso`, `Confirmado` o `Cerrado`.
 - `fuentes`: lista. Cada ítem lleva `organismo`, `url`, `documento_pagina` y `fecha_consulta`.
 - Los links a fuentes salen automáticamente con nofollow y en pestaña nueva; el redactor no tiene que agregar nada.
+- Si la nota cita más de 3 fuentes, en la página se ven las primeras 3 y el resto queda colapsado en «Ver las N fuentes restantes», para expandir.
 - `imagen`: opcional. Si falta, la nota se ve sin foto. Campos: `src`, `alt`, `pie`, `credito`, `licencia`, `origen`. `src` puede ser `16x9.webp` o `/noticias/<slug>/16x9.webp`.
 - `seo_titulo` y `seo_descripcion`: opcionales. Si faltan, se usan el título y la bajada.
 - `correcciones`: opcional. Cada ítem lleva `fecha`, `dato_previo`, `dato_correcto` y `documento`.
