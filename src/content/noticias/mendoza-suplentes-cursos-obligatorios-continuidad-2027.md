@@ -35,11 +35,11 @@ fuentes:
     fecha_consulta: "2026-12-23"
 imagen:
   src: 16x9.webp
-  alt: "Frente de un colegio con columnas, portón de entrada y árboles"
-  pie: "Foto de archivo de un edificio escolar argentino. No corresponde a una escuela de Mendoza alcanzada por la medida."
-  credito: "BugWarp / Wikimedia Commons"
-  licencia: "CC0 1.0"
-  origen: "https://commons.wikimedia.org/wiki/File:Colegio_Nacional_Monse%C3%B1or_Doctor_Pablo_Cabrera,_San_Juan.jpg"
+  alt: "Frente del Colegio Nacional Agustín Álvarez, con tres arcos de entrada, rejas y el nombre del colegio en la fachada"
+  pie: "Foto de archivo del Colegio Nacional Agustín Álvarez, en la ciudad de Mendoza. No corresponde al hecho informado."
+  credito: "Foto: Daniel E. Pagano / Wikimedia Commons"
+  licencia: "CC BY-SA 3.0"
+  origen: "https://commons.wikimedia.org/wiki/File:Colegio_Nacional_Agust%C3%ADn_%C3%81lvarez.JPG"
 seo_titulo: "Mendoza: suplentes con cursos obligatorios pendientes, plazo hasta febrero"
 seo_descripcion: "El Memo 356/2026 de la DGE de Mendoza da plazo hasta febrero de 2027 a los suplentes que adeudan Ley Micaela, Ley Lucio o Bullying para firmar la continuidad."
 borrador: false

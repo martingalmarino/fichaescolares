@@ -28,11 +28,11 @@ fuentes:
     fecha_consulta: "2026-12-23"
 imagen:
   src: 16x9.webp
-  alt: "Frente de una escuela de dos plantas con entrada lateral y árboles en la vereda"
-  pie: "Foto de archivo de la Escuela Primaria N.º 20 DE 2 «Rosario Vera Peñaloza», en CABA. No corresponde a una escuela de Chubut."
-  credito: "Mdocente / Wikimedia Commons"
-  licencia: "CC BY-SA 4.0"
-  origen: "https://commons.wikimedia.org/wiki/File:Escuela_Primaria_N%C2%BA20_DE_2_%22Rosario_Vera_Pe%C3%B1aloza%22,_CABA,_Argentina_(vista_desde_la_derecha).jpg"
+  alt: "Frente del Colegio Politécnico N.º 702 «Dr. Guillermo Rawson», con el nombre del colegio y la leyenda «Rawson – Chubut»"
+  pie: "Foto de archivo del Colegio Politécnico N.º 702 «Dr. Guillermo Rawson», en Rawson (Chubut). No corresponde al hecho informado."
+  credito: "Foto: Henrykrw / Wikimedia Commons"
+  licencia: "CC BY-SA 3.0"
+  origen: "https://commons.wikimedia.org/wiki/File:Colegio_Polit%C3%A9cnico_N%C2%BA_702_%22Dr._Guillermo_Rawson%22.JPG"
 seo_titulo: "Chubut: la Res. ME 755/26 y el cronograma docente de febrero"
 seo_descripcion: "Chubut es la primera provincia en abrir el ciclo 2027. La Res. ME 755/26 fija supervisores y directivos el 10/2 y docentes el 17/2, antes del 22/2."
 borrador: false

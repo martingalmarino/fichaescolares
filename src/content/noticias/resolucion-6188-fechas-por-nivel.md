@@ -24,11 +24,11 @@ fuentes:
     fecha_consulta: "2026-12-23"
 imagen:
   src: 16x9.webp
-  alt: "Edificio escolar de una planta con techo a dos aguas y escalera de acceso, rodeado de árboles"
-  pie: "Foto de archivo de un colegio en Mina Clavero (Córdoba). No corresponde a una escuela de Chaco."
-  credito: "Roberto Fiadone / Wikimedia Commons"
-  licencia: "CC BY-SA 4.0"
-  origen: "https://commons.wikimedia.org/wiki/File:Colegio_Unidad_Educativa_el_Sembrador,_San_Alberto,_Mina_Clavero.jpg"
+  alt: "Edificio de varios pisos de la Casa de Gobierno del Chaco con la bandera argentina en el frente, visto desde la calle"
+  pie: "Foto de archivo de la Casa de Gobierno de la provincia del Chaco, en Resistencia, vista desde la calle Marcelo T. de Alvear, frente a la Casa de las Culturas. No corresponde al hecho informado."
+  credito: "Foto: Pertile / Wikimedia Commons"
+  licencia: "CC BY-SA 3.0"
+  origen: "https://commons.wikimedia.org/wiki/File:Chaco_Province_Government_House_seen_from_Casa_de_las_Culturas.JPG"
 seo_titulo: "Chaco: la Res. 6188/26 fija fechas distintas por nivel"
 seo_descripcion: "La Resolución 6188/26 escalona el ciclo 2027 en Chaco: personal desde el 22/2, primaria el 1/3, inicial el 2/3, secundaria el 9/3 y superior el 5/4."
 borrador: false

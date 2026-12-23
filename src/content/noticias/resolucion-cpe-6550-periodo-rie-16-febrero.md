@@ -31,11 +31,11 @@ fuentes:
     fecha_consulta: "2026-12-23"
 imagen:
   src: 16x9.webp
-  alt: "Edificio escolar de estilo clásico con columnas y frontis, visto desde la calle"
-  pie: "Foto de archivo de la Escuela Normal Alejandro Carbó, en Córdoba. No corresponde a una escuela de Río Negro."
-  credito: "Carlosdisogra / Wikimedia Commons"
-  licencia: "CC BY-SA 3.0"
-  origen: "https://commons.wikimedia.org/wiki/File:Escuela_Normal_Nacional_Mixta_de_Profesores_Alejandro_Carb%C3%B3,_Barrio_Alberdi,_C%C3%B3rdoba,_Argentina.JPG"
+  alt: "Entrada de la Escuela N.º 14 «Buena Parada», con el nombre pintado en la pared y una marquesina"
+  pie: "Foto de archivo de la Escuela N.º 14 «Buena Parada», en Río Colorado (Río Negro). No corresponde al hecho informado."
+  credito: "Foto: Escuela14rc / Wikimedia Commons"
+  licencia: "CC BY-SA 4.0"
+  origen: "https://commons.wikimedia.org/wiki/File:Escuela14.jpg"
 seo_titulo: "Río Negro: la Res. CPE 6550/26 fija el período RIE desde el 16/2"
 seo_descripcion: "La Resolución CPE 6550/26 distingue en Río Negro el período común y el régimen RIE, que arranca el 16 de febrero con receso del 1.º al 30 de julio."
 borrador: false

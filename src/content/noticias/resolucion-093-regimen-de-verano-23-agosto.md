@@ -24,11 +24,11 @@ fuentes:
     fecha_consulta: "2026-12-23"
 imagen:
   src: 16x9.webp
-  alt: "Entrada de una escuela con columnas y rejas, vista desde la vereda"
-  pie: "Foto de archivo de la Escuela Primaria Común N.º 17 DE 2, en CABA. No corresponde a una escuela de Salta."
-  credito: "Mdocente / Wikimedia Commons"
-  licencia: "CC BY-SA 4.0"
-  origen: "https://commons.wikimedia.org/wiki/File:Escuela_Primaria_Com%C3%BAn_N%C2%B0_17_DE_2_Presidente_Uriburu.jpg"
+  alt: "Fachada rosa de la Escuela Dr. Benjamín Zorrilla, con ventanales en arco y columnas en la entrada"
+  pie: "Foto de archivo de la Escuela Dr. Benjamín Zorrilla, en la ciudad de Salta. No corresponde al hecho informado."
+  credito: "Foto: Gonzalo F. Navarro / Wikimedia Commons"
+  licencia: "CC BY-SA 3.0"
+  origen: "https://commons.wikimedia.org/wiki/File:Escuela_Dr._Benjamin_Zorrilla.JPG"
 seo_titulo: "Salta: la Res. 093/26 y el régimen de verano desde el 23/8"
 seo_descripcion: "La Resolución 093/26 fija en Salta un régimen de verano que empieza el 23 de agosto de 2027 y termina el 9 de junio de 2028, además del régimen común."
 borrador: false
