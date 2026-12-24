@@ -207,7 +207,7 @@ export function MarcoGenerador({
 	return (
 		<div>
 			<div class="grid items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)]">
-				<aside class="panel rounded-card border border-borde bg-white p-4 shadow-card">
+				<section aria-label="Opciones de la actividad" class="panel rounded-card border border-borde bg-white p-4 shadow-card">
 					<button
 						type="button"
 						class="flex w-full items-center justify-between text-left text-sm font-semibold text-azul xl:hidden"
@@ -220,7 +220,7 @@ export function MarcoGenerador({
 					<div class={abierto ? 'mt-4 block xl:mt-0' : 'mt-4 hidden xl:block'}>
 						{opciones}
 					</div>
-				</aside>
+				</section>
 				<div class="min-w-0">
 					<div class="no-print mb-4 hidden justify-center gap-3 xl:flex">
 						<Botones hint={pdfHint} onPrint={onPrint} onPdf={onPdf} />
@@ -237,4 +237,32 @@ export function MarcoGenerador({
 			</div>
 		</div>
 	);
+}
+
+// Algunos navegadores admiten zoom pero no la división de dos longitudes en CSS.
+// Observar también las hojas que se regeneran al cambiar opciones u orientación.
+if (typeof document !== 'undefined' && !CSS.supports('zoom', 'calc(100cqi / 210mm)')) {
+	const main = document.querySelector('main');
+	if (main) {
+		const resize = new ResizeObserver((entries) => {
+			for (const { target, contentRect } of entries) {
+				const hoja = target.querySelector<HTMLElement>(':scope > .a4');
+				if (!hoja || !contentRect.width) continue;
+				const mm = hoja.classList.contains('hoja-apaisada') ? 297 : 210;
+				hoja.style.setProperty('--escala-a4', String(Math.min(1, contentRect.width * 25.4 / (mm * 96))));
+			}
+		});
+		const observar = (elemento: Element) => {
+			if (elemento.matches('.preview-frame')) resize.observe(elemento);
+			elemento.querySelectorAll('.preview-frame').forEach((marco) => resize.observe(marco));
+		};
+		observar(main);
+		new MutationObserver((cambios) => {
+			for (const cambio of cambios) {
+				cambio.addedNodes.forEach((nodo) => {
+					if (nodo instanceof Element) observar(nodo);
+				});
+			}
+		}).observe(main, { childList: true, subtree: true });
+	}
 }

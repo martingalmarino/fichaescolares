@@ -68,7 +68,7 @@
 
 	main .editor-docente,
 	main .grid:has(> .preview-frame),
-	main .grid:has(> aside.panel):has(.preview-frame) {
+	main .grid:has(> section.panel):has(.preview-frame) {
 		display: block !important;
 	}
 

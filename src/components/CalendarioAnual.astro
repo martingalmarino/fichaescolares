@@ -95,7 +95,7 @@ function clases(iso: string): string {
 			meses.map((mes) => (
 				<section class="rounded-card border border-borde bg-white p-2">
 					<h3 class="px-1 text-sm font-semibold text-azul">{mes.nombre}</h3>
-					<div class="mt-1 grid grid-cols-7 text-center" role="grid" aria-label={mes.nombre}>
+					<div class="mt-1 grid grid-cols-7 text-center" role="list" aria-label={mes.nombre}>
 						{letras.map((letra) => (
 							<span class="py-1 text-[10px] font-medium text-muted" aria-hidden="true">
 								{letra}
@@ -103,7 +103,7 @@ function clases(iso: string): string {
 						))}
 						{mes.celdas.map((celda) =>
 							celda ? (
-								<span class={clases(celda.iso)} title={etiqueta(celda.iso)} aria-label={etiqueta(celda.iso)} role="gridcell">
+								<span class={clases(celda.iso)} title={etiqueta(celda.iso)} aria-label={etiqueta(celda.iso)} role="listitem">
 									{celda.dia}
 								</span>
 							) : (

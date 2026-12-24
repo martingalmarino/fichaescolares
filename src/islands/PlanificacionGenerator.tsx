@@ -179,7 +179,7 @@ export default function PlanificacionGenerator({ search = '' }: { search?: strin
 
 	return (
 		<div class="plan-contents">
-			<aside class="panel rounded-card border border-borde bg-white p-4 shadow-card xl:col-start-1 xl:row-start-1 xl:row-span-2">
+			<section aria-label="Opciones del documento" class="panel rounded-card border border-borde bg-white p-4 shadow-card xl:col-start-1 xl:row-start-1 xl:row-span-2">
 					<button
 						type="button"
 						class="flex min-h-11 w-full items-center justify-between text-left text-sm font-semibold text-azul xl:hidden"
@@ -304,7 +304,7 @@ export default function PlanificacionGenerator({ search = '' }: { search?: strin
 				>
 					{botones}
 				</div>
-				</aside>
+				</section>
 			<div class="no-print mb-4 hidden flex-wrap justify-center gap-3 xl:col-start-2 xl:row-start-1 xl:flex">{botones}</div>
 		</div>
 	);

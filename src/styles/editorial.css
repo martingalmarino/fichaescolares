@@ -79,8 +79,8 @@
  [data-seccion="efemerides"] main section.scroll-mt-6 li a:hover {color:var(--lapicera)}
 
  /* Editores. No se cambia el tamaño de .a4 ni su contenedor de escala. */
- main aside.panel {background:white;border:1px solid var(--linea);border-top:6px solid var(--acento);border-radius:16px;box-shadow:0 4px 0 #172e400b;min-width:0}
- main aside.panel>button:first-child {font:700 1.35rem/1.2 var(--editorial);min-height:44px}
+ main section.panel {background:white;border:1px solid var(--linea);border-top:6px solid var(--acento);border-radius:16px;box-shadow:0 4px 0 #172e400b;min-width:0}
+ main section.panel>button:first-child {font:700 1.35rem/1.2 var(--editorial);min-height:44px}
  main .panel label {color:var(--tinta)}
  main .panel :is(input[type="checkbox"],input[type="radio"],input[type="range"]) {accent-color:var(--lapicera)}
  main .panel button.bg-celeste,main .panel button[aria-pressed=true].text-white {background:var(--lapicera);color:white}
@@ -94,7 +94,7 @@
  main :is(.no-print,.panel) button.bg-sol {background:var(--lapicera);color:white}
  main :is(.no-print,.panel) button.bg-sol:hover {background:#153889}
  @media(min-width:1280px) {
-  main aside.panel:has(>button[aria-expanded]:first-child)::before {
+  main section.panel:has(>button[aria-expanded]:first-child)::before {
    content:'Opciones';display:block;font:700 1.45rem/1.15 var(--editorial);color:var(--tinta);
    padding-bottom:.8rem;border-bottom:1px solid var(--linea);margin-bottom:1rem
   }
@@ -128,7 +128,7 @@
     row-gap: 1rem;
   }
 
-  main .editor-docente .plan-contents > aside.panel { grid-row: 1 / 4; }
+  main .editor-docente .plan-contents > section.panel { grid-row: 1 / 4; }
   .editor-docente > .guia-rapida { grid-area: 3 / 2; }
   main .grid:has(> .vista-plan) .plan-contents > .no-print:not(.barra-fija) {
     margin-bottom: 0;
@@ -182,6 +182,8 @@
 
 @media screen {
  .aviso-consentimiento a.text-celeste {color:var(--lapicera)}
+ main .hoja-plan .text-muted {color:#455669}
+ main .hoja-plan .text-celeste {color:var(--lapicera)}
  main .text-muted:not(.a4 *) {color:#516073}
  main .anio a:focus-visible {outline-color:white}
  .salto-aulita:focus-visible {outline-offset:1px}

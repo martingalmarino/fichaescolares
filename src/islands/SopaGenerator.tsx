@@ -138,7 +138,7 @@ export default function SopaGenerator({ initialSlug, initialSeed }: Props) {
 	return (
 		<div>
 			<div class="grid items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)]">
-				<aside class="panel rounded-card border border-borde bg-white p-4 shadow-card">
+				<section aria-label="Opciones de la actividad" class="panel rounded-card border border-borde bg-white p-4 shadow-card">
 					<button
 						type="button"
 						class="flex w-full items-center justify-between text-left text-sm font-semibold text-azul xl:hidden"
@@ -283,7 +283,7 @@ export default function SopaGenerator({ initialSlug, initialSeed }: Props) {
 							</p>
 						)}
 					</div>
-				</aside>
+				</section>
 
 				<div class="min-w-0">
 					<div class="no-print mb-4 hidden justify-center gap-3 xl:flex">

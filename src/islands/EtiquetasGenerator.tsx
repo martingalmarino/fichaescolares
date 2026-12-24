@@ -114,7 +114,7 @@ function TextoEtiqueta({ item, tamano, letra, color }: { item: DatosEtiqueta; ta
 				minWidth: 0,
 			}}
 		>
-			<p style={{ margin: 0, fontSize: `${px}px`, fontWeight: letra === 'imprenta' ? 700 : 400, opacity: item.nombre ? 1 : 0.45, overflow: 'hidden', whiteSpace: 'nowrap' }}>{nombre}</p>
+			<p style={{ margin: 0, fontSize: `${px}px`, fontWeight: letra === 'imprenta' ? 700 : 400, opacity: item.nombre ? 1 : 0.85, overflow: 'hidden', whiteSpace: 'nowrap' }}>{nombre}</p>
 			{!chica && detalle && <p style={{ margin: '0.6mm 0 0', fontSize: tamano === 'carpeta' ? '12px' : '9px' }}>{detalle}</p>}
 			{!chica && item.materia && <p style={{ margin: '0.4mm 0 0', fontSize: tamano === 'carpeta' ? '13px' : '10px', fontWeight: 700 }}>{item.materia}</p>}
 			{!chica && item.escuela && <p style={{ margin: '0.4mm 0 0', fontSize: tamano === 'carpeta' ? '11px' : '8px' }}>{item.escuela}</p>}
