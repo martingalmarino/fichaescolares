@@ -1,5 +1,6 @@
 ---
 import { archivoMapa } from '../data/mapas';
+import {familias} from '../data/familias';
 import Noticias from '../components/Noticias.astro';
 import { grados } from '../data/grados';
 import { inicioClases, diagnosticos } from '../data/inicio-clases';
@@ -176,7 +177,7 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
    <form role="search" action="#generadores" hidden>
     <input type="search" list="sugerencias-aulita" aria-label="Buscar recursos" placeholder="Buscar recursos…" enterkeyhint="search" maxlength="100" aria-controls="catalogo" />
     <datalist id="sugerencias-aulita">
-     {[...inicioClases,...diagnosticos,...grados,...recursos].map(r=><option value={r.nombre} />)}
+     {[...inicioClases,...familias,...diagnosticos,...grados,...recursos].map(r=><option value={r.nombre} />)}
     </datalist>
     <button>Buscar</button>
    </form>
@@ -194,7 +195,7 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
  </section>
  <a class="temporada" href="/vuelta-a-clases-2027/">
   <strong>Vuelta a clases 2027</strong>
-  <span>Carátulas, horarios, identificadores y diagnóstico</span>
+  <span>Útiles, gastos, carátulas, horarios y rutinas</span>
   <b>Ver los PDF →</b>
  </a>
  <aside class="recientes" aria-label="Recursos abiertos en esta pestaña" hidden>
@@ -215,6 +216,14 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
       <img class="mini-kit" width={r.id==='horarios'?842:596} height={r.id==='horarios'?596:842} src={'/imprimibles/2027/'+r.id+'.webp'} loading="lazy" alt="" />
      </div>
      <small>Organización</small><h3>{r.nombre}</h3><p>{r.id==='horarios'?'Completá las materias por día y descargá tu semana en A4.':r.id==='caratulas'?'Personalizá la materia, el color y los datos de tu carpeta.':r.texto}</p>
+    </a>
+   ))}
+   {familias.map(r=>(
+    <a class="recurso" href={'/'+r.slug+'/'} data-grupo="Organización" data-claves={'vuelta a clases 2027 '+r.claves}>
+     <div class="muestra" aria-hidden="true" style={{backgroundColor:r.color}}>
+      <img class="mini-kit" width="380" height="538" src={'/muestras/'+r.tipo+'.jpg'} loading="lazy" alt="" />
+     </div>
+     <small>Organización</small><h3>{r.nombre}</h3><p>{r.texto}</p>
     </a>
    ))}
    {diagnosticos.map(r=>(
@@ -346,7 +355,7 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
      .replace(/\b(mates?|matematicas)\b/g,'matematica')
      .replace(/\b(lectoescritura inicial|preescritura)\b/g,'caligrafia')
      .replace(/\b(rotulos|stickers)\b/g,'etiquetas')
-     .replace(/\b(car[aá]tula|portadas?|tapas?)\b/g,'caratulas')
+     .replace(/\b(car[aá]tula|portadas?)\b/g,'caratulas')
      .replace(/\b(personalizad[oa]s?|editables?)\b/g,'personalizar')
      .replace(/[^a-z0-9]+/g,' ').trim();
    const words = term.split(/\s+/).filter(w=>!['','de','del','la','las','el','los','para','y','en','con','mi','un','una','gratis','imprimible','imprimibles','imprimir','pdf','descargar'].includes(w));
@@ -362,7 +371,8 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
    });
    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===group)));
    const query=input.value.trim();
-   const exact = cards.find(({el})=>normalize(el.querySelector('h3')?.textContent || '')===normalize(query));
+   const prioridad:Record<string,string> = {'tapas':'/tapas-para-cuadernos/','separadores':'/separadores-de-carpetas/','lista de utiles':'/lista-utiles-escolares/'};
+   const exact = cards.find(({el})=>el.getAttribute('href')===prioridad[term]) ?? cards.find(({el})=>normalize(el.querySelector('h3')?.textContent || '')===normalize(query));
    if(exact && group==='Todos'){
      for(const card of cards) card.el.hidden=card!==exact;
      count=1;

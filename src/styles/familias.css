@@ -1,0 +1,39 @@
+@media screen {
+ .familia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:start;gap:2rem;margin-block:2rem;color:#172e40}
+ .familia .ajustes{min-width:0;background:white;border:1px solid #d0d8dd;border-top:5px solid #ffbe37;border-radius:18px;padding:clamp(.75rem,2vw,1.5rem);display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;font-size:.9rem}
+ .familia h2{font:700 1.6rem Georgia,serif}
+ .familia h3{font:700 1.25rem Georgia,serif;margin:1em 0 .5em}
+ .familia label,.familia legend{font-weight:600;min-width:0}
+ .familia :is(input,select,button){display:block;min-width:0;width:100%;border:1px solid #acbbc6;border-radius:8px;font:400 16px Arial,sans-serif;min-height:44px;padding:.45rem;background:white;color:#172e40}
+ .familia label>input,.familia select{margin-top:.3rem}
+ .familia button{font-weight:600;color:#204fc5;cursor:pointer}
+ .familia button:disabled{color:#516073;cursor:default}
+ .familia .linea,.familia .paso,.familia .precio{display:grid;gap:.4rem;align-items:center;grid-template-columns:44px minmax(0,1fr) 4.3rem 44px;font-weight:600;font-size:.8rem}
+ .familia .linea label{display:grid;place-items:center;min-height:44px}
+ .familia input[type=checkbox]{width:20px;height:20px;min-height:0;margin:0;accent-color:#204fc5}
+ .familia .paso{grid-template-columns:7.6rem minmax(0,1fr)}
+ .familia .precio{grid-template-columns:1fr 1fr;gap:1rem;padding:.5rem 0 .9rem;border-bottom:1px solid #dbded9;overflow-wrap:anywhere}
+ .familia .resumen{background:#e7f6f0;padding:.8rem;border-radius:10px;font-size:1rem}
+ .familia fieldset button{display:inline-block;width:44px;margin:.5rem .5rem 0 0;color:#172e40}
+ .familia button[aria-pressed=true]{outline:2px solid #172e40;outline-offset:2px}
+ .familia .resultado{background:#e9eff8;padding:1rem;border-radius:18px;scroll-margin-top:5rem;min-width:0}
+ .familia .resultado>div{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+ .familia .resultado button{width:auto;padding:.6rem 1rem}
+ .familia .resultado button:last-child{background:#204fc5;color:white}
+ .familia canvas{width:100%;height:auto;max-width:29rem;margin:auto;box-shadow:0 4px 14px #172e401f}
+ .familia a{color:#204fc5;text-decoration:underline;padding:.7rem 0}
+ @media(min-width:901px) and (min-height:740px){.familia .resultado{position:sticky;top:1rem}.familia canvas{max-width:min(29rem,calc(65vh - 7rem))}}
+ @media(max-width:900px){.familia{grid-template-columns:minmax(0,1fr);gap:1rem}}
+ @media(max-width:400px){.familia .linea{grid-template-columns:40px minmax(0,1fr) 3.2rem 40px;gap:3px}.familia .linea input[type=number]{appearance:textfield}.familia .resultado button{font-size:.875rem;padding:.4rem}}
+}
+@page familiaA4{size:A4 portrait;margin:0}
+@media print{
+ .herramienta{page:familiaA4;padding:0!important;margin:0!important}
+ .familia canvas{display:block;width:209.8mm;height:296.7mm}
+}
+@media screen {
+ .familia .ajustes>a:first-of-type:not(:last-child){display:none}
+ .familia .resultado button:disabled{opacity:.6;cursor:default}
+ .familia input[aria-invalid=true]{border:2px solid #a32628}
+ @media(max-width:900px){.familia .ajustes>a:first-of-type:not(:last-child){display:block}}
+}
