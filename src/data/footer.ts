@@ -15,7 +15,6 @@ export interface ColumnaFooter {
 	ariaLabel: string;
 	links: EnlaceFooter[];
 	/** En el celular ocupa las dos columnas, como en el boceto. */
-	anchoMovil?: boolean;
 }
 
 export interface ProximaFooter {
@@ -47,51 +46,52 @@ export const proximasFooter: ProximaFooter[] = proximasEfemerides(efemerides, ne
 
 export const columnas: ColumnaFooter[] = [
 	{
-		titulo: 'Fichas para imprimir',
-		ariaLabel: 'Fichas para imprimir',
+		titulo: 'Para docentes',
+		ariaLabel: 'Para docentes en el pie de página',
 		links: [
 			{ label: 'Planificador docente 2027', href: '/planificador-docente-2027/' },
 			{ label: 'Agenda docente 2027', href: '/agenda-docente-2027/' },
 			{ label: 'Planificación anual', href: '/planificacion-anual/' },
 			{ label: 'Registro de asistencia', href: '/registro-de-asistencia/' },
+			{ label: 'Diagnóstico de primaria', href: '/diagnostico-primaria/' },
+			{ label: 'Guía para el aula', href: '/guia-para-el-aula/' },
+			{ label: 'Calificaciones de primaria', href: '/como-se-califica-en-primaria/' },
+		],
+	},
+	{
+		titulo: 'Fichas para imprimir',
+		ariaLabel: 'Fichas para imprimir en el pie de página',
+		links: [
+			{ label: 'Primaria por grado', href: '/primaria/' },
 			{ label: 'Sopa de letras', href: '/sopa-de-letras/' },
 			{ label: 'Crucigrama de próceres', href: '/crucigrama-proceres/' },
 			{ label: 'Caligrafía', href: '/caligrafia/' },
 			{ label: 'Tablas y operaciones', href: '/tablas-y-operaciones/' },
 			{ label: 'Láminas para colorear', href: '/laminas/' },
-			{ label: 'Etiquetas escolares', href: '/etiquetas-escolares/' },
 			{ label: 'Generador de hojas para imprimir', href: 'https://www.papelapunto.com.ar/', externo: true },
 		],
 	},
 	{
-		titulo: 'Mapas',
-		ariaLabel: 'Mapas',
+		titulo: 'Vida escolar',
+		ariaLabel: 'Vida escolar en el pie de página',
 		links: [
+			{ label: 'Vuelta a clases 2027', href: '/vuelta-a-clases-2027/' },
+			{ label: 'Carátulas escolares', href: '/caratulas-escolares/' },
+			{ label: 'Horario semanal', href: '/horario-semanal/' },
+			{ label: 'Etiquetas escolares', href: '/etiquetas-escolares/' },
 			{ label: 'Mapas escolares IGN', href: '/mapas/' },
 			{ label: 'Mapas por provincia', href: '/mapas/provincias/' },
-			{ label: `Calendario escolar ${calendarioVigente.anio}`, href: `/calendario-escolar-${calendarioVigente.anio}/` },
-			{ label: `Vacaciones de invierno ${calendarioVigente.anio}`, href: `/vacaciones-de-invierno-${calendarioVigente.anio}/` },
+			{ label: 'Noticias docentes', href: '/noticias/' },
 		],
 	},
 	{
 		titulo: 'Efemérides',
-		ariaLabel: 'Efemérides',
-		anchoMovil: true,
+		ariaLabel: 'Efemérides en el pie de página',
 		links: [
 			{ label: 'Efemérides del mes', href: `/efemerides/${slugDeMes(hoy.mes)}/` },
 			{ label: 'Calendario completo', href: '/efemerides/' },
-		],
-	},
-	{
-		titulo: 'Sobre Aulita',
-		ariaLabel: 'Para docentes y familias',
-		anchoMovil: true,
-		links: [
-			{ label: 'Guía para el aula', href: '/guia-para-el-aula/' },
-			{ label: 'Calificaciones de primaria', href: '/como-se-califica-en-primaria/' },
-			{ label: 'Acerca de Aulita', href: '/acerca/' },
-			{ label: 'Créditos y fuentes', href: '/creditos/' },
-			{ label: 'Contacto', href: '/contacto/' },
+			{ label: `Calendario escolar ${calendarioVigente.anio}`, href: `/calendario-escolar-${calendarioVigente.anio}/` },
+			{ label: `Vacaciones de invierno ${calendarioVigente.anio}`, href: `/vacaciones-de-invierno-${calendarioVigente.anio}/` },
 		],
 	},
 ];
