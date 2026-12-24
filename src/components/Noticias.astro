@@ -107,7 +107,7 @@ const textoArchivo = recorte.siguiente ? 'Ver más noticias →' : recorte.pagin
 			)}
 		</div>
 		{recorte.ultimaHora.length > 0 && (
-		<aside class="ultima">
+		<section class="ultima" aria-label="Última hora">
 			<strong>Última hora</strong>
 			<ol>
 				{recorte.ultimaHora.map((n) => (
@@ -121,7 +121,7 @@ const textoArchivo = recorte.siguiente ? 'Ver más noticias →' : recorte.pagin
 				))}
 			</ol>
 			<a class="archivo-enlace" href={enlaceArchivo}>{textoArchivo}</a>
-		</aside>
+		</section>
 		)}
 	</div>
 	)}

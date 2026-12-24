@@ -65,6 +65,8 @@ export default function Consentimiento({ gaId }: Props) {
 	return (
 		<div
 			ref={aviso}
+			role="region"
+			aria-label="Preferencias de cookies"
 			class="aviso-consentimiento no-print fixed inset-x-0 z-40 border-t border-borde bg-white p-4 shadow-card"
 			style={{ bottom: 'var(--fp-barra, 0px)' }}
 		>

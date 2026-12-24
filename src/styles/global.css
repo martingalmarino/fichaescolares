@@ -153,3 +153,11 @@ summary {
 summary::-webkit-details-marker {
 	display: none;
 }
+
+@media screen {
+	@supports not (zoom: calc(100cqi / 210mm)) {
+		.preview-frame > .a4, .preview-frame > .a4.hoja-apaisada {
+			zoom: var(--escala-a4, 1);
+		}
+	}
+}
