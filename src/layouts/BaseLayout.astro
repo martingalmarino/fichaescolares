@@ -86,6 +86,7 @@ const tema = /^(mapas|provincias)/.test(seccion) ? 'geografia'
 		{keywords && <meta name="keywords" content={keywords} />}
 		{robotsContent && <meta name="robots" content={robotsContent} />}
 		<meta name="google-site-verification" content="FgKMay3SX1jirsCErPropAS-F33MoPLQKFuyOJizKcY" />
+		{Astro.url.pathname === "/" && <meta name="business-profile-verification" content="400Hb6aR0kxAan4zwwBSar03n8_APqjZD5AmgCiuE8c" />}
 		<link rel="canonical" href={canonical} />
 		<meta property="og:type" content={ogType} />
 		<meta property="og:locale" content="es_AR" />
