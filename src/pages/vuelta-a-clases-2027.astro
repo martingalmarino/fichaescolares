@@ -1,4 +1,5 @@
 ---
+import NombresKit from '../islands/NombresKit';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { inicioClases } from '../data/inicio-clases';
@@ -6,13 +7,13 @@ const titulo='Vuelta a clases 2027';
 const ruta='/vuelta-a-clases-2027/';
 ---
 <BaseLayout title="Vuelta a clases 2027 | Carátulas y horarios en PDF gratis | Aulita"
- description="Descargá carátulas por materia, horarios semanales y una lista para preparar la mochila. Once hojas A4 gratis para el inicio de clases en Argentina."
+ description="Personalizá carteles para el banco y señaladores con nombres. Descargá carátulas, horarios y una lista para la mochila en PDF A4 gratis."
  jsonLd={{'@context':'https://schema.org','@type':'ItemList',name:titulo,itemListElement:inicioClases.map((r,i)=>({'@type':'ListItem',position:i+1,name:r.nombre,url:new URL('/imprimibles/2027/'+r.id+'.pdf',Astro.site ?? Astro.url).href}))}}>
  <article class="coleccion">
   <Breadcrumbs items={[{label:'Inicio',href:'/'},{label:titulo}]} />
   <h1>{titulo}</h1>
   <p class="intro-kit">Prepará la carpeta, organizá la semana y revisá la mochila. Elegí qué imprimir entre once hojas A4 gratuitas.</p>
-  <nav aria-label="Imprimibles de la colección">{inicioClases.map(r=><a href={'#'+r.id}>{r.nombre}</a>)}<a href="/diagnostico-primaria/">Diagnóstico</a></nav>
+  <nav aria-label="Imprimibles de la colección">{inicioClases.map(r=><a href={'#'+r.id}>{r.nombre}</a>)}<a href="/diagnostico-primaria/">Diagnóstico</a><a href="/primaria/">Actividades por grado</a><a href="/etiquetas-escolares/">Etiquetas para útiles</a></nav>
   {inicioClases.map((r,i)=>{
     const pdf='/imprimibles/2027/'+r.id+'.pdf';
     return <section id={r.id}>
@@ -29,18 +30,19 @@ const ruta='/vuelta-a-clases-2027/';
        <a class:list={{bajar:i>=2}} href={pdf} download aria-label={'Descargar PDF de '+r.nombre}>{i>=2?"Descargar PDF ↓":"PDF para completar a mano ↓"}</a>
        <a href={pdf} aria-label={'Ver '+r.nombre+' en PDF'}>Ver PDF</a>
       </div>
+      {(r.id==="carteles" || r.id==="senaladores") && <NombresKit client:visible tipo={r.id} />}
       <p class="tip">{r.consejo}</p>
      </div>
     </section>
   })}
-  <aside class="mb-6">
+  <div class="recomendacion mb-6">
    <h2 class="text-2xl">Para conocer al grupo</h2>
    <p>Cuatro fichas de Lengua y Matemática para primer y segundo ciclo. Las guías con respuestas se descargan por separado.</p>
    <a class="bajar inline-flex min-h-11 items-center rounded-lg px-4 mt-4" href="/diagnostico-primaria/">Ver actividades de diagnóstico →</a>
-  </aside>
-  <aside><h2 class="text-2xl">Para completar la mochila</h2>
+  </div>
+  <div class="recomendacion"><h2 class="text-2xl">Para completar la mochila</h2>
    <p>Personalizá las <a href="/etiquetas-escolares/">etiquetas para útiles</a> y consultá el <a href="/calendario-escolar-2027/">calendario de tu provincia</a>. Si preparás el inicio del curso, también podés armar tu <a href="/planificador-docente-2027/">planificador docente</a>.</p>
-  </aside>
+  </div>
  </article>
 </BaseLayout>
 <style>
@@ -59,6 +61,6 @@ const ruta='/vuelta-a-clases-2027/';
  .bajar{background:#204fc5;color:white;border-radius:10px;text-decoration:none}
  .bajar:hover{background:#163784}
  .tip{font-size:.93rem;border-left:3px solid #ffbe37;padding-left:1rem;color:#405369}
- aside{background:#e7f6f0;border-radius:16px;padding:1.5rem}
+ .recomendacion{background:#e7f6f0;border-radius:16px;padding:1.5rem}
  @media(max-width:680px){section{grid-template-columns:minmax(0,1fr);gap:1.2rem}.foto{height:16rem}img{max-height:13rem}nav{gap:.4rem}nav a,.acciones a{font-size:.875rem;padding:.5rem .7rem}}
 </style>

@@ -21,7 +21,7 @@ export const inicioClases = [
   id:'carteles', nombre:'Carteles para el banco', paginas:1, fondo:'#cddafa',
   texto:'Tres carteles plegables para reconocer los nombres durante los primeros días de clase.',
   claves:'cartel banco identificadores escolares nombre pupitre mesa presentacion',
-  consejo:'Escribí el nombre en las dos caras, girando el papel para la segunda. Recortá cada rectángulo y doblalo por la línea punteada. Apoyalo como una carpa sobre el banco.'
+  consejo:'El PDF personalizado ya incluye el nombre en las dos caras. Si lo completás a mano, girá la hoja para escribir en la segunda cara. Recortá cada rectángulo y doblalo por la línea punteada. Apoyalo como una carpa sobre el banco.'
  },
  {
   id:'senaladores', nombre:'Señaladores con nombre', paginas:1, fondo:'#ffe1bd',

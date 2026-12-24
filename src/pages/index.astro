@@ -1,4 +1,5 @@
 ---
+import { archivoMapa } from '../data/mapas';
 import Noticias from '../components/Noticias.astro';
 import { grados } from '../data/grados';
 import { inicioClases, diagnosticos } from '../data/inicio-clases';
@@ -133,10 +134,10 @@ const preguntas: { q: string; a: string; abierta?: boolean; html?: string; qHtml
 
 const checks = ['Formato A4', 'Con hoja de soluciones', 'Contenido argentino'];
 const grupos = {
- etiquetas: ['Organización','útiles rótulos nombres stickers', 'Mis etiquetas','✿   Emilia Díaz|★   Tomás Luna|✿   Sofía Paz','#ffdd93'],
+ etiquetas: ['Organización','útiles rótulos nombres stickers personalizar', 'Mis etiquetas','✿   Emilia Díaz|★   Tomás Luna|✿   Sofía Paz','#ffdd93'],
  planificador: ['Docentes','organizador mensual', 'Mi semana','Lunes|Martes|Miércoles','#bce6d7'],
  caligrafia: ['Lengua','escritura letras trazos','Caligrafía','Aa   Aa   Aa|Mi escuela|El lápiz','#f8c8b7'],
- tablas: ['Matemática','sumas restas multiplicación división multiplicar','Operaciones','12 + 5 = ___|18 − 6 = ___|4 × 3 = ___','#ccdafa'],
+ tablas: ['Matemática','matematica sumas restas multiplicación división multiplicar cuentas','Operaciones','12 + 5 = ___|18 − 6 = ___|4 × 3 = ___','#ccdafa'],
  asistencia: ['Docentes','presentismo lista','Asistencia','Nombre    L  M  M  J  V|1. ______   □  □  □  □  □|2. ______   □  □  □  □  □','#c4e6ed'],
  mapas: ['Geografía','continentes mundo','Mapas del IGN','Argentina|América|Planisferio','#f7d4b4'],
  sopa: ['Lengua','juego palabras','Sopa de letras','P A T R I A L|S O L M E S A|R A Y O B C D','#dcd5f7'],
@@ -186,8 +187,8 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
    </div>
   </div>
   <div class="mesa" aria-hidden="true">
-    <div class="papel cuentas"><b>Sumas</b><span>12 + 5 = ___</span><span>18 + 6 = ___</span><span>22 + 4 = ___</span><span>31 + 7 = ___</span></div>
-    <div class="papel nombres"><b>Mis etiquetas</b><span>✿ Emilia Díaz</span><span>★ Tomás Luna</span><span>✿ Sofía Paz</span><span>★ Juan López</span></div>
+    <img class="papel cuentas" src="/muestras/tablas.jpg" alt="" />
+    <img class="papel nombres" src="/muestras/etiquetas.jpg" alt="" />
     <i class="cinta"></i><i class="lapiz"></i>
   </div>
  </section>
@@ -205,10 +206,11 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
   <div class="fila"><h2>Recursos para el aula</h2><a href={`/calendario-escolar-${calendarioVigente.anio}/`}>Calendario escolar {calendarioVigente.anio} →</a></div>
   <div class="filtros" role="group" aria-label="Filtrar por categoría" hidden>{filtros.map((f,i)=><button aria-pressed={i===0}>{f}</button>)}</div>
   <p role="status" class="estado"></p>
+  <div class="alternativas" hidden><span>También podés explorar</span> <a href="/primaria/">Primaria por grado</a> · <a href="/vuelta-a-clases-2027/">Vuelta a clases</a> · <a href="/calendario-escolar-2027/">Calendario escolar</a></div>
   <button type="button" class="reiniciar" hidden>Limpiar búsqueda y filtros</button>
   <div class="catalogo" id="catalogo">
    {inicioClases.map(r=>(
-    <a class="recurso" href={r.id==='horarios'?'/horario-semanal/':r.id==='caratulas'?'/caratulas-escolares/':'/vuelta-a-clases-2027/#'+r.id} data-grupo="Organización" data-claves={'vuelta a clases 2027 pdf imprimir '+r.claves+(['caratulas','horarios'].includes(r.id)?' editable personalizar personalizado':'')}>
+    <a class="recurso" href={r.id==='horarios'?'/horario-semanal/':r.id==='caratulas'?'/caratulas-escolares/':'/vuelta-a-clases-2027/#'+r.id} data-grupo="Organización" data-claves={'vuelta a clases 2027 pdf imprimir '+r.claves+(['caratulas','horarios','carteles','senaladores'].includes(r.id)?' editable personalizar personalizado':'')}>
      <div class="muestra" aria-hidden="true" style={{backgroundColor:r.fondo}}>
       <img class="mini-kit" width={r.id==='horarios'?842:596} height={r.id==='horarios'?596:842} src={'/imprimibles/2027/'+r.id+'.webp'} loading="lazy" alt="" />
      </div>
@@ -224,7 +226,7 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
     </a>
    ))}
    {grados.map(g=>(
-    <a class="recurso" href={'/primaria/'+g.slug+'/'} data-grupo="Primaria" data-claves={'primaria lengua matemática actividades fichas docente respuestas pdf imprimir '+g.claves+' '+g.lengua+' '+g.mat+' '+g.ciencias.map(f=>f.area+' '+f.titulo+' '+f.obj).join(' ')}>
+    <a class="recurso" href={'/primaria/'+g.slug+'/'} data-grupo="Primaria" data-claves={'primaria lengua matemática actividades fichas docente respuestas pdf imprimir '+g.claves+(g.n===1?' ingreso nombre propio silabas patrones ':g.n===6?' problemas presupuesto transporte museo division ':' ')+g.lengua+' '+g.mat+' '+g.ciencias.map(f=>f.area+' '+f.titulo+' '+f.obj).join(' ')}>
      <div class="muestra" aria-hidden="true" style={{backgroundColor:g.n<=3?'#bee7da':'#cddafa'}}>
       <img class="mini-kit" width="596" height="842" src={'/imprimibles/2027/grado-'+g.n+'-lengua.webp'} loading="lazy" alt="" />
      </div>
@@ -234,10 +236,7 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
    {recursos.map(({nombre,texto,icon,href,ficha})=>(
     <a class="recurso" href={href} data-grupo={ficha[0]} data-claves={ficha[1]}>
      <div class="muestra" aria-hidden="true" style={{backgroundColor:ficha[4]}}>
-      <div class:list={['papel',icon, { nombres:icon==='etiquetas' }]}>
-       <b>{ficha[2]}</b>
-       {ficha[3].split('|').map(linea=><span>{linea}</span>)}
-      </div>
+      <img class="mini-kit" src={icon==='mapas'?archivoMapa('mapa-de-argentina-bicontinental-fisico','thumb'):icon==='tarjetas'?'/tarjetas/abecedario-pagina-1.webp':'/muestras/'+icon+'.jpg'} alt="" loading="lazy" />
       <div class="marca"><ToolIcon name={icon} /></div>
      </div>
      <small>{ficha[0]}</small><h3>{nombre}</h3><p>{texto}</p>
@@ -328,7 +327,7 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
  recent.querySelector('button')!.addEventListener('click',()=>{
    try {sessionStorage.removeItem(key)} catch {}
    showRecent();
-   buttons[0].focus();
+   input.focus();
  });
  window.addEventListener('pageshow',showRecent);
  showRecent();
@@ -342,7 +341,15 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
  });
  let group = 'Todos';
  function update(){
-   const words = normalize(input.value.trim()).replace(/\b([1-6])[º°ª]/g,'$1 ').trim().split(/\s+/).filter(w=>!['de','del','la','las','el','los','para','y','en'].includes(w));
+   const term = normalize(input.value.trim())
+     .replace(/\b([1-6])\s*\.?\s*(?:º|°|ª|er\b|ro\b|do\b|to\b|ta\b|ra\b)/g,'$1 grado ')
+     .replace(/\b(mates?|matematicas)\b/g,'matematica')
+     .replace(/\b(lectoescritura inicial|preescritura)\b/g,'caligrafia')
+     .replace(/\b(rotulos|stickers)\b/g,'etiquetas')
+     .replace(/\b(car[aá]tula|portadas?|tapas?)\b/g,'caratulas')
+     .replace(/\b(personalizad[oa]s?|editables?)\b/g,'personalizar')
+     .replace(/[^a-z0-9]+/g,' ').trim();
+   const words = term.split(/\s+/).filter(w=>!['','de','del','la','las','el','los','para','y','en','con','mi','un','una','gratis','imprimible','imprimibles','imprimir','pdf','descargar'].includes(w));
    const plain=group==='Todos' && !input.value.trim();
    if(!plain) expanded=false;
    more.hidden=!plain || cards.length<=8;
@@ -350,11 +357,17 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
    more.textContent=expanded?'Ver menos ↑':'Ver más ↓';
    let count = 0;
    cards.forEach(({el,text})=>{
-     el.hidden = (group!=='Todos' && el.dataset.grupo!==group) || !words.every(w=>text.includes(w));
+     el.hidden = (group!=='Todos' && el.dataset.grupo!==group) || !words.every(w=>/^[1-6]$/.test(w) && words.includes('grado') ? el.dataset.grupo==='Primaria' && text.split(' ').includes(w) : text.includes(w));
      if(!el.hidden && ++count>8 && plain && !expanded) el.hidden=true;
    });
    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===group)));
    const query=input.value.trim();
+   const exact = cards.find(({el})=>normalize(el.querySelector('h3')?.textContent || '')===normalize(query));
+   if(exact && group==='Todos'){
+     for(const card of cards) card.el.hidden=card!==exact;
+     count=1;
+   }
+   root.querySelector<HTMLElement>('.alternativas')!.hidden = count!==0;
    reset.hidden = !query && group==='Todos';
    const label = query ? ' para “'+query+'”' : '';
    status.textContent = !count ? 'Sin resultados'+label+'. Probá otra palabra o quitá los filtros.' :
@@ -382,6 +395,7 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
 <style>
  :global(body:has(.portada)){background:#fffdf6}
  .portada{--ink:#172e40;--blue:#204fc5;color:var(--ink);max-width:72rem;margin:auto;padding:0 1rem}
+ .alternativas a{display:inline-block;padding:.75rem .25rem;color:var(--blue);text-decoration:underline}
  .portada [hidden]{display:none!important}
  .intro,.fila,.anio,.atajos,.filtros,form{display:flex;align-items:center;gap:1rem}
  .intro,.fila,.anio{justify-content:space-between}

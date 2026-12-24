@@ -9,9 +9,10 @@ export default function EditorEscolar({horario}:{horario:boolean}){
  const [bloques,modulos]=useState(7);
  const [dia,elegirDia]=useState(0);
  const [color,elegirColor]=useState(0);
+ const [modelo,estilo]=useState("Cuaderno");
  const [error,setError]=useState(false);
- const pintar=()=>dibujar(canvas.current!,horario,datos,cantidad,bloques,color);
- useEffect(()=>{pintar()},[datos,cantidad,bloques,color]);
+ const pintar=()=>dibujar(canvas.current!,horario,datos,cantidad,bloques,color,modelo);
+ useEffect(()=>{pintar()},[datos,cantidad,bloques,color,modelo]);
  function campo(id:string,titulo:string,max:number,ejemplo='',lista=false){
   return <label>{titulo}<input autoComplete="off" maxLength={max} list={lista?'materias':undefined} value={datos[id]||''} placeholder={ejemplo} onInput={e=>{const value=e.currentTarget.value;setDatos(prev=>({...prev,[id]:value}))}}/></label>
  }
@@ -29,7 +30,7 @@ export default function EditorEscolar({horario}:{horario:boolean}){
  return <div class={'escolar '+(horario?'horizontal':'vertical')}>
   <div class="config no-print">
    <h2>{horario?'Tu semana':'Tu carátula'}</h2>
-   <datalist id="materias">{materias.map(v=><option key={v} value={v}/>)}</datalist>
+   <datalist id="materias">{Array.from(new Set([...Object.entries(datos).filter(([k,v])=>/^\d+-\d+$/.test(k)&&v.trim()).map(([,v])=>v.trim()),...materias])).map(v=><option key={v} value={v}/>)}</datalist>
    {!horario && campo('materia','Materia o título',36,'Mi carpeta',true)}
    {campo('d0','Nombre y apellido',42)}
    {!horario && campo('d1','Escuela',52)}
@@ -42,12 +43,18 @@ export default function EditorEscolar({horario}:{horario:boolean}){
     </div>
     <label>Día para editar<select value={dia} onChange={e=>elegirDia(Number(e.currentTarget.value))}>{dias.slice(0,cantidad).map((d,i)=><option value={i}>{d}</option>)}</select></label>
     <p>Las horas se repiten toda la semana. Cambiá el día para completar cada columna.</p>
+    {dia>0 && <button type="button" class="borrar" disabled={!Array.from({length:bloques},(_,i)=>!datos[i+'-'+dia]?.trim() && datos[i+'-'+(dia-1)]?.trim()).some(Boolean)} onClick={()=>{
+     const copia={...datos};
+     for(let i=0;i<bloques;i++) if(!copia[i+'-'+dia]?.trim()) copia[i+'-'+dia]=datos[i+'-'+(dia-1)] || '';
+     setDatos(copia);
+    }}>Completar espacios vacíos con el horario del {dias[dia-1].toLowerCase()}</button>}
     {Array.from({length:bloques},(_,i)=><div class="doble" key={i}>
      {campo('h'+i,'Hora '+(i+1),13,'08:00')}
-     {campo(i+'-'+dia,'Materia '+(i+1),28,'Ej. Lengua',true)}
+     <div>{campo(i+'-'+dia,'Materia '+(i+1),28,'Ej. Lengua',true)}
+     {i>0 && !datos[i+'-'+dia]?.trim() && datos[(i-1)+'-'+dia]?.trim() && <button class="borrar" type="button" aria-label={'Repetir materia en módulo '+(i+1)} onClick={()=>setDatos({...datos,[i+'-'+dia]:datos[(i-1)+'-'+dia]})}>Repetir anterior</button>}</div>
     </div>)}
     {campo('nota','Recordatorios',90)}
-   </>:<fieldset><legend>Color del cuaderno</legend><div class="tonos">{tonos.map((t,i)=><button type="button" style={{backgroundColor:t}} aria-label={['Amarillo','Menta','Celeste','Durazno'][i]} aria-pressed={i===color} onClick={()=>elegirColor(i)}>{i===color?'✓':''}</button>)}</div></fieldset>}
+   </>:<><label>Diseño<select value={modelo} onChange={e=>estilo(e.currentTarget.value)}><option>Cuaderno</option><option>Montañas</option><option>Geometría</option></select></label><fieldset><legend>Color de fondo</legend><div class="tonos">{tonos.map((t,i)=><button type="button" style={{backgroundColor:t}} aria-label={['Amarillo','Menta','Celeste','Durazno'][i]} aria-pressed={i===color} onClick={()=>elegirColor(i)}>{i===color?'✓':''}</button>)}</div></fieldset></>}
    <button type="button" class="borrar" onClick={()=>{if(!Object.values(datos).some(Boolean)||confirm('¿Borrar todos los datos que completaste?')){setDatos({});elegirDia(0)}}}>Borrar datos</button>
   </div>
   <div class="resultado">

@@ -10,11 +10,12 @@ const titulo='Actividades de primaria por grado';
  <article class="prim">
   <Breadcrumbs items={[{label:'Inicio',href:'/'},{label:'Primaria'}]}/>
   <h1>{titulo}</h1>
-  <p>Elegí el grado para ver las cuatro fichas A4 y descargar las respuestas por separado.</p>
+  <p>Elegí el grado para ver las fichas A4 y descargar las respuestas por separado.</p>
   <div class="prim-list">{grados.map(g=><a href={'/primaria/'+g.slug+'/'}>
    <h2>{g.nombre} →</h2>
    <p><strong>Lengua</strong> · {g.lengua}</p><p><strong>Matemática</strong> · {g.mat}</p>
    {g.ciencias.map(f=><p><strong>{f.area}</strong> · {f.titulo}</p>)}
+   {(g.n===1 || g.n===6) && <p><strong>Desafío</strong> · {g.n===1?'Mi nombre y mis primeras pistas':'Una salida al museo'}</p>}
   </a>)}</div>
   <a href="/diagnostico-primaria/">Ver actividades de diagnóstico por ciclo →</a>
  </article>
