@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import EditorEscolar from '../islands/EditorEscolar';
 import '../styles/editor-escolar.css';
 const titulo='Carátulas escolares para personalizar';
-const descripcion='Elegí la materia y el color del cuaderno. Agregá tu nombre, escuela, grado y docente para imprimir una carátula A4 gratis.';
+const descripcion='Elegí la materia, el color y el diseño de tu carátula. Probá Cuaderno, Montañas o Geometría. Agregá tu nombre, escuela, grado y docente para imprimir una carátula A4 gratis.';
 ---
 <BaseLayout title={titulo+' para imprimir en PDF | Aulita'} description={descripcion}>
  <article class="mx-auto max-w-6xl px-4 py-8 print:p-0">
@@ -17,7 +17,7 @@ const descripcion='Elegí la materia y el color del cuaderno. Agregá tu nombre,
   <EditorEscolar client:load horario={false} />
   <div class="no-print">
    <h2 class="text-2xl">Cómo preparar varias carátulas</h2>
-   <p class="mt-3 max-w-3xl leading-relaxed">Completá los datos una vez y descargá la primera materia. Después cambiá el título o el color para generar la siguiente. Si dejás el título en blanco, la portada dice «Mi carpeta».</p>
+   <p class="mt-3 max-w-3xl leading-relaxed">Completá los datos una vez y descargá la primera materia. Después cambiá el título, el diseño o el color para generar la siguiente. Si dejás el título en blanco, la portada dice «Mi carpeta».</p>
    <p class="mt-4"><a class="text-celeste underline" href="/imprimibles/2027/caratulas.pdf">Descargar las seis carátulas para completar a mano</a></p>
    <p class="mt-4"><a class="text-celeste underline" href="/horario-semanal/">Armar mi horario semanal →</a></p>
   </div>

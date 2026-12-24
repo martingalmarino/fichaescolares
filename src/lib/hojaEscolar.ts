@@ -1,7 +1,7 @@
 export const dias=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 export const tonos=['#ffda83','#bce6d7','#cddafa','#f8c8b7'];
 export const materias=['Matemática','Lengua','Ciencias Naturales','Ciencias Sociales','Inglés','Educación Física','Música','Artes Visuales','Tecnología','Mi carpeta'];
-export function dibujar(canvas:HTMLCanvasElement, horario:boolean, datos:Record<string,string>, cantidad:number, bloques:number, color:number){
+export function dibujar(canvas:HTMLCanvasElement, horario:boolean, datos:Record<string,string>, cantidad:number, bloques:number, color:number,modelo='Cuaderno'){
  const c=canvas.getContext('2d')!;
  const w=horario?842:595,h=horario?595:842;
  canvas.width=w*3;canvas.height=h*3;c.scale(3,3);
@@ -15,6 +15,8 @@ export function dibujar(canvas:HTMLCanvasElement, horario:boolean, datos:Record<
  function texto(t:string,x:number,y:number,size:number,max:number,centro=false,bold=false,serif=false,col=tinta){
   c.fillStyle=col;c.textAlign=centro?'center':'left';
   c.font=(bold?'bold ':'')+size+'px '+(serif?'Georgia,serif':'Arial,sans-serif');
+  const ancho=c.measureText(t).width;
+  if(ancho>max) c.font=c.font.replace(size+'px',Math.max(11,size*max/ancho)+'px');
   c.fillText(t,x,y,max);
  }
  function sol(x:number,y:number,r:number){
@@ -31,10 +33,24 @@ export function dibujar(canvas:HTMLCanvasElement, horario:boolean, datos:Record<
   const fondo=tonos[color];
   texto(datos.materia?.trim()||'Mi carpeta',w/2,158,50,w-86,true,true,true);
   for(let j=0;j<6;j++) for(let k=0;k<11;k++) rect(97+k*40,215+j*40,2,2,'#c5cbd3');
+  if(modelo==='Montañas'){
+   rect(120,206,355,216,fondo);sol(388,263,36);
+   for(const [x,y,base,col] of [[120,244,226,tinta],[235,296,240,azul]] as const){
+    c.fillStyle=col;c.beginPath();c.moveTo(x,422);c.lineTo(x+base/2,y);c.lineTo(x+base,422);c.fill();
+    c.fillStyle='white';c.beginPath();c.moveTo(x+base*.4,y+(422-y)*.2);c.lineTo(x+base/2,y);c.lineTo(x+base*.6,y+(422-y)*.2);c.fill();
+   }
+  }else if(modelo==='Geometría'){
+   for(let i=0;i<12;i++){
+    const x=145+i%4*77,y=203+Math.floor(i/4)*77;
+    rect(x,y,74,74,fondo);c.fillStyle=i%2?azul:tinta;
+    c.beginPath();c.moveTo(x+37,y+37);c.arc(x+37,y+37,34,i*Math.PI/2,(i+1.5)*Math.PI/2);c.fill();
+   }
+  }else{
   c.save();c.translate(w/2,320);c.rotate(-.12);
   rect(-95,-96,197,204,tinta);rect(-99,-101,197,204,fondo);
   for(let j=0;j<5;j++)rect(-110,-73+j*35,24,8,tinta);
   sol(6,0,56);c.restore();
+  }
   ['Nombre y apellido','Escuela','Grado o sala','Docente'].forEach((s,i)=>{
    const y=501+i*69;
    texto(s,64,y,11,200,false,true,false,azul);
