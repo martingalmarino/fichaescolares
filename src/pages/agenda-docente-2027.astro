@@ -3,7 +3,7 @@ import CompartirDocente from '../components/CompartirDocente.astro';
 import AvisoProvisorio from '../components/AvisoProvisorio.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Preguntas from '../components/Preguntas.astro';
-import { parrafosAgenda, preguntasAgenda, respuestaAgenda, seoAgenda } from '../data/planificador-contenido';
+import { parrafosAgenda, preguntasAgenda, seoAgenda } from '../data/planificador-contenido';
 import PlanificadorGenerator from '../islands/PlanificadorGenerator.tsx';
 import { VistaPlanificador } from '../islands/planificador/vistas.tsx';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -40,13 +40,24 @@ const migas = [
 					{ label: 'Agenda docente 2027' },
 				]}
 			/>
-			<CompartirDocente titulo="Agenda docente 2027" detalle="Organizá tus semanas de clase, cumpleaños y asistencia. Podés imprimir la agenda en A4.">
+			<CompartirDocente titulo="Agenda docente 2027" detalle="Elegí tu portada y descargá la agenda en A4 con semanas, asistencia y actividades con QR.">
 			 <h1 class="mt-4 text-3xl font-bold tracking-tight text-azul sm:text-4xl">{seoAgenda.h1}</h1>
-			<p class="mt-3 max-w-3xl text-base leading-relaxed text-muted">{respuestaAgenda}</p>
+			<p class="mt-3 max-w-3xl text-base leading-relaxed text-muted">Personalizá tu agenda en PDF gratis. Elegí entre tres portadas, seleccioná los meses y sumá hasta 36 actividades con códigos QR. Para otros niveles y calendarios provinciales, usá la versión por provincia.</p>
 			</CompartirDocente>
 		</div>
 
-		<div class="mt-6">
+		<div class="no-print my-5 flex flex-wrap gap-3" id="agenda-modos">
+   <button type="button" aria-pressed="true" aria-controls="agenda-a4">Primaria con QR y doble faz</button>
+   <button type="button" aria-pressed="false" aria-controls="agenda-provincia">Por provincia y nivel</button>
+  </div>
+  <section id="agenda-a4">
+   <h2 class="text-xl font-bold">Agenda de primaria con actividades</h2>
+   <p class="my-2">La hoja de fechas escolares corresponde a <a class="underline" href="/calendario-escolar-2027/cordoba/">Córdoba</a>. Podés quitarla en «Hojas». Para imprimir a doble faz, elegí el borde largo. Los datos de la portada se quedan en tu dispositivo.</p>
+   <iframe title="Personalizar y descargar agenda de primaria" src="/agenda-a4/" style="width:100%;height:920px;border:0"></iframe>
+  </section>
+  <section id="agenda-provincia" hidden>
+  <h2 class="text-xl font-bold">Agenda por provincia y nivel</h2>
+  <div class="mt-6">
 			<AvisoProvisorio />
 			<div class="editor-docente grid items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)]">
 				<PlanificadorGenerator client:idle variante="agenda" search={Astro.url.search} />
@@ -78,5 +89,27 @@ const migas = [
 			</section>
 			<Preguntas preguntas={preguntasAgenda} />
 		</div>
-	</article>
+	</section>
+ </article>
 </BaseLayout>
+
+<style>
+ #agenda-modos button {border:1px solid #204fc5;border-radius:12px;padding:12px 18px;color:#204fc5;font-weight:700}
+ #agenda-modos button[aria-pressed=true]{background:#204fc5;color:white}
+</style>
+<script>
+ import {track} from '../lib/analytics';
+ const frame=document.querySelector<HTMLIFrameElement>('#agenda-a4 iframe')!;
+ const modes=document.querySelectorAll<HTMLButtonElement>('#agenda-modos button');
+ modes.forEach(b=>b.onclick=()=>modes.forEach(m=>{
+  m.setAttribute('aria-pressed',String(m===b));
+  document.getElementById(m.getAttribute('aria-controls')!)!.hidden=m!==b;
+ }));
+ if([...new URLSearchParams(location.search).keys()].some(k=>!k.startsWith("utm_") && k!=="gclid") || location.hash==='#vista-hojas') modes[1].click();
+ window.addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.source!==frame.contentWindow)return;
+  const data=e.data;
+  if(data?.event==='agenda_size' && data.height>300 && data.height<5000) frame.style.height=data.height+'px';
+  if(data?.event==='agenda_pdf')track('agenda_pdf_download',{pages:data.pages,duplex:data.duplex});
+ });
+</script>

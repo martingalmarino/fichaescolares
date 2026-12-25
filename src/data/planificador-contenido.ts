@@ -60,7 +60,7 @@ export const seoAgenda = {
 	ruta: '/agenda-docente-2027/',
 	title: 'Agenda docente 2027 para imprimir en PDF gratis | Aulita',
 	description:
-		'Descargá tu agenda docente 2027 en A4, gratis: portada con tu nombre, meses con feriados y efemérides de tu provincia, semana a semana, cumpleaños y asistencia.',
+		'Descargá gratis tu agenda docente 2027 en PDF A4. Elegí portada, meses, semanas y asistencia. Incluye actividades con QR, doble faz y opción por provincia.',
 	h1: 'Agenda docente 2027 para imprimir',
 	keywords:
 		'agenda docente 2027, agenda docente 2027 pdf, agenda docente 2027 para imprimir pdf gratis, agenda docente pdf gratis argentina, descargar agenda docente 2027',
