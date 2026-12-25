@@ -1,4 +1,5 @@
 ---
+import CompartirDocente from '../components/CompartirDocente.astro';
 import AvisoProvisorio from '../components/AvisoProvisorio.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Preguntas from '../components/Preguntas.astro';
@@ -46,8 +47,10 @@ const migas = [
 					{ label: 'Planificación anual' },
 				]}
 			/>
-			<h1 class="mt-4 text-3xl font-bold tracking-tight text-azul sm:text-4xl">{seoPlanificacion.h1}</h1>
+			<CompartirDocente titulo="Planificación anual 2027" detalle="Organizá las áreas por trimestre o cuatrimestre con los días hábiles de tu provincia.">
+			 <h1 class="mt-4 text-3xl font-bold tracking-tight text-azul sm:text-4xl">{seoPlanificacion.h1}</h1>
 			<p class="mt-3 max-w-3xl text-base leading-relaxed text-muted">{respuestaPlanificacion}</p>
+			</CompartirDocente>
 		</div>
 
 		<div class="mt-6">

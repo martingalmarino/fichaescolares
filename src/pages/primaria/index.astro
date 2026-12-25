@@ -1,4 +1,5 @@
 ---
+import CompartirDocente from '../../components/CompartirDocente.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { grados } from '../../data/grados';
@@ -9,8 +10,10 @@ const titulo='Actividades de primaria por grado';
  jsonLd={{'@context':'https://schema.org','@type':'ItemList',name:titulo,itemListElement:grados.map(g=>({'@type':'ListItem',position:g.n,name:g.nombre,url:new URL('/primaria/'+g.slug+'/',Astro.site??Astro.url).href}))}}>
  <article class="prim">
   <Breadcrumbs items={[{label:'Inicio',href:'/'},{label:'Primaria'}]}/>
-  <h1>{titulo}</h1>
+  <CompartirDocente titulo="Actividades de primaria por grado" detalle="Elegí de primero a sexto y descargá fichas de Lengua, Matemática y Ciencias con las respuestas por separado.">
+   <h1>{titulo}</h1>
   <p>Elegí el grado para ver las fichas A4 y descargar las respuestas por separado.</p>
+  </CompartirDocente>
   <div class="prim-list">{grados.map(g=><a href={'/primaria/'+g.slug+'/'}>
    <h2>{g.nombre} →</h2>
    <p><strong>Lengua</strong> · {g.lengua}</p><p><strong>Matemática</strong> · {g.mat}</p>
