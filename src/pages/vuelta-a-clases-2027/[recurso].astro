@@ -36,7 +36,7 @@ const fijo=['abecedario','tiempo','rutinas'].includes(r.id);
   out.replaceChildren();
   let lines=input.value.trim().split('\n').map(x=>x.trim()), items=lines, cols=2, rows=3, title='', big=false;
   const single=['banderines','numeros','cumples','abecedario'].includes(id);
-  let error=lines.some(x=>!x||Array.from(x).length>(id==='banderines'?32:26))||(single&&lines.length!==1)||lines.length>(id==='asistencia'?40:input.defaultValue.split('\n').length)||(!single&&id!=='asistencia'&&lines.length!==input.defaultValue.split('\n').length);
+  let error=lines.some(x=>!x||Array.from(x).length>(id==='banderines'?32:id==='abecedario'?27:26))||(single&&lines.length!==1)||lines.length>(id==='asistencia'?40:input.defaultValue.split('\n').length)||(!single&&id!=='asistencia'&&lines.length!==input.defaultValue.split('\n').length);
   if(id==='numeros')error=!/^\d{1,3}$/.test(input.value.trim())||+input.value>900;
   btn.disabled=error;
   document.querySelector('#estado').textContent=error?'Revisá el formato y la cantidad de líneas. Usá textos breves, sin líneas vacías (máximo 26 letras por renglón).':'';
