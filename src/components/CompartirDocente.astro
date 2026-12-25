@@ -1,0 +1,52 @@
+---
+interface Props {
+ titulo: string;
+ detalle: string;
+ aula?: boolean;
+}
+const {titulo, detalle, aula=false}=Astro.props;
+const ruta=Astro.url.pathname;
+const recurso=new URL(ruta,Astro.site ?? 'https://www.aulita.com.ar');
+recurso.searchParams.set('utm_source','whatsapp');
+recurso.searchParams.set('utm_medium','social');
+recurso.searchParams.set('utm_campaign','compartir_docente');
+if(aula) recurso.hash='aula';
+const mensaje=['👋 ¡Mirá lo que encontré!', '📚 '+titulo, detalle, '👉 '+recurso.href, '💛 Aulita · Recursos escolares gratuitos.'].join('\n\n');
+const enlace='https://wa.me/?text='+encodeURIComponent(mensaje);
+---
+<div class="compartir-docente">
+ <slot />
+ <a class="compartir-wa no-print" href={enlace} target="_blank" rel="noopener noreferrer" data-recurso={titulo} data-ruta={ruta}
+    aria-label="Compartilo con un docente por WhatsApp (se abre en otra pestaña)">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+   <path stroke="currentColor" stroke-width="1.8" d="M4 17.1A9.6 9.6 0 1 1 7 20.4L2.3 21.7Z"/>
+   <path fill="currentColor" d="M8.3 6.9q.8-.1 1 .5l1.1 2.5c.2.4-.6 1.2-1 1.6q1.1 2.3 3.8 3.4l1.2-1.5c.3-.3 2.8.9 3.1 1.2.4.5-.2 1.9-1 2.4-2.6 1.7-9-2.6-9.9-6.9-.3-1.4.6-3.2 1.7-3.2"/>
+  </svg>
+  Compartilo con un docente
+ </a>
+</div>
+<style>
+ @media print{.compartir-docente{display:contents}}
+ @media screen {
+  .compartir-docente{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:2rem;margin-top:1rem}
+  .compartir-docente :global(h1),.compartir-docente :global(h2){margin:0}
+  .compartir-docente :global(p){grid-column:1}
+  .compartir-docente a.compartir-wa{grid-column:2;grid-row:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#e4f6ea;color:#096343;border:1px solid #89cda8;border-radius:11px;padding:11px 16px;font:600 14px/1.4 Inter,sans-serif;min-height:46px;text-decoration:none;text-align:center}
+  .compartir-wa svg{flex-shrink:0}
+  .compartir-docente a.compartir-wa:hover{background:#cdf0da;border-color:#268461}
+  .compartir-docente a.compartir-wa:focus-visible{outline:3px solid #096343;outline-offset:3px}
+  @media(max-width:960px){
+   .compartir-docente{display:block}
+   .compartir-docente a.compartir-wa{margin-top:16px;width:100%}
+  }
+ }
+</style>
+<script>
+ import {track} from '../lib/analytics';
+ document.querySelectorAll<HTMLAnchorElement>('a.compartir-wa').forEach(boton=>{
+  boton.addEventListener('click',()=>track('share_whatsapp',{
+   method:'WhatsApp',content_type:'recurso_docente',item_id:boton.dataset.ruta!,
+   resource_name:boton.dataset.recurso!,page_path:boton.dataset.ruta!
+  }));
+ });
+</script>

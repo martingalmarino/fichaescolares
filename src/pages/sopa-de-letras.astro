@@ -1,4 +1,5 @@
 ---
+import CompartirDocente from '../components/CompartirDocente.astro';
 import AfiliadosUtiles from '../components/AfiliadosUtiles.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import EnlacesFechas from '../components/EnlacesFechas.astro';
@@ -24,13 +25,15 @@ const initialSeed = seedParam && /^\d+$/.test(seedParam) ? toSeed(Number(seedPar
 				{ label: 'Sopa de letras' },
 			]}
 		/>
-		<h1 class="no-print mt-4 text-3xl font-bold tracking-tight text-azul sm:text-4xl">
+		<CompartirDocente titulo="Sopa de letras por efeméride" detalle="Elegí la fecha, el tamaño y la dificultad. Podés imprimir la solución en otra hoja.">
+		 <h1 class="no-print mt-4 text-3xl font-bold tracking-tight text-azul sm:text-4xl">
 			Sopa de letras por efeméride
 		</h1>
 		<p class="no-print mt-3 max-w-3xl text-base leading-relaxed text-muted">
 			Elegí una fecha del calendario escolar, el tamaño y la dificultad. La ficha sale en A4, con el
 			banco de palabras y, si la marcás, la hoja de soluciones en la página siguiente.
 		</p>
+		</CompartirDocente>
 
 		<div class="mt-6">
 			<SopaGenerator client:load initialSlug={requested} initialSeed={initialSeed} />

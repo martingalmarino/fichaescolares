@@ -1,4 +1,5 @@
 ---
+import CompartirDocente from '../../components/CompartirDocente.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { grados } from '../../data/grados';
@@ -16,7 +17,9 @@ if(g.n===1 || g.n===6) fichas.push({area:g.n===1?'Ingreso a primero':'Problemas 
  jsonLd={{'@context':'https://schema.org','@graph':fichas.map(f=>({'@type':'LearningResource',name:f.titulo,description:f.obj,educationalLevel:g.nombre,about:f.area,inLanguage:'es-AR',isAccessibleForFree:true,url:new URL(ruta+f.id+'.pdf',Astro.site??Astro.url).href}))}}>
  <article class="prim">
   <Breadcrumbs items={[{label:'Inicio',href:'/'},{label:'Primaria',href:'/primaria/'},{label:g.nombre}]}/>
-  <h1>Actividades de {grado} para imprimir</h1>
+  <CompartirDocente titulo={'Actividades de '+grado+' para imprimir'} detalle="Fichas de Lengua, Matemática y Ciencias para imprimir, con guías y respuestas por separado.">
+   <h1>Actividades de {grado} para imprimir</h1>
+  </CompartirDocente>
   <nav aria-label="Cambiar de grado">{grados.map(x=><a href={'/primaria/'+x.slug+'/'} aria-current={x.n===g.n?'page':undefined}>{x.n}.º grado</a>)}</nav>
   <div class="prim-pair">{fichas.map(f=><section>
    <a class="prim-preview" href={ruta+f.id+'.pdf'} aria-label={'Abrir ficha de '+f.area}><img width="596" height="842" src={ruta+f.id+(f.id==='desafio'?'.jpg':'.webp')} alt="" /></a>

@@ -1,4 +1,5 @@
 ---
+import CompartirDocente from '../components/CompartirDocente.astro';
 import '@fontsource/andika/latin-400.css';
 import '@fontsource/playwrite-ar/latin-400.css';
 import AfiliadosUtiles from '../components/AfiliadosUtiles.astro';
@@ -18,10 +19,12 @@ const descripcion = metaEstaticas.caligrafia.description;
 <BaseLayout title={metaEstaticas.caligrafia.title} description={descripcion} image="/og/caligrafia.svg" jsonLd={fichaJsonLd('Caligrafía', descripcion, '/caligrafia/')}>
 	<article class="mx-auto max-w-7xl px-4 py-8">
 		<Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Generadores', href: '/#generadores' }, { label: 'Caligrafía' }]} />
-		<h1 class="no-print mt-4 text-3xl font-bold tracking-tight text-azul sm:text-4xl">Pauta de caligrafía</h1>
+		<CompartirDocente titulo="Pauta de caligrafía" detalle="Prepará hojas para practicar la escritura en cursiva o imprenta.">
+		 <h1 class="no-print mt-4 text-3xl font-bold tracking-tight text-azul sm:text-4xl">Pauta de caligrafía</h1>
 		<p class="no-print mt-3 max-w-3xl leading-relaxed text-muted">
 			La cursiva usa Playwrite AR, pensada para la escritura escolar argentina. La imprenta usa Andika. Las dos tienen licencia SIL Open Font License. Podés calcar, copiar o alternar un renglón y otro.
 		</p>
+		</CompartirDocente>
 		<div class="mt-6">
 			<CaligrafiaGenerator client:load initialSeed={initialSeed} />
 		</div>
