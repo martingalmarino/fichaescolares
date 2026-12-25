@@ -1,4 +1,5 @@
 ---
+import {aula} from '../data/aula2027';
 import { archivoMapa } from '../data/mapas';
 import {familias} from '../data/familias';
 import Noticias from '../components/Noticias.astro';
@@ -177,7 +178,7 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
    <form role="search" action="#generadores" hidden>
     <input type="search" list="sugerencias-aulita" aria-label="Buscar recursos" placeholder="Buscar recursos…" enterkeyhint="search" maxlength="100" aria-controls="catalogo" />
     <datalist id="sugerencias-aulita">
-     {[...inicioClases,...familias,...diagnosticos,...grados,...recursos].map(r=><option value={r.nombre} />)}
+     {[...inicioClases,...aula,...familias,...diagnosticos,...grados,...recursos].map(r=><option value={r.nombre} />)}
     </datalist>
     <button>Buscar</button>
    </form>
@@ -216,6 +217,12 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
       <img class="mini-kit" width={r.id==='horarios'?842:596} height={r.id==='horarios'?596:842} src={'/imprimibles/2027/'+r.id+'.webp'} loading="lazy" alt="" />
      </div>
      <small>Organización</small><h3>{r.nombre}</h3><p>{r.id==='horarios'?'Completá las materias por día y descargá tu semana en A4.':r.id==='caratulas'?'Personalizá la materia, el color y los datos de tu carpeta.':r.texto}</p>
+    </a>
+   ))}
+   {aula.map(r=>(
+    <a class="recurso" href={'/'+r.slug+'/'} data-grupo="Organización" data-claves={'vuelta a clases 2027 docente decoración aula '+r.nombre+' '+r.texto}>
+     <div class="muestra" aria-hidden="true" style="background:#ffdf98;color:#173957;font-size:2rem;font-weight:bold">{r.marca}</div>
+     <small>Organización</small><h3>{r.nombre}</h3><p>{r.texto}</p>
     </a>
    ))}
    {familias.map(r=>(
