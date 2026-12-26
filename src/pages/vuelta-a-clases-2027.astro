@@ -1,4 +1,5 @@
 ---
+import {aula} from '../data/aula2027';
 import CompartirDocente from '../components/CompartirDocente.astro';
 import {familias} from '../data/familias';
 import NombresKit from '../islands/NombresKit';
@@ -10,7 +11,7 @@ const ruta='/vuelta-a-clases-2027/';
 ---
 <BaseLayout title="Vuelta a clases 2027 | Lista de útiles e imprimibles gratis | Aulita"
  description="Armá tu lista de útiles, calculá los gastos escolares y personalizá tapas, separadores, carátulas, horarios y rutinas para imprimir gratis en PDF A4."
- jsonLd={{'@context':'https://schema.org','@type':'ItemList',name:titulo,itemListElement:[...familias,...inicioClases].map((r,i)=>({'@type':'ListItem',position:i+1,name:r.nombre,url:new URL('slug' in r?'/'+r.slug+'/':ruta+'#'+r.id,Astro.site ?? Astro.url).href}))}}>
+ jsonLd={{'@context':'https://schema.org','@type':'ItemList',name:titulo,itemListElement:[...familias,...aula,...inicioClases].map((r,i)=>({'@type':'ListItem',position:i+1,name:r.nombre,url:new URL('slug' in r?'/'+r.slug+'/':ruta+'#'+r.id,Astro.site ?? Astro.url).href}))}}>
  <article class="coleccion">
   <Breadcrumbs items={[{label:'Inicio',href:'/'},{label:titulo}]} />
   <h1>{titulo}</h1>
@@ -46,7 +47,9 @@ const ruta='/vuelta-a-clases-2027/';
      </div>
     </section>
   })}
-  <div id="aula" class="recomendacion mb-6">
+  <h2 id="aula" class="text-3xl">Preparar y decorar el aula</h2>
+  <nav aria-label="Decoración del aula">{aula.map(r=><a href={'/'+r.slug+'/'}>{r.nombre}</a>)}</nav>
+  <div class="recomendacion mb-6">
    <CompartirDocente titulo="Vuelta a clases 2027" detalle="Actividades de diagnóstico, carteles para el banco y señaladores para recibir al grupo." aula>
     <h2 class="text-2xl">Para conocer al grupo</h2>
    <p>Cuatro fichas de Lengua y Matemática para primer y segundo ciclo. Las guías con respuestas se descargan por separado.</p>

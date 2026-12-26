@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CompartirDocente from '../../components/CompartirDocente.astro';
+import {aula} from '../../data/aula2027';
+export function getStaticPaths(){
+ return aula.map(r=>({params:{recurso:r.slug.split('/')[1]},props:{r}}));
+}
+const {r}=Astro.props;
+const fijo=['abecedario','tiempo','rutinas'].includes(r.id);
+---
+<BaseLayout title={r.nombre+' para imprimir en PDF A4 | Aulita'} description={r.texto+' Personalizá tu aula para la vuelta a clases 2027.'}>
+ <article class="taller">
+  <a href="/vuelta-a-clases-2027/#aula">← Vuelta a clases 2027</a>
+  <h1>{r.nombre}</h1>
+  <p>{r.texto}</p>
+  <div class="mesa">
+   <div>
+    <label hidden={fijo}>{r.id==='numeros'?'Primer número (0 a 900)':r.id==='asistencia'?'Un nombre por línea (hasta 40)':r.id==='banderines'?'Frase (hasta 32 caracteres)':r.id==='cumples'?'Título':'Un texto por línea ('+r.valor.split('\n').length+' líneas)'}
+     <textarea id="contenido" data-id={r.id} rows={Math.min(8,r.valor.split('\n').length+1)} maxlength="1200">{r.valor}</textarea>
+    </label>
+    <label><input type="checkbox" id="tinta"/> Ahorrar tinta</label>
+    <p>Los datos quedan en esta pestaña. Para descargar, elegí Guardar como PDF, A4 vertical, sin márgenes ni encabezados.</p>
+    <button id="imprimir">Imprimir o guardar PDF</button>
+    <p role="status" id="estado"></p>
+    <CompartirDocente titulo={r.nombre} detalle={r.texto}/>
+   </div>
+   <div id="hojas"></div>
+  </div>
+ </article>
+</BaseLayout>
+<script is:inline>
+(()=>{
+ const input=document.querySelector('#contenido'), id=input.dataset.id, out=document.querySelector('#hojas'), ink=document.querySelector('#tinta'), btn=document.querySelector('#imprimir');
+ const words='avión barco casa dado estrella flor gato hoja isla jirafa kilo luna mano nube ñandú oso pato queso río sol tren uva vaso wifi xilófono yacaré zapato'.split(' ');
+ function render(){
+  out.replaceChildren();
+  let lines=input.value.trim().split('\n').map(x=>x.trim()), items=lines, cols=2, rows=3, title='', big=false;
+  const single=['banderines','numeros','cumples','abecedario'].includes(id);
+  let error=lines.some(x=>!x||Array.from(x).length>(id==='banderines'?32:id==='abecedario'?27:26))||(single&&lines.length!==1)||lines.length>(id==='asistencia'?40:input.defaultValue.split('\n').length)||(!single&&id!=='asistencia'&&lines.length!==input.defaultValue.split('\n').length);
+  if(id==='numeros')error=!/^\d{1,3}$/.test(input.value.trim())||+input.value>900;
+  btn.disabled=error;
+  document.querySelector('#estado').textContent=error?'Revisá el formato y la cantidad de líneas. Usá textos breves, sin líneas vacías (máximo 26 letras por renglón).':'';
+  if(error)return;
+  switch(id){
+   case 'banderines': items=Array.from(lines[0].toUpperCase().replace(/\s/g,''));cols=1;rows=2;break;
+   case 'bienvenida':case 'puerta':cols=1;big=true;break;
+   case 'cumples':title=lines[0];items='Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre'.split(' ');rows=4;break;
+   case 'abecedario':items=Array.from(lines[0]);cols=3;break;
+   case 'numeros':items=Array.from({length:100},(_,i)=>String(+lines[0]+i));cols=10;rows=10;break;
+   case 'tiempo':title='Hoy es ____ / ____   ·   ¿Cómo está el día?';break;
+   case 'responsables':title='Semana del ____ al ____';break;
+   case 'ruido':title='¿Qué voz usamos?';cols=1;break;
+   case 'asistencia':items=['Presentes','Ausentes',...lines];break;
+  }
+  let svg;
+  function add(tag,attrs,value){
+   const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+   for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+   if(value!==undefined)node.textContent=value;
+   svg.append(node);
+  }
+  const navy='#173957';
+  function text(x,y,str,size,w){
+   add('text',{x,y,fill:navy,'text-anchor':'middle','font-family':'Arial, sans-serif','font-weight':700,'font-size':size},str);
+   const el=svg.lastChild;
+   if(el.getComputedTextLength()>w)el.setAttribute('font-size',size*w/el.getComputedTextLength());
+  }
+  items.forEach((v,i)=>{
+   let pos=i%(cols*rows);
+   if(id==='asistencia'){cols=1;rows=2;if(i>=2){cols=2;rows=6;pos=(i-2)%12}}
+   if(!pos){
+    svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 700 990');out.append(svg);
+    text(350,42,title||'✦   A U L I T A   ✦',28,620);
+    text(350,961,'aulita.com.ar    •    '+out.childElementCount,15,600);
+   }
+   const W=640/cols,H=860/rows,x=30+pos%cols*W,y=70+Math.floor(pos/cols)*H,c=x+W/2,m=y+H/2;
+   const fill=ink.checked?'white':['#ffdf98','#bcebdd','#ffd1c2','#dcd7ff'][i%4];
+   if(id==='banderines'){
+    add('polygon',{points:[c-220,y+6,c+220,y+6,c+220,y+310,c,y+420,c-220,y+310].join(' '),fill,stroke:navy});
+    add('path',{d:'M130 '+(y+40)+'h440',stroke:navy,'stroke-dasharray':'8 5'});
+    text(c,y+274,v,260,390);return;
+   }
+   const gap=id==='numeros'?0:5;
+   add('rect',{x:x+gap,y:y+gap,width:W-gap*2,height:H-gap*2,rx:gap*4,fill,stroke:navy});
+   if(id==='abecedario'){text(c,m,v+' '+v.toLowerCase(),80,W-30);text(c,m+65,words[i],32,W-30)}
+   else if(['responsables','cumples'].includes(id)){
+    text(c,y+45,v,29,W-30);
+    for(let j=1;j<=4;j++)add('path',{d:'M'+(x+20)+' '+(y+48+j*(H-65)/4)+'h'+(W-40),stroke:navy});
+   }else if(id==='tiempo'||id==='rutinas'){
+    text(c,m, (id==='tiempo'?['☀','☁','☂','≋','ϟ','❄']:['⌂','▤','✎','☕','★','➜'])[i],90,W-40);text(c,m+72,v,36,W-28);
+   }else if(id==='ruido'){
+    add('circle',{cx:120,cy:m,r:55,stroke:navy,fill:ink.checked?'white':['#ff817a','#ffda49','#71dfad'][i]});text(120,m+16,String(i),44,80);text(400,m+16,v,49,405);
+   }else text(c,id==='asistencia'&&i<2?y+66:m+(big?28:12),v,big?96:40,W-(gap?32:8));
+  });
+  document.querySelector('#estado').textContent=out.childElementCount+' hoja(s) A4';
+ }
+ input.oninput=ink.onchange=render;
+ btn.onclick=()=>window.print();
+ render();
+})();
+</script>
+<style is:global>
+.taller{max-width:1080px;margin:auto;padding:24px 16px;color:#173957}
+.taller h1{font-size:clamp(26px,5vw,42px);font-weight:800}
+.mesa{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;margin-top:22px}
+.taller textarea,.taller button{display:block;width:100%;border:1px solid;padding:12px;border-radius:14px;margin:12px 0}
+.taller button{background:#173957;color:white;font-weight:bold;cursor:pointer}
+.taller button:disabled{opacity:.5}
+.taller p{margin:12px 0}
+#hojas svg{display:block;width:100%;background:white;margin-bottom:18px;box-shadow:0 3px 16px #17395722}
+@media(max-width:720px){.mesa{grid-template-columns:minmax(0,1fr)}}
+@page{size:A4 portrait;margin:0}
+@media print{
+ body *:not(:has(#hojas)):not(#hojas):not(#hojas *){display:none!important}
+ html,body,body *:has(#hojas),#hojas{display:block!important;margin:0!important;padding:0!important;max-width:none!important;border:none!important;background:white!important}
+ #hojas svg{width:210mm;height:296.8mm;box-shadow:none;margin:0;break-inside:avoid;print-color-adjust:exact}
+ #hojas svg+svg{break-before:page}
+}
+</style>
