@@ -13,6 +13,7 @@
 		"validate:data": "node --experimental-strip-types scripts/validate-data.ts",
 		"mapas:descargar": "node scripts/descargar-mapas.mjs",
 		"mapas:subir": "node scripts/subir-mapas-blob.mjs",
+		"indexnow": "node scripts/indexnow.mjs",
 		"test": "vitest run"
 	},
 	"dependencies": {
