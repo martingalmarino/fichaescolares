@@ -221,7 +221,7 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
    ))}
    {aula.map(r=>(
     <a class="recurso" href={'/'+r.slug+'/'} data-grupo="Organización" data-claves={'vuelta a clases 2027 docente decoración aula '+r.nombre+' '+r.texto}>
-     <div class="muestra" aria-hidden="true" style="background:#ffdf98;color:#173957;font-size:2rem;font-weight:bold">{r.marca}</div>
+     <div class="muestra muestra-aula" aria-hidden="true" data-aula={r.id} data-valor={r.valor}></div>
      <small>Organización</small><h3>{r.nombre}</h3><p>{r.texto}</p>
     </a>
    ))}
@@ -503,4 +503,15 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
  .atajos{font-size:0;gap:0;justify-content:space-between}
  .atajos a{font-size:.85rem}
  }
+</style>
+<script>
+ import {dibujar} from '../lib/aula.mjs';
+ document.querySelectorAll<HTMLElement>('[data-aula]').forEach(el=>dibujar(el,el.dataset.aula,el.dataset.valor,false,true));
+</script>
+<style>
+ .muestra-aula{background:#e7edff}
+ .recurso:nth-child(3n) .muestra-aula{background:#ffe7de}
+ .recurso:nth-child(3n+1) .muestra-aula{background:#d8f4ea}
+ .muestra-aula :global(svg){width:87%;height:87%;position:absolute;overflow:hidden;background:white;padding:2%;box-shadow:0 4px 12px #172e4028;transform:rotate(-4deg)}
+ .recurso:nth-child(even) .muestra-aula :global(svg){transform:rotate(3deg)}
 </style>
