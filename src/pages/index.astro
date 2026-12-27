@@ -1,5 +1,5 @@
 ---
-import {aula} from '../data/aula2027';
+import {aula,encuentros} from '../data/aula2027';
 import { archivoMapa } from '../data/mapas';
 import {familias} from '../data/familias';
 import Noticias from '../components/Noticias.astro';
@@ -178,7 +178,7 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
    <form role="search" action="#generadores" hidden>
     <input type="search" list="sugerencias-aulita" aria-label="Buscar recursos" placeholder="Buscar recursos…" enterkeyhint="search" maxlength="100" aria-controls="catalogo" />
     <datalist id="sugerencias-aulita">
-     {[...inicioClases,...aula,...familias,...diagnosticos,...grados,...recursos].map(r=><option value={r.nombre} />)}
+     {[...inicioClases,...aula,...encuentros,...familias,...diagnosticos,...grados,...recursos].map(r=><option value={r.nombre} />)}
     </datalist>
     <button>Buscar</button>
    </form>
@@ -219,9 +219,9 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
      <small>Organización</small><h3>{r.nombre}</h3><p>{r.id==='horarios'?'Completá las materias por día y descargá tu semana en A4.':r.id==='caratulas'?'Personalizá la materia, el color y los datos de tu carpeta.':r.texto}</p>
     </a>
    ))}
-   {aula.map(r=>(
+   {[...aula,...encuentros].map(r=>(
     <a class="recurso" href={'/'+r.slug+'/'} data-grupo="Organización" data-claves={'vuelta a clases 2027 docente decoración aula '+r.nombre+' '+r.texto}>
-     <div class="muestra muestra-aula" aria-hidden="true" data-aula={r.id} data-valor={r.valor}></div>
+     <div class="muestra muestra-aula" aria-hidden="true" data-actividad={encuentros.includes(r)?r.nombre+"|"+r.marca+"|"+r.texto:""} data-aula={r.id} data-valor={r.valor}></div>
      <small>Organización</small><h3>{r.nombre}</h3><p>{r.texto}</p>
     </a>
    ))}
@@ -506,12 +506,12 @@ const filtros = ['Todos', 'Primaria', ...new Set(recursos.map(r=>r.ficha[0]))];
 </style>
 <script>
  import {dibujar} from '../lib/aula.mjs';
- document.querySelectorAll<HTMLElement>('[data-aula]').forEach(el=>dibujar(el,el.dataset.aula,el.dataset.valor,false,true));
+ document.querySelectorAll<HTMLElement>('[data-aula]').forEach(el=>dibujar(el,el.dataset.aula,el.dataset.valor,false,true,el.dataset.actividad));
 </script>
 <style>
  .muestra-aula{background:#e7edff}
  .recurso:nth-child(3n) .muestra-aula{background:#ffe7de}
  .recurso:nth-child(3n+1) .muestra-aula{background:#d8f4ea}
- .muestra-aula :global(svg){width:87%;height:87%;position:absolute;overflow:hidden;background:white;padding:2%;box-shadow:0 4px 12px #172e4028;transform:rotate(-4deg)}
+ .muestra-aula :global(svg){width:auto;height:90%;position:absolute;overflow:hidden;background:white;padding:0;box-shadow:0 4px 12px #172e4028;transform:rotate(-4deg)}
  .recurso:nth-child(even) .muestra-aula :global(svg){transform:rotate(3deg)}
 </style>

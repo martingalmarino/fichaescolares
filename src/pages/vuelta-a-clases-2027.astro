@@ -1,5 +1,5 @@
 ---
-import {aula} from '../data/aula2027';
+import {aula,encuentros} from '../data/aula2027';
 import CompartirDocente from '../components/CompartirDocente.astro';
 import {familias} from '../data/familias';
 import NombresKit from '../islands/NombresKit';
@@ -11,7 +11,7 @@ const ruta='/vuelta-a-clases-2027/';
 ---
 <BaseLayout title="Vuelta a clases 2027 | Lista de útiles e imprimibles gratis | Aulita"
  description="Armá tu lista de útiles, calculá los gastos escolares y personalizá tapas, separadores, carátulas, horarios y rutinas para imprimir gratis en PDF A4."
- jsonLd={{'@context':'https://schema.org','@type':'ItemList',name:titulo,itemListElement:[...familias,...aula,...inicioClases].map((r,i)=>({'@type':'ListItem',position:i+1,name:r.nombre,url:new URL('slug' in r?'/'+r.slug+'/':ruta+'#'+r.id,Astro.site ?? Astro.url).href}))}}>
+ jsonLd={{'@context':'https://schema.org','@type':'ItemList',name:titulo,itemListElement:[...familias,...aula,...encuentros,...inicioClases].map((r,i)=>({'@type':'ListItem',position:i+1,name:r.nombre,url:new URL('slug' in r?'/'+r.slug+'/':ruta+'#'+r.id,Astro.site ?? Astro.url).href}))}}>
  <article class="coleccion">
   <Breadcrumbs items={[{label:'Inicio',href:'/'},{label:titulo}]} />
   <h1>{titulo}</h1>
@@ -48,7 +48,13 @@ const ruta='/vuelta-a-clases-2027/';
     </section>
   })}
   <h2 id="aula" class="text-3xl">Preparar y decorar el aula</h2>
-  <nav aria-label="Decoración del aula">{aula.map(r=><a href={'/'+r.slug+'/'}>{r.nombre}</a>)}</nav>
+  {[aula,encuentros].map((grupo,k)=><>
+   {k===1&&<h2 id="encuentros" class="text-3xl">Actividades para conocernos</h2>}
+   <div class="guias">{grupo.map((r,i)=><a href={'/'+r.slug+'/'} style={{'--papel-fondo':['#ffeadc','#dcf4ef','#e7edff'][i%3]}}>
+    <div><h3>{r.nombre}</h3><p>{r.texto}</p><span>Abrir material →</span></div>
+    <div class="hojita" aria-hidden="true" data-aula={r.id} data-valor={r.valor} data-actividad={k?r.nombre+'|'+r.marca+'|'+r.texto:''}></div>
+   </a>)}</div>
+  </>)}
   <div class="recomendacion mb-6">
    <CompartirDocente titulo="Vuelta a clases 2027" detalle="Actividades de diagnóstico, carteles para el banco y señaladores para recibir al grupo." aula>
     <h2 class="text-2xl">Para conocer al grupo</h2>
@@ -91,3 +97,11 @@ const ruta='/vuelta-a-clases-2027/';
  .recomendacion{background:#e7f6f0;border-radius:16px;padding:1.5rem}
  @media(max-width:680px){section{grid-template-columns:minmax(0,1fr);gap:1.2rem}.foto{height:16rem}img{max-height:13rem}nav{gap:.4rem}nav a,.acciones a{font-size:.875rem;padding:.5rem .7rem}}
 </style>
+<style>
+.hojita :global(svg){width:100%;background:white;transform:rotate(-4deg);box-shadow:0 5px 12px #17395730}
+a:nth-child(even) .hojita :global(svg){transform:rotate(3deg)}
+</style>
+<script>
+ import {dibujar} from "../lib/aula.mjs";
+ document.querySelectorAll<HTMLElement>("[data-aula]").forEach(el=>dibujar(el,el.dataset.aula,el.dataset.valor,false,true,el.dataset.actividad));
+</script>

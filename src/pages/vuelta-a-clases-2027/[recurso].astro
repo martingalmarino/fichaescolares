@@ -1,14 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CompartirDocente from '../../components/CompartirDocente.astro';
-import {aula} from '../../data/aula2027';
+import {aula,encuentros} from '../../data/aula2027';
 export function getStaticPaths(){
- return aula.map(r=>({params:{recurso:r.slug.split('/')[1]},props:{r}}));
+ return [...aula,...encuentros].map(r=>({params:{recurso:r.slug.split('/')[1]},props:{r}}));
 }
 const {r}=Astro.props;
-const fijo=['abecedario','tiempo','rutinas'].includes(r.id);
+const actividad=encuentros.includes(r);
+const fijo=actividad||['abecedario','tiempo','rutinas'].includes(r.id);
 ---
-<BaseLayout title={r.nombre+' para imprimir en PDF A4 | Aulita'} description={r.texto+' Personalizá tu aula para la vuelta a clases 2027.'}>
+<BaseLayout title={r.nombre+' para imprimir en PDF A4 | Aulita'} description={r.texto+' Material A4 para la vuelta a clases 2027.'}>
  <article class="taller">
   <a href="/vuelta-a-clases-2027/#aula">← Vuelta a clases 2027</a>
   <h1>{r.nombre}</h1>
@@ -16,7 +17,7 @@ const fijo=['abecedario','tiempo','rutinas'].includes(r.id);
   <div class="mesa">
    <div>
     <label hidden={fijo}>{r.id==='numeros'?'Primer número (0 a 900)':r.id==='asistencia'?'Un nombre por línea (hasta 40)':r.id==='banderines'?'Frase (hasta 32 caracteres)':r.id==='cumples'?'Título':'Un texto por línea ('+r.valor.split('\n').length+' líneas)'}
-     <textarea id="contenido" data-id={r.id} rows={Math.min(8,r.valor.split('\n').length+1)} maxlength="1200">{r.valor}</textarea>
+     <textarea id="contenido" data-id={r.id} data-actividad={actividad?r.nombre+"|"+r.marca+"|"+r.texto:""} rows={Math.min(8,r.valor.split('\n').length+1)} maxlength="1200">{r.valor}</textarea>
     </label>
     <label><input type="checkbox" id="tinta"/> Ahorrar tinta</label>
     <p>Los datos quedan en esta pestaña. Para descargar, elegí Guardar como PDF, A4 vertical, sin márgenes ni encabezados.</p>
@@ -32,7 +33,7 @@ const fijo=['abecedario','tiempo','rutinas'].includes(r.id);
  import {dibujar} from '../../lib/aula.mjs';
  const input=document.querySelector<HTMLTextAreaElement>('#contenido')!;
  const ink=document.querySelector<HTMLInputElement>('#tinta')!;
- const render=()=>dibujar(document.querySelector('#hojas'),input.dataset.id,input.value,ink.checked);
+ const render=()=>dibujar(document.querySelector('#hojas'),input.dataset.id,input.value,ink.checked,false,input.dataset.actividad);
  input.oninput=ink.onchange=render;
  document.querySelector('#imprimir')!.addEventListener('click',()=>window.print());
  render();
