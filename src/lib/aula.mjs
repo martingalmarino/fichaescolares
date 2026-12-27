@@ -1,16 +1,16 @@
 
-export function dibujar(out, id, valor, ahorro=false, preview=false){
+export function dibujar(out, id, valor, ahorro=false, preview=false,actividad=""){
  const input={value:valor,defaultValue:preview?valor:document.querySelector('#contenido').defaultValue}, ink={checked:ahorro};
  const words='avión barco casa dado estrella flor gato hoja isla jirafa kilo luna mano nube ñandú oso pato queso río sol tren uva vaso wifi xilófono yacaré zapato'.split(' ');
  function render(){
   out.replaceChildren();
   let lines=input.value.trim().split('\n').map(x=>x.trim()), items=lines, cols=2, rows=3, title='', big=false;
   const single=['banderines','numeros','cumples','abecedario'].includes(id);
-  let error=lines.some(x=>!x||Array.from(x).length>(id==='banderines'?32:id==='abecedario'?27:26))||(single&&lines.length!==1)||lines.length>(id==='asistencia'?40:input.defaultValue.split('\n').length)||(!single&&id!=='asistencia'&&lines.length!==input.defaultValue.split('\n').length);
+  let error=!!(!actividad)&&(lines.some(x=>!x||Array.from(x).length>(id==='banderines'?32:id==='abecedario'?27:26))||(single&&lines.length!==1)||lines.length>(id==='asistencia'?40:input.defaultValue.split('\n').length)||(!single&&id!=='asistencia'&&lines.length!==input.defaultValue.split('\n').length));
   if(id==='numeros')error=!/^\d{1,3}$/.test(input.value.trim())||+input.value>900;
   if(!preview){document.querySelector("#imprimir").disabled=error;
   document.querySelector('#estado').textContent=error?'Revisá el formato y la cantidad de líneas. Usá textos breves, sin líneas vacías (máximo 26 letras por renglón).':'';
-  if(error)return;}
+  if(error&&!actividad)return;}
   switch(id){
    case 'banderines': items=Array.from(lines[0].toUpperCase().replace(/\s/g,''));cols=1;rows=2;break;
    case 'bienvenida':case 'puerta':cols=1;big=true;break;
@@ -22,6 +22,8 @@ export function dibujar(out, id, valor, ahorro=false, preview=false){
    case 'ruido':title='¿Qué voz usamos?';cols=1;break;
    case 'asistencia':items=['Presentes','Ausentes',...lines];break;
   }
+  const [nombre,icono,consigna]=actividad.split('|');
+  if(actividad){cols=items.length===9?3:items.length<=3?1:2;rows=items.length/cols;title=nombre}
   let svg;
   function add(tag,attrs,value){
    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
@@ -46,7 +48,6 @@ export function dibujar(out, id, valor, ahorro=false, preview=false){
     add('path',{transform:'translate('+left+' 18) rotate(-12 18 18)',d:'M13 12v3m10-3v3M11 21q7 9 14 0',fill:'none',stroke:'#172e40','stroke-width':2.6,'stroke-linecap':'round'});
     add('text',{x:left+39,y:46,fill:ink.checked?navy:'#204fc5','font-family':'Georgia,serif','font-size':32,'letter-spacing':-1.75,'font-weight':700},'Aulita');
     if(title)text(420,44,title,24,465);
-    if(preview)svg.setAttribute('viewBox',({abecedario:'25 65 435 296',cumples:'25 65 650 440',numeros:'28 68 388 262',tiempo:'25 65 650 582',rutinas:'25 65 650 582',sectores:'25 65 650 582',bienvenida:'25 65 650 582',puerta:'25 65 650 582',responsables:'25 65 650 582',asistencia:'25 65 650 435',banderines:'45 65 610 435',ruido:'20 62 660 866'})[id]);
     text(350,961,'aulita.com.ar    •    '+out.childElementCount,15,600);
    }
    const W=640/cols,H=860/rows,x=30+pos%cols*W,y=70+Math.floor(pos/cols)*H,c=x+W/2,m=y+H/2;
@@ -93,6 +94,33 @@ export function dibujar(out, id, valor, ahorro=false, preview=false){
     const draw=(d,color)=>add('path',{transform:tr,d,fill:ink.checked?'white':color,stroke:navy,'stroke-width':2.4,'stroke-linejoin':'round','stroke-linecap':'round'});
     draw(paths[key]||paths.estrella,key==='sol'?'#ffbe37':['#ff8875','#7dd7bf','#ffbe37','#95bbff'][i%4]);
     if(key==='nube'&&id==='tiempo')draw(['','','M-15 16l-4 9M0 16l-4 9M15 16l-4 9','','M0 11l-8 10h8l-3 12 14-16H3l4-6Z','M-12 16v10m-5-5h10M12 16v10m-5-5h10'][i]||'M0 0','#ffbe37');
+   }
+   if(actividad){
+    if(!i){
+     add('rect',{x:32,y:75,width:636,height:108,rx:24,fill});
+     art(icono,89,129,1.1);
+     let line='',base=112;
+     for(const word of consigna.split(' ')){
+      if((line+word).length>48){text(398,base,line,18,485);base+=23;line=''}
+      line+=word+' ';
+     }
+     text(398,base,line,18,485);
+     text(350,220,'Nombre __________________________________     Fecha ___________',17,605);
+    }
+    const h=690/rows,t=240+Math.floor(i/cols)*h;
+    if(id==='deseos'){
+     add('path',{d:'M'+(x+10)+' '+(t+h-12)+'q0 '+(24-h)+' '+(W-20)+' '+(24-h)+'q0 '+(h-24)+' '+(20-W)+' '+(h-24)+'Z',stroke:navy,fill,'stroke-dasharray':'6 4'});
+     text(c,t+h*.42,v,20,W-110);
+     add('path',{d:'M'+(c-89)+' '+(t+h*.61)+'h160',stroke:navy});
+     return;
+    }
+    add('rect',{x:x+6,y:t+6,width:W-12,height:h-12,rx:18,fill,stroke:navy});
+    add('rect',{x:x+10,y:t+54,width:W-20,height:h-64,rx:14,fill:'white'});
+    text(c,t+38,v,21,W-36);
+    if(id==='pasaporte')add('circle',{cx:c,cy:t+117,r:46,stroke:navy,fill:'none','stroke-dasharray':'4 4'});
+    const count=['metas','capsula','convivencia','entrevista'].includes(id)?Math.floor((h-74)/42):1;
+    for(let j=0;j<count;j++)add('path',{d:'M'+(x+29)+' '+(t+h-38-j*42)+'h'+(W-58),stroke:'#667e90'});
+    return;
    }
    if(id==='banderines'){
     add('polygon',{points:[c-220,y+6,c+220,y+6,c+220,y+310,c,y+420,c-220,y+310].join(' '),fill,stroke:navy});

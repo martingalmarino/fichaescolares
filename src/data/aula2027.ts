@@ -12,3 +12,18 @@ export const aula = [
  ['rutinas','Rutinas visuales del aula','Ordená las tarjetas con pictogramas según la jornada.','Llegada|Lectura|Trabajo|Merienda|Juego|Salida','✎'],
  ['asistencia','Panel de asistencia diaria','Recortá las tarjetas de nombres y ubicalas en el panel al llegar.','Equipo 1|Equipo 2|Equipo 3|Equipo 4','✓']
 ].map(([id,nombre,texto,valor,marca])=>({id,nombre,texto,valor:valor.replaceAll('|','\n'),marca,slug:'vuelta-a-clases-2027/aula-'+id+'-2027'}));
+
+export const encuentros = [
+ ['sobre-mi','Todo sobre mí','Dibujate y completá los cuadros que quieras compartir.','Mi retrato|Así me gusta que me llamen|Mi juego favorito|Algo que sé hacer|Me da curiosidad|Me ayuda que…','flor'],
+ ['primer-dia','Mi primer día','Contá el día en tres escenas. Dibujá y escribí una frase por escena.','Cuando llegué|En el recreo|Al despedirme','casa'],
+ ['bingo','Bingo para conocernos','Anotá un nombre por coincidencia. ¡Completá una fila con tres personas distintas!','Anda en bici|Le gusta leer|Canta|Sabe un chiste|Cuida plantas|Juega al fútbol|Le gusta pintar|Baila|Arma figuras','dado'],
+ ['vacaciones','Postales de vacaciones','Ilustrá dos momentos del descanso, en casa o afuera. Escribí a quién le mandarías cada postal.','Una tarde que recuerdo|Algo que descubrí','sol'],
+ ['metas','Mis metas para 2027','Elegí una meta pequeña y revisá tu avance dentro de un mes.','Quiero aprender a…|Esta semana voy a…|Voy a pedir ayuda a…|Sabré que avancé si…','estrella'],
+ ['capsula','Cápsula del tiempo','Completá, doblá y guardá la hoja en un sobre hasta diciembre.','Hoy disfruto de…|Una pregunta para mi yo de diciembre|Creo que a fin de año…|Al abrir el sobre, ¿qué cambió?','luna'],
+ ['entrevista','Entrevista en parejas','Túrnense para preguntar. Anotá o dibujá las respuestas de tu pareja.','¿Cómo te llamás?|¿Qué te hace reír?|¿Qué te gustaría inventar?|¿Qué libro elegirías?|¿A qué jugamos hoy?|¿En qué coincidimos?','lápiz'],
+ ['deseos','Árbol de deseos','Escriban un deseo por hoja, recorten el contorno y armen una copa sobre un tronco de papel.','Para el grupo|Para el patio|Para el aula|Para aprender|Para compartir|Para cuidar','hoja'],
+ ['convivencia','Acuerdos de convivencia','Piensen en una situación del aula. Escriban un acuerdo y ensayen cómo reparar un error.','Cuando alguien habla…|Si dos queremos lo mismo…|Si alguien queda afuera…|Si lastimamos a alguien…','mano'],
+ ['emociones','Mis emociones','Dibujá una expresión en cada cuadro y anotá qué te ayuda en ese momento. Compartir es opcional.','Cuando siento alegría|Cuando siento enojo|Cuando siento miedo|Cuando siento tristeza','globos'],
+ ['pasaporte','Pasaporte del aula','Visitá cada estación. Dibujá un sello y anotá un hallazgo antes de pasar a la siguiente.','Biblioteca|Rincón de arte|Pizarrón|Patio|Mesa de juegos|Mi banco','libro'],
+ ['tesoro','Búsqueda del tesoro','En equipo, dibujen cada pista sin mover los objetos. Elijan un hallazgo para mostrar al grupo.','Algo redondo|Una letra de tu nombre|Algo que haga ruido|Un objeto suave|Dos colores juntos|Nuestro tesoro','barco']
+].map(([id,nombre,texto,valor,marca])=>({id,nombre,texto,valor:valor.replaceAll('|','\n'),marca,slug:'vuelta-a-clases-2027/'+id+'-2027'}));
