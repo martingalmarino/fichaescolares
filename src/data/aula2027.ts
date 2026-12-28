@@ -27,3 +27,10 @@ export const encuentros = [
  ['pasaporte','Pasaporte del aula','Visitá cada estación. Dibujá un sello y anotá un hallazgo antes de pasar a la siguiente.','Biblioteca|Rincón de arte|Pizarrón|Patio|Mesa de juegos|Mi banco','libro'],
  ['tesoro','Búsqueda del tesoro','En equipo, dibujen cada pista sin mover los objetos. Elijan un hallazgo para mostrar al grupo.','Algo redondo|Una letra de tu nombre|Algo que haga ruido|Un objeto suave|Dos colores juntos|Nuestro tesoro','barco']
 ].map(([id,nombre,texto,valor,marca])=>({id,nombre,texto,valor:valor.replaceAll('|','\n'),marca,slug:'vuelta-a-clases-2027/'+id+'-2027'}));
+
+export const organizacion = [
+ ['grupos','Generador de grupos','Elegí cuántos equipos querés y sorteá grupos de tamaños equilibrados.'],
+ ['bancos','Distribución de bancos','Elegí las columnas y ordená los nombres por fila desde el pizarrón.'],
+ ['lista-alumnos','Lista de alumnos','Ordená los nombres y usá las cinco columnas para marcar entregas o tareas.']
+].map(([id,nombre,texto])=>({id,nombre,texto,marca:'',slug:'vuelta-a-clases-2027/'+id+'-2027',
+ valor:'Alma Bruno Clara Diego Emma Felipe Gala Hugo Inés Juan Lara Mateo Nina Olivia Pedro Rita'.split(' ').join('\n')}));

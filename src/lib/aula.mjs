@@ -1,5 +1,7 @@
+import {organizar} from "./organizacion.mjs";
 
 export function dibujar(out, id, valor, ahorro=false, preview=false,actividad=""){
+ if(["grupos","bancos","lista-alumnos"].includes(id))return organizar(out,id,valor,ahorro,preview);
  const input={value:valor,defaultValue:preview?valor:document.querySelector('#contenido').defaultValue}, ink={checked:ahorro};
  const words='avión barco casa dado estrella flor gato hoja isla jirafa kilo luna mano nube ñandú oso pato queso río sol tren uva vaso wifi xilófono yacaré zapato'.split(' ');
  function render(){

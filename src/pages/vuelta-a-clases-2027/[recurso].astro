@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CompartirDocente from '../../components/CompartirDocente.astro';
-import {aula,encuentros} from '../../data/aula2027';
+import {aula,encuentros,organizacion} from '../../data/aula2027';
 export function getStaticPaths(){
- return [...aula,...encuentros].map(r=>({params:{recurso:r.slug.split('/')[1]},props:{r}}));
+ return [...aula,...encuentros,...organizacion].map(r=>({params:{recurso:r.slug.split('/')[1]},props:{r}}));
 }
 const {r}=Astro.props;
 const actividad=encuentros.includes(r);
+const curso=organizacion.some(item=>item.id===r.id);
 const fijo=actividad||['abecedario','tiempo','rutinas'].includes(r.id);
 ---
 <BaseLayout title={r.nombre+' para imprimir en PDF A4 | Aulita'} description={r.texto+' Material A4 para la vuelta a clases 2027.'}>
@@ -16,9 +17,17 @@ const fijo=actividad||['abecedario','tiempo','rutinas'].includes(r.id);
   <p>{r.texto}</p>
   <div class="mesa">
    <div>
-    <label hidden={fijo}>{r.id==='numeros'?'Primer número (0 a 900)':r.id==='asistencia'?'Un nombre por línea (hasta 40)':r.id==='banderines'?'Frase (hasta 32 caracteres)':r.id==='cumples'?'Título':'Un texto por línea ('+r.valor.split('\n').length+' líneas)'}
-     <textarea id="contenido" data-id={r.id} data-actividad={actividad?r.nombre+"|"+r.marca+"|"+r.texto:""} rows={Math.min(8,r.valor.split('\n').length+1)} maxlength="1200">{r.valor}</textarea>
+    {curso&&<div class="opciones">
+     {r.id!=='lista-alumnos'&&<label>{r.id==='grupos'?'Cantidad de grupos':'Columnas de bancos'}
+      <select id="cantidad">{(r.id==='grupos'?[2,3,4,5,6,7,8]:[2,3,4]).map(n=><option selected={n===4}>{n}</option>)}</select>
+     </label>}
+     <p>Reemplazá los ejemplos por nombres o iniciales. Podés mover un nombre de línea para cambiar su lugar.</p>
+     <button id="limpiar">Borrar nombres</button>
+    </div>}
+    <label hidden={fijo}>{curso?'Un nombre por línea (hasta 40, máximo 22 caracteres)':r.id==='numeros'?'Primer número (0 a 900)':r.id==='asistencia'?'Un nombre por línea (hasta 40)':r.id==='banderines'?'Frase (hasta 32 caracteres)':r.id==='cumples'?'Título':'Un texto por línea ('+r.valor.split('\n').length+' líneas)'}
+     <textarea autocomplete="off" spellcheck="false" id="contenido" data-id={r.id} data-actividad={actividad?r.nombre+"|"+r.marca+"|"+r.texto:""} rows={Math.min(8,r.valor.split('\n').length+1)} maxlength={curso?undefined:1200}>{r.valor}</textarea>
     </label>
+    {curso&&<button id="ordenar">{r.id==='lista-alumnos'?'Ordenar de A a Z':r.id==='grupos'?'Sortear equipos':'Sortear lugares'}</button>}
     <label><input type="checkbox" id="tinta"/> Ahorrar tinta</label>
     <p>Los datos quedan en esta pestaña. Para descargar, elegí Guardar como PDF, A4 vertical, sin márgenes ni encabezados.</p>
     <button id="imprimir">Imprimir o guardar PDF</button>
@@ -34,6 +43,22 @@ const fijo=actividad||['abecedario','tiempo','rutinas'].includes(r.id);
  const input=document.querySelector<HTMLTextAreaElement>('#contenido')!;
  const ink=document.querySelector<HTMLInputElement>('#tinta')!;
  const render=()=>dibujar(document.querySelector('#hojas'),input.dataset.id,input.value,ink.checked,false,input.dataset.actividad);
+ document.querySelector('#cantidad')?.addEventListener('change',render);
+ document.querySelector('#limpiar')?.addEventListener('click',()=>{
+  input.value='';
+  render();
+  input.focus();
+ });
+ document.querySelector('#ordenar')?.addEventListener('click',()=>{
+  const lines=input.value.split('\n').map(x=>x.trim()).filter(Boolean);
+  if(input.dataset.id==='lista-alumnos')lines.sort((a,b)=>a.localeCompare(b,'es'));
+  else for(let i=lines.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [lines[i],lines[j]]=[lines[j],lines[i]];
+  }
+  input.value=lines.join('\n');
+  render();
+ });
  input.oninput=ink.onchange=render;
  document.querySelector('#imprimir')!.addEventListener('click',()=>window.print());
  render();
@@ -42,6 +67,8 @@ const fijo=actividad||['abecedario','tiempo','rutinas'].includes(r.id);
 .taller{max-width:1080px;margin:auto;padding:24px 16px;color:#173957}
 .taller h1{font-size:clamp(26px,5vw,42px);font-weight:800}
 .mesa{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;margin-top:22px}
+.opciones select{margin-left:10px;padding:9px;border:1px solid;border-radius:8px}
+.taller #limpiar{background:white;color:#173957}
 .taller textarea,.taller button{display:block;width:100%;border:1px solid;padding:12px;border-radius:14px;margin:12px 0}
 .taller button{background:#173957;color:white;font-weight:bold;cursor:pointer}
 .taller button:disabled{opacity:.5}
