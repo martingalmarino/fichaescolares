@@ -9,6 +9,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import rehypeEnlacesNoticias from './src/lib/rehype-enlaces-noticias.mjs';
 import rehypeFuentesColapsables from './src/lib/rehype-fuentes-colapsables.mjs';
+import rehypeTablasNoticias from './src/lib/rehype-tablas-noticias.mjs';
 
 const raiz = dirname(fileURLToPath(import.meta.url));
 
@@ -86,7 +87,7 @@ export default defineConfig({
 	],
 	markdown: {
 		processor: unified({
-			rehypePlugins: [rehypeEnlacesNoticias, rehypeFuentesColapsables],
+			rehypePlugins: [rehypeEnlacesNoticias, rehypeFuentesColapsables, rehypeTablasNoticias],
 		}),
 	},
 	redirects: {
