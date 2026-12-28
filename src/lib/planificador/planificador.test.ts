@@ -273,7 +273,7 @@ describe('textos de la página', () => {
 		expect(seoAgenda.title).toBe('Agenda docente 2027 para imprimir en PDF gratis | Aulita');
 		expect(seoAgenda.h1).toBe('Agenda docente 2027 para imprimir');
 		expect(seoAgenda.description).toBe(
-			'Descargá tu agenda docente 2027 en A4, gratis: portada con tu nombre, meses con feriados y efemérides de tu provincia, semana a semana, cumpleaños y asistencia.',
+			'Descargá gratis tu agenda docente 2027 en PDF A4. Elegí portada, meses, semanas y asistencia. Incluye actividades con QR, doble faz y opción por provincia.',
 		);
 		expect(seoAgenda.title.length).toBeLessThanOrEqual(MAX_TITULO);
 		expect(seoAgenda.description.length).toBeGreaterThanOrEqual(MIN_DESCRIPCION);
