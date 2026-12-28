@@ -125,10 +125,10 @@ if (img && imagenesLd.length === 0) imagenesLd.push(urlAbsoluta(img.startsWith('
 	.cuerpo :global(.tabla-scroll){display:block;width:100%;max-width:100%;margin:18px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 	.cuerpo :global(.tabla-scroll:focus-visible){outline:2px solid #204fc5;outline-offset:3px}
 	.cuerpo :global(table){width:100%;border-collapse:collapse;margin:0;font:1rem/1.45 system-ui}
-	.cuerpo :global(th),.cuerpo :global(td){border:1px solid #d6d9d6;padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+	.cuerpo :global(th),.cuerpo :global(td){border:1px solid #d6d9d6;padding:8px 10px;text-align:left}
 	@media (max-width:800px){
 		.cuerpo :global(table){width:max-content;min-width:100%;font-size:.92rem}
-		.cuerpo :global(th),.cuerpo :global(td){padding:7px 8px;min-width:5.5rem}
+		.cuerpo :global(th),.cuerpo :global(td){padding:7px 8px;min-width:5.5rem;vertical-align:top;overflow-wrap:break-word}
 	}
 	.cuerpo :global(h2),.cuerpo :global(h3){font:700 1.45rem/1.2 Georgia;margin:28px 0 10px}
 	.cuerpo :global(details.fuentes-restantes){margin:4px 0 0}
