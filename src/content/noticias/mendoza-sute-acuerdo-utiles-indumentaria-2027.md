@@ -18,13 +18,18 @@ etiquetas:
   - paritaria docente
 autor: Redacción Aulita
 publicado: "2026-12-28T17:50:00-03:00"
+actualizado: "2026-12-29T08:33:00-03:00"
 fecha_hecho: "2026-12-28"
-estado_del_hecho: Anunciado
+estado_del_hecho: Confirmado
 fuentes:
   - organismo: Tadeo García Zalazar, ministro de Educación, Cultura, Infancias y DGE de Mendoza (cuenta oficial en X)
     url: https://x.com/TadeoGZ/status/2137601272400245181
     documento_pagina: "Publicación del ministro: «Acordamos con el @sutemendoza el pago del item para útiles e indumentaria para el proximo ciclo lectivo», con montos, cuotas y fecha de la discusión salarial 2027, 28/12/2026, 14:27 ART"
     fecha_consulta: "2026-12-28"
+  - organismo: SUTE (Sindicato Unido de Trabajadores de la Educación), cuenta oficial en X
+    url: https://x.com/sutemendoza/status/2137696157774274705
+    documento_pagina: "Publicación «Útiles, vestimenta y paritaria 2027», 28/12/2026, 20:44 ART: confirma los montos, la apertura de la paritaria el 5 de febrero y que estos montos no se computarán en los aumentos salariales de 2027"
+    fecha_consulta: "2026-12-29"
   - organismo: Dirección General de Escuelas de Mendoza
     url: https://www.mendoza.edu.ar/dge-confirmo-el-pago-de-items-para-docentes-y-celadores-2/
     documento_pagina: "«DGE confirmó el pago de ítems para docentes y celadores», 24/12/2025: acta de acuerdo con el SUTE por $300.000 para docentes y $280.000 para celadores para el ciclo 2026"
@@ -72,6 +77,8 @@ En la misma publicación, el ministro anticipó: «El viernes 5 de febrero abrim
 
 ## Qué dijo el SUTE
 
-Al cierre de esta ronda, el sitio del SUTE y su cuenta en X no habían publicado un comunicado propio sobre el acuerdo. La información disponible proviene del anuncio del ministro y de los medios que lo reprodujeron. Esta nota se actualizará si el sindicato difunde su posición o el acta.
+*Actualización del 29 de diciembre de 2026.* El SUTE confirmó el acuerdo el lunes 28 por la noche en [su cuenta oficial en X](https://x.com/sutemendoza/status/2137696157774274705): «$450.000 para útiles de docentes y $400.000 para vestimenta de celadores. La paritaria comenzará el 5 de febrero». El sindicato agregó que **estos montos no se computarán en los aumentos salariales de 2027** y sostuvo: «Debemos dejar de ser los peores pagos del país».
+
+Con esa publicación, las dos partes coinciden en los montos y en la fecha de apertura de la paritaria. Hasta esta actualización, ni la DGE ni el SUTE habían difundido el acta firmada.
 
 Para ubicar estas fechas junto al resto del ciclo, consultá el [calendario escolar 2027 de Mendoza](/calendario-escolar-2027/mendoza/), la [agenda docente 2027](/agenda-docente-2027/) y la página de [Mendoza en Aulita](/provincias/mendoza/).
