@@ -34,3 +34,13 @@ export const organizacion = [
  ['lista-alumnos','Lista de alumnos','Ordená los nombres y usá las cinco columnas para marcar entregas o tareas.']
 ].map(([id,nombre,texto])=>({id,nombre,texto,marca:'',slug:'vuelta-a-clases-2027/'+id+'-2027',
  valor:'Alma Bruno Clara Diego Emma Felipe Gala Hugo Inés Juan Lara Mateo Nina Olivia Pedro Rita'.split(' ').join('\n')}));
+
+export const docentes = [
+ ['presentacion-docente','Presentación docente','Presentate ante las familias y compartí cómo van a trabajar y comunicarse durante el año.','¡Hola, familias! Soy…|Algo que disfruto enseñar|Este año vamos a explorar…|Cómo pueden acompañarnos desde casa|Canal de contacto y horario de consulta'],
+ ['reunion-padres','Primera reunión de padres','Prepará el encuentro con las familias y registrá acuerdos, responsables y fechas.','Bienvenida y presentación del grupo|Horarios, entradas y salidas|Materiales y canales de comunicación|Preguntas de las familias'],
+ ['comunicaciones','Comunicaciones y notas','Recortá dos notas para el cuaderno de comunicaciones. Podés escribir un mensaje distinto en cada una.','Les recordamos que…|Para la próxima actividad necesitamos…'],
+ ['entrega-materiales','Entrega de materiales','Registrá por estudiante qué útiles recibiste, qué falta y cuándo volver a consultar.','Cuadernos|Carpetas|Lápices|Papeles|Otros'],
+ ['primera-semana','Planificación de la primera semana','Organizá cinco jornadas de bienvenida con una propuesta diaria, materiales y un cierre.','Recorrer la escuela en parejas|Armar un mural de intereses|Leer un cuento y cambiar el final|Acordar cómo cuidar el aula|Compartir un logro de la semana'],
+ ['observaciones','Registro de observaciones','Anotá hechos concretos, apoyos y próximos pasos. Usá iniciales y guardá la hoja en privado.','Situación y consigna|Qué hizo o dijo el estudiante|Interacción con el grupo|Apoyo ofrecido y respuesta|Próximo paso y fecha de seguimiento'],
+ ['intereses','Intereses del grupo','Preguntá qué les gustaría investigar y usá las respuestas para elegir un proyecto en común.','Un tema que quiero explorar|Una habilidad que puedo enseñar|Algo que me gustaría construir|Una pregunta que todavía tengo']
+].map(([id,nombre,texto,valor])=>({id,nombre,texto,marca:'',slug:'vuelta-a-clases-2027/'+id+'-2027',valor:valor.replaceAll('|','\n')}));
