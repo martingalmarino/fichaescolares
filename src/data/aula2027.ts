@@ -44,3 +44,27 @@ export const docentes = [
  ['observaciones','Registro de observaciones','Anotá hechos concretos, apoyos y próximos pasos. Usá iniciales y guardá la hoja en privado.','Situación y consigna|Qué hizo o dijo el estudiante|Interacción con el grupo|Apoyo ofrecido y respuesta|Próximo paso y fecha de seguimiento'],
  ['intereses','Intereses del grupo','Preguntá qué les gustaría investigar y usá las respuestas para elegir un proyecto en común.','Un tema que quiero explorar|Una habilidad que puedo enseñar|Algo que me gustaría construir|Una pregunta que todavía tengo']
 ].map(([id,nombre,texto,valor])=>({id,nombre,texto,marca:'',slug:'vuelta-a-clases-2027/'+id+'-2027',valor:valor.replaceAll('|','\n')}));
+
+export const extras = [
+ ['comparador','Comparador de precios','Compará el precio de cada útil en dos librerías y calculá cuánto ahorrarías combinando compras.','Cuaderno;3500;3900|Carpeta;4200;4100|Lápices;2750;2600'],
+ ['calendario-familiar','Calendario familiar','Elegí un mes de 2027 para anotar reuniones, turnos y actividades de toda la familia.','3'],
+ ['meriendas','Meriendas escolares','Organizá la merienda y la bebida de cada día y armá la lista de compras.',''],
+ ['tareas','Organizador de tareas','Anotá la materia, la consigna y la fecha de entrega. Marcá lo que terminaste.',''],
+ ['gastos-mensuales','Gastos mensuales escolares','Sumá los gastos por rubro y compará el presupuesto del mes con lo que pagaste.','Transporte;25000;24000|Comedor;35000;36000|Materiales;8500;7900'],
+ ['cuenta-regresiva','Cuenta regresiva para las clases','Elegí la jurisdicción y tachá una casilla por día durante las últimas cinco semanas.',''],
+ ['uniformes','Etiquetas para uniformes','Personalizá 24 etiquetas para ropa. Usá soporte apto para tela según las indicaciones del fabricante.',''],
+ ['mochila','Identificadores de mochila','Recortá seis identificadores y perforá el círculo. Usá iniciales y evitá datos de contacto visibles.',''],
+ ['tarjetas','Tarjetas personales','Prepará ocho tarjetas para presentarte al grupo con tu nombre y algo que te guste.',''],
+ ['rotulos','Rótulos para carpetas','Identificá seis materias con tu nombre y curso.',''],
+ ['stickers','Stickers escolares','Recortá 20 mensajes de aliento para los trabajos. Podés usar papel autoadhesivo.',''],
+ ['minicalendarios','Minicalendarios 2027','Recortá los doce meses del año para pegar en el cuaderno. La semana empieza el lunes.',''],
+ ['minihorarios','Minihorarios escolares','Completá cuatro horarios de bolsillo con cinco días y cinco módulos cada uno.','']
+].map(([id,nombre,texto,valor])=>({id,nombre,texto,marca:'',valor:valor.replaceAll('|','\n'),slug:'vuelta-a-clases-2027/'+id+'-2027'}));
+
+export const kits = [
+ ['kit-primero','Kit de primer grado','Mi primer día, todo sobre mí, rótulos y cuatro horarios para el cuaderno.','primer-dia sobre-mi rotulos minihorarios'],
+ ['kit-inicial','Kit de nivel inicial','Rutinas visuales, panel del tiempo, emociones y tarjetas para la mochila.','rutinas tiempo emociones mochila'],
+ ['kit-familias','Kit para familias','Organizá las meriendas y tareas. Incluye minicalendarios y etiquetas para la ropa.','meriendas tareas minicalendarios uniformes'],
+ ['kit-decoracion','Kit de decoración del aula','Carteles de bienvenida y sectores, banda numérica y abecedario completo.','bienvenida sectores numeros abecedario'],
+ ['kit-docente','Kit de primera semana docente','Plan de cinco días, presentación, reunión de padres, notas, materiales, observaciones e intereses.','primera-semana presentacion-docente reunion-padres comunicaciones entrega-materiales observaciones intereses']
+].map(([id,nombre,texto,valor])=>({id,nombre,texto,valor,marca:'',slug:'vuelta-a-clases-2027/'+id+'-2027'}));

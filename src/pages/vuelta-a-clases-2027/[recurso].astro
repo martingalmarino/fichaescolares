@@ -1,23 +1,43 @@
 ---
+import calendario from '../../data/calendario-escolar/2027.json';
+import {provincias} from '../../data/provincias';
+import {meses} from '../../lib/complementos.mjs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CompartirDocente from '../../components/CompartirDocente.astro';
-import {aula,encuentros,organizacion,docentes} from '../../data/aula2027';
+import {aula,encuentros,organizacion,docentes,kits,extras} from '../../data/aula2027';
 export function getStaticPaths(){
- return [...aula,...encuentros,...organizacion,...docentes].map(r=>({params:{recurso:r.slug.split('/')[1]},props:{r}}));
+ return [...aula,...encuentros,...organizacion,...docentes,...kits,...extras].map(r=>({params:{recurso:r.slug.split('/')[1]},props:{r}}));
 }
 const {r}=Astro.props;
 const actividad=encuentros.includes(r);
 const docente=docentes.some(item=>item.id===r.id);
 const curso=organizacion.some(item=>item.id===r.id);
-const fijo=actividad||['abecedario','tiempo','rutinas'].includes(r.id);
+const kit=kits.some(x=>x.id===r.id);
+const extra=extras.some(x=>x.id===r.id);
+const dinero=['comparador','gastos-mensuales'].includes(r.id);
+const personal=['uniformes','mochila','tarjetas','rotulos'].includes(r.id);
+const fijo=kit||(extra&&!personal&&!dinero)||actividad||['abecedario','tiempo','rutinas'].includes(r.id);
 ---
 <BaseLayout title={r.nombre+' para imprimir en PDF A4 | Aulita'} description={r.texto+' Material A4 para la vuelta a clases 2027.'}>
  <article class="taller">
-  <a href={docente?"/vuelta-a-clases-2027/#docentes":"/vuelta-a-clases-2027/#aula"}>← Vuelta a clases 2027</a>
+  <a href={kit?"/vuelta-a-clases-2027/#kits":extra?"/vuelta-a-clases-2027/#complementos":docente?"/vuelta-a-clases-2027/#docentes":"/vuelta-a-clases-2027/#aula"}>← Vuelta a clases 2027</a>
   <h1>{r.nombre}</h1>
   <p>{r.texto}</p>
   <div class="mesa">
    <div>
+    {kit&&<a class="bajar" download href={'/kits-2027/'+r.id+'.pdf'}>Descargar kit completo en color (PDF)</a>}
+    {r.id==='calendario-familiar'&&<label>Mes de 2027<select id="elegir">{meses.map((mes:string,i:number)=><option value={i+1} selected={i===2}>{mes}</option>)}</select></label>}
+    {r.id==='cuenta-regresiva'&&<>
+     <label>Provincia o CABA<select id="elegir">
+      <option value="">Elegí tu jurisdicción</option>
+      {Object.entries(calendario.jurisdicciones).map(([slug,j])=>{
+       const lugar=slug==='caba'?'CABA':provincias.find(p=>p.slug===slug)?.nombre;
+       return <option value={lugar+'|'+j.inicio}>{lugar}</option>
+      })}
+     </select></label>
+     <p>Inicio general de clases según el <a href="https://bnm.educacion.gob.ar/digital/normas/RCFE_529-26.pdf">anexo del Consejo Federal</a> y la <a href={calendario.jurisdicciones['la-rioja'].fuente}>actualización de La Rioja</a>. Consultá las excepciones de tu escuela.</p>
+    </>}
+    {dinero&&<p>Hasta 10 filas. Separá con punto y coma el concepto (hasta 18 caracteres) y los dos importes en pesos. Usá coma decimal, sin puntos de miles. Borrá los ejemplos para imprimir en blanco.</p>}
     {curso&&<div class="opciones">
      {r.id!=='lista-alumnos'&&<label>{r.id==='grupos'?'Cantidad de grupos':'Columnas de bancos'}
       <select id="cantidad">{(r.id==='grupos'?[2,3,4,5,6,7,8]:[2,3,4]).map(n=><option selected={n===4}>{n}</option>)}</select>
@@ -26,8 +46,8 @@ const fijo=actividad||['abecedario','tiempo','rutinas'].includes(r.id);
      <button id="limpiar">Borrar nombres</button>
     </div>}
     {docente&&<p>Podés editar los textos antes de imprimir. Dejá un título por línea y completá los renglones a mano.</p>}
-    <label hidden={fijo}>{docente?'Textos de la hoja ('+r.valor.split('\n').length+' líneas, hasta '+(r.id==='entrega-materiales'?10:44)+' caracteres por línea)':curso?'Un nombre por línea (hasta 40, máximo 22 caracteres)':r.id==='numeros'?'Primer número (0 a 900)':r.id==='asistencia'?'Un nombre por línea (hasta 40)':r.id==='banderines'?'Frase (hasta 32 caracteres)':r.id==='cumples'?'Título':'Un texto por línea ('+r.valor.split('\n').length+' líneas)'}
-     <textarea autocomplete="off" spellcheck="false" id="contenido" data-id={r.id} data-actividad={actividad?r.nombre+"|"+r.marca+"|"+r.texto:""} rows={Math.min(8,r.valor.split('\n').length+1)} maxlength={curso?undefined:1200}>{r.valor}</textarea>
+    <label hidden={fijo}>{personal?'Nombre o iniciales (opcional)':dinero?(r.id==='comparador'?'Útil; precio A; precio B':'Rubro; presupuesto; pago real'):docente?'Textos de la hoja ('+r.valor.split('\n').length+' líneas, hasta '+(r.id==='entrega-materiales'?10:44)+' caracteres por línea)':curso?'Un nombre por línea (hasta 40, máximo 22 caracteres)':r.id==='numeros'?'Primer número (0 a 900)':r.id==='asistencia'?'Un nombre por línea (hasta 40)':r.id==='banderines'?'Frase (hasta 32 caracteres)':r.id==='cumples'?'Título':'Un texto por línea ('+r.valor.split('\n').length+' líneas)'}
+     <textarea autocomplete="off" spellcheck="false" id="contenido" data-id={r.id} data-actividad={actividad?r.nombre+"|"+r.marca+"|"+r.texto:""} rows={personal?1:Math.min(8,r.valor.split('\n').length+1)} maxlength={personal?22:curso?undefined:1200}>{r.valor}</textarea>
     </label>
     {docente&&<button id="restaurar">Restaurar textos originales</button>}
     {curso&&<button id="ordenar">{r.id==='lista-alumnos'?'Ordenar de A a Z':r.id==='grupos'?'Sortear equipos':'Sortear lugares'}</button>}
@@ -35,7 +55,7 @@ const fijo=actividad||['abecedario','tiempo','rutinas'].includes(r.id);
     <p>Los datos quedan en esta pestaña. Para descargar, elegí Guardar como PDF, A4 vertical, sin márgenes ni encabezados.</p>
     <button id="imprimir">Imprimir o guardar PDF</button>
     <p role="status" id="estado"></p>
-    <CompartirDocente titulo={r.nombre} detalle={r.texto}/>
+    {!extra&&(!kit||r.id!=='kit-familias')&&<CompartirDocente titulo={r.nombre} detalle={r.texto}/>}
    </div>
    <div id="hojas"></div>
   </div>
@@ -46,6 +66,10 @@ const fijo=actividad||['abecedario','tiempo','rutinas'].includes(r.id);
  const input=document.querySelector<HTMLTextAreaElement>('#contenido')!;
  const ink=document.querySelector<HTMLInputElement>('#tinta')!;
  const render=()=>dibujar(document.querySelector('#hojas'),input.dataset.id,input.value,ink.checked,false,input.dataset.actividad);
+ document.querySelector<HTMLSelectElement>('#elegir')?.addEventListener('change',e=>{
+  input.value=(e.currentTarget as HTMLSelectElement).value;
+  render();
+ });
  document.querySelector('#cantidad')?.addEventListener('change',render);
  document.querySelector('#limpiar')?.addEventListener('click',()=>{
   input.value='';
@@ -72,6 +96,8 @@ const fijo=actividad||['abecedario','tiempo','rutinas'].includes(r.id);
 </script>
 <style is:global>
 .taller{max-width:1080px;margin:auto;padding:24px 16px;color:#173957}
+.taller select,.bajar{display:block;width:100%;padding:12px;border:1px solid;border-radius:12px;margin:10px 0}
+.bajar{background:#204fc5;color:white;text-align:center;font-weight:bold}
 .taller h1{font-size:clamp(26px,5vw,42px);font-weight:800}
 .mesa{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;margin-top:22px}
 .opciones select{margin-left:10px;padding:9px;border:1px solid;border-radius:8px}

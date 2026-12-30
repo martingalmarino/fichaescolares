@@ -1,8 +1,25 @@
-import {docentes} from '../data/aula2027';
+import {complemento} from './complementos.mjs';
+import {aula,encuentros,extras,kits,docentes} from '../data/aula2027';
 import {fichaDocente} from './docentes.mjs';
 import {organizar} from "./organizacion.mjs";
 
-export function dibujar(out, id, valor, ahorro=false, preview=false,actividad=""){
+export function dibujar(out, id, valor, ahorro=false, preview=false,actividad="",completo=false){
+ const extra=extras.find(item=>item.id===id);
+ if(extra)return complemento(out,extra,valor,ahorro,preview);
+ const kit=kits.find(item=>item.id===id);
+ if(kit){
+  out.replaceChildren();
+  const ids=kit.valor.split(' ');
+  for(const key of preview?ids.slice(0,1):ids){
+   const pieza=[...aula,...encuentros,...extras,...docentes].find(r=>r.id===key);
+   const bloque=document.createElement('div');
+   out.append(bloque);
+   dibujar(bloque,key,pieza.valor,ahorro,true,encuentros.includes(pieza)?[pieza.nombre,pieza.marca,pieza.texto].join('|'):'',!preview);
+   bloque.replaceWith(...bloque.children);
+  }
+  if(!preview)document.querySelector('#estado').textContent=out.childElementCount+' hojas A4';
+  return;
+ }
  const ficha=docentes.find(item=>item.id===id);
  if(ficha)return fichaDocente(out,id,ficha.nombre,valor,ahorro,preview,ficha.valor.split('\n').length);
  if(["grupos","bancos","lista-alumnos"].includes(id))return organizar(out,id,valor,ahorro,preview);
@@ -38,13 +55,16 @@ export function dibujar(out, id, valor, ahorro=false, preview=false,actividad=""
    svg.append(node);
   }
   const navy='#173957';
+  const medida=document.createElement('canvas').getContext('2d');
   function text(x,y,str,size,w){
    add('text',{x,y,fill:navy,'text-anchor':'middle','font-family':'Arial, sans-serif','font-weight':700,'font-size':size},str);
    const el=svg.lastChild;
-   if(el.getComputedTextLength()>w)el.setAttribute('font-size',size*w/el.getComputedTextLength());
+   medida.font='700 '+size+'px Arial,sans-serif';
+   const largo=medida.measureText(String(str)).width;
+   if(largo>w)el.setAttribute('font-size',size*w/largo);
   }
   items.forEach((v,i)=>{
-   if(preview && i>=cols*rows)return;
+   if(preview && !completo && i>=cols*rows)return;
    let pos=i%(cols*rows);
    if(id==='asistencia'){cols=1;rows=2;if(i>=2){cols=2;rows=6;pos=(i-2)%12}}
    if(!pos){
