@@ -1,5 +1,5 @@
 ---
-import {aula,encuentros,organizacion,docentes} from '../data/aula2027';
+import {aula,encuentros,organizacion,docentes,kits,extras} from '../data/aula2027';
 import CompartirDocente from '../components/CompartirDocente.astro';
 import {familias} from '../data/familias';
 import NombresKit from '../islands/NombresKit';
@@ -11,12 +11,12 @@ const ruta='/vuelta-a-clases-2027/';
 ---
 <BaseLayout title="Vuelta a clases 2027 | Lista de útiles e imprimibles gratis | Aulita"
  description="Armá tu lista de útiles, calculá los gastos escolares y personalizá tapas, separadores, carátulas, horarios y rutinas para imprimir gratis en PDF A4."
- jsonLd={{'@context':'https://schema.org','@type':'ItemList',name:titulo,itemListElement:[...familias,...aula,...encuentros,...organizacion,...docentes,...inicioClases].map((r,i)=>({'@type':'ListItem',position:i+1,name:r.nombre,url:new URL('slug' in r?'/'+r.slug+'/':ruta+'#'+r.id,Astro.site ?? Astro.url).href}))}}>
+ jsonLd={{'@context':'https://schema.org','@type':'ItemList',name:titulo,itemListElement:[...familias,...aula,...encuentros,...organizacion,...docentes,...kits,...extras,...inicioClases].map((r,i)=>({'@type':'ListItem',position:i+1,name:r.nombre,url:new URL('slug' in r?'/'+r.slug+'/':ruta+'#'+r.id,Astro.site ?? Astro.url).href}))}}>
  <article class="coleccion">
   <Breadcrumbs items={[{label:'Inicio',href:'/'},{label:titulo}]} />
   <h1>{titulo}</h1>
   <p class="intro-kit">Organizá las compras, prepará los cuadernos y armá la primera semana. Personalizá cada hoja y descargala gratis en PDF A4.</p>
-  <nav aria-label="Secciones de vuelta a clases"><a href="#familias">Organizar en casa</a><a href="#imprimibles">Imprimibles</a><a href="#aula">Para el aula</a><a href="#organizacion">Organizar el curso</a><a href="#docentes">Primera semana docente</a></nav>
+  <nav aria-label="Secciones de vuelta a clases"><a href="#familias">Organizar en casa</a><a href="#imprimibles">Imprimibles</a><a href="#aula">Para el aula</a><a href="#organizacion">Organizar el curso</a><a href="#docentes">Primera semana docente</a><a href="#kits">Kits PDF</a><a href="#complementos">Más imprimibles</a></nav>
   <h2 id="familias" class="text-3xl">Organizar en casa</h2>
   <div class="guias">
    {familias.map(r=><a href={'/'+r.slug+'/'} style={{'--papel-fondo':r.color}}>
@@ -48,7 +48,9 @@ const ruta='/vuelta-a-clases-2027/';
     </section>
   })}
   <h2 id="aula" class="text-3xl">Preparar y decorar el aula</h2>
-  {[aula,encuentros,organizacion,docentes].map((grupo,k)=><>
+  {[aula,encuentros,organizacion,docentes,kits,extras].map((grupo,k)=><>
+   {k===4&&<h2 id="kits" class="text-3xl">Kits descargables en PDF</h2>}
+   {k===5&&<h2 id="complementos" class="text-3xl">Organización familiar y recortables</h2>}
    {k===3&&<h2 id="docentes" class="text-3xl">Primera semana docente</h2>}
    {k===2&&<h2 id="organizacion" class="text-3xl">Organizar el curso</h2>}
    {k===1&&<h2 id="encuentros" class="text-3xl">Actividades para conocernos</h2>}
