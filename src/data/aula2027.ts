@@ -68,3 +68,13 @@ export const kits = [
  ['kit-decoracion','Kit de decoración del aula','Carteles de bienvenida y sectores, banda numérica y abecedario completo.','bienvenida sectores numeros abecedario'],
  ['kit-docente','Kit de primera semana docente','Plan de cinco días, presentación, reunión de padres, notas, materiales, observaciones e intereses.','primera-semana presentacion-docente reunion-padres comunicaciones entrega-materiales observaciones intereses']
 ].map(([id,nombre,texto,valor])=>({id,nombre,texto,valor,marca:'',slug:'vuelta-a-clases-2027/'+id+'-2027'}));
+
+// El índice y los enlaces de regreso comparten el mismo destino.
+export const seccionesAula = [
+ {id:'aula', enlace:'Para el aula', titulo:'Preparar y decorar el aula', recursos:aula},
+ {id:'encuentros', enlace:'Actividades para conocernos', titulo:'Actividades para conocernos', recursos:encuentros},
+ {id:'organizacion', enlace:'Organizar el curso', titulo:'Organizar el curso', recursos:organizacion},
+ {id:'docentes', enlace:'Primera semana docente', titulo:'Primera semana docente', recursos:docentes},
+ {id:'kits', enlace:'Kits PDF', titulo:'Kits descargables en PDF', recursos:kits},
+ {id:'complementos', enlace:'Más imprimibles', titulo:'Organización familiar y recortables', recursos:extras}
+];

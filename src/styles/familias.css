@@ -22,7 +22,7 @@
  .familia .resultado button:last-child{background:#204fc5;color:white}
  .familia canvas{width:100%;height:auto;max-width:29rem;margin:auto;box-shadow:0 4px 14px #172e401f}
  .familia a{color:#204fc5;text-decoration:underline;padding:.7rem 0}
- @media(min-width:901px) and (min-height:740px){.familia .resultado{position:sticky;top:1rem}.familia canvas{max-width:min(29rem,calc(65vh - 7rem))}}
+ @media(min-width:901px) and (min-height:740px){.familia .resultado{position:sticky;top:5.5rem}.familia canvas{max-width:min(29rem,calc(65vh - 7rem))}}
  @media(max-width:900px){.familia{grid-template-columns:minmax(0,1fr);gap:1rem}}
  @media(max-width:400px){.familia .linea{grid-template-columns:40px minmax(0,1fr) 3.2rem 40px;gap:3px}.familia .linea input[type=number]{appearance:textfield}.familia .resultado button{font-size:.875rem;padding:.4rem}}
 }
