@@ -4,23 +4,25 @@ import {provincias} from '../../data/provincias';
 import {meses} from '../../lib/complementos.mjs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CompartirDocente from '../../components/CompartirDocente.astro';
-import {aula,encuentros,organizacion,docentes,kits,extras} from '../../data/aula2027';
+import {seccionesAula} from '../../data/aula2027';
 export function getStaticPaths(){
- return [...aula,...encuentros,...organizacion,...docentes,...kits,...extras].map(r=>({params:{recurso:r.slug.split('/')[1]},props:{r}}));
+ return seccionesAula.flatMap(({id,recursos})=>
+  recursos.map(r=>({params:{recurso:r.slug.split('/')[1]},props:{r,seccion:id}}))
+ );
 }
-const {r}=Astro.props;
-const actividad=encuentros.includes(r);
-const docente=docentes.some(item=>item.id===r.id);
-const curso=organizacion.some(item=>item.id===r.id);
-const kit=kits.some(x=>x.id===r.id);
-const extra=extras.some(x=>x.id===r.id);
+const {r,seccion}=Astro.props;
+const actividad=seccion==='encuentros';
+const docente=seccion==='docentes';
+const curso=seccion==='organizacion';
+const kit=seccion==='kits';
+const extra=seccion==='complementos';
 const dinero=['comparador','gastos-mensuales'].includes(r.id);
 const personal=['uniformes','mochila','tarjetas','rotulos'].includes(r.id);
 const fijo=kit||(extra&&!personal&&!dinero)||actividad||['abecedario','tiempo','rutinas'].includes(r.id);
 ---
 <BaseLayout title={r.nombre+' para imprimir en PDF A4 | Aulita'} description={r.texto+' Material A4 para la vuelta a clases 2027.'}>
  <article class="taller">
-  <a href={kit?"/vuelta-a-clases-2027/#kits":extra?"/vuelta-a-clases-2027/#complementos":docente?"/vuelta-a-clases-2027/#docentes":"/vuelta-a-clases-2027/#aula"}>← Vuelta a clases 2027</a>
+  <a href={'/vuelta-a-clases-2027/#'+seccion}>← Vuelta a clases 2027</a>
   <h1>{r.nombre}</h1>
   <p>{r.texto}</p>
   <div class="mesa">
